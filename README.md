@@ -75,7 +75,15 @@ mobile at 585×1266, in WebP with a JPEG fallback. Show them with `class="shot"`
 (dark, the default) and White (light) themes. Blue is for links and focus only, green for "Live", yellow for
 "In development". Change a token and both themes update everywhere.
 
-## Hosting (free): Cloudflare Pages
+## Hosting (free): Cloudflare Workers
+
+The live site deploys as a Cloudflare **Worker** with static assets (`wrangler.jsonc`, `worker/index.js`).
+Workers Builds is connected to this repo: every push to `main` runs `npm run build` then `npx wrangler deploy`;
+other branches get preview versions. Static files are served straight from `dist/`; only `/api/*` runs code.
+Add `RESEND_API_KEY` and `RESEND_WEBHOOK_SECRET` under **Worker → Settings → Variables and Secrets**.
+Test locally with `npm run build && npx wrangler dev`.
+
+### Alternative: Cloudflare Pages
 
 The site is static plus two small functions, so it runs on Cloudflare Pages' free plan (unlimited
 bandwidth and requests for static files; 100,000 function requests a day).
