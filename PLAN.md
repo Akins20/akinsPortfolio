@@ -184,5 +184,5 @@ greys (#161616), square corners, 1px rules, blue links (#78a9ff), green only for
 - 2026-11-01 — Live at https://akins-portfolio-dun.vercel.app. Absolute share/canonical URLs, sitemap, and a share
   image per featured case study (assets/img/og/).
 - 2026-12-04 — Vercel free plan paused for usage. Added Cloudflare Pages support (functions ported to Web APIs).
-  Rebuilt as a multi-page site on the same Plex/Carbon system; purple accent from the logo. Current employer line
-  on the site is now a neutral role description.
+  Rebuilt as a multi-page site on the same Plex/Carbon system; purple accent from the logo. Employer name kept
+  on the site (Elijah confirmed).
