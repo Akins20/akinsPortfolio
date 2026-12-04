@@ -21,7 +21,7 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/ogunbiyi-elijah',
   cv: '/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf',
 
-  // Vercel serverless endpoint sends contact form submissions through Resend.
+  // Server endpoint (functions/api/contact.js on Cloudflare, api/contact.js on Vercel) sends through Resend.
   formEndpoint: '/api/contact',
 
   // Set to false to hide the "Available for freelance work" line.

@@ -1,4 +1,4 @@
-// Copies the deployable site into dist/, which is what Vercel serves.
+// Copies the deployable site into dist/, which is what Cloudflare Pages (or Vercel) serves.
 // Working files (src/, scripts/, notes, package files) stay out of it.
 
 import { access, cp, mkdir, rm } from 'node:fs/promises';
@@ -9,12 +9,16 @@ const OUT = join(ROOT, 'dist');
 const ENTRIES = [
   'index.html',
   '404.html',
+  'about.html',
+  'services.html',
+  'contact.html',
   'work',
   'assets',
   'robots.txt',
   'sitemap.xml',
   'site.webmanifest',
   'favicon.ico',
+  '_headers', // Cloudflare Pages: caching and security headers
 ];
 
 await rm(OUT, { recursive: true, force: true });

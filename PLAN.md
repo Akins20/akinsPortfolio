@@ -154,6 +154,15 @@ greys (#161616), square corners, 1px rules, blue links (#78a9ff), green only for
 
 ---
 
+## Phase 9 — Multi-page website (round 4)
+- [x] Hosting moved off Vercel's paused free plan: Cloudflare Pages (static + `functions/api/*`), `_headers`
+- [x] Pages: Home, /work (filterable), /services (with FAQ), /about, /contact; case studies kept
+- [x] Sticky header, mobile menu, "Start a project" CTA, sitemap footer, closing CTA on every page
+- [x] Accent moved from Carbon Blue to Carbon Purple to match the logo; light-mode logo variant
+- [x] Contact form: optional "What do you need?" topic, passed into the email subject
+- [ ] Elijah to confirm the new FAQ answers and the homepage numbers
+- [ ] Notes / writing section once there are 2–3 posts in Elijah's voice
+
 ## Decisions log
 - 2026-09-26 — Cloned the 2023 repo, audited it, wrote this plan.
 - 2026-09-26 — Old testimonials dropped; WhatsApp on; host = Vercel.
@@ -174,3 +183,6 @@ greys (#161616), square corners, 1px rules, blue links (#78a9ff), green only for
   project with screenshots of sites she built; her ADA dashboard output and contact pages (his name/email) left out.
 - 2026-11-01 — Live at https://akins-portfolio-dun.vercel.app. Absolute share/canonical URLs, sitemap, and a share
   image per featured case study (assets/img/og/).
+- 2026-12-04 — Vercel free plan paused for usage. Added Cloudflare Pages support (functions ported to Web APIs).
+  Rebuilt as a multi-page site on the same Plex/Carbon system; purple accent from the logo. Employer name kept
+  on the site (Elijah confirmed).

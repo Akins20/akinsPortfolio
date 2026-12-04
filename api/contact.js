@@ -19,7 +19,8 @@ export default async function handler(req, res) {
       const allowed = host === 'elijahogunbiyi.com'
         || host === 'www.elijahogunbiyi.com'
         || host === 'localhost'
-        || host.endsWith('.vercel.app');
+        || host.endsWith('.vercel.app')
+        || host.endsWith('.pages.dev');
       if (!allowed) return sendJson(res, 403, { error: 'Request origin not allowed.' });
     } catch {
       return sendJson(res, 403, { error: 'Invalid request origin.' });
@@ -30,6 +31,7 @@ export default async function handler(req, res) {
   const name = String(body.name ?? '').trim();
   const email = String(body.email ?? '').trim();
   const message = String(body.message ?? '').trim();
+  const topic = String(body.topic ?? '').trim().slice(0, 60);
   const honeypot = String(body._gotcha ?? '').trim();
 
   if (honeypot) return sendJson(res, 200, { ok: true });
@@ -51,8 +53,8 @@ export default async function handler(req, res) {
         from: 'Elijah Ogunbiyi <contact@elijahogunbiyi.com>',
         to: ['ogunbiye@gmail.com'],
         reply_to: email,
-        subject: `Portfolio enquiry from ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        subject: `Portfolio enquiry from ${name}${topic ? ` (${topic})` : ''}`,
+        text: `Name: ${name}\nEmail: ${email}${topic ? `\nTopic: ${topic}` : ''}\n\n${message}`,
       }),
     });
 

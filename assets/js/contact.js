@@ -1,6 +1,7 @@
 // Contact form (Resend API) and copy-to-clipboard buttons.
 //
-// The browser sends only the form fields to the same-origin Vercel endpoint.
+// The browser sends only the form fields to the same-origin /api/contact endpoint
+// (a Cloudflare Pages Function, or a Vercel function if hosted there).
 // API credentials stay on the server and are never exposed to visitors.
 
 import { SITE } from './config.js';
@@ -40,6 +41,7 @@ function buildPayload(form) {
     name: String(data.get('name') ?? '').trim(),
     email: String(data.get('email') ?? '').trim(),
     message: String(data.get('message') ?? '').trim(),
+    topic: String(data.get('topic') ?? '').trim(),
     _gotcha: String(data.get('_gotcha') ?? ''),
   };
 }
