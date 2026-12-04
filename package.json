@@ -11,10 +11,14 @@
     "build:seo": "node scripts/seo.mjs",
     "build:dist": "node scripts/dist.mjs",
     "build": "npm run build:partials && npm run build:css && npm run build:seo && npm run build:dist",
-    "deploy:cloudflare": "npm run build && npx wrangler pages deploy dist --project-name elijahogunbiyi"
+    "deploy:cloudflare": "wrangler deploy"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "wrangler": "^4.171.0"
+  },
+  "engines": {
+    "node": ">=20.11"
   }
 }
