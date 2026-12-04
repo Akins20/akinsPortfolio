@@ -8,21 +8,23 @@ const base = url.trim().replace(/\/+$/, '');
 if (base && !/^https?:\/\//i.test(base)) throw new Error('site.config.json url must be an absolute HTTP(S) URL');
 
 const workPages = (await readdir(join(ROOT, 'work'))).filter((file) => file.endsWith('.html')).sort();
-const pages = ['index.html', ...workPages.map((file) => join('work', file))];
+const pages = ['index.html', 'about.html', 'services.html', 'contact.html', ...workPages.map((file) => join('work', file))];
+// URL path for a page file: index.html → /, work/index.html → /work/, about.html → /about
+const urlPath = (page) => page === 'index.html' ? '/' : page.endsWith('/index.html') ? `/${page.replace(/index\.html$/, '')}` : `/${page.replace(/\.html$/, '')}`;
 
 for (const page of pages) {
   const file = join(ROOT, page);
   const before = await readFile(file, 'utf8');
   let html = before;
   if (base) {
-    const path = page === 'index.html' ? '/' : `/${page.replace(/\.html$/, '')}`;
+    const path = urlPath(page);
     const canonical = `${base}${path}`;
     html = html.replace(/(<link rel="canonical" href=")[^"]*(")/i, `$1${canonical}$2`);
     html = html.replace(/(<meta property="og:url" content=")[^"]*(")/i, `$1${canonical}$2`);
     html = html.replace(/(<meta property="og:image" content=")(?:https?:\/\/[^/]+)?(\/[^"]*)(")/i, `$1${base}$2$3`);
     html = html.replace(/(<meta name="twitter:image" content=")(?:https?:\/\/[^/]+)?(\/[^"]*)(")/i, `$1${base}$2$3`);
     html = html.replace(/("image": ")(?:https?:\/\/[^/]+)?(\/assets\/[^"]*)(")/g, `$1${base}$2$3`);
-    html = html.replace(/("url": ")(?:https?:\/\/[^/]+)?(\/[^"]*)(")/g, `$1${base}$2$3`);
+    html = html.replace(/("(?:url|item)": ")(?:https?:\/\/[^/]+)?(\/[^"]*)(")/g, `$1${base}$2$3`);
   }
   await writeFile(file, html);
 }
@@ -38,7 +40,7 @@ try {
 
 await writeFile(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n${base ? `\nSitemap: ${base}/sitemap.xml\n` : ''}`);
 if (base) {
-  const urls = pages.map((page) => page === 'index.html' ? '/' : `/${page.replace(/\.html$/, '')}`);
+  const urls = pages.map(urlPath);
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map((path) => `  <url><loc>${base}${path}</loc></url>`).join('\n') +

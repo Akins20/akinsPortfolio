@@ -12,6 +12,9 @@
 @source "../../index.html";
 @source "../../404.html";
 @source "../../work/*.html";
+@source "../../about.html";
+@source "../../services.html";
+@source "../../contact.html";
 @source "../partials/*.html";
 @source "../../assets/js/**/*.js";
 
@@ -61,7 +64,9 @@
   --fg-muted: #c6c6c6;
   --fg-subtle: #a8a8a8;
 
-  --accent: #78a9ff; /* links and focus only */
+  --accent: #be95ff; /* Carbon Purple 40: links, focus, highlights (matches the logo) */
+  --accent-strong: #a56eff;
+  --header-bg: rgb(22 22 22 / 0.82);
   --ok: #42be65; /* "Live" */
   --warn: #f1c21b; /* "In development" */
   --danger: #ff8389;
@@ -82,7 +87,9 @@
   --fg-muted: #393939;
   --fg-subtle: #6f6f6f;
 
-  --accent: #0f62fe;
+  --accent: #8a3ffc;
+  --accent-strong: #6929c4;
+  --header-bg: rgb(255 255 255 / 0.85);
   --ok: #198038;
   --warn: #8e6a00;
   --danger: #da1e28;
@@ -114,6 +121,7 @@
   --color-muted: var(--fg-muted);
   --color-subtle: var(--fg-subtle);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
@@ -125,7 +133,7 @@
 
 @layer base {
   html {
-    scroll-padding-top: 1.5rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -326,3 +334,186 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Round 4: multi-page site
+   ========================================================================== */
+
+@layer components {
+  /* Sticky header: solid enough to read over screenshots, a hairline once scrolled */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .site-header[data-scrolled] {
+    border-bottom-color: var(--line);
+  }
+
+  /* Mobile menu: the nav is a plain list without JS; with JS it folds into a panel */
+  .menu-toggle {
+    display: none;
+  }
+  @media (max-width: 47.99rem) {
+    .js .menu-toggle {
+      display: grid;
+    }
+    .js .site-nav {
+      display: none;
+    }
+    .js .site-header[data-open] .site-nav {
+      display: block;
+    }
+    .js .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+      padding-top: 1rem;
+    }
+    .js .site-nav a {
+      display: block;
+      border-top: 1px solid var(--line);
+      padding-block: 0.8rem;
+      font-size: 1.125rem;
+    }
+    .js .site-header[data-open] {
+      border-bottom-color: var(--line);
+    }
+  }
+  .menu-toggle .icon-close {
+    display: none;
+  }
+  .site-header[data-open] .menu-toggle .icon-close {
+    display: block;
+  }
+  .site-header[data-open] .menu-toggle .icon-menu {
+    display: none;
+  }
+
+  /* Small label above a section title. Sentence case, mono, no counters. */
+  .kicker {
+    @apply font-mono text-[0.8125rem] text-accent;
+  }
+
+  .lede {
+    @apply text-[1.125rem] leading-[1.65] text-muted sm:text-[1.1875rem];
+  }
+
+  .btn-accent {
+    @apply bg-accent-strong text-white;
+  }
+  .btn-accent:hover {
+    background-color: var(--accent);
+    color: var(--bg);
+  }
+  .btn svg {
+    transition: transform 0.15s;
+  }
+  .btn:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* Project cards: a screenshot, the name, one line, the facts. No box around it. */
+  .project-card {
+    @apply block;
+  }
+  .project-card .thumb {
+    @apply relative block overflow-hidden border border-line bg-surface;
+    transition: border-color 0.2s;
+  }
+  .project-card .thumb img {
+    @apply h-full w-full object-cover object-top;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .project-card:hover .thumb {
+    border-color: var(--line-strong);
+  }
+  .project-card:hover .thumb img {
+    transform: scale(1.025);
+  }
+  .project-card .title {
+    transition: color 0.15s;
+  }
+  .project-card:hover .title {
+    color: var(--accent);
+  }
+
+  /* Typographic cover for projects without real screenshots yet (no fake UI) */
+  .type-cover {
+    @apply grid h-full w-full content-end bg-surface p-6 sm:p-8;
+    background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+    background-size: 25% 100%;
+  }
+
+  /* Status pill */
+  .status {
+    @apply inline-flex items-center gap-1.5 font-mono text-[0.75rem];
+  }
+
+  /* Filter chips on /work */
+  .chip {
+    @apply inline-flex h-9 items-center border border-line px-3.5 text-[0.875rem] text-muted;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+  }
+  .chip:hover {
+    @apply border-line-strong text-fg;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-fg bg-fg text-bg;
+  }
+
+  /* Big numbers */
+  .stat-num {
+    @apply text-[clamp(2rem,1.6rem+1.6vw,2.75rem)] leading-none font-semibold tracking-[-0.03em] text-fg;
+  }
+
+  /* FAQ */
+  .faq summary {
+    @apply flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-medium;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+";
+    @apply font-mono text-lg leading-6 text-subtle;
+  }
+  .faq[open] summary::after {
+    content: "–";
+  }
+  .faq summary:hover {
+    @apply text-accent;
+  }
+
+  /* Numbered process steps use the list's own counter, styled as a mono figure */
+  .steps {
+    counter-reset: step;
+  }
+  .steps > li {
+    counter-increment: step;
+  }
+  .steps > li::before {
+    content: counter(step, decimal-leading-zero);
+    @apply mb-4 block font-mono text-[0.8125rem] text-accent;
+  }
+
+  /* Closing call to action */
+  .cta-band {
+    @apply border border-line bg-surface px-6 py-12 sm:px-12 sm:py-16;
+  }
+}
+
+@layer components {
+  .link-quiet {
+    @apply text-muted transition-colors hover:text-fg;
+  }
+}
+
+/* Logo: light-text version on dark, dark-text version on light */
+.logo-light { display: none; }
+[data-theme="light"] .logo-light { display: block; }
+[data-theme="light"] .logo-dark { display: none; }

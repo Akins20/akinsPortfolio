@@ -11,19 +11,19 @@
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/">
   <meta property="og:type" content="profile">
-    <meta property="og:locale" content="en_NG">
-<meta property="og:site_name" content="Elijah Ogunbiyi">
+  <meta property="og:locale" content="en_NG">
+  <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Elijah Ogunbiyi | Full-Stack & AI Engineer in Lagos, Nigeria">
-  <meta property="og:description" content="Online stores, marketplaces, news platforms, mobile apps and AI integrations, built end to end. See the work.">
+  <meta property="og:description" content="Elijah Ogunbiyi is a full-stack and AI engineer in Lagos, Nigeria. He builds online stores, marketplaces, news sites, mobile apps, custom AI agents and AI-powered dashboards, and offers technical consulting.">
   <meta property="og:url" content="https://elijahogunbiyi.com/">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
-    <meta property="og:image:alt" content="Elijah Ogunbiyi | Full-Stack & AI Engineer in Lagos, Nigeria">
-<meta property="og:image:width" content="1200">
+  <meta property="og:image:alt" content="Elijah Ogunbiyi | Full-Stack & AI Engineer in Lagos, Nigeria">
+  <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Elijah Ogunbiyi | Full-Stack & AI Engineer in Lagos, Nigeria">
+  <meta name="twitter:title" content="Elijah Ogunbiyi | Full-Stack & AI Engineer in Lagos, Nigeria">
   <meta name="twitter:description" content="Elijah Ogunbiyi is a full-stack and AI engineer in Lagos, Nigeria. He builds online stores, marketplaces, news sites, mobile apps, custom AI agents and AI-powered dashboards, and offers technical consulting.">
-<meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
+  <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -33,8 +33,9 @@
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
-  <!-- Apply the saved theme before first paint (no flash) -->
+  <!-- Apply the saved theme before first paint (no flash) and flag that JS runs -->
   <script>
+    document.documentElement.classList.add('js');
     try {
       if (localStorage.getItem('theme') === 'light') {
         document.documentElement.dataset.theme = 'light';
@@ -43,7 +44,6 @@
     } catch (e) {}
   </script>
   <script type="module" src="/assets/js/main.js"></script>
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,6 +54,7 @@
     "description": "Full-stack and AI engineer building online stores, marketplaces, news platforms, mobile apps, custom AI agents and AI-powered dashboards.",
     "email": "mailto:ogunbiye@gmail.com",
     "image": "https://elijahogunbiyi.com/assets/img/portrait-640.jpg",
+    "url": "https://elijahogunbiyi.com/",
     "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "Federal University of Technology, Akure" },
@@ -66,47 +67,36 @@
   <script type="application/ld+json">
   { "@context": "https://schema.org", "@type": "WebSite", "name": "Elijah Ogunbiyi", "alternateName": "Elijah Ogunbiyi · Full-Stack & AI Engineer", "url": "https://elijahogunbiyi.com/" }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "name": "Elijah Ogunbiyi | Full-Stack & AI Engineer in Lagos, Nigeria",
-    "url": "https://elijahogunbiyi.com/",
-    "description": "Elijah Ogunbiyi is a full-stack and AI engineer in Lagos, Nigeria. He builds online stores, marketplaces, news sites, mobile apps, custom AI agents and AI-powered dashboards, and offers technical consulting.",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Elijah Ogunbiyi",
-      "url": "https://elijahogunbiyi.com/",
-      "jobTitle": "Full-Stack & AI Engineer",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Lagos",
-        "addressCountry": "NG"
-      }
-    }
-  }
-  </script>
 </head>
 
 <body id="top">
   <!-- header -->
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-btn focus:px-4 focus:py-2 focus:text-btn-fg">Skip to content</a>
-  <header class="wrap flex flex-wrap items-center gap-x-8 gap-y-3 pt-6 pb-2 sm:pt-8">
-    <a href="/" class="inline-flex items-center" aria-label="Elijah Ogunbiyi home"><img src="/assets/img/logo.svg" alt="Elijah Ogunbiyi" width="310" height="68" class="h-10 w-auto"></a>
-    <nav aria-label="Primary" class="order-last w-full sm:order-none sm:ml-auto sm:w-auto">
-      <ul class="flex flex-wrap gap-x-4 gap-y-1 text-[0.875rem] sm:gap-x-6 sm:text-[0.9375rem]">
-        <li><a class="nav-link" href="/#work">Work</a></li>
-        <li><a class="nav-link" href="/#services">Services</a></li>
-        <li><a class="nav-link" href="/#about">About</a></li>
-        <li><a class="nav-link" href="/#experience">Experience</a></li>
-        <li><a class="nav-link" href="/#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button type="button" data-theme-toggle class="theme-toggle ml-auto grid size-9 place-items-center border border-line text-muted transition-colors hover:border-line-strong hover:text-fg sm:ml-0">
-      <svg class="icon-sun size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="icon-moon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      <span class="sr-only">Switch between dark and light</span>
-    </button>
+  <header class="site-header" data-site-header>
+    <div class="wrap flex flex-wrap items-center gap-x-8 py-3.5">
+      <a href="/" class="inline-flex items-center" aria-label="Elijah Ogunbiyi, home"><img src="/assets/img/logo.svg" alt="Elijah Ogunbiyi" width="310" height="68" class="logo-dark h-9 w-auto sm:h-10"><img src="/assets/img/logo-light.svg" alt="" width="310" height="68" class="logo-light h-9 w-auto sm:h-10"></a>
+      <div class="ml-auto flex items-center gap-2 md:order-last md:ml-0">
+        <a href="/contact" class="btn btn-primary hidden h-9 px-4 text-[0.875rem] sm:inline-flex">Start a project</a>
+        <button type="button" data-theme-toggle class="theme-toggle grid size-9 place-items-center border border-line text-muted transition-colors hover:border-line-strong hover:text-fg">
+          <svg class="icon-sun size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <span class="sr-only">Switch between dark and light</span>
+        </button>
+        <button type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" class="menu-toggle size-9 place-items-center border border-line text-muted hover:border-line-strong hover:text-fg">
+          <svg class="icon-menu size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span class="sr-only">Menu</span>
+        </button>
+      </div>
+      <nav id="site-nav" aria-label="Primary" class="site-nav order-last w-full md:order-none md:ml-auto md:w-auto">
+        <ul class="flex flex-wrap gap-x-5 gap-y-1 pt-3 pb-1 text-[0.9375rem] md:gap-x-7 md:p-0">
+          <li><a class="nav-link" href="/work/">Work</a></li>
+          <li><a class="nav-link" href="/services">Services</a></li>
+          <li><a class="nav-link" href="/about">About</a></li>
+          <li><a class="nav-link" href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
   <!-- /header -->
 
@@ -114,460 +104,213 @@
 
     <!-- Intro -->
     <section class="wrap pt-12 pb-16 sm:pt-20 sm:pb-24" aria-labelledby="intro-title">
-      <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-16">
-        <picture class="order-first md:order-last">
-          <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="(min-width: 768px) 224px, 112px">
-          <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="w-28 border border-line md:w-full">
-        </picture>
-
-        <div class="measure">
-          <h1 id="intro-title" class="h1">Elijah Ogunbiyi</h1>
-          <p class="mt-2 text-lg text-muted">Full-stack &amp; AI engineer in Lagos, Nigeria</p>
-
-          <p class="mt-8 text-[1.0625rem] leading-[1.7] text-muted">
-            I build online stores, marketplaces, news sites and mobile apps from the database up, plus custom AI agents and
-            AI-powered dashboards for businesses that want their data to do more. Right now my code is taking orders on
-            <a href="/work/ogascounty" class="link text-fg">Ogascounty</a>, bookings on
-            <a href="/work/boldpetals" class="link text-fg">Bold Petals</a>, serving readers on
-            <a href="/work/lettstv" class="link text-fg">LettsTV</a> and carrying calls on
+      <div class="grid items-end gap-10 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-14 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div>
+          <p class="kicker">Elijah Ogunbiyi · Full-stack &amp; AI engineer · Lagos, Nigeria</p>
+          <h1 id="intro-title" class="mt-5 text-[clamp(2.4rem,1.6rem+3.4vw,4.25rem)] leading-[1.03] font-semibold tracking-[-0.035em]">
+            I build online stores, marketplaces, apps and AI agents, <span class="text-muted">from the database up.</span>
+          </h1>
+          <p class="lede measure mt-7">
+            One engineer for the whole product: the database, the backend, the web and mobile apps on top, and the servers they run on.
+            Right now my code is taking orders on <a href="/work/ogascounty" class="link text-fg">Ogascounty</a>,
+            bookings on <a href="/work/boldpetals" class="link text-fg">Bold Petals</a>,
+            serving readers on <a href="/work/lettstv" class="link text-fg">LettsTV</a> and carrying calls on
             <a href="/work/rooster" class="link text-fg">Rooster</a>.
           </p>
-
-          <p class="mt-6 flex items-center gap-2.5 text-[0.9375rem] text-ok" data-availability><span class="dot"></span>Available for freelance work</p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#contact" class="btn btn-primary">Get in touch</a>
-            <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="btn btn-secondary">Download CV</a>
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <a href="/contact" class="btn btn-primary">Start a project <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a href="/work/" class="btn btn-secondary">See the work</a>
           </div>
-          <p class="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
+          <p class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem]">
+            <span class="flex items-center gap-2.5 text-ok" data-availability><span class="dot"></span>Available for freelance work</span>
             <a data-link="github" href="https://github.com/Akins20" target="_blank" rel="noopener" class="link">GitHub ↗</a>
             <a data-link="linkedin" href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener" class="link">LinkedIn ↗</a>
-            <a data-link="email" href="mailto:ogunbiye@gmail.com" class="link">ogunbiye@gmail.com</a>
+            <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="link">CV (PDF)</a>
           </p>
         </div>
+        <figure class="order-first max-w-[7.5rem] md:order-none md:max-w-none">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="(min-width: 1024px) 304px, (min-width: 768px) 256px, 208px">
+            <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="aspect-[4/5] w-full border border-line object-cover">
+          </picture>
+          <figcaption class="meta mt-3 hidden justify-between md:flex"><span>Lagos, Nigeria</span><span><time data-clock class="text-fg">--:--</time> WAT</span></figcaption>
+        </figure>
       </div>
+
+      <dl class="mt-16 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-line pt-8 sm:mt-20 lg:grid-cols-4">
+        <div><dt class="sr-only">Years building</dt><dd class="stat-num">4+</dd><dd class="mt-2 text-[0.9375rem] text-muted">years shipping products end to end</dd></div>
+        <div><dt class="sr-only">Live products</dt><dd class="stat-num">4</dd><dd class="mt-2 text-[0.9375rem] text-muted">products I built, live and in use today</dd></div>
+        <div><dt class="sr-only">Hosting saving</dt><dd class="stat-num">78%</dd><dd class="mt-2 text-[0.9375rem] text-muted">off the hosting bill after moving four live apps</dd></div>
+        <div><dt class="sr-only">Apps on one backend</dt><dd class="stat-num">7</dd><dd class="mt-2 text-[0.9375rem] text-muted">apps running on one Go backend for OTESC Store</dd></div>
+      </dl>
     </section>
 
     <!-- Work -->
     <section id="work" class="wrap" aria-labelledby="work-title">
-      <div class="section-y border-t border-line">
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div class="measure">
-          <h2 id="work-title" class="h2">Selected work</h2>
-          <p class="mt-3 text-muted">Seven projects across e-commerce, marketplaces, media, AI and mobile. Each has a case study covering what the client needed and what I built.</p>
+          <p class="kicker">Selected work</p>
+          <h2 id="work-title" class="h2 mt-3">Real products, with real customers</h2>
         </div>
-
-        <div class="mt-12 space-y-16 sm:space-y-20">
-          <article class="grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-12">
-            <div>
-              <h3 class="h3"><a href="/work/ogascounty" class="hover:text-accent">Ogascounty</a></h3>
-              <p class="meta mt-1">E-commerce · <span class="text-ok">Live</span></p>
-              <p class="mt-4 leading-[1.65] text-muted">A faith-inspired clothing brand that ships worldwide. I built the whole store: products sync in from Printify, payments run through Stripe, and every paid order goes off to print on its own, so nobody has to push orders along.</p>
-              <p class="meta mt-4">Next.js, Stripe, Printify</p>
-              <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
-                <a href="/work/ogascounty" class="link">Read the case study →</a>
-                <a href="https://ogascounty.com" target="_blank" rel="noopener" class="link">ogascounty.com ↗</a>
-              </p>
-            </div>
-            <a href="/work/ogascounty" class="order-first block lg:order-none" tabindex="-1" aria-hidden="true">
-              <picture>
-                <source type="image/webp" srcset="/assets/shots/ogascounty-960.webp 960w, /assets/shots/ogascounty-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw">
-                <img src="/assets/shots/ogascounty-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" class="shot aspect-[16/10] object-cover object-top">
-              </picture>
-            </a>
-          </article>
-
-          <article class="grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-12">
-            <div>
-              <h3 class="h3"><a href="/work/boldpetals" class="hover:text-accent">Bold Petals</a></h3>
-              <p class="meta mt-1">Marketplace · <span class="text-ok">Live</span></p>
-              <p class="mt-4 leading-[1.65] text-muted">A booking marketplace for beauty and wellness in Nigeria. Customers find verified stylists, makeup artists and nail techs near them, pick a free slot and pay to confirm. Vendors run their bookings, hours and products from their own dashboard.</p>
-              <p class="meta mt-4">Next.js, Firebase, Paystack</p>
-              <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
-                <a href="/work/boldpetals" class="link">Read the case study →</a>
-                <a href="https://www.boldpetals.com" target="_blank" rel="noopener" class="link">boldpetals.com ↗</a>
-              </p>
-            </div>
-            <a href="/work/boldpetals" class="order-first block lg:order-none" tabindex="-1" aria-hidden="true">
-              <picture>
-                <source type="image/webp" srcset="/assets/shots/boldpetals-960.webp 960w, /assets/shots/boldpetals-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw">
-                <img src="/assets/shots/boldpetals-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" class="shot aspect-[16/10] object-cover object-top">
-              </picture>
-            </a>
-          </article>
-
-          <article class="grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-12">
-            <div>
-              <h3 class="h3"><a href="/work/lettstv" class="hover:text-accent">LettsTV</a></h3>
-              <p class="meta mt-1">News &amp; media · <span class="text-ok">Live</span></p>
-              <p class="mt-4 leading-[1.65] text-muted">A Nigerian news platform covering politics, business, tech and sport. I’ve been its only engineer since the first line of code, and I built its AI editorial pipeline: stories are prepared automatically, and an editor approves every one before it goes live.</p>
-              <p class="meta mt-4">Next.js, React, Node.js</p>
-              <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
-                <a href="/work/lettstv" class="link">Read the case study →</a>
-                <a href="https://lettstv.com" target="_blank" rel="noopener" class="link">lettstv.com ↗</a>
-              </p>
-            </div>
-            <a href="/work/lettstv" class="order-first block lg:order-none" tabindex="-1" aria-hidden="true">
-              <picture>
-                <source type="image/webp" srcset="/assets/shots/lettstv-960.webp 960w, /assets/shots/lettstv-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw">
-                <img src="/assets/shots/lettstv-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" class="shot aspect-[16/10] object-cover object-top">
-              </picture>
-            </a>
-          </article>
-
-          <article class="grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-12">
-            <div>
-              <h3 class="h3"><a href="/work/rooster" class="hover:text-accent">Rooster</a></h3>
-              <p class="meta mt-1">Mobile · <span class="text-ok">Live on Google Play</span></p>
-              <p class="mt-4 leading-[1.65] text-muted">An Android app for messaging and calls. It finds your friends without uploading your contacts: numbers are scrambled on your phone first, so the server never sees your address book.</p>
-              <p class="meta mt-4">Kotlin, Go</p>
-              <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
-                <a href="/work/rooster" class="link">Read the case study →</a>
-                <a href="https://play.google.com/store/apps/details?id=com.otesc.rooster" target="_blank" rel="noopener" class="link">Google Play ↗</a>
-              </p>
-            </div>
-            <a href="/work/rooster" class="order-first grid grid-cols-3 gap-3 lg:order-none" tabindex="-1" aria-hidden="true">
-              <picture><source type="image/webp" srcset="/assets/shots/rooster-group.webp"><img src="/assets/shots/rooster-group.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" class="shot"></picture>
-              <picture><source type="image/webp" srcset="/assets/shots/rooster-call.webp"><img src="/assets/shots/rooster-call.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" class="shot"></picture>
-              <picture><source type="image/webp" srcset="/assets/shots/rooster-chat.webp"><img src="/assets/shots/rooster-chat.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" class="shot"></picture>
-            </a>
-          </article>
-
-          <article class="grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-12">
-            <div>
-              <h3 class="h3"><a href="/work/freya" class="hover:text-accent">FREYA</a></h3>
-              <p class="meta mt-1">AI assistant · Open source</p>
-              <p class="mt-4 leading-[1.65] text-muted">My own AI assistant for the desktop. Ask her for a website and she writes it, checks every link and image, fixes what’s broken and opens it on your screen. She drives a real browser and real apps, and you can just talk to her. The pictures are sites she built on her own.</p>
-              <p class="meta mt-4">Go, Gemini, Claude</p>
-              <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
-                <a href="/work/freya" class="link">Read the case study →</a>
-                <a href="https://github.com/Akins20/FREYA" target="_blank" rel="noopener" class="link">GitHub ↗</a>
-              </p>
-            </div>
-            <a href="/work/freya" class="order-first grid grid-cols-2 gap-3 lg:order-none" tabindex="-1" aria-hidden="true">
-              <picture><source type="image/webp" srcset="/assets/shots/freya-built-plant-nursery.webp"><img src="/assets/shots/freya-built-plant-nursery.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" class="shot aspect-[16/10] object-cover object-top"></picture>
-              <picture><source type="image/webp" srcset="/assets/shots/freya-built-crumb-and-crust-bakery.webp"><img src="/assets/shots/freya-built-crumb-and-crust-bakery.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" class="shot aspect-[16/10] object-cover object-top"></picture>
-              <picture><source type="image/webp" srcset="/assets/shots/freya-built-barbershop.webp"><img src="/assets/shots/freya-built-barbershop.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" class="shot aspect-[16/10] object-cover object-top"></picture>
-              <picture><source type="image/webp" srcset="/assets/shots/freya-built-record-shop.webp"><img src="/assets/shots/freya-built-record-shop.jpg" alt="" width="960" height="600" loading="lazy" decoding="async" class="shot aspect-[16/10] object-cover object-top"></picture>
-            </a>
-          </article>
-        </div>
-
-        <h3 class="mt-20 text-lg font-semibold">Also building</h3>
-        <ul class="mt-4 border-t border-line">
-          <li class="border-b border-line">
-            <a href="/work/otesc-store" class="group grid gap-1 py-5 sm:grid-cols-[11rem_minmax(0,1fr)_10rem] sm:gap-6">
-              <span class="font-medium group-hover:text-accent">OTESC Store</span>
-              <span class="text-muted">A marketplace with its own apps for shoppers, sellers, delivery riders and admins. Seven apps, one Go backend.</span>
-              <span class="meta sm:text-right"><span class="text-warn">In development</span></span>
-            </a>
-          </li>
-          <li class="border-b border-line">
-            <a href="/work/postal" class="group grid gap-1 py-5 sm:grid-cols-[11rem_minmax(0,1fr)_10rem] sm:gap-6">
-              <span class="font-medium group-hover:text-accent">Postal</span>
-              <span class="text-muted">A free alternative to Buffer. Write a post once and it publishes everywhere on time, without ever posting twice.</span>
-              <span class="meta sm:text-right"><span class="text-warn">In development</span></span>
-            </a>
-          </li>
-        </ul>
-        <p class="mt-6 text-[0.9375rem] text-muted">Side projects and experiments live on <a data-link="github" href="https://github.com/Akins20" target="_blank" rel="noopener" class="link text-fg">GitHub ↗</a></p>
+        <a href="/work/" class="link text-[0.9375rem]">All 7 projects →</a>
+      </div>
+      <div class="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+          <a href="/work/ogascounty" class="project-card group">
+            <span class="thumb aspect-[16/10]"><picture><source type="image/webp" srcset="/assets/shots/ogascounty-960.webp 960w, /assets/shots/ogascounty-1600.webp 1600w" sizes="(min-width: 1024px) 34rem, 100vw"><img src="/assets/shots/ogascounty-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture></span>
+            <span class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="title text-[1.375rem] leading-snug font-semibold tracking-[-0.01em]">Ogascounty</h3>
+              <span class="status text-ok"><span class="dot"></span>Live</span>
+            </span>
+            <span class="meta mt-1 block">E-commerce · Next.js · Stripe · Printify</span>
+            <span class="mt-3 block leading-[1.6] text-muted">A faith-inspired clothing brand that ships worldwide. Products sync from Printify, Stripe takes payment, and every paid order goes to print on its own.</span>
+          </a><a href="/work/boldpetals" class="project-card group">
+            <span class="thumb aspect-[16/10]"><picture><source type="image/webp" srcset="/assets/shots/boldpetals-960.webp 960w, /assets/shots/boldpetals-1600.webp 1600w" sizes="(min-width: 1024px) 34rem, 100vw"><img src="/assets/shots/boldpetals-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture></span>
+            <span class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="title text-[1.375rem] leading-snug font-semibold tracking-[-0.01em]">Bold Petals</h3>
+              <span class="status text-ok"><span class="dot"></span>Live</span>
+            </span>
+            <span class="meta mt-1 block">Marketplace · Next.js · Firebase · Paystack</span>
+            <span class="mt-3 block leading-[1.6] text-muted">A booking marketplace for beauty and wellness in Nigeria. Customers book verified stylists and pay to confirm; vendors run everything from their own dashboard.</span>
+          </a><a href="/work/lettstv" class="project-card group">
+            <span class="thumb aspect-[16/10]"><picture><source type="image/webp" srcset="/assets/shots/lettstv-960.webp 960w, /assets/shots/lettstv-1600.webp 1600w" sizes="(min-width: 1024px) 34rem, 100vw"><img src="/assets/shots/lettstv-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture></span>
+            <span class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="title text-[1.375rem] leading-snug font-semibold tracking-[-0.01em]">LettsTV</h3>
+              <span class="status text-ok"><span class="dot"></span>Live</span>
+            </span>
+            <span class="meta mt-1 block">News & media · Next.js · React · Node.js</span>
+            <span class="mt-3 block leading-[1.6] text-muted">A Nigerian news platform with an AI editorial pipeline: stories are prepared automatically and an editor approves every one before it goes live.</span>
+          </a><a href="/work/rooster" class="project-card group">
+            <span class="thumb aspect-[16/10]"><span class="grid h-full grid-cols-3 gap-3 p-4 sm:p-6"><picture><source type="image/webp" srcset="/assets/shots/rooster-group.webp"><img src="/assets/shots/rooster-group.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" class="border border-line !object-cover"></picture><picture><source type="image/webp" srcset="/assets/shots/rooster-call.webp"><img src="/assets/shots/rooster-call.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" class="border border-line !object-cover"></picture><picture><source type="image/webp" srcset="/assets/shots/rooster-chat.webp"><img src="/assets/shots/rooster-chat.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" class="border border-line !object-cover"></picture></span></span>
+            <span class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="title text-[1.375rem] leading-snug font-semibold tracking-[-0.01em]">Rooster</h3>
+              <span class="status text-ok"><span class="dot"></span>Live on Google Play</span>
+            </span>
+            <span class="meta mt-1 block">Mobile · Kotlin · Go</span>
+            <span class="mt-3 block leading-[1.6] text-muted">An Android app for messaging and calls that finds your friends without uploading your contacts. Numbers are scrambled on the phone first.</span>
+          </a>
       </div>
     </section>
 
     <!-- Services -->
-    <section id="services" class="wrap" aria-labelledby="services-title">
-      <div class="section-y border-t border-line">
-        <div class="measure">
-          <h2 id="services-title" class="h2">Services</h2>
-          <p class="mt-3 text-muted">
-            If it runs on the web, a phone or a desktop and needs a solid backend behind it, there’s a good chance I’ve built
-            something like it. Not sure where your idea fits? <a href="#contact" class="link text-fg">Book a technical consultation</a>.
-          </p>
+    <section id="services" class="wrap mt-24 sm:mt-32" aria-labelledby="services-title">
+      <div class="grid gap-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <p class="kicker">What I do</p>
+          <h2 id="services-title" class="h2 mt-3">If it runs on the web, a phone or a desktop, I can build it</h2>
+          <p class="mt-4 text-muted">Not sure where your idea fits? A technical consultation is a good place to start.</p>
+          <a href="/services" class="btn btn-secondary mt-7">All services <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
-
-        <dl class="mt-10 border-t border-line">
-          <div class="grid gap-3 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <dt class="font-semibold">AI &amp; automation</dt>
-            <dd>
-              <ul class="grid gap-x-8 gap-y-2 text-[0.9375rem] text-muted sm:grid-cols-2">
-                <li>Custom AI agents that handle multi-step work end to end</li>
-                <li>Customer-support assistants for your website or app</li>
-                <li>Chat with your documents and company knowledge</li>
-                <li>AI-powered dashboards you can question in plain English</li>
-                <li>Workflow automation across email, spreadsheets, CRMs, browsers and desktop apps</li>
-                <li>AI content pipelines with a human editor in the loop</li>
-                <li>Voice agents that listen and talk back</li>
-                <li>Document and image AI: OCR, invoices, receipts, image recognition</li>
-                <li>AI added to the app you already have (OpenAI, Claude, Gemini)</li>
-              </ul>
-            </dd>
+        <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+          <div class="border-t border-line pt-6">
+            <h3 class="font-semibold">AI &amp; automation</h3>
+            <p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Agents that do multi-step work, assistants for your customers, and dashboards you can question in plain English.</p>
+            <ul class="meta mt-4 space-y-1"><li>Custom AI agents</li><li>Support assistants</li><li>Workflow automation</li></ul>
           </div>
-          <div class="grid gap-3 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <dt class="font-semibold">E-commerce</dt>
-            <dd>
-              <ul class="grid gap-x-8 gap-y-2 text-[0.9375rem] text-muted sm:grid-cols-2">
-                <li>Custom online stores</li>
-                <li>Shopify stores and themes</li>
-                <li>WooCommerce and WordPress stores</li>
-                <li>Multi-vendor marketplaces</li>
-                <li>Print-on-demand and dropshipping</li>
-                <li>Payments with Stripe, Paystack and Flutterwave</li>
-                <li>Delivery, logistics and rider tracking</li>
-                <li>Inventory and order management</li>
-              </ul>
-            </dd>
+          <div class="border-t border-line pt-6">
+            <h3 class="font-semibold">E-commerce &amp; marketplaces</h3>
+            <p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Stores that run themselves, from catalogue to checkout to fulfilment, and multi-vendor marketplaces.</p>
+            <ul class="meta mt-4 space-y-1"><li>Custom, Shopify, WooCommerce</li><li>Stripe, Paystack, Flutterwave</li><li>Print-on-demand, logistics</li></ul>
           </div>
-          <div class="grid gap-3 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <dt class="font-semibold">Web platforms</dt>
-            <dd>
-              <ul class="grid gap-x-8 gap-y-2 text-[0.9375rem] text-muted sm:grid-cols-2">
-                <li>Business websites and landing pages</li>
-                <li>SaaS products with subscriptions and teams</li>
-                <li>Admin dashboards and internal tools</li>
-                <li>News, blog and media sites</li>
-                <li>Booking and appointment systems</li>
-                <li>School and e-learning platforms</li>
-                <li>Real-time chat and video calling</li>
-                <li>Church, NGO and community platforms</li>
-              </ul>
-            </dd>
+          <div class="border-t border-line pt-6">
+            <h3 class="font-semibold">Web platforms</h3>
+            <p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">SaaS products, booking systems, news and media sites, admin dashboards and internal tools.</p>
+            <ul class="meta mt-4 space-y-1"><li>SaaS and subscriptions</li><li>Booking systems</li><li>News and media</li></ul>
           </div>
-          <div class="grid gap-3 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <dt class="font-semibold">Apps &amp; extensions</dt>
-            <dd>
-              <ul class="grid gap-x-8 gap-y-2 text-[0.9375rem] text-muted sm:grid-cols-2">
-                <li>iOS and Android apps with React Native and Expo</li>
-                <li>Native Android apps in Kotlin</li>
-                <li>Desktop apps</li>
-                <li>Chrome extensions</li>
-              </ul>
-            </dd>
-          </div>
-          <div class="grid gap-3 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <dt class="font-semibold">Backend &amp; infrastructure</dt>
-            <dd>
-              <ul class="grid gap-x-8 gap-y-2 text-[0.9375rem] text-muted sm:grid-cols-2">
-                <li>APIs, REST and GraphQL</li>
-                <li>Real-time features: live updates and tracking</li>
-                <li>Sign-in, accounts and user roles</li>
-                <li>Database design and migrations</li>
-                <li>Deployment and DevOps: Docker, CI/CD, VPS, AWS, GCP</li>
-                <li>Server moves that cut your hosting bill</li>
-                <li>Speeding up slow apps and scaling them</li>
-              </ul>
-            </dd>
-          </div>
-        </dl>
-
-        <h3 class="mt-16 text-lg font-semibold">Ways to work with me</h3>
-        <dl class="mt-6 grid gap-x-12 gap-y-7 sm:grid-cols-2">
-          <div>
-            <dt class="font-medium">Technical consultations</dt>
-            <dd class="mt-1 text-[0.9375rem] text-muted">A paid call to plan a build, choose a stack or pressure-test an AI idea before you spend money on it.</dd>
-          </div>
-          <div>
-            <dt class="font-medium">MVPs for startups</dt>
-            <dd class="mt-1 text-[0.9375rem] text-muted">From idea to a working first version you can put in front of real users and investors.</dd>
-          </div>
-          <div>
-            <dt class="font-medium">Taking over existing apps</dt>
-            <dd class="mt-1 text-[0.9375rem] text-muted">Picking up an app someone else started, steadying it, then making it better.</dd>
-          </div>
-          <div>
-            <dt class="font-medium">Monthly maintenance</dt>
-            <dd class="mt-1 text-[0.9375rem] text-muted">Updates, fixes and new features on a retainer, so your product keeps moving.</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="wrap" aria-labelledby="about-title">
-      <div class="section-y border-t border-line">
-        <div class="measure">
-          <h2 id="about-title" class="h2">About</h2>
-          <div class="mt-6 space-y-5 text-[1.0625rem] leading-[1.7] text-muted">
-            <p>
-              I’m a full-stack engineer from Lagos. For the last four years I’ve built products from end to end:
-              the database, the backend, the web and mobile apps on top, and the servers they run on.
-            </p>
-            <p>
-              That means one person understands your whole product. No passing work between five freelancers, and no
-              finger-pointing when something breaks. I’ve done it for an online store, a marketplace, a news site and a
-              handful of apps, and lately I’ve been doing a lot with AI, including building my own assistant,
-              <a href="/work/freya" class="link text-fg">FREYA</a>.
-            </p>
-            <p>
-              I’m taking on freelance projects now, and I also do technical consultations if you want a second opinion
-              before you build. If you’ve got a store to launch, an agent to build, a dashboard your team will actually use,
-              or an old system that needs rescuing, I’d love to hear about it.
-            </p>
+          <div class="border-t border-line pt-6">
+            <h3 class="font-semibold">Mobile, backend &amp; infra</h3>
+            <p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">iOS and Android apps, APIs, real-time features, and servers that cost less to run.</p>
+            <ul class="meta mt-4 space-y-1"><li>React Native, Kotlin</li><li>Go, Node.js, FastAPI</li><li>Docker, CI/CD, VPS</li></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="wrap" aria-labelledby="experience-title">
-      <div class="section-y border-t border-line">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-          <h2 id="experience-title" class="h2">Experience</h2>
-          <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="link text-[0.9375rem]">Full CV (PDF)</a>
-        </div>
+    <!-- Process -->
+    <section class="wrap mt-24 sm:mt-32" aria-labelledby="process-title">
+      <p class="kicker">How I work</p>
+      <h2 id="process-title" class="h2 measure mt-3">Simple, and you always know where things stand</h2>
+      <ol class="steps mt-10 grid gap-x-8 gap-y-10 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        <li><h3 class="font-semibold">Talk it through</h3><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">You tell me what you’re building and what’s in the way. I ask questions until I understand the business, not just the feature list.</p></li>
+        <li><h3 class="font-semibold">Plan the build</h3><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">A written plan: what gets built first, the stack, and the trade-offs, so there are no surprises later.</p></li>
+        <li><h3 class="font-semibold">Build in the open</h3><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Working versions you can click through as I go, not a big reveal at the end.</p></li>
+        <li><h3 class="font-semibold">Launch and look after it</h3><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Deployment, monitoring and backups set up properly, and ongoing maintenance if you want it.</p></li>
+      </ol>
+    </section>
 
-        <ol class="mt-8 border-t border-line">
-          <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <p class="meta">Jul 2025 – now<br>Lagos</p>
-            <div class="measure">
-              <h3 class="font-semibold">AI Engineer <span class="font-normal text-muted">at Lustrew Dynamics</span></h3>
-              <p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I build AI agents and the systems around them. I joined as a full-stack engineer and moved onto the AI team after six months.</p>
-            </div>
-          </li>
-          <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <p class="meta">2023 – now<br>Remote</p>
-            <div class="measure">
-              <h3 class="font-semibold">Full-Stack Engineer <span class="font-normal text-muted">at OTESC</span></h3>
-              <p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I build and run OTESC’s products, including Ogascounty, LettsTV, the Rooster app and the OTESC Store marketplace. I moved our apps off an old stack onto FastAPI and Next.js, set up automatic releases, and cut the hosting bill by 78% by moving four live apps onto our own server.</p>
-            </div>
-          </li>
-          <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <p class="meta">2025 · 6-month contract<br>Remote</p>
-            <div class="measure">
-              <h3 class="font-semibold">Backend Engineer <span class="font-normal text-muted">at Food Surplus Limited</span></h3>
-              <p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I built their inventory system for food distribution. Stock updates in real time across five distribution centres, stays correct when two people change the same item at once, and each team only sees what it should.</p>
-            </div>
-          </li>
-          <li class="grid gap-2 border-b border-line py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <p class="meta">2022 – 2023<br>Lagos</p>
-            <div class="measure">
-              <h3 class="font-semibold">Mobile App Developer, Intern <span class="font-normal text-muted">at Bincom Dev Center</span></h3>
-              <p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">Built React Native features for iOS and Android, made slow screens faster, and chased down the crashes that only ever happen on one platform.</p>
-            </div>
-          </li>
+    <!-- Experience snapshot -->
+    <section class="wrap mt-24 sm:mt-32" aria-labelledby="exp-title">
+      <div class="grid gap-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <p class="kicker">Experience</p>
+          <h2 id="exp-title" class="h2 mt-3">Where I’ve been building</h2>
+          <a href="/about" class="link mt-6 inline-block text-[0.9375rem]">More about me →</a>
+        </div>
+        <ol class="border-t border-line">
+          <li class="grid gap-1 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6"><p><span class="font-semibold">AI Engineer</span> <span class="text-muted">· building AI agents and the systems around them</span></p><p class="meta">Jul 2025 – now</p></li>
+          <li class="grid gap-1 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6"><p><span class="font-semibold">Full-Stack Engineer</span> <span class="text-muted">at OTESC</span></p><p class="meta">2023 – now</p></li>
+          <li class="grid gap-1 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6"><p><span class="font-semibold">Backend Engineer</span> <span class="text-muted">at Food Surplus Limited</span></p><p class="meta">2025 · contract</p></li>
+          <li class="grid gap-1 border-b border-line py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6"><p><span class="font-semibold">Mobile App Developer, Intern</span> <span class="text-muted">at Bincom Dev Center</span></p><p class="meta">2022 – 2023</p></li>
         </ol>
-
-        <div class="mt-14 grid gap-12 md:grid-cols-2">
-          <div>
-            <h3 class="text-lg font-semibold">Education</h3>
-            <ul class="mt-4 space-y-4 text-[0.9375rem]">
-              <li>
-                <p class="font-medium">B.Sc. Computer Science</p>
-                <p class="text-muted">University of the People · expected 2026</p>
-              </li>
-              <li>
-                <p class="font-medium">B.Sc. Information &amp; Communication Technology</p>
-                <p class="text-muted">Federal University of Technology, Akure · 2023</p>
-              </li>
-              <li>
-                <p class="font-medium">Oracle APEX &amp; Database Management</p>
-                <p class="text-muted">Oracle University · certification</p>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold">Tools I use</h3>
-            <dl class="mt-4 space-y-3 text-[0.9375rem]">
-              <div><dt class="font-medium">Frontend &amp; mobile</dt><dd class="text-muted">Next.js, React, React Native, Expo, Kotlin, Tailwind</dd></div>
-              <div><dt class="font-medium">Backend</dt><dd class="text-muted">Go, TypeScript, Node.js, Python, FastAPI</dd></div>
-              <div><dt class="font-medium">Payments &amp; data</dt><dd class="text-muted">Stripe, Paystack, PostgreSQL, MongoDB, Redis</dd></div>
-              <div><dt class="font-medium">AI &amp; infrastructure</dt><dd class="text-muted">Claude, Gemini, AI agents, Docker, Kubernetes</dd></div>
-            </dl>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="wrap" aria-labelledby="contact-title">
-      <div class="section-y border-t border-line">
+    <!-- Call to action -->
+    <section class="wrap mt-24 sm:mt-32" aria-labelledby="cta-title">
+      <div class="cta-band grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div class="measure">
-          <h2 id="contact-title" class="h2">Contact</h2>
-          <p class="mt-3 text-muted">
-            Tell me what you’re building and where you’re stuck, or book a technical consultation. I read every message
-            myself, and if WhatsApp is easier for you, that works too.
-          </p>
+          <p class="kicker">Have something in mind?</p>
+          <h2 id="cta-title" class="h2 mt-3">Tell me what you’re building. I’ll tell you honestly how I’d approach it.</h2>
+          <p class="mt-4 text-muted">I read every message myself, and if WhatsApp is easier for you, that works too.</p>
         </div>
-
-        <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
-          <div>
-            <dl class="border-t border-line">
-              <div class="flex items-center gap-4 border-b border-line py-4">
-                <div class="min-w-0">
-                  <dt class="text-sm text-subtle">Email</dt>
-                  <dd><a data-link="email" href="mailto:ogunbiye@gmail.com" class="link block truncate text-lg" data-text="email">ogunbiye@gmail.com</a></dd>
-                </div>
-                <button type="button" data-copy="email" class="ml-auto h-9 shrink-0 border border-line-strong px-3 font-mono text-[0.8125rem] text-muted transition-colors hover:border-fg hover:text-fg">Copy<span class="sr-only"> email address</span></button>
-              </div>
-              <div class="border-b border-line py-4">
-                <dt class="text-sm text-subtle">WhatsApp</dt>
-                <dd><a data-link="whatsapp" href="https://wa.me/2348113209561" target="_blank" rel="noopener" class="link text-lg"><span data-text="whatsappDisplay">+234 811 320 9561</span> ↗</a></dd>
-              </div>
-              <div class="border-b border-line py-4">
-                <dt class="text-sm text-subtle">LinkedIn</dt>
-                <dd><a data-link="linkedin" href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener" class="link text-lg">in/ogunbiyi-elijah ↗</a></dd>
-              </div>
-            </dl>
-            <p class="meta mt-5">It’s <time data-clock class="text-fg">--:--</time> in Lagos (WAT, UTC+1)</p>
-          </div>
-
-          <div>
-            <form data-contact-form action="https://formspree.io/f/mleynole" method="POST" novalidate class="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label for="f-name" class="field-label">Name</label>
-                <input id="f-name" name="name" type="text" autocomplete="name" required class="field" aria-describedby="e-name">
-                <p id="e-name" data-error-for="name" hidden class="mt-2 text-sm text-danger"></p>
-              </div>
-              <div>
-                <label for="f-email" class="field-label">Email</label>
-                <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required class="field" aria-describedby="e-email">
-                <p id="e-email" data-error-for="email" hidden class="mt-2 text-sm text-danger"></p>
-              </div>
-              <div class="sm:col-span-2">
-                <label for="f-message" class="field-label">What are you building, and how can I help?</label>
-                <textarea id="f-message" name="message" rows="6" required class="field resize-y" aria-describedby="e-message"></textarea>
-                <p id="e-message" data-error-for="message" hidden class="mt-2 text-sm text-danger"></p>
-              </div>
-
-              <!-- Honeypot: hidden from people, tempting to bots -->
-              <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">
-                <label for="f-gotcha">Leave this empty</label>
-                <input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-              </div>
-
-              <div class="sm:col-span-2">
-                <button type="submit" class="btn btn-primary disabled:opacity-60"><span data-label>Send message</span></button>
-              </div>
-              <p data-form-status hidden role="alert" class="border-l-2 border-danger py-1 pl-4 text-sm text-fg sm:col-span-2"></p>
-            </form>
-
-            <div data-form-success hidden tabindex="-1" class="border-t border-line pt-6 outline-none">
-              <p class="flex items-center gap-2.5 font-semibold text-ok"><span class="dot"></span>Message sent</p>
-              <p class="mt-3 max-w-md leading-relaxed text-muted">Thanks. I’ll reply to <span data-success-email class="text-fg"></span> soon. If it’s urgent, WhatsApp is the quickest way to reach me.</p>
-              <div class="mt-6 flex flex-wrap gap-3">
-                <a data-link="whatsapp" href="https://wa.me/2348113209561" target="_blank" rel="noopener" class="btn btn-primary">Message on WhatsApp</a>
-                <button type="button" data-form-reset class="btn btn-secondary">Send another</button>
-              </div>
-            </div>
-          </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/contact" class="btn btn-primary">Start a project <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a data-link="whatsapp" href="https://wa.me/2348113209561" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp ↗</a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- footer -->
-  <footer class="wrap">
-    <div class="flex flex-col gap-6 border-t border-line py-10 text-sm text-subtle sm:flex-row sm:justify-between">
+  <footer class="mt-24 border-t border-line sm:mt-32">
+    <div class="wrap grid gap-10 py-12 text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
       <div>
-        <p class="font-medium text-fg">Elijah Ogunbiyi</p>
-        <p class="mt-1">Full-stack &amp; AI engineer · Lagos, Nigeria</p>
-        <p class="mt-1">© 2026 · Plain HTML, Tailwind CSS and a little JavaScript</p>
+        <a href="/" aria-label="Elijah Ogunbiyi, home"><img src="/assets/img/logo.svg" alt="Elijah Ogunbiyi" width="310" height="68" class="logo-dark h-9 w-auto"><img src="/assets/img/logo-light.svg" alt="" width="310" height="68" class="logo-light h-9 w-auto"></a>
+        <p class="mt-4 max-w-xs text-muted">Full-stack &amp; AI engineer in Lagos, Nigeria. Stores, marketplaces, media, mobile apps and AI agents, built end to end.</p>
+        <p class="mt-4 flex items-center gap-2.5 text-ok" data-availability><span class="dot"></span>Available for freelance work</p>
       </div>
-      <ul class="flex flex-wrap gap-x-5 gap-y-2 sm:justify-end">
-        <li><a class="link" data-link="email" href="mailto:ogunbiye@gmail.com">Email</a></li>
-        <li><a class="link" data-link="whatsapp" href="https://wa.me/2348113209561" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a class="link" data-link="github" href="https://github.com/Akins20" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a class="link" data-link="linkedin" href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a class="link" href="#top">Back to top</a></li>
-      </ul>
+      <div>
+        <p class="meta">Site</p>
+        <ul class="mt-3 space-y-2">
+          <li><a class="link-quiet" href="/work/">Work</a></li>
+          <li><a class="link-quiet" href="/services">Services</a></li>
+          <li><a class="link-quiet" href="/about">About</a></li>
+          <li><a class="link-quiet" href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="meta">Case studies</p>
+        <ul class="mt-3 space-y-2">
+          <li><a class="link-quiet" href="/work/ogascounty">Ogascounty</a></li>
+          <li><a class="link-quiet" href="/work/boldpetals">Bold Petals</a></li>
+          <li><a class="link-quiet" href="/work/lettstv">LettsTV</a></li>
+          <li><a class="link-quiet" href="/work/rooster">Rooster</a></li>
+          <li><a class="link-quiet" href="/work/freya">FREYA</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="meta">Elsewhere</p>
+        <ul class="mt-3 space-y-2">
+          <li><a class="link-quiet" data-link="email" href="mailto:ogunbiye@gmail.com">Email</a></li>
+          <li><a class="link-quiet" data-link="whatsapp" href="https://wa.me/2348113209561" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+          <li><a class="link-quiet" data-link="github" href="https://github.com/Akins20" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a class="link-quiet" data-link="linkedin" href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a class="link-quiet" data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download>CV (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap flex flex-col gap-2 border-t border-line py-6 text-sm text-subtle sm:flex-row sm:justify-between">
+      <p>© 2026 Elijah Ogunbiyi · Plain HTML, Tailwind CSS and a little JavaScript</p>
+      <p>It’s <time data-clock class="text-fg">--:--</time> in Lagos · <a class="link-quiet" href="#top">Back to top ↑</a></p>
     </div>
   </footer>
   <!-- /footer -->
