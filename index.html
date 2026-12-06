@@ -47,25 +47,82 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Elijah Ogunbiyi",
-    "alternateName": "Ogunbiyi Elijah",
-    "jobTitle": "Full-Stack & AI Engineer",
-    "description": "Full-stack and AI engineer building online stores, marketplaces, news platforms, mobile apps, custom AI agents and AI-powered dashboards.",
-    "email": "mailto:ogunbiye@gmail.com",
-    "image": "https://elijahogunbiyi.com/assets/img/portrait-640.jpg",
-    "url": "https://elijahogunbiyi.com/",
-    "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "Federal University of Technology, Akure" },
-      { "@type": "CollegeOrUniversity", "name": "University of the People" }
-    ],
-    "sameAs": ["https://github.com/Akins20", "https://www.linkedin.com/in/ogunbiyi-elijah"],
-    "knowsAbout": ["Full-stack development", "E-commerce", "Shopify", "WooCommerce", "Custom AI agents", "AI-powered dashboards", "Workflow automation", "Chrome extensions", "Desktop apps", "Technical consulting", "Go", "TypeScript", "Next.js", "React Native", "PostgreSQL"]
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://elijahogunbiyi.com/#person",
+        "name": "Elijah Ogunbiyi",
+        "alternateName": "Elijah Ogunbiyi Akintunde",
+        "url": "https://elijahogunbiyi.com",
+        "jobTitle": "Full-Stack & AI Engineer",
+        "image": "https://elijahogunbiyi.com/assets/img/portrait-640.jpg",
+        "description": "Full-Stack and AI Engineer in Lagos building end-to-end web, mobile, and AI-powered products across OTESC and RoostaLabs.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lagos",
+          "addressCountry": "NG"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "University of the People"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Federal University of Technology Akure"
+          }
+        ],
+        "worksFor": [
+          {
+            "@id": "https://otesc.site/#organization"
+          },
+          {
+            "@id": "https://roostalabs.com/#organization"
+          }
+        ],
+        "knowsAbout": [
+          "Full-Stack Software Engineering",
+          "Artificial Intelligence",
+          "Go",
+          "Python",
+          "FastAPI",
+          "Next.js",
+          "React",
+          "Android Development",
+          "System Architecture"
+        ],
+        "sameAs": [
+          "https://github.com/Akins20",
+          "https://www.linkedin.com/in/ogunbiyi-elijah",
+          "https://otesc.site/about"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://otesc.site/#organization",
+        "name": "OTESC",
+        "url": "https://otesc.site"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://roostalabs.com/#organization",
+        "name": "RoostaLabs",
+        "url": "https://roostalabs.com",
+        "parentOrganization": {
+          "@id": "https://otesc.site/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://elijahogunbiyi.com/#website",
+        "url": "https://elijahogunbiyi.com",
+        "name": "Elijah Ogunbiyi",
+        "publisher": {
+          "@id": "https://elijahogunbiyi.com/#person"
+        }
+      }
+    ]
   }
-  </script>
-  <script type="application/ld+json">
-  { "@context": "https://schema.org", "@type": "WebSite", "name": "Elijah Ogunbiyi", "alternateName": "Elijah Ogunbiyi · Full-Stack & AI Engineer", "url": "https://elijahogunbiyi.com/" }
   </script>
 </head>
 

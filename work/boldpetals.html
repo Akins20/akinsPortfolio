@@ -46,38 +46,117 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Bold Petals | Beauty Marketplace Case Study | Elijah Ogunbiyi",
-    "url": "https://elijahogunbiyi.com/work/boldpetals",
-    "description": "A booking marketplace for beauty and wellness in Nigeria: verified vendors, real-time availability, payment at booking, and dashboards for customers and businesses.",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Elijah Ogunbiyi",
-      "url": "https://elijahogunbiyi.com/"
-    },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://elijahogunbiyi.com/"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://elijahogunbiyi.com/#person",
+        "name": "Elijah Ogunbiyi",
+        "alternateName": "Elijah Ogunbiyi Akintunde",
+        "url": "https://elijahogunbiyi.com",
+        "jobTitle": "Full-Stack & AI Engineer",
+        "image": "https://elijahogunbiyi.com/assets/img/portrait-640.jpg",
+        "description": "Full-Stack and AI Engineer in Lagos building end-to-end web, mobile, and AI-powered products across OTESC and RoostaLabs.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lagos",
+          "addressCountry": "NG"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Work",
-          "item": "https://elijahogunbiyi.com/work/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Bold Petals",
-          "item": "https://elijahogunbiyi.com/work/boldpetals"
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "University of the People"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Federal University of Technology Akure"
+          }
+        ],
+        "worksFor": [
+          {
+            "@id": "https://otesc.site/#organization"
+          },
+          {
+            "@id": "https://roostalabs.com/#organization"
+          }
+        ],
+        "knowsAbout": [
+          "Full-Stack Software Engineering",
+          "Artificial Intelligence",
+          "Go",
+          "Python",
+          "FastAPI",
+          "Next.js",
+          "React",
+          "Android Development",
+          "System Architecture"
+        ],
+        "sameAs": [
+          "https://github.com/Akins20",
+          "https://www.linkedin.com/in/ogunbiyi-elijah",
+          "https://otesc.site/about"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://otesc.site/#organization",
+        "name": "OTESC",
+        "url": "https://otesc.site"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://roostalabs.com/#organization",
+        "name": "RoostaLabs",
+        "url": "https://roostalabs.com",
+        "parentOrganization": {
+          "@id": "https://otesc.site/#organization"
         }
-      ]
-    }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://elijahogunbiyi.com/#website",
+        "url": "https://elijahogunbiyi.com",
+        "name": "Elijah Ogunbiyi",
+        "publisher": {
+          "@id": "https://elijahogunbiyi.com/#person"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://elijahogunbiyi.com/work/boldpetals#webpage",
+        "name": "Bold Petals | Beauty Marketplace Case Study | Elijah Ogunbiyi",
+        "url": "https://elijahogunbiyi.com/work/boldpetals",
+        "description": "A booking marketplace for beauty and wellness in Nigeria: verified vendors, real-time availability, payment at booking, and dashboards for customers and businesses.",
+        "isPartOf": {
+          "@id": "https://elijahogunbiyi.com/#website"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://elijahogunbiyi.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://elijahogunbiyi.com/work/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Bold Petals",
+              "item": "https://elijahogunbiyi.com/work/boldpetals"
+            }
+          ]
+        },
+        "author": {
+          "@id": "https://elijahogunbiyi.com/#person"
+        }
+      }
+    ]
   }
   </script>
 </head>
