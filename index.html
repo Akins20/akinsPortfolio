@@ -6,7 +6,7 @@
   <title>Elijah Ogunbiyi | Full-Stack & AI Engineer in Lagos, Nigeria</title>
   <meta name="description" content="Elijah Ogunbiyi is a full-stack and AI engineer in Lagos, Nigeria. He builds online stores, marketplaces, news sites, mobile apps, custom AI agents and AI-powered dashboards, and offers technical consulting.">
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#121016">
+  <meta name="theme-color" content="#f7f3ec">
 
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/">
@@ -38,8 +38,7 @@
   <script>
     document.documentElement.classList.add('js');
     try {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      if (localStorage.getItem('theme') !== 'dark') {
         document.documentElement.dataset.theme = 'light';
         document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
       }
@@ -201,7 +200,7 @@
         <figure class="order-first max-w-[7.5rem] md:order-none md:max-w-none">
           <picture>
             <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="(min-width: 1024px) 304px, (min-width: 768px) 256px, 208px">
-            <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="aspect-[4/5] w-full border border-line object-cover">
+            <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="portrait-oval aspect-[4/5] w-full object-cover">
           </picture>
           <figcaption class="meta mt-3 hidden justify-between md:flex"><span>Lagos, Nigeria</span><span><time data-clock class="text-fg">--:--</time> WAT</span></figcaption>
         </figure>

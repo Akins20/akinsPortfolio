@@ -1,5 +1,4 @@
-// Theme: follows the device's light/dark setting until the reader picks one;
-// the choice is remembered.
+// Theme: light (paper) by default, dark on request. The choice is remembered.
 // A tiny inline script in each page's <head> applies the saved theme before
 // first paint so there is no flash; this module wires up the toggle button.
 

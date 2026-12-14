@@ -6,7 +6,7 @@
   <title>Work | Case Studies by Elijah Ogunbiyi, Full-Stack & AI Engineer</title>
   <meta name="description" content="Case studies of online stores, marketplaces, a news platform with an AI editorial pipeline, a messaging app and an AI assistant, built end to end by Elijah Ogunbiyi.">
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#121016">
+  <meta name="theme-color" content="#f7f3ec">
 
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/work/">
@@ -38,8 +38,7 @@
   <script>
     document.documentElement.classList.add('js');
     try {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      if (localStorage.getItem('theme') !== 'dark') {
         document.documentElement.dataset.theme = 'light';
         document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
       }

@@ -6,7 +6,7 @@
   <title>FREYA | Desktop AI Assistant Case Study | Elijah Ogunbiyi</title>
   <meta name="description" content="My own desktop AI assistant: she builds things, checks her own work and fixes what’s broken before saying she’s done.">
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#121016">
+  <meta name="theme-color" content="#f7f3ec">
 
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/work/freya">
@@ -37,8 +37,7 @@
   <script>
     document.documentElement.classList.add('js');
     try {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      if (localStorage.getItem('theme') !== 'dark') {
         document.documentElement.dataset.theme = 'light';
         document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
       }
