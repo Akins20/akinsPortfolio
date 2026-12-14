@@ -23,8 +23,8 @@ for (const page of pages) {
     html = html.replace(/(<meta property="og:url" content=")[^"]*(")/i, `$1${canonical}$2`);
     html = html.replace(/(<meta property="og:image" content=")(?:https?:\/\/[^/]+)?(\/[^"]*)(")/i, `$1${base}$2$3`);
     html = html.replace(/(<meta name="twitter:image" content=")(?:https?:\/\/[^/]+)?(\/[^"]*)(")/i, `$1${base}$2$3`);
-    html = html.replace(/("image": ")(?:https?:\/\/[^/]+)?(\/assets\/[^"]*)(")/g, `$1${base}$2$3`);
-    html = html.replace(/("(?:url|item)": ")(?:https?:\/\/[^/]+)?(\/[^"]*)(")/g, `$1${base}$2$3`);
+    html = html.replace(/("image": ")(?:https?:\/\/[^/"\s]+)?(\/assets\/[^"]*)(")/g, `$1${base}$2$3`);
+    html = html.replace(/("(?:url|item)": ")(?:https?:\/\/[^/"\s]+)?(\/[^"]*)(")/g, `$1${base}$2$3`);
   }
   await writeFile(file, html);
 }
