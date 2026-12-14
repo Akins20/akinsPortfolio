@@ -51,11 +51,14 @@
         "@type": "Person",
         "@id": "https://elijahogunbiyi.com/#person",
         "name": "Elijah Ogunbiyi",
-        "alternateName": "Elijah Ogunbiyi Akintunde",
+        "alternateName": [
+          "Elijah Ogunbiyi Akintunde",
+          "Ogunbiyi Elijah"
+        ],
         "url": "https://elijahogunbiyi.com",
         "jobTitle": "Full-Stack & AI Engineer",
         "image": "https://elijahogunbiyi.com/assets/img/portrait-640.jpg",
-        "description": "Full-Stack and AI Engineer in Lagos building end-to-end web, mobile, and AI-powered products across OTESC and RoostaLabs.",
+        "description": "Full-Stack and AI Engineer in Lagos. AI Engineer at Lustrew Dynamics, where he builds the execution engine behind AEGIS ADA, and software engineer at OTESC and RoostaLabs.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Lagos",
@@ -72,6 +75,9 @@
           }
         ],
         "worksFor": [
+          {
+            "@id": "https://lustrewdynamics.com/#organization"
+          },
           {
             "@id": "https://otesc.site/#organization"
           },
@@ -98,6 +104,13 @@
       },
       {
         "@type": "Organization",
+        "@id": "https://lustrewdynamics.com/#organization",
+        "name": "Lustrew Dynamics",
+        "alternateName": "Lustrew",
+        "url": "https://lustrewdynamics.com"
+      },
+      {
+        "@type": "Organization",
         "@id": "https://otesc.site/#organization",
         "name": "OTESC",
         "url": "https://otesc.site"
@@ -109,7 +122,11 @@
         "url": "https://roostalabs.com",
         "parentOrganization": {
           "@id": "https://otesc.site/#organization"
-        }
+        },
+        "alternateName": [
+          "Rooster Labs",
+          "RoosterLabs"
+        ]
       },
       {
         "@type": "WebSite",
@@ -157,6 +174,21 @@
           ]
         },
         "author": {
+          "@id": "https://elijahogunbiyi.com/#person"
+        },
+        "about": {
+          "@id": "https://elijahogunbiyi.com/work/freya#project"
+        }
+      },
+      {
+        "@id": "https://elijahogunbiyi.com/work/freya#project",
+        "@type": "SoftwareApplication",
+        "name": "FREYA",
+        "alternateName": "Freya",
+        "url": "https://github.com/Akins20/FREYA",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "creator": {
           "@id": "https://elijahogunbiyi.com/#person"
         }
       }
@@ -284,10 +316,10 @@ run well anywhere.</p>
           <span class="mt-1 block text-xl font-semibold group-hover:text-accent">Rooster</span>
           <span class="text-sm text-muted">Mobile · Messaging</span>
         </a>
-        <a href="/work/otesc-store" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right">
+        <a href="/work/aegis-ada" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right">
           <span class="meta">Next →</span>
-          <span class="mt-1 block text-xl font-semibold group-hover:text-accent">OTESC Store</span>
-          <span class="text-sm text-muted">Marketplace</span>
+          <span class="mt-1 block text-xl font-semibold group-hover:text-accent">AEGIS ADA</span>
+          <span class="text-sm text-muted">AI operator</span>
         </a>
       </div>
     </nav>
@@ -318,6 +350,7 @@ run well anywhere.</p>
           <li><a class="link-quiet" href="/work/lettstv">LettsTV</a></li>
           <li><a class="link-quiet" href="/work/rooster">Rooster</a></li>
           <li><a class="link-quiet" href="/work/freya">FREYA</a></li>
+          <li><a class="link-quiet" href="/work/aegis-ada">AEGIS ADA</a></li>
         </ul>
       </div>
       <div>
