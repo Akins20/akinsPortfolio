@@ -6,7 +6,7 @@
   <title>Services | Full-Stack Development & AI Integration | Elijah Ogunbiyi</title>
   <meta name="description" content="AI agents and automation, e-commerce stores and marketplaces, web platforms, mobile apps and backend infrastructure. Consultations, MVPs, app takeovers and maintenance.">
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#161616">
+  <meta name="theme-color" content="#121016">
 
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/services">
@@ -31,15 +31,17 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
   <!-- Apply the saved theme before first paint (no flash) and flag that JS runs -->
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('theme') === 'light') {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
         document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
       }
     } catch (e) {}
   </script>
@@ -196,23 +198,23 @@
     <section class="wrap" aria-label="What I build">
       <div class="border-t border-line">
         <div class="grid gap-4 border-b border-line py-10 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-12">
-          <div><h2 class="text-[1.25rem] font-semibold tracking-[-0.01em]">AI &amp; automation</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">AI that does real work inside your business, with a person in the loop where it matters.</p><p class="meta mt-4">See: <a class="link" href="/work/lettstv">LettsTV</a>, <a class="link" href="/work/freya">FREYA</a></p></div>
+          <div><h2 class="h3">AI &amp; automation</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">AI that does real work inside your business, with a person in the loop where it matters.</p><p class="meta mt-4">See: <a class="link" href="/work/lettstv">LettsTV</a>, <a class="link" href="/work/freya">FREYA</a></p></div>
           <ul class="grid content-start gap-x-8 gap-y-2.5 text-[0.9375rem] text-muted sm:grid-cols-2 [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:text-accent [&>li]:before:content-['–']"><li>Custom AI agents that handle multi-step work end to end</li><li>Customer-support assistants for your website or app</li><li>Chat with your documents and company knowledge</li><li>AI-powered dashboards you can question in plain English</li><li>Workflow automation across email, spreadsheets, CRMs, browsers and desktop apps</li><li>AI content pipelines with a human editor in the loop</li><li>Voice agents that listen and talk back</li><li>Document and image AI: OCR, invoices, receipts, image recognition</li><li>AI added to the app you already have (OpenAI, Claude, Gemini)</li></ul>
         </div>
         <div class="grid gap-4 border-b border-line py-10 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-12">
-          <div><h2 class="text-[1.25rem] font-semibold tracking-[-0.01em]">E-commerce</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Stores that keep selling without someone babysitting every order.</p><p class="meta mt-4">See: <a class="link" href="/work/ogascounty">Ogascounty</a>, <a class="link" href="/work/boldpetals">Bold Petals</a></p></div>
+          <div><h2 class="h3">E-commerce</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Stores that keep selling without someone babysitting every order.</p><p class="meta mt-4">See: <a class="link" href="/work/ogascounty">Ogascounty</a>, <a class="link" href="/work/boldpetals">Bold Petals</a></p></div>
           <ul class="grid content-start gap-x-8 gap-y-2.5 text-[0.9375rem] text-muted sm:grid-cols-2 [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:text-accent [&>li]:before:content-['–']"><li>Custom online stores</li><li>Shopify stores and themes</li><li>WooCommerce and WordPress stores</li><li>Multi-vendor marketplaces</li><li>Print-on-demand and dropshipping</li><li>Payments with Stripe, Paystack and Flutterwave</li><li>Delivery, logistics and rider tracking</li><li>Inventory and order management</li></ul>
         </div>
         <div class="grid gap-4 border-b border-line py-10 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-12">
-          <div><h2 class="text-[1.25rem] font-semibold tracking-[-0.01em]">Web platforms</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Products people log in to every day, and the tools your team runs the business with.</p><p class="meta mt-4">See: <a class="link" href="/work/lettstv">LettsTV</a>, <a class="link" href="/work/postal">Postal</a></p></div>
+          <div><h2 class="h3">Web platforms</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Products people log in to every day, and the tools your team runs the business with.</p><p class="meta mt-4">See: <a class="link" href="/work/lettstv">LettsTV</a>, <a class="link" href="/work/postal">Postal</a></p></div>
           <ul class="grid content-start gap-x-8 gap-y-2.5 text-[0.9375rem] text-muted sm:grid-cols-2 [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:text-accent [&>li]:before:content-['–']"><li>Business websites and landing pages</li><li>SaaS products with subscriptions and teams</li><li>Admin dashboards and internal tools</li><li>News, blog and media sites</li><li>Booking and appointment systems</li><li>School and e-learning platforms</li><li>Real-time chat and video calling</li><li>Church, NGO and community platforms</li></ul>
         </div>
         <div class="grid gap-4 border-b border-line py-10 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-12">
-          <div><h2 class="text-[1.25rem] font-semibold tracking-[-0.01em]">Apps &amp; extensions</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Apps for the phone in your customer’s pocket and the computer on their desk.</p><p class="meta mt-4">See: <a class="link" href="/work/rooster">Rooster</a>, <a class="link" href="/work/otesc-store">OTESC Store</a></p></div>
+          <div><h2 class="h3">Apps &amp; extensions</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Apps for the phone in your customer’s pocket and the computer on their desk.</p><p class="meta mt-4">See: <a class="link" href="/work/rooster">Rooster</a>, <a class="link" href="/work/otesc-store">OTESC Store</a></p></div>
           <ul class="grid content-start gap-x-8 gap-y-2.5 text-[0.9375rem] text-muted sm:grid-cols-2 [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:text-accent [&>li]:before:content-['–']"><li>iOS and Android apps with React Native and Expo</li><li>Native Android apps in Kotlin</li><li>Desktop apps</li><li>Chrome extensions</li></ul>
         </div>
         <div class="grid gap-4 border-b border-line py-10 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-12">
-          <div><h2 class="text-[1.25rem] font-semibold tracking-[-0.01em]">Backend &amp; infrastructure</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">The part nobody sees until it breaks. I make sure it doesn’t.</p><p class="meta mt-4">78% off the hosting bill for four live apps</p></div>
+          <div><h2 class="h3">Backend &amp; infrastructure</h2><p class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">The part nobody sees until it breaks. I make sure it doesn’t.</p><p class="meta mt-4">78% off the hosting bill for four live apps</p></div>
           <ul class="grid content-start gap-x-8 gap-y-2.5 text-[0.9375rem] text-muted sm:grid-cols-2 [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:text-accent [&>li]:before:content-['–']"><li>APIs, REST and GraphQL</li><li>Real-time features: live updates and tracking</li><li>Sign-in, accounts and user roles</li><li>Database design and migrations</li><li>Deployment and DevOps: Docker, CI/CD, VPS, AWS, GCP</li><li>Server moves that cut your hosting bill</li><li>Speeding up slow apps and scaling them</li></ul>
         </div>
       </div>

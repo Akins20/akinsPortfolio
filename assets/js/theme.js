@@ -1,9 +1,10 @@
-// Theme: dark by default, light on request. The choice is remembered.
+// Theme: follows the device's light/dark setting until the reader picks one;
+// the choice is remembered.
 // A tiny inline script in each page's <head> applies the saved theme before
 // first paint so there is no flash; this module wires up the toggle button.
 
 const KEY = 'theme';
-const COLORS = { dark: '#161616', light: '#ffffff' };
+const COLORS = { dark: '#121016', light: '#f7f3ec' };
 
 export function currentTheme() {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';

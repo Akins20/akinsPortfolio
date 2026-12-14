@@ -6,7 +6,7 @@
   <title>Contact Elijah Ogunbiyi | Hire a Full-Stack & AI Engineer</title>
   <meta name="description" content="Start a project or book a technical consultation with Elijah Ogunbiyi, full-stack and AI engineer in Lagos. Email, WhatsApp or the contact form.">
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#161616">
+  <meta name="theme-color" content="#121016">
 
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/contact">
@@ -31,15 +31,17 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
   <!-- Apply the saved theme before first paint (no flash) and flag that JS runs -->
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('theme') === 'light') {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
         document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
       }
     } catch (e) {}
   </script>
@@ -219,7 +221,7 @@
           </dl>
           <p class="meta mt-5">It’s <time data-clock class="text-fg">--:--</time> in Lagos (WAT, UTC+1)</p>
 
-          <h2 class="mt-12 font-semibold">What happens next</h2>
+          <h2 class="h3 mt-12">What happens next</h2>
           <ol class="steps mt-5 space-y-5 text-[0.9375rem] leading-[1.6] text-muted [&>li]:grid [&>li]:grid-cols-[2.25rem_minmax(0,1fr)] [&>li::before]:mb-0">
             <li><span>I read your message and reply personally, with questions if I need them.</span></li>
             <li><span>We have a short call to talk through the goal, the users and the constraints.</span></li>

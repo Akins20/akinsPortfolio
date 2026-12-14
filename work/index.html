@@ -6,7 +6,7 @@
   <title>Work | Case Studies by Elijah Ogunbiyi, Full-Stack & AI Engineer</title>
   <meta name="description" content="Case studies of online stores, marketplaces, a news platform with an AI editorial pipeline, a messaging app and an AI assistant, built end to end by Elijah Ogunbiyi.">
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#161616">
+  <meta name="theme-color" content="#121016">
 
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/work/">
@@ -31,15 +31,17 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
   <!-- Apply the saved theme before first paint (no flash) and flag that JS runs -->
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('theme') === 'light') {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
         document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
       }
     } catch (e) {}
   </script>
@@ -206,7 +208,7 @@
               <span class="status text-ok"><span class="dot"></span>Live</span>
             </span>
             <span class="meta mt-1 block">E-commerce · Next.js · Stripe · Printify</span>
-            <span class="mt-3 block leading-[1.6] text-muted">A faith-inspired clothing brand that ships worldwide. Products sync from Printify, Stripe takes payment, and every paid order goes to print on its own.</span>
+            <span class="mt-3 block leading-[1.6] text-muted">A faith-inspired clothing brand that ships worldwide. Products sync from Printify, and an order only exists once Stripe confirms payment, ready for the printer.</span>
           </a></li>
           <li data-tags="marketplace ecommerce"><a href="/work/boldpetals" class="project-card group">
             <span class="thumb aspect-[16/10]"><picture><source type="image/webp" srcset="/assets/shots/boldpetals-960.webp 960w, /assets/shots/boldpetals-1600.webp 1600w" sizes="(min-width: 1024px) 34rem, 100vw"><img src="/assets/shots/boldpetals-1600.jpg" alt="" width="1600" height="1000" fetchpriority="high" decoding="async"></picture></span>
