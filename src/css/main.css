@@ -12,6 +12,7 @@
 @source "../../index.html";
 @source "../../404.html";
 @source "../../work/*.html";
+@source "../../blog/*.html";
 @source "../../about.html";
 @source "../../journey.html";
 @source "../../services.html";
