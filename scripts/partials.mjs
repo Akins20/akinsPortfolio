@@ -15,6 +15,7 @@ const TOP_PAGES = ['about.html', 'journey.html', 'services.html', 'contact.html'
 // Which nav link is "current" for a page
 function currentHref(page) {
   if (page.startsWith('work/')) return '/work/';
+  if (page.startsWith('blog/')) return '/blog/';
   if (TOP_PAGES.includes(page)) return `/${page.replace(/\.html$/, '')}`;
   return null;
 }
@@ -28,8 +29,9 @@ export async function syncPartials() {
   }
 
   const work = (await readdir(join(ROOT, 'work'))).filter((f) => f.endsWith('.html')).map((f) => `work/${f}`);
+  const blog = (await readdir(join(ROOT, 'blog'))).filter((f) => f.endsWith('.html')).map((f) => `blog/${f}`);
   const changed = [];
-  for (const page of ['index.html', '404.html', ...TOP_PAGES, ...work]) {
+  for (const page of ['index.html', '404.html', ...TOP_PAGES, ...work, ...blog]) {
     const file = join(ROOT, page);
     const before = await readFile(file, 'utf8');
     let after = before;

@@ -14,6 +14,7 @@ const ENTRIES = [
   'services.html',
   'contact.html',
   'work',
+  'blog',
   'assets',
   'robots.txt',
   'sitemap.xml',
