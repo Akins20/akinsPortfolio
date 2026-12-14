@@ -81,6 +81,23 @@ for p in POSTS:
 assert len({p["slug"] for p in POSTS}) == len(POSTS), "duplicate slugs"
 BY_NUM = {p["num"]: p for p in POSTS}
 
+# ---------------------------------------------------------------- release schedule
+# Three posts a week, Monday, Wednesday and Friday at 06:00 UTC (07:00 in Lagos),
+# the ten start-here posts first, then the rest in series order. The Worker
+# (worker/index.js) hides anything whose time has not come yet.
+import datetime as _dt
+FIRST_SLOT = _dt.datetime(2026, 12, 14, 6, 0, tzinfo=_dt.timezone.utc)  # a Monday
+ORDER = START_HERE + [p["num"] for p in POSTS if p["num"] not in START_HERE]
+for k, n in enumerate(ORDER):
+    when = FIRST_SLOT + _dt.timedelta(weeks=k // 3, days=(0, 2, 4)[k % 3])
+    BY_NUM[n]["release"] = when.strftime("%Y-%m-%dT%H:%M:%SZ")
+    BY_NUM[n]["date"] = when.strftime("%Y-%m-%d")
+    BY_NUM[n]["date_h"] = f"{when.day} {when.strftime('%B %Y')}"
+
+
+def rel(p):
+    return f' data-release="{p["release"]}"'
+
 # ---------------------------------------------------------------- visuals
 
 def cover_svg(part, big=True):
@@ -168,7 +185,7 @@ def post_page(i, p):
     variant = num % 3
     title_html, hook_html = inline(p["title"]), inline(p["hook"])
     kicker = f'Building Rooster · Part {part}: {H.escape(PART_SHORT[part])}'
-    meta = f'By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="{DATE}">{DATE_H}</time> · {p["mins"]} min read · Post {num} of 85'
+    meta = f'By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="{p['date']}">{p['date_h']}</time> · {p["mins"]} min read · Post {num} of 85'
     back = f'<a href="{SERIES}" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>'
 
     if variant == 0:  # hook as a big pull quote, full-width cover below
@@ -225,7 +242,7 @@ def post_page(i, p):
         if not q:
             return '<span></span>'
         cls = "sm:border-l sm:pl-8 sm:text-right" if right else "sm:pr-8"
-        return (f'<a href="{q["path"]}" class="group block border-t border-line py-6 sm:border-t-0 {cls}">'
+        return (f'<a href="{q["path"]}"{rel(q)} class="group block border-t border-line py-6 sm:border-t-0 {cls}">'
                 f'<span class="meta">{label} · Post {q["num"]}</span>'
                 f'<span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">{inline(q["title"])}</span></a>')
 
@@ -255,7 +272,7 @@ def post_page(i, p):
 '''
     desc = plain(p["hook"])
     graph = [{"@type": "BlogPosting", "@id": f"{BASE}{p['path']}#post", "headline": plain(p["title"]), "description": desc,
-              "url": BASE + p["path"], "mainEntityOfPage": BASE + p["path"], "datePublished": DATE, "dateModified": DATE,
+              "url": BASE + p["path"], "mainEntityOfPage": BASE + p["path"], "datePublished": p["date"], "dateModified": p["date"],
               "inLanguage": "en", "keywords": ", ".join(p["tags"]), "wordCount": words(p),
               "image": f"{BASE}/assets/shots/rooster-{(shot or ('chats',))[0]}.jpg",
               "author": {"@id": f"{BASE}/#person"}, "publisher": {"@id": f"{BASE}/#person"},
@@ -268,7 +285,7 @@ def post_page(i, p):
 
 def hub_page():
     start = "".join(f'''
-          <li><a href="{BY_NUM[n]['path']}" class="start-card group block" style="--part: {PART_COLOR[BY_NUM[n]['part']]}">
+          <li{rel(BY_NUM[n])}><a href="{BY_NUM[n]['path']}" class="start-card group block" style="--part: {PART_COLOR[BY_NUM[n]['part']]}">
             <span class="meta block">Post {n} · {H.escape(PART_SHORT[BY_NUM[n]['part']])} · {BY_NUM[n]['mins']} min</span>
             <span class="mt-3 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">{inline(BY_NUM[n]['title'])}</span>
           </a></li>''' for n in START_HERE)
@@ -276,9 +293,9 @@ def hub_page():
     for part in range(9):
         ps = [p for p in POSTS if p["part"] == part]
         items = "".join(f'''
-              <li><a href="{p['path']}" class="part-post group"><span class="meta">{p['num']:02d}</span><span class="group-hover:text-accent">{inline(p['title'])}</span><span class="meta hidden sm:inline">{p['mins']} min</span></a></li>''' for p in ps)
+              <li{rel(p)}><a href="{p['path']}" class="part-post group"><span class="meta">{p['num']:02d}</span><span class="group-hover:text-accent">{inline(p['title'])}</span><span class="meta hidden sm:inline">{p['mins']} min</span></a></li>''' for p in ps)
         parts.append(f'''
-      <section id="part-{part}" class="part-block" style="--part: {PART_COLOR[part]}" aria-labelledby="part-{part}-title">
+      <section id="part-{part}"{rel(min(ps, key=lambda q: q["release"]))} class="part-block" style="--part: {PART_COLOR[part]}" aria-labelledby="part-{part}-title">
         <div class="part-cover part-cover-band">{cover_svg(part)}</div>
         <div class="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-14">
           <div>
@@ -290,13 +307,14 @@ def hub_page():
           </ol>
         </div>
       </section>''')
-    toc = "".join(f'<a href="#part-{k}" style="--part: {PART_COLOR[k]}"><span>{k}</span>{H.escape(PART_SHORT[k])}</a>' for k in range(9))
+    first = {k: min((q for q in POSTS if q["part"] == k), key=lambda q: q["release"]) for k in range(9)}
+    toc = "".join(f'<a href="#part-{k}"{rel(first[k])} style="--part: {PART_COLOR[k]}"><span>{k}</span>{H.escape(PART_SHORT[k])}</a>' for k in range(9))
     main = f'''  <main id="main">
     <header class="wrap pt-14 pb-10 sm:pt-24 sm:pb-14">
       <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
       <p class="kicker mt-10">A series in nine parts</p>
       <h1 class="h1 mt-6 max-w-[14ch]">Building <em>Rooster</em></h1>
-      <p class="lede measure mt-8">How a small Android chatbot became a chat, calls and social app on Google Play in five months, built solo with an AI coding assistant as the only other pair of hands. Eighty-five short posts, each one problem, the decision behind it, the tradeoff accepted and what happened next.</p>
+      <p class="lede measure mt-8">How a small Android chatbot became a chat, calls and social app on Google Play in five months, built solo with an AI coding assistant as the only other pair of hands. Eighty-five short posts, each one problem, the decision behind it, the tradeoff accepted and what happened next. New posts arrive every Monday, Wednesday and Friday.</p>
       <nav class="series-toc mt-10" aria-label="Parts">{toc}</nav>
     </header>
 
@@ -326,5 +344,35 @@ for old in OUT.glob("*.html"):
 for i, p in enumerate(POSTS):
     (OUT / f"{p['slug']}.html").write_text(post_page(i, p))
 print(f"wrote hub + {len(POSTS)} posts to {OUT}")
+
+schedule = {p["path"]: p["release"] for p in sorted(POSTS, key=lambda q: q["release"])}
+(ROOT / "worker" / "rooster-schedule.json").write_text(json.dumps(schedule, indent=1) + "\n")
+
+band_posts = [BY_NUM[n] for n in ORDER[:6]]
+cards = "".join(f'''
+            <li{rel(p)}><a href="{p['path']}" class="start-card group block" style="--part: {PART_COLOR[p['part']]}">
+              <span class="meta block">Post {p['num']} · {p['mins']} min read</span>
+              <span class="mt-3 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">{inline(p['title'])}</span>
+            </a></li>''' for p in band_posts)
+band = f'''<!-- rooster-band -->
+    <section class="wrap" aria-labelledby="series-title">
+      <div class="grid items-end gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div>
+          <p class="kicker">Series · new posts Monday, Wednesday and Friday</p>
+          <h2 id="series-title" class="h2 mt-4">Building <em>Rooster</em></h2>
+          <p class="lede measure mt-5">How a small Android chatbot became a chat, calls and social app on Google Play in five months, built solo. Encryption, calls, AI costs, the backend, design and shipping.</p>
+        </div>
+        <a href="{SERIES}" class="btn btn-primary">Read the series</a>
+      </div>
+      <ol class="mt-10 grid gap-4 md:grid-cols-3">{cards}
+      </ol>
+    </section>
+    <!-- /rooster-band -->'''
+blog_index = ROOT / "blog" / "index.html"
+text = blog_index.read_text()
+text = re.sub(r"<!-- rooster-band -->.*?<!-- /rooster-band -->", lambda m: band, text, flags=re.S)
+blog_index.write_text(text)
+print("first releases:", [(p["num"], p["release"]) for p in sorted(POSTS, key=lambda q: q["release"])[:4]],
+      "last:", max(p["release"] for p in POSTS))
 json.dump([{k: p[k] for k in ("num", "part", "title", "slug", "path", "mins", "hook")} for p in POSTS],
           open(HERE / "index.json", "w"), indent=1, ensure_ascii=False)
