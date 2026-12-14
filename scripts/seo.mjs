@@ -8,7 +8,7 @@ const base = url.trim().replace(/\/+$/, '');
 if (base && !/^https?:\/\//i.test(base)) throw new Error('site.config.json url must be an absolute HTTP(S) URL');
 
 const workPages = (await readdir(join(ROOT, 'work'))).filter((file) => file.endsWith('.html')).sort();
-const pages = ['index.html', 'about.html', 'services.html', 'contact.html', ...workPages.map((file) => join('work', file))];
+const pages = ['index.html', 'about.html', 'journey.html', 'services.html', 'contact.html', ...workPages.map((file) => join('work', file))];
 // URL path for a page file: index.html → /, work/index.html → /work/, about.html → /about
 const urlPath = (page) => page === 'index.html' ? '/' : page.endsWith('/index.html') ? `/${page.replace(/index\.html$/, '')}` : `/${page.replace(/\.html$/, '')}`;
 
@@ -23,8 +23,15 @@ for (const page of pages) {
     html = html.replace(/(<meta property="og:url" content=")[^"]*(")/i, `$1${canonical}$2`);
     html = html.replace(/(<meta property="og:image" content=")(?:https?:\/\/[^/]+)?(\/[^"]*)(")/i, `$1${base}$2$3`);
     html = html.replace(/(<meta name="twitter:image" content=")(?:https?:\/\/[^/]+)?(\/[^"]*)(")/i, `$1${base}$2$3`);
-    html = html.replace(/("image": ")(?:https?:\/\/[^/"\s]+)?(\/assets\/[^"]*)(")/g, `$1${base}$2$3`);
-    html = html.replace(/("(?:url|item)": ")(?:https?:\/\/[^/"\s]+)?(\/[^"]*)(")/g, `$1${base}$2$3`);
+    // Only rewrite our own URLs (relative, or on this site's host): links to other
+    // sites, such as a Play Store or GitHub page, must stay as they are.
+    const ownHost = new RegExp(`^(?:https?://${new URL(base).host.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})?(/.*)$`);
+    const rewriteOwn = (prefix, value, suffix) => {
+      const own = ownHost.exec(value);
+      return own ? `${prefix}${base}${own[1]}${suffix}` : `${prefix}${value}${suffix}`;
+    };
+    html = html.replace(/("image": ")([^"]*\/assets\/[^"]*)(")/g, (_, p, v, q) => rewriteOwn(p, v, q));
+    html = html.replace(/("(?:url|item)": ")([^"]*)(")/g, (_, p, v, q) => rewriteOwn(p, v, q));
   }
   await writeFile(file, html);
 }

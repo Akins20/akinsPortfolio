@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ogascounty | E-commerce Development Case Study | Elijah Ogunbiyi</title>
-  <meta name="description" content="An online clothing store I built end to end: Printify products, Stripe checkout, and orders that go to print on their own.">
+  <meta name="description" content="An online clothing store I built end to end on print-on-demand: a Printify-backed catalogue, Stripe checkout, live order tracking and AI shopping helpers.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#161616">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Ogascounty | E-commerce Development Case Study | Elijah Ogunbiyi">
-  <meta property="og:description" content="An online clothing store I built end to end: Printify products, Stripe checkout, and orders that go to print on their own.">
+  <meta property="og:description" content="An online clothing store I built end to end on print-on-demand: a Printify-backed catalogue, Stripe checkout, live order tracking and AI shopping helpers.">
   <meta property="og:url" content="https://elijahogunbiyi.com/work/ogascounty">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og/og-ogascounty.jpg">
     <meta property="og:image:alt" content="Ogascounty | E-commerce Development Case Study | Elijah Ogunbiyi">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ogascounty | E-commerce Development Case Study | Elijah Ogunbiyi">
-  <meta name="twitter:description" content="An online clothing store I built end to end: Printify products, Stripe checkout, and orders that go to print on their own.">
+  <meta name="twitter:description" content="An online clothing store I built end to end on print-on-demand: a Printify-backed catalogue, Stripe checkout, live order tracking and AI shopping helpers.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og/og-ogascounty.jpg">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -51,7 +51,10 @@
         "@type": "Person",
         "@id": "https://elijahogunbiyi.com/#person",
         "name": "Elijah Ogunbiyi",
-        "alternateName": "Elijah Ogunbiyi Akintunde",
+        "alternateName": [
+          "Elijah Ogunbiyi Akintunde",
+          "Ogunbiyi Elijah"
+        ],
         "url": "https://elijahogunbiyi.com",
         "jobTitle": "Full-Stack & AI Engineer",
         "image": "https://elijahogunbiyi.com/assets/img/portrait-640.jpg",
@@ -109,7 +112,11 @@
         "url": "https://roostalabs.com",
         "parentOrganization": {
           "@id": "https://otesc.site/#organization"
-        }
+        },
+        "alternateName": [
+          "Rooster Labs",
+          "RoosterLabs"
+        ]
       },
       {
         "@type": "WebSite",
@@ -129,7 +136,7 @@
         "@id": "https://elijahogunbiyi.com/work/ogascounty#webpage",
         "name": "Ogascounty | E-commerce Development Case Study | Elijah Ogunbiyi",
         "url": "https://elijahogunbiyi.com/work/ogascounty",
-        "description": "An online clothing store I built end to end: Printify products, Stripe checkout, and orders that go to print on their own.",
+        "description": "An online clothing store I built end to end on print-on-demand: a Printify-backed catalogue, Stripe checkout, live order tracking and AI shopping helpers.",
         "isPartOf": {
           "@id": "https://elijahogunbiyi.com/#website"
         },
@@ -157,6 +164,22 @@
           ]
         },
         "author": {
+          "@id": "https://elijahogunbiyi.com/#person"
+        },
+        "about": {
+          "@id": "https://elijahogunbiyi.com/work/ogascounty#project"
+        }
+      },
+      {
+        "@id": "https://elijahogunbiyi.com/work/ogascounty#project",
+        "@type": "WebSite",
+        "name": "Ogascounty",
+        "alternateName": [
+          "OgasCounty",
+          "Ogas County"
+        ],
+        "url": "https://ogascounty.com",
+        "creator": {
           "@id": "https://elijahogunbiyi.com/#person"
         }
       }
@@ -228,11 +251,22 @@
 The shop had to look good, be easy to buy from, and run without somebody babysitting every order.</p>
 
 <h2>What I built</h2>
-<p>I built the store from top to bottom. The catalogue syncs in from Printify, so new designs appear on the site without anyone
-copying product details across by hand. Checkout runs on Stripe. When a payment goes through, a webhook picks it up and sends
-the order straight to Printify to be printed and shipped. Nobody has to log in and push orders along.</p>
-<p>Customers get everything they expect from a proper store: search, categories, gift ideas, an account with order history and
-tracking, a wishlist and a newsletter. Shipping is included in every price, so there are no nasty surprises at checkout.</p>
+<p>I built the store from top to bottom: the storefront, an Android app, and one API that serves both. Nothing is printed until
+someone buys it, so the whole design is about connecting a shop to a print-on-demand partner without anyone pushing orders along by hand.</p>
+
+<h2>How the print-on-demand side fits together</h2>
+<ul>
+  <li><strong>The catalogue lives in Printify, and the store keeps its own copy.</strong> Products sync in on a schedule, so pages load fast and can be found on Google. On top of Printify’s data the store adds its own layer (friendly URLs, categories, search details, what’s featured), while every size and colour keeps its Printify ID, so each item maps one-to-one onto what gets printed.</li>
+  <li><strong>Payment comes first, then the order.</strong> Checkout runs on Stripe’s own secure page, so card details never touch the store. An order is only created once Stripe confirms the payment, so there is never an unpaid order waiting at the printer.</li>
+  <li><strong>Every order is ready for the printer.</strong> Each line carries the exact Printify product and variant, and the admin tools can send or resend an order to Printify.</li>
+  <li><strong>Tracking comes live from Printify.</strong> When a customer checks an order, the status is fetched fresh, so it is never out of date. The public tracking page shows only the status and shipments, so an order number never reveals anyone’s name or address.</li>
+  <li><strong>Shipping is part of the price,</strong> so there are no surprises at checkout.</li>
+</ul>
+
+<h2>For shoppers</h2>
+<p>Search, categories and gift ideas, a bag that follows you from browsing as a guest to signing in, and an account with order
+history and tracking. There are also AI shopping helpers: a style advisor, a size advisor, a gift guide, an outfit builder and a
+chat assistant that knows the catalogue. The Android app runs on the same API, so both stay in step.</p>
 
 
         <figure>
@@ -247,11 +281,11 @@ tracking, a wishlist and a newsletter. Shipping is included in every price, so t
 fast and comfortable on a phone, and kept the checkout short so people have fewer reasons to give up halfway.</p>
 
 <h2>Keeping it running</h2>
-<p>Ogascounty is one of four live apps I moved from a hosted platform onto our own server, with automatic deploys on every push
+<p>Ogascounty’s API is one of four live apps I moved from a hosted platform onto our own server, with automatic deploys on every push
 and scheduled database backups. The monthly hosting bill for those apps fell by 78%.</p>
 
 <h2>Tech</h2>
-<p>Next.js, Node.js, Stripe, Printify API, Webhooks, SEO, Docker, Nginx</p>
+<p>Next.js, Node.js, MongoDB, Stripe, Printify API, Webhooks, Expo (Android), Gemini, SEO, Docker, Nginx</p>
         </div>
       </div>
     </article>
@@ -290,6 +324,7 @@ and scheduled database backups. The monthly hosting bill for those apps fell by 
           <li><a class="link-quiet" href="/work/">Work</a></li>
           <li><a class="link-quiet" href="/services">Services</a></li>
           <li><a class="link-quiet" href="/about">About</a></li>
+          <li><a class="link-quiet" href="/journey">Journey</a></li>
           <li><a class="link-quiet" href="/contact">Contact</a></li>
         </ul>
       </div>

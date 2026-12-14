@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const NAMES = ['header', 'footer'];
-const TOP_PAGES = ['about.html', 'services.html', 'contact.html'];
+const TOP_PAGES = ['about.html', 'journey.html', 'services.html', 'contact.html'];
 
 // Which nav link is "current" for a page
 function currentHref(page) {
