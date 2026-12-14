@@ -6,7 +6,7 @@
   <title>LettsTV | News Platform & AI Editorial Pipeline | Elijah Ogunbiyi</title>
   <meta name="description" content="A Nigerian news platform I’ve built and run as its only engineer, with an AI newsroom: a reporter, a panel of AI editors, and people approving the sensitive stories.">
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#161616">
+  <meta name="theme-color" content="#f7f3ec">
 
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/work/lettstv">
@@ -31,14 +31,15 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('theme') === 'light') {
+      if (localStorage.getItem('theme') !== 'dark') {
         document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
       }
     } catch (e) {}
   </script>

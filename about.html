@@ -6,7 +6,7 @@
   <title>About Elijah Ogunbiyi | Full-Stack & AI Engineer in Lagos</title>
   <meta name="description" content="Elijah Ogunbiyi has spent four years building products end to end: databases, backends, web and mobile apps, AI agents and the servers they run on. Experience, education and tools.">
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#161616">
+  <meta name="theme-color" content="#f7f3ec">
 
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/about">
@@ -31,15 +31,16 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
   <!-- Apply the saved theme before first paint (no flash) and flag that JS runs -->
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('theme') === 'light') {
+      if (localStorage.getItem('theme') !== 'dark') {
         document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
       }
     } catch (e) {}
   </script>
@@ -205,7 +206,7 @@
         <figure class="order-first max-w-[7.5rem] md:order-none md:max-w-none">
           <picture>
             <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="(min-width: 1024px) 304px, (min-width: 768px) 256px, 208px">
-            <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="aspect-[4/5] w-full border border-line object-cover">
+            <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="portrait-oval aspect-[4/5] w-full object-cover">
           </picture>
           <figcaption class="meta mt-3 hidden md:block">Lagos, Nigeria · <span data-availability class="text-ok">open to freelance work</span></figcaption>
         </figure>
@@ -233,19 +234,19 @@
       <ol class="mt-8 border-t border-line">
         <li class="grid gap-2 border-b border-line py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
             <p class="meta">Jul 2025 – now<br>Lagos</p>
-            <div class="measure"><h3 class="font-semibold">AI Engineer <span class="font-normal text-muted">at an AI company in Lagos</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I build AI agents and the systems around them. I joined as a full-stack engineer and moved onto the AI team after six months.</p></div>
+            <div class="measure"><h3 class="font-serif text-[1.5rem] leading-tight font-[480] tracking-[-0.015em]">AI Engineer <span class="font-normal text-muted">at an AI company in Lagos</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I build AI agents and the systems around them. I joined as a full-stack engineer and moved onto the AI team after six months.</p></div>
           </li>
         <li class="grid gap-2 border-b border-line py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
             <p class="meta">2023 – now<br>Remote</p>
-            <div class="measure"><h3 class="font-semibold">Full-Stack Engineer <span class="font-normal text-muted">at OTESC</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I build and run OTESC’s products, including Ogascounty, LettsTV, the Rooster app and the OTESC Store marketplace. I moved our apps off an old stack onto FastAPI and Next.js, set up automatic releases, and cut the hosting bill by 78% by moving four live apps onto our own server.</p></div>
+            <div class="measure"><h3 class="font-serif text-[1.5rem] leading-tight font-[480] tracking-[-0.015em]">Full-Stack Engineer <span class="font-normal text-muted">at OTESC</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I build and run OTESC’s products, including Ogascounty, LettsTV, the Rooster app and the OTESC Store marketplace. I moved our apps off an old stack onto FastAPI and Next.js, set up automatic releases, and cut the hosting bill by 78% by moving four live apps onto our own server.</p></div>
           </li>
         <li class="grid gap-2 border-b border-line py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
             <p class="meta">2025 · 6-month contract<br>Remote</p>
-            <div class="measure"><h3 class="font-semibold">Backend Engineer <span class="font-normal text-muted">at Food Surplus Limited</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I built their inventory system for food distribution. Stock updates in real time across five distribution centres, stays correct when two people change the same item at once, and each team only sees what it should.</p></div>
+            <div class="measure"><h3 class="font-serif text-[1.5rem] leading-tight font-[480] tracking-[-0.015em]">Backend Engineer <span class="font-normal text-muted">at Food Surplus Limited</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I built their inventory system for food distribution. Stock updates in real time across five distribution centres, stays correct when two people change the same item at once, and each team only sees what it should.</p></div>
           </li>
         <li class="grid gap-2 border-b border-line py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
             <p class="meta">2022 – 2023<br>Lagos</p>
-            <div class="measure"><h3 class="font-semibold">Mobile App Developer, Intern <span class="font-normal text-muted">at Bincom Dev Center</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">Built React Native features for iOS and Android, made slow screens faster, and chased down the crashes that only ever happen on one platform.</p></div>
+            <div class="measure"><h3 class="font-serif text-[1.5rem] leading-tight font-[480] tracking-[-0.015em]">Mobile App Developer, Intern <span class="font-normal text-muted">at Bincom Dev Center</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">Built React Native features for iOS and Android, made slow screens faster, and chased down the crashes that only ever happen on one platform.</p></div>
           </li>
       </ol>
     </section>

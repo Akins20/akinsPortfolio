@@ -6,7 +6,7 @@
   <title>Career Journey: From Mobile Developer to AI Engineer | Elijah Ogunbiyi</title>
   <meta name="description" content="How Elijah Ogunbiyi grew from building mobile screens to owning APIs, whole products, architecture and AI systems, and what each step changed.">
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#161616">
+  <meta name="theme-color" content="#f7f3ec">
 
   <!-- SEO: absolute URLs are filled in by `npm run build` from site.config.json -->
   <link rel="canonical" href="https://elijahogunbiyi.com/journey">
@@ -31,15 +31,16 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
   <!-- Apply the saved theme before first paint (no flash) and flag that JS runs -->
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('theme') === 'light') {
+      if (localStorage.getItem('theme') !== 'dark') {
         document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
       }
     } catch (e) {}
   </script>
@@ -201,76 +202,113 @@
   </header>
   <!-- /header -->
 
-  <main id="main">
+  <main id="main" data-progress>
 
-    <header class="wrap pt-12 pb-12 sm:pt-20 sm:pb-16">
-      <p class="kicker">Journey</p>
-      <h1 class="h1 measure mt-4">From building screens to designing systems that keep themselves correct</h1>
-      <div class="measure mt-8 space-y-5 text-[1.0625rem] leading-[1.7] text-muted">
-        <p>Every stage of my career moved me one layer deeper. I started on the screen, then took on the API behind it, then whole products, and now the architecture and AI systems underneath them. This page is how that happened, and what each step changed about the way I build.</p>
+    <header class="wrap pt-14 pb-10 sm:pt-24 sm:pb-16">
+      <div class="grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_17rem]">
+        <div>
+          <p class="kicker">The journey</p>
+          <h1 class="h1 mt-6">From building screens to <em>designing systems</em></h1>
+          <p class="lede measure mt-8">Every stage of my career took me one layer deeper: from the screen, to the API behind it, to whole products, and now to the architecture and AI underneath them. This is how that happened, and what each step changed about the way I build.</p>
+          <p class="meta mt-6">Six chapters · about a five-minute read</p>
+        </div>
+        <nav class="toc hidden border-l border-line pl-6 lg:block" aria-label="Chapters">
+          <a href="#foundations"><span>2018</span>Foundations</a>
+          <a href="#screen"><span>2022</span>Building the screen</a>
+          <a href="#contract"><span>2023</span>Owning the contract</a>
+          <a href="#products"><span>2024</span>Owning whole products</a>
+          <a href="#correct"><span>2025</span>Systems that stay correct</a>
+          <a href="#ai"><span>Now</span>Architecture and AI</a>
+        </nav>
       </div>
     </header>
 
-    <section class="wrap" aria-labelledby="stages-title">
-      <h2 id="stages-title" class="sr-only">Stages</h2>
-      <ol class="border-t border-line">
-        <li class="grid gap-2 border-b border-line py-9 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-          <p class="meta">2018 – 2023<br>Akure</p>
-          <div class="measure">
-            <h3 class="h3 font-semibold">Foundations</h3>
-            <p class="mt-3 leading-[1.7] text-muted">I studied Information and Communication Technology at the Federal University of Technology, Akure. It gave me the fundamentals: networks, databases and how software actually runs. I kept going with a Computer Science degree at the University of the People.</p>
-          </div>
-        </li>
-        <li class="grid gap-2 border-b border-line py-9 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-          <p class="meta">2022 – 2023<br>Lagos</p>
-          <div class="measure">
-            <h3 class="h3 font-semibold">Building the screen</h3>
-            <p class="mt-3 leading-[1.7] text-muted">My first job was as a mobile developer intern at Bincom Dev Center, building React Native features for iOS and Android. Making slow screens fast and chasing crashes that only happen on one platform taught me that the screen is the last stop of a long pipeline. Most of the problems start further back.</p>
-            <p class="mt-3 text-sm text-subtle">What changed: I started caring about what sits behind the interface.</p>
-          </div>
-        </li>
-        <li class="grid gap-2 border-b border-line py-9 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-          <p class="meta">2023 – now<br>Remote</p>
-          <div class="measure">
-            <h3 class="h3 font-semibold">Owning the contract</h3>
-            <p class="mt-3 leading-[1.7] text-muted">At OTESC I moved from using APIs to designing them. I led the move off an old stack onto FastAPI and Next.js, which mostly meant replacing undocumented endpoints with versioned, specified ones, and I set up automatic releases so shipping stopped depending on someone remembering a manual step.</p>
-            <p class="mt-3 text-sm text-subtle">What changed: the API became a promise to keep, not just code to write.</p>
-          </div>
-        </li>
-        <li class="grid gap-2 border-b border-line py-9 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-          <p class="meta">OTESC &amp; freelance</p>
-          <div class="measure">
-            <h3 class="h3 font-semibold">Owning whole products</h3>
-            <p class="mt-3 leading-[1.7] text-muted">Next came products I owned from the first commit to live traffic. <a href="/work/lettstv" class="link">LettsTV</a> is a news platform where I built everything from the publishing tools to the hosting. <a href="/work/ogascounty" class="link">Ogascounty</a> is a store whose orders flow straight to a print-on-demand partner. <a href="/work/boldpetals" class="link">Bold Petals</a> is a beauty marketplace with bookings. Owning the whole thing meant also owning what comes after launch: search visibility, running costs and the 2 a.m. outage.</p>
-            <p class="mt-3 text-sm text-subtle">What changed: a product isn’t finished when it ships. It’s finished when it runs itself.</p>
-          </div>
-        </li>
-        <li class="grid gap-2 border-b border-line py-9 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-          <p class="meta">2025<br>Remote</p>
-          <div class="measure">
-            <h3 class="h3 font-semibold">Systems that stay correct</h3>
-            <p class="mt-3 leading-[1.7] text-muted">At Food Surplus Limited I built an inventory system for food distribution where stock stays right even when two people change the same item at once, and each team only sees what it should. The same thinking shaped my own products: <a href="/work/rooster" class="link">Rooster</a> finds your friends by comparing scrambled fingerprints instead of uploading your contacts, and <a href="/work/postal" class="link">Postal</a> publishes so that a retry can never post twice.</p>
-            <p class="mt-3 text-sm text-subtle">What changed: correctness moved from “be careful” to “designed so it can’t go wrong”.</p>
-          </div>
-        </li>
-        <li class="grid gap-2 border-b border-line py-9 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-          <p class="meta">2025 – now<br>Lagos</p>
-          <div class="measure">
-            <h3 class="h3 font-semibold">Architecture and AI with guardrails</h3>
-            <p class="mt-3 leading-[1.7] text-muted">I joined an AI company in Lagos as a full-stack engineer and moved onto the AI team after six months, building agents and the systems around them. The same ideas run through my own work. LettsTV’s AI newsroom runs every draft past a panel of AI editors and holds sensitive stories for a person to approve. <a href="/work/freya" class="link">FREYA</a>, my own assistant, sorts every action into one that runs, one that shows you exactly what will change first, or one that never runs at all. In the <a href="/work/otesc-store" class="link">OTESC Store</a> marketplace the architecture is enforced by automated checks, so the boundaries hold no matter who writes the code.</p>
-            <p class="mt-3 text-sm text-subtle">What changed: I design the rules a system follows, so the right thing is the easy thing.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
+    <div class="wrap">
+      <section id="foundations" class="chapter" aria-labelledby="foundations-title">
+        <div class="chapter-year-wrap"><p class="kicker">Chapter one</p><p class="chapter-year mt-4">2018</p></div>
+        <div class="measure">
+          <h2 id="foundations-title" class="h2">Foundations</h2>
+          <p class="mt-6 text-[1.125rem] leading-[1.75] text-muted">I studied Information and Communication Technology at the Federal University of Technology, Akure. It gave me the fundamentals: networks, databases and how software actually runs on real machines. I kept going afterwards with a Computer Science degree at the University of the People, because the fundamentals never stop paying off.</p>
+        </div>
+      </section>
 
-    <section class="wrap mt-24 sm:mt-32" aria-labelledby="constant-title">
-      <p class="kicker">What stays the same</p>
-      <h2 id="constant-title" class="h2 measure mt-3">One person who understands the whole product</h2>
-      <p class="measure mt-6 text-[1.0625rem] leading-[1.7] text-muted">Each step added a layer without dropping the ones before it. I still build the screens, and I still write the APIs. Now I also design the architecture and the AI underneath, so a product has one owner from the database to the last pixel.</p>
-      <div class="mt-9 flex flex-wrap gap-3">
-        <a href="/work/" class="btn btn-primary">See the work</a>
-        <a href="/contact" class="btn btn-secondary">Start a project</a>
+      <section id="screen" class="chapter" aria-labelledby="screen-title">
+        <div class="chapter-year-wrap"><p class="kicker">Chapter two</p><p class="chapter-year mt-4">2022</p></div>
+        <div class="measure">
+          <h2 id="screen-title" class="h2">Building the screen</h2>
+          <p class="mt-6 text-[1.125rem] leading-[1.75] text-muted">My first job was as a mobile developer intern at Bincom Dev Center, building React Native features for iOS and Android. I spent a lot of it making slow screens fast and chasing crashes that only happen on one platform, and that taught me something I still use: the screen is the last stop of a long pipeline. Most problems start further back.</p>
+          <blockquote class="pull">I started caring about everything that sits behind the interface.</blockquote>
+        </div>
+      </section>
+
+      <section id="contract" class="chapter" aria-labelledby="contract-title">
+        <div class="chapter-year-wrap"><p class="kicker">Chapter three</p><p class="chapter-year mt-4">2023</p></div>
+        <div class="measure">
+          <h2 id="contract-title" class="h2">Owning the contract</h2>
+          <p class="mt-6 text-[1.125rem] leading-[1.75] text-muted">At OTESC I moved from using APIs to designing them. I led the move off an old stack onto FastAPI and Next.js. Most of that work was replacing undocumented endpoints with versioned, specified ones that the web and mobile apps could rely on. I also set up automatic releases, so shipping stopped depending on someone remembering a manual step.</p>
+          <blockquote class="pull">An API is a promise to keep, not just code to write.</blockquote>
+        </div>
+      </section>
+
+      <section id="products" class="chapter" aria-labelledby="products-title">
+        <div class="chapter-year-wrap"><p class="kicker">Chapter four</p><p class="chapter-year mt-4">2024</p></div>
+        <div>
+          <div class="measure">
+            <h2 id="products-title" class="h2">Owning whole products</h2>
+            <p class="mt-6 text-[1.125rem] leading-[1.75] text-muted">Next came products I owned from the first commit to live traffic. <a href="/work/lettstv" class="link text-fg">LettsTV</a> is a news platform where I built everything from the publishing tools to the hosting. <a href="/work/ogascounty" class="link text-fg">Ogascounty</a> is a clothing store where nothing is printed until someone buys it, connected end to end to a print-on-demand partner. <a href="/work/boldpetals" class="link text-fg">Bold Petals</a> is a beauty marketplace with bookings.</p>
+            <p class="mt-5 text-[1.125rem] leading-[1.75] text-muted">Owning the whole thing also meant owning what comes after launch: being found on Google, keeping hosting costs down, and being the one who answers when something breaks at night.</p>
+          </div>
+          <div class="chapter-shots">
+            <picture><source type="image/webp" srcset="/assets/shots/lettstv-1600.webp"><img src="/assets/shots/lettstv-1600.jpg" alt="LettsTV’s home page" width="1600" height="1000" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/webp" srcset="/assets/shots/ogascounty-shop-1600.webp"><img src="/assets/shots/ogascounty-shop-1600.jpg" alt="The Ogascounty shop" width="1600" height="1000" loading="lazy" decoding="async"></picture>
+          </div>
+          <blockquote class="pull measure">A product isn’t finished when it ships. It’s finished when it runs itself.</blockquote>
+        </div>
+      </section>
+
+      <section id="correct" class="chapter" aria-labelledby="correct-title">
+        <div class="chapter-year-wrap"><p class="kicker">Chapter five</p><p class="chapter-year mt-4">2025</p></div>
+        <div>
+          <div class="measure">
+            <h2 id="correct-title" class="h2">Systems that stay correct</h2>
+            <p class="mt-6 text-[1.125rem] leading-[1.75] text-muted">At Food Surplus Limited I built an inventory system for food distribution where stock stays right even when two people change the same item at once, and each team only sees what it should. The same thinking shaped my own products. <a href="/work/rooster" class="link text-fg">Rooster</a> finds your friends by comparing scrambled fingerprints instead of uploading your contacts. <a href="/work/postal" class="link text-fg">Postal</a> publishes in a way where a retry can never post twice.</p>
+          </div>
+          <div class="chapter-shots grid-cols-2 sm:grid-cols-4">
+            <picture><source type="image/webp" srcset="/assets/shots/rooster-chat.webp"><img src="/assets/shots/rooster-chat.jpg" alt="A private chat in Rooster" width="540" height="960" loading="lazy" decoding="async" class="aspect-[9/16]!"></picture>
+            <picture><source type="image/webp" srcset="/assets/shots/rooster-call.webp"><img src="/assets/shots/rooster-call.jpg" alt="A voice call in Rooster" width="540" height="960" loading="lazy" decoding="async" class="aspect-[9/16]!"></picture>
+            <picture><source type="image/webp" srcset="/assets/shots/rooster-workspace.webp"><img src="/assets/shots/rooster-workspace.jpg" alt="A Rooster workspace" width="540" height="960" loading="lazy" decoding="async" class="aspect-[9/16]!"></picture>
+            <picture><source type="image/webp" srcset="/assets/shots/rooster-group.webp"><img src="/assets/shots/rooster-group.jpg" alt="A Rooster group chat" width="540" height="960" loading="lazy" decoding="async" class="aspect-[9/16]!"></picture>
+          </div>
+          <blockquote class="pull measure">Correctness moved from “be careful” to “designed so it can’t go wrong”.</blockquote>
+        </div>
+      </section>
+
+      <section id="ai" class="chapter" aria-labelledby="ai-title">
+        <div class="chapter-year-wrap"><p class="kicker">Chapter six</p><p class="chapter-year mt-4">Now</p></div>
+        <div>
+          <div class="measure">
+            <h2 id="ai-title" class="h2">Architecture and AI, with guardrails</h2>
+            <p class="mt-6 text-[1.125rem] leading-[1.75] text-muted">I joined an AI company in Lagos as a full-stack engineer and moved onto the AI team after six months, building agents and the systems around them. The same ideas run through my own work.</p>
+            <p class="mt-5 text-[1.125rem] leading-[1.75] text-muted">LettsTV’s AI newsroom runs every draft past a panel of AI editors and holds sensitive stories for a person to approve. <a href="/work/freya" class="link text-fg">FREYA</a>, my own assistant, sorts every action into one that just runs, one that shows you exactly what will change first, or one that never runs at all. In the <a href="/work/otesc-store" class="link text-fg">OTESC Store</a> marketplace the architecture is enforced by automated checks, so the boundaries hold no matter who writes the code.</p>
+          </div>
+          <div class="chapter-shots">
+            <picture><source type="image/webp" srcset="/assets/shots/freya-built-plant-nursery.webp"><img src="/assets/shots/freya-built-plant-nursery.jpg" alt="A website FREYA built for a plant nursery" width="960" height="600" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/webp" srcset="/assets/shots/freya-built-record-shop.webp"><img src="/assets/shots/freya-built-record-shop.jpg" alt="A website FREYA built for a record shop" width="960" height="600" loading="lazy" decoding="async"></picture>
+          </div>
+          <blockquote class="pull measure">Now I design the rules a system follows, so the right thing is the easy thing.</blockquote>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap mt-10 sm:mt-16" aria-labelledby="constant-title">
+      <div class="cta-band">
+        <p class="kicker">What stays the same</p>
+        <h2 id="constant-title" class="h2 measure mt-5">One person who understands the <em>whole product</em></h2>
+        <p class="lede measure mt-6">Each step added a layer without dropping the ones before it. I still build the screens, and I still write the APIs. Now I also design the architecture and the AI underneath, so a product has one owner from the database to the last pixel.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="/work/" class="btn btn-primary">See the work</a>
+          <a href="/contact" class="btn btn-secondary">Start a project</a>
+        </div>
       </div>
     </section>
   </main>
