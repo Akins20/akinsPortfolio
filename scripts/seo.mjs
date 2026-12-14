@@ -8,7 +8,7 @@ const base = url.trim().replace(/\/+$/, '');
 if (base && !/^https?:\/\//i.test(base)) throw new Error('site.config.json url must be an absolute HTTP(S) URL');
 
 const workPages = (await readdir(join(ROOT, 'work'))).filter((file) => file.endsWith('.html')).sort();
-const blogPages = (await readdir(join(ROOT, 'blog'))).filter((file) => file.endsWith('.html')).sort();
+const blogPages = (await readdir(join(ROOT, 'blog'), { recursive: true })).filter((file) => file.endsWith('.html')).sort();
 const pages = ['index.html', 'about.html', 'journey.html', 'services.html', 'contact.html', ...workPages.map((file) => join('work', file)), ...blogPages.map((file) => join('blog', file))];
 // URL path for a page file: index.html → /, work/index.html → /work/, about.html → /about
 const urlPath = (page) => page === 'index.html' ? '/' : page.endsWith('/index.html') ? `/${page.replace(/index\.html$/, '')}` : `/${page.replace(/\.html$/, '')}`;

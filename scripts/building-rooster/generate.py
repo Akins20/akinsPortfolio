@@ -1,0 +1,330 @@
+"""Generate the Building Rooster series pages for elijahogunbiyi.com.
+
+Usage: python3 generate.py <portfolio_root>
+Reads posts.json (parsed from the author's Markdown) and writes
+blog/building-rooster/index.html plus one page per post.
+"""
+import html as H
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+from diagrams import DIAGRAMS  # noqa: E402
+from extras import EXTRAS  # noqa: E402
+
+ROOT = Path(sys.argv[1])
+OUT = ROOT / "blog" / "building-rooster"
+BASE = "https://elijahogunbiyi.com"
+SERIES = "/blog/building-rooster/"
+DATE, DATE_H = "2026-12-14", "14 December 2026"
+POSTS = json.load(open(HERE / "posts.json"))
+START_HERE = [1, 2, 7, 8, 14, 27, 36, 46, 72, 82]
+
+# One accent per part, so each part of the series has its own colour.
+PART_COLOR = {0: "#7c3aed", 1: "#0d9488", 2: "#be123c", 3: "#d97706", 4: "#2563eb",
+              5: "#16a34a", 6: "#c026d3", 7: "#ea580c", 8: "#0891b2"}
+PART_SHORT = {0: "Origin", 1: "Encryption", 2: "Calls", 3: "AI cost", 4: "Backend",
+              5: "Social & workspace", 6: "Design", 7: "Shipping & growth", 8: "Android & on-device"}
+
+# ---------------------------------------------------------------- text helpers
+
+def slugify(title):
+    s = title.lower().replace("’", "").replace("'", "").replace('"', "")
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    words = s.split("-")
+    out = []
+    for w in words:
+        if len("-".join(out + [w])) > 64:
+            break
+        out.append(w)
+    return "-".join(out)
+
+
+def smart(text):
+    """Curly quotes and apostrophes, outside code spans only."""
+    parts = re.split(r"(<code>.*?</code>)", text)
+    for i, p in enumerate(parts):
+        if p.startswith("<code>"):
+            continue
+        p = re.sub(r"(\w)'(\w)", "\\1’\\2", p)
+        p = re.sub(r"(^|[\s(\[—–-])&quot;", "\\1“", p)
+        p = p.replace("&quot;", "”")
+        p = re.sub(r"(^|[\s(\[—–-])'", "\\1‘", p)
+        p = p.replace("'", "’")
+        parts[i] = p
+    return "".join(parts)
+
+
+def inline(md):
+    t = H.escape(md, quote=True).replace("&#x27;", "'")
+    t = re.sub(r"`([^`]+)`", lambda m: f"<code>{m.group(1)}</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", t)
+    return smart(t)
+
+
+def plain(md):
+    return re.sub(r"<[^>]+>", "", inline(md))
+
+
+def words(p):
+    return sum(len(x.split()) for x in p["paras"]) + len(p["hook"].split())
+
+
+for p in POSTS:
+    p["slug"] = slugify(p["title"])
+    p["path"] = f"{SERIES}{p['slug']}"
+    p["mins"] = max(2, round((words(p) + 60) / 220))
+assert len({p["slug"] for p in POSTS}) == len(POSTS), "duplicate slugs"
+BY_NUM = {p["num"]: p for p in POSTS}
+
+# ---------------------------------------------------------------- visuals
+
+def cover_svg(part, big=True):
+    """An abstract illustration per part, drawn in that part's colour."""
+    motifs = {
+        0: '<g class="cv-l">' + "".join(f'<circle cx="{120 + i * 160}" cy="{250 - (i % 2) * 70}" r="{14 + i * 3}"/>' for i in range(7)) +
+           '<polyline points="' + " ".join(f"{120 + i * 160},{250 - (i % 2) * 70}" for i in range(7)) + '"/></g>',
+        1: '<g class="cv-l">' + "".join(f'<circle cx="600" cy="200" r="{40 + i * 38}"/>' for i in range(6)) +
+           '<rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g>',
+        2: '<g class="cv-f">' + "".join(f'<rect x="{80 + i * 34}" y="{200 - h / 2}" width="16" height="{h}" rx="8"/>' for i, h in enumerate([30, 70, 120, 200, 150, 90, 240, 180, 110, 60, 140, 220, 160, 80, 40, 100, 190, 130, 70, 30, 60, 110, 170, 90, 50, 20, 40, 80, 120, 60, 30, 20, 40])) + "</g>",
+        3: '<g class="cv-l"><polyline points="80,330 200,300 320,250 440,180 560,120 640,200 760,140 880,90 960,170 1100,110"/>' +
+           '<line x1="80" y1="120" x2="1120" y2="120" stroke-dasharray="10 10"/></g>' +
+           '<g class="cv-f">' + "".join(f'<circle cx="{x}" cy="{y}" r="9"/>' for x, y in [(200, 300), (440, 180), (640, 200), (880, 90), (1100, 110)]) + "</g>",
+        4: '<g class="cv-l">' + "".join(f'<rect x="{430}" y="{70 + i * 70}" width="340" height="52" rx="10"/><circle cx="{470}" cy="{96 + i * 70}" r="7" class="cv-f"/><line x1="500" y1="{96 + i * 70}" x2="720" y2="{96 + i * 70}"/>' for i in range(4)) + "</g>",
+        5: '<g class="cv-l">' + "".join(f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}"/>' for a, b in [((200, 120), (420, 220)), ((420, 220), (640, 110)), ((640, 110), (860, 240)), ((420, 220), (560, 330)), ((860, 240), (1040, 150)), ((560, 330), (860, 240)), ((200, 120), (300, 320))]) + "</g>" +
+           '<g class="cv-f">' + "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in [(200, 120, 18), (420, 220, 26), (640, 110, 16), (860, 240, 30), (560, 330, 14), (1040, 150, 20), (300, 320, 12)]) + "</g>",
+        6: '<g class="cv-f">' + "".join(f'<rect x="{150 + c * 130}" y="{80 + r * 130}" width="100" height="100" rx="{50 if (r + c) % 2 else 18}" opacity="{0.25 + ((r * 7 + c) % 4) * 0.2}"/>' for r in range(2) for c in range(7)) + "</g>",
+        7: '<g class="cv-l"><path d="M120 320 Q 600 -40 1080 320"/><path d="M220 320 Q 600 40 980 320"/><path d="M320 320 Q 600 120 880 320"/>' +
+           '<line x1="80" y1="320" x2="1120" y2="320"/></g><g class="cv-f">' + "".join(f'<circle cx="{x}" cy="320" r="10"/>' for x in (120, 220, 320, 600, 880, 980, 1080)) + "</g>",
+        8: '<g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/>' +
+           "".join(f'<line x1="{555 + i * 22}" y1="138" x2="{555 + i * 22}" y2="150"/><line x1="{555 + i * 22}" y1="260" x2="{555 + i * 22}" y2="272"/>' for i in range(5)) + "</g>",
+    }
+    grid = "".join(f'<line class="cv-grid" x1="{x}" y1="0" x2="{x}" y2="400"/>' for x in range(0, 1201, 100))
+    return (f'<svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+            f'{grid}{motifs[part]}</svg>')
+
+
+SHOT_RULES = [
+    (("call", "webrtc", "ring", "in-call"), "call", "A voice call in Rooster"),
+    (("workspace", "organisation", "permission"), "workspace", "A Rooster Workspace for a team"),
+    (("feed", "status", "social"), "status", "Rooster Status"),
+    (("ai", "gemini", "prompt", "persona", "llm"), "ai", "Rooster AI planning a day"),
+    (("encrypt", "e2e", "key", "backup", "recovery", "device"), "chat", "A one-to-one chat in Rooster"),
+    (("onboarding", "first-run", "chat list", "positioning"), "chats", "Rooster’s chat list"),
+]
+
+
+def screenshot_for(p):
+    hay = (p["title"] + " " + " ".join(p["tags"])).lower()
+    for keys, name, alt in SHOT_RULES:
+        if any(k in hay for k in keys):
+            return name, alt
+    return None
+
+
+def shot_html(name, alt):
+    return (f'<figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-{name}.webp">'
+            f'<img src="/assets/shots/rooster-{name}.jpg" alt="{alt}" width="540" height="960" loading="lazy" decoding="async"></picture>'
+            f'<figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>')
+
+# ---------------------------------------------------------------- page shell
+
+TEMPLATE = (ROOT / "blog" / "when-the-free-plan-runs-out.html").read_text()
+LD = re.compile(r'(  <script type="application/ld\+json">\n)(.*?)(\n  </script>)', re.S)
+BASE_GRAPH = [n for n in json.loads(LD.search(TEMPLATE).group(2))["@graph"] if n.get("@type") in ("Person", "Organization", "WebSite")]
+HEAD = TEMPLATE[:TEMPLATE.index("<body")]
+BODY = TEMPLATE[TEMPLATE.index("<body"):]
+OLD_TITLE = re.search(r"<title>([^<]*)</title>", HEAD).group(1)
+OLD_DESC = re.search(r'<meta name="description" content="([^"]*)"', HEAD).group(1)
+OLD_PATH = "/blog/when-the-free-plan-runs-out"
+
+
+def attr(s):
+    return H.escape(s, quote=True)
+
+
+def page(title, desc, path, graph, main, og_type="article"):
+    h = HEAD.replace(OLD_TITLE, attr(title)).replace(OLD_DESC, attr(desc)).replace(f"{BASE}{OLD_PATH}\"", f"{BASE}{path}\"")
+    h = h.replace('<meta property="og:type" content="article">', f'<meta property="og:type" content="{og_type}">')
+    m = LD.search(h)
+    ld = json.dumps({"@context": "https://schema.org", "@graph": BASE_GRAPH + graph}, indent=2, ensure_ascii=False)
+    h = h[:m.start(2)] + "\n".join("  " + line for line in ld.split("\n")) + h[m.end(2):]
+    b = BODY[:BODY.index('  <main id="main">')] + main + BODY[BODY.index("  </main>") + len("  </main>\n"):]
+    return h + b
+
+
+def crumbs(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
+
+# ---------------------------------------------------------------- post pages
+
+def post_page(i, p):
+    part, num, color = p["part"], p["num"], PART_COLOR[p["part"]]
+    variant = num % 3
+    title_html, hook_html = inline(p["title"]), inline(p["hook"])
+    kicker = f'Building Rooster · Part {part}: {H.escape(PART_SHORT[part])}'
+    meta = f'By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="{DATE}">{DATE_H}</time> · {p["mins"]} min read · Post {num} of 85'
+    back = f'<a href="{SERIES}" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>'
+
+    if variant == 0:  # hook as a big pull quote, full-width cover below
+        header = f'''      <header class="wrap pt-12 sm:pt-20">
+        {back}
+        <p class="kicker part-kicker mt-10">{kicker}</p>
+        <h1 class="h1 mt-6 max-w-[20ch]">{title_html}</h1>
+        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">{hook_html}</blockquote>
+        <p class="meta mt-8">{meta}</p>
+      </header>
+      <div class="wrap mt-12"><div class="part-cover">{cover_svg(part)}</div></div>'''
+    elif variant == 1:  # two-column header with the cover beside it, hook in a summary box
+        header = f'''      <header class="wrap pt-12 sm:pt-20">
+        {back}
+        <div class="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div>
+            <p class="kicker part-kicker">{kicker}</p>
+            <h1 class="h1 mt-6">{title_html}</h1>
+            <p class="meta mt-6">{meta}</p>
+          </div>
+          <div class="part-cover part-cover-square">{cover_svg(part)}</div>
+        </div>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">{hook_html}</p></aside>
+      </header>'''
+    else:  # editorial: hook as the standfirst, slim cover band
+        header = f'''      <header class="wrap pt-12 sm:pt-20">
+        {back}
+        <p class="kicker part-kicker mt-10">{kicker}</p>
+        <h1 class="h1 mt-6 max-w-[22ch]">{title_html}</h1>
+        <p class="lede measure mt-8">{hook_html}</p>
+        <p class="meta mt-6">{meta}</p>
+        <div class="part-cover part-cover-band mt-12">{cover_svg(part)}</div>
+      </header>'''
+
+    body = []
+    diag = DIAGRAMS.get(num)
+    shot = None if diag else screenshot_for(p)
+    extra = EXTRAS.get(num)
+    for k, para in enumerate(p["paras"]):
+        body.append(f"<p>{inline(para)}</p>")
+        if k == 0 and extra:
+            body.append(f'<aside class="plain-terms"><p class="kicker part-kicker">In plain terms</p><p>{H.escape(extra[0])}</p></aside>')
+        if diag and k == diag[0]:
+            body.append(diag[1]())
+        if shot and k == 1:
+            body.append(shot_html(*shot))
+    if extra:
+        body.append(f'<aside class="takeaway"><p class="kicker part-kicker">The takeaway</p><p class="takeaway-line">{H.escape(extra[1])}</p></aside>')
+    tags = "".join(f'<li>{H.escape(t)}</li>' for t in p["tags"])
+
+    prev_p = POSTS[i - 1] if i > 0 else None
+    next_p = POSTS[i + 1] if i < len(POSTS) - 1 else None
+    def nav_card(q, label, right=False):
+        if not q:
+            return '<span></span>'
+        cls = "sm:border-l sm:pl-8 sm:text-right" if right else "sm:pr-8"
+        return (f'<a href="{q["path"]}" class="group block border-t border-line py-6 sm:border-t-0 {cls}">'
+                f'<span class="meta">{label} · Post {q["num"]}</span>'
+                f'<span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">{inline(q["title"])}</span></a>')
+
+    main = f'''  <main id="main">
+    <article class="series-post" style="--part: {color}" data-variant="{variant}">
+{header}
+
+      <div class="wrap mt-14 sm:mt-20">
+        <div class="prose-case">
+{chr(10).join(body)}
+        </div>
+        <ul class="tag-list mt-12" aria-label="Topics">{tags}</ul>
+      </div>
+    </article>
+
+    <section class="wrap mt-20" aria-label="About the author">
+      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
+        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="{SERIES}" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+      </div>
+    </section>
+
+    <nav aria-label="Series navigation" class="wrap mt-16 mb-8">
+      <div class="grid border-y border-line sm:grid-cols-2">{nav_card(prev_p, "← Previous")}{nav_card(next_p, "Next →", True)}</div>
+    </nav>
+  </main>
+'''
+    desc = plain(p["hook"])
+    graph = [{"@type": "BlogPosting", "@id": f"{BASE}{p['path']}#post", "headline": plain(p["title"]), "description": desc,
+              "url": BASE + p["path"], "mainEntityOfPage": BASE + p["path"], "datePublished": DATE, "dateModified": DATE,
+              "inLanguage": "en", "keywords": ", ".join(p["tags"]), "wordCount": words(p),
+              "image": f"{BASE}/assets/shots/rooster-{(shot or ('chats',))[0]}.jpg",
+              "author": {"@id": f"{BASE}/#person"}, "publisher": {"@id": f"{BASE}/#person"},
+              "isPartOf": [{"@id": f"{BASE}/blog/#blog"}, {"@id": f"{BASE}{SERIES}#series"}],
+              "about": {"@id": f"{BASE}/work/rooster#project"}},
+             crumbs([("Home", "/"), ("Blog", "/blog/"), ("Building Rooster", SERIES), (plain(p["title"]), p["path"])])]
+    return page(f"{plain(p['title'])} | Building Rooster", desc, p["path"], graph, main)
+
+# ---------------------------------------------------------------- series hub
+
+def hub_page():
+    start = "".join(f'''
+          <li><a href="{BY_NUM[n]['path']}" class="start-card group block" style="--part: {PART_COLOR[BY_NUM[n]['part']]}">
+            <span class="meta block">Post {n} · {H.escape(PART_SHORT[BY_NUM[n]['part']])} · {BY_NUM[n]['mins']} min</span>
+            <span class="mt-3 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">{inline(BY_NUM[n]['title'])}</span>
+          </a></li>''' for n in START_HERE)
+    parts = []
+    for part in range(9):
+        ps = [p for p in POSTS if p["part"] == part]
+        items = "".join(f'''
+              <li><a href="{p['path']}" class="part-post group"><span class="meta">{p['num']:02d}</span><span class="group-hover:text-accent">{inline(p['title'])}</span><span class="meta hidden sm:inline">{p['mins']} min</span></a></li>''' for p in ps)
+        parts.append(f'''
+      <section id="part-{part}" class="part-block" style="--part: {PART_COLOR[part]}" aria-labelledby="part-{part}-title">
+        <div class="part-cover part-cover-band">{cover_svg(part)}</div>
+        <div class="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-14">
+          <div>
+            <p class="kicker part-kicker">Part {part}</p>
+            <h2 id="part-{part}-title" class="h2 mt-4">{H.escape(ps[0]['part_title'])}</h2>
+            <p class="mt-4 text-muted">{inline(ps[0]['part_desc'])}</p>
+          </div>
+          <ol class="part-list">{items}
+          </ol>
+        </div>
+      </section>''')
+    toc = "".join(f'<a href="#part-{k}" style="--part: {PART_COLOR[k]}"><span>{k}</span>{H.escape(PART_SHORT[k])}</a>' for k in range(9))
+    main = f'''  <main id="main">
+    <header class="wrap pt-14 pb-10 sm:pt-24 sm:pb-14">
+      <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
+      <p class="kicker mt-10">A series in nine parts</p>
+      <h1 class="h1 mt-6 max-w-[14ch]">Building <em>Rooster</em></h1>
+      <p class="lede measure mt-8">How a small Android chatbot became a chat, calls and social app on Google Play in five months, built solo with an AI coding assistant as the only other pair of hands. Eighty-five short posts, each one problem, the decision behind it, the tradeoff accepted and what happened next.</p>
+      <nav class="series-toc mt-10" aria-label="Parts">{toc}</nav>
+    </header>
+
+    <section class="wrap" aria-labelledby="start-title">
+      <h2 id="start-title" class="h2">Start here</h2>
+      <p class="mt-4 text-muted">Ten posts that read well with no context.</p>
+      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{start}
+      </ol>
+    </section>
+{''.join(parts)}
+  </main>
+'''
+    graph = [{"@type": "CreativeWorkSeries", "@id": f"{BASE}{SERIES}#series", "name": "Building Rooster", "url": BASE + SERIES,
+              "description": "How Rooster, an Android chat, calls and social app, was built solo in five months, in 85 posts.",
+              "author": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": f"{BASE}/blog/#blog"},
+              "hasPart": [{"@id": f"{BASE}{p['path']}#post"} for p in POSTS]},
+             crumbs([("Home", "/"), ("Blog", "/blog/"), ("Building Rooster", SERIES)])]
+    return page("Building Rooster: an 85-post engineering series | Elijah Ogunbiyi",
+                "How Rooster, an Android chat, calls and social app, was built solo in five months: encryption, calls, AI cost, backend, design and shipping, in 85 short posts.",
+                SERIES, graph, main, "website")
+
+
+OUT.mkdir(parents=True, exist_ok=True)
+for old in OUT.glob("*.html"):
+    old.unlink()
+(OUT / "index.html").write_text(hub_page())
+for i, p in enumerate(POSTS):
+    (OUT / f"{p['slug']}.html").write_text(post_page(i, p))
+print(f"wrote hub + {len(POSTS)} posts to {OUT}")
+json.dump([{k: p[k] for k in ("num", "part", "title", "slug", "path", "mins", "hook")} for p in POSTS],
+          open(HERE / "index.json", "w"), indent=1, ensure_ascii=False)
