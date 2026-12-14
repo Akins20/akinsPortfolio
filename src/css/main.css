@@ -12,7 +12,7 @@
 @source "../../index.html";
 @source "../../404.html";
 @source "../../work/*.html";
-@source "../../blog/*.html";
+@source "../../blog/**/*.html";
 @source "../../about.html";
 @source "../../journey.html";
 @source "../../services.html";
@@ -363,6 +363,8 @@
   }
   .prose-case code {
     @apply bg-surface px-1.5 py-0.5 font-mono text-[0.875em] text-fg;
+    /* long identifiers wrap instead of pushing the page wider than a phone */
+    overflow-wrap: anywhere;
   }
   .prose-case pre {
     @apply overflow-x-auto border border-line bg-surface p-5 font-mono text-[0.8125rem] leading-relaxed text-fg;
@@ -696,5 +698,204 @@
   article > header.wrap > a {
     display: block;
     width: 42rem;
+  }
+}
+
+/* ==========================================================================
+   Building Rooster series: one accent per part (--part), covers, diagrams
+   ========================================================================== */
+@layer components {
+  .series-post,
+  .part-block,
+  .start-card {
+    --part-ink: color-mix(in oklab, var(--part) 78%, var(--fg));
+  }
+  .part-kicker {
+    color: var(--part-ink);
+  }
+  .series-post .prose-case h2::before,
+  .series-post .read-progress {
+    background: var(--part);
+  }
+  .series-post .prose-case ul > li::before {
+    background: var(--part);
+  }
+  .part-cover {
+    @apply overflow-hidden border border-line;
+    aspect-ratio: 3 / 1;
+    background:
+      radial-gradient(120% 120% at 100% 0%, color-mix(in oklab, var(--part) 30%, transparent), transparent 60%),
+      var(--surface);
+  }
+  .part-cover-square {
+    aspect-ratio: 4 / 3;
+  }
+  .part-cover-band {
+    aspect-ratio: 5 / 1;
+  }
+  .part-cover-svg {
+    @apply block h-full w-full;
+    overflow: hidden;
+  }
+  .series-post {
+    overflow-x: clip;
+  }
+  .part-cover-svg .cv-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .part-cover-svg .cv-l,
+  .part-cover-svg .cv-l * {
+    fill: none;
+    stroke: var(--part);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .part-cover-svg .cv-f,
+  .part-cover-svg .cv-f * {
+    fill: var(--part);
+    stroke: none;
+  }
+  .part-cover-svg .cv-l .cv-f {
+    fill: color-mix(in oklab, var(--part) 35%, transparent);
+    stroke: var(--part);
+  }
+  .hook-quote {
+    border-color: var(--part);
+  }
+  .short-version,
+  .plain-terms,
+  .takeaway {
+    @apply border-l-2 bg-surface px-6 py-5 text-[1.0625rem] leading-[1.7] text-fg;
+    border-color: var(--part);
+  }
+  .prose-case > .plain-terms,
+  .prose-case > .takeaway {
+    @apply my-10;
+  }
+  .takeaway-line {
+    @apply mt-3 font-serif text-[1.375rem] leading-snug italic;
+    font-variation-settings: "opsz" 72;
+  }
+  .phone-shot {
+    @apply mx-auto max-w-[16rem];
+  }
+  .phone-shot img {
+    @apply w-full border border-line;
+    border-radius: 1.5rem;
+  }
+  .diagram {
+    @apply my-12;
+  }
+  .dg {
+    @apply block h-auto w-full max-w-full overflow-hidden border border-line bg-surface p-3 sm:p-5;
+    font-family: var(--font-sans);
+  }
+  .dg text {
+    fill: var(--fg);
+  }
+  .dg .muted {
+    fill: var(--fg-subtle);
+  }
+  .dg .acc-text {
+    fill: var(--part-ink);
+  }
+  .dg .box {
+    fill: var(--bg);
+    stroke: var(--line-strong);
+    stroke-width: 1.2;
+  }
+  .dg .acc-line {
+    stroke: var(--part);
+    stroke-width: 2;
+  }
+  .dg .acc-fill {
+    fill: color-mix(in oklab, var(--part) 16%, var(--bg));
+    stroke: var(--part);
+  }
+  .dg .warn {
+    fill: color-mix(in oklab, var(--danger) 14%, var(--bg));
+    stroke: var(--danger);
+  }
+  .dg .rebill {
+    fill: color-mix(in oklab, var(--danger) 6%, var(--bg));
+    stroke: color-mix(in oklab, var(--danger) 50%, var(--line-strong));
+    stroke-dasharray: 5 4;
+  }
+  .dg .zone {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-dasharray: 6 5;
+  }
+  .dg .arr {
+    stroke: var(--fg-subtle);
+    stroke-width: 1.6;
+  }
+  .dg .arr.acc,
+  .dg .line.acc {
+    stroke: var(--part);
+  }
+  .dg .ahead {
+    fill: var(--fg-subtle);
+  }
+  .dg .axis {
+    stroke: var(--line-strong);
+    stroke-width: 1.4;
+  }
+  .dg .guide {
+    stroke: var(--line-strong);
+    stroke-dasharray: 4 5;
+  }
+  .dg .line {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  .dg .muted-line {
+    stroke: var(--fg-subtle);
+    stroke-dasharray: 7 6;
+  }
+  .dg .bar-muted {
+    fill: var(--line-strong);
+  }
+  .dg .bar-acc {
+    fill: var(--part);
+  }
+  .tag-list {
+    @apply flex flex-wrap gap-2;
+  }
+  .tag-list li {
+    @apply border border-line px-3 py-1 font-mono text-[0.75rem] text-muted;
+  }
+  .series-toc {
+    @apply flex flex-wrap gap-2;
+  }
+  .series-toc a {
+    @apply inline-flex items-center gap-2 border border-line px-3 py-1.5 text-[0.875rem] text-muted transition-colors hover:text-fg;
+  }
+  .series-toc a span {
+    @apply inline-grid size-5 place-items-center rounded-full font-mono text-[0.6875rem] text-white;
+    background: var(--part);
+  }
+  .start-card {
+    @apply h-full border border-line bg-surface p-6 transition-colors;
+    border-top: 3px solid var(--part);
+  }
+  .start-card:hover {
+    border-color: var(--line-strong);
+    border-top-color: var(--part);
+  }
+  .part-block {
+    @apply mt-24 sm:mt-32;
+  }
+  .part-list {
+    @apply border-t border-line;
+  }
+  .part-post {
+    @apply grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-4 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto];
+  }
+  .part-post .meta:first-child {
+    color: var(--part-ink);
   }
 }

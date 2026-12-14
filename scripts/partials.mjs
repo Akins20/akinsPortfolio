@@ -29,7 +29,7 @@ export async function syncPartials() {
   }
 
   const work = (await readdir(join(ROOT, 'work'))).filter((f) => f.endsWith('.html')).map((f) => `work/${f}`);
-  const blog = (await readdir(join(ROOT, 'blog'))).filter((f) => f.endsWith('.html')).map((f) => `blog/${f}`);
+  const blog = (await readdir(join(ROOT, 'blog'), { recursive: true })).filter((f) => f.endsWith('.html')).map((f) => `blog/${f}`);
   const changed = [];
   for (const page of ['index.html', '404.html', ...TOP_PAGES, ...work, ...blog]) {
     const file = join(ROOT, page);
