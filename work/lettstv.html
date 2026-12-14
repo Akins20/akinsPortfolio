@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>LettsTV | News Platform & AI Editorial Pipeline | Elijah Ogunbiyi</title>
-  <meta name="description" content="A Nigerian news platform I’ve built and run as the only engineer for 17 months, including an AI editorial pipeline with editors in charge.">
+  <meta name="description" content="A Nigerian news platform I’ve built and run as its only engineer, with an AI newsroom: a reporter, a panel of AI editors, and people approving the sensitive stories.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#161616">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="LettsTV | News Platform & AI Editorial Pipeline | Elijah Ogunbiyi">
-  <meta property="og:description" content="A Nigerian news platform I’ve built and run as the only engineer for 17 months, including an AI editorial pipeline with editors in charge.">
+  <meta property="og:description" content="A Nigerian news platform I’ve built and run as its only engineer, with an AI newsroom: a reporter, a panel of AI editors, and people approving the sensitive stories.">
   <meta property="og:url" content="https://elijahogunbiyi.com/work/lettstv">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og/og-lettstv.jpg">
     <meta property="og:image:alt" content="LettsTV | News Platform & AI Editorial Pipeline | Elijah Ogunbiyi">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="LettsTV | News Platform & AI Editorial Pipeline | Elijah Ogunbiyi">
-  <meta name="twitter:description" content="A Nigerian news platform I’ve built and run as the only engineer for 17 months, including an AI editorial pipeline with editors in charge.">
+  <meta name="twitter:description" content="A Nigerian news platform I’ve built and run as its only engineer, with an AI newsroom: a reporter, a panel of AI editors, and people approving the sensitive stories.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og/og-lettstv.jpg">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -136,7 +136,7 @@
         "@id": "https://elijahogunbiyi.com/work/lettstv#webpage",
         "name": "LettsTV | News Platform & AI Editorial Pipeline | Elijah Ogunbiyi",
         "url": "https://elijahogunbiyi.com/work/lettstv",
-        "description": "A Nigerian news platform I’ve built and run as the only engineer for 17 months, including an AI editorial pipeline with editors in charge.",
+        "description": "A Nigerian news platform I’ve built and run as its only engineer, with an AI newsroom: a reporter, a panel of AI editors, and people approving the sensitive stories.",
         "isPartOf": {
           "@id": "https://elijahogunbiyi.com/#website"
         },
@@ -222,7 +222,7 @@
         <a href="/work/" class="link text-[0.9375rem] text-muted">← All work</a>
         <h1 class="h1 mt-8">LettsTV</h1>
         <p class="meta mt-2">News &amp; media · <span class="text-ok">Live</span></p>
-        <p class="measure mt-6 text-lg leading-[1.65] text-muted">A Nigerian news platform covering politics, business, tech and sport. I’ve been its only engineer since the first commit, and I built the AI editorial pipeline that helps the newsroom keep up, with an editor signing off on every story.</p>
+        <p class="measure mt-6 text-lg leading-[1.65] text-muted">A Nigerian news platform covering politics, business, tech and sport. I’ve been its only engineer since the first commit, and I built the AI editorial pipeline that helps the newsroom keep up, with sensitive stories held for an editor’s approval.</p>
         <div class="mt-8"><a href="https://lettstv.com" target="_blank" rel="noopener" class="btn btn-primary">Visit lettstv.com ↗</a></div>
 
         <dl class="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-6 md:grid-cols-4">
@@ -261,12 +261,30 @@ article instead of being sent somewhere else.</p>
       </div>
       <figcaption class="meta mt-4">Every section gets its own look</figcaption>
 </figure>
-<h2>An AI newsroom, with editors in charge</h2>
-<p>News moves fast, and a small team can’t write everything by hand. So I built LettsTV an AI editorial pipeline. It does the
-repetitive work of preparing stories automatically, then hands each one to an editor in the admin. Nothing goes live until
-a person has read it and approved it.</p>
-<p>The team gets the speed of automation and keeps full editorial control. That’s the balance I aim for whenever I put AI into
-a real business: it takes the busywork, and people keep the final say.</p>
+<h2>An AI newsroom, built like a real one</h2>
+<p>News moves fast, and a small team can’t write everything by hand. So I built LettsTV an AI editorial pipeline laid out like a
+newsroom, where the AI model is one part inside each role rather than the whole system.</p>
+<ul>
+  <li><strong>Scouts</strong> watch Nigerian and international news feeds for new stories.</li>
+  <li><strong>Triage</strong> weighs each one, cheapest checks first, and drops near-copies of stories already published by comparing their meaning, not just their links.</li>
+  <li><strong>The desk</strong> applies editorial policy and skips stories every other outlet has already covered.</li>
+  <li><strong>A Nigerian-angle stage</strong> turns international news into a local story when there’s a real local angle, instead of a generic rewrite.</li>
+  <li><strong>The reporter</strong> drafts from the sources it gathered, and is told to give up rather than pad a story when the sources are thin.</li>
+  <li><strong>A panel of four AI editors</strong> (fact-check, legal, style and SEO) reviews each draft at the same time. Their notes come back as one rewrite request, and a fact or legal problem sends a draft back straight away.</li>
+</ul>
+
+<h2>Where people stay in charge</h2>
+<p>Routine stories publish once the AI editors pass them. Health and legal stories, and anything that might repeat earlier
+coverage, wait in the admin until an editor approves them. The safety checks fail safe: if the fact-check or legal reviewer
+can’t run, the story stops, while a hiccup in style or SEO never holds up the news.</p>
+
+<h2>Built to run safely and cheaply</h2>
+<p>Each stage runs on its own, connected through the message bus the site already used, so any stage can be switched off or
+scaled alone, and a crash hands the work back instead of losing it. Every AI call goes through one spending ledger with a daily
+ceiling, cheap checks always run before expensive models, and each task picks its model with fallbacks across providers. A
+watchdog flags stories stuck at any stage, and health checks let the pipeline skip services that are down.</p>
+<p>AI stories become ordinary posts, so caching, reader notifications, search indexing and social sharing treat them exactly like
+stories written by people.</p>
 
 <h2>Getting found</h2>
 <p>For a news site, being found is everything. Every article goes out with the search and link-preview information it needs, so
@@ -277,7 +295,7 @@ stories show up properly on Google and look right when someone shares them on Wh
 pages quick. I also moved LettsTV onto our own server with automatic deploys, as part of a move that cut hosting costs by 78%.</p>
 
 <h2>Tech</h2>
-<p>Next.js, React, Node.js, AI editorial pipeline, SEO &amp; link previews, Social login, Docker, Nginx</p>
+<p>Next.js, React, Node.js, event-driven AI agents, RabbitMQ, Gemini, OpenAI, Claude, AI editorial pipeline, SEO &amp; link previews, Social login, Docker, Nginx</p>
         </div>
       </div>
     </article>
@@ -316,6 +334,7 @@ pages quick. I also moved LettsTV onto our own server with automatic deploys, as
           <li><a class="link-quiet" href="/work/">Work</a></li>
           <li><a class="link-quiet" href="/services">Services</a></li>
           <li><a class="link-quiet" href="/about">About</a></li>
+          <li><a class="link-quiet" href="/journey">Journey</a></li>
           <li><a class="link-quiet" href="/contact">Contact</a></li>
         </ul>
       </div>

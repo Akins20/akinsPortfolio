@@ -10,6 +10,7 @@ const ENTRIES = [
   'index.html',
   '404.html',
   'about.html',
+  'journey.html',
   'services.html',
   'contact.html',
   'work',
