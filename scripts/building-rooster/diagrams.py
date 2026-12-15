@@ -1,3 +1,5 @@
+import zlib
+
 # Inline SVG diagrams for the Building Rooster series. Colours come from CSS
 # classes (see .dg in main.css) so they follow the light/dark theme and each
 # part's accent (--part). Every label is taken from the post it illustrates.
@@ -22,8 +24,9 @@ DEFS = ('<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth
 
 
 def wrap(svg, title, caption, vb):
-    return (f'<figure class="diagram"><svg class="dg" viewBox="{vb}" role="img" aria-labelledby="dgt-{abs(hash(title)) % 99999}">'
-            f'<title id="dgt-{abs(hash(title)) % 99999}">{title}</title>{DEFS}{svg}</svg>'
+    uid = zlib.crc32(title.encode()) % 99999  # stable across runs, unlike hash()
+    return (f'<figure class="diagram"><svg class="dg" viewBox="{vb}" role="img" aria-labelledby="dgt-{uid}">'
+            f'<title id="dgt-{uid}">{title}</title>{DEFS}{svg}</svg>'
             f'<figcaption class="meta mt-4">{caption}</figcaption></figure>')
 
 
