@@ -9,3 +9,4 @@ dist/
 
 # Local source material (not deployed)
 *.zip
+__pycache__/
