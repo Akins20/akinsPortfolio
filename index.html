@@ -177,7 +177,11 @@
     <section class="wrap pt-8 pb-16 sm:pt-20 sm:pb-24" aria-labelledby="intro-title">
       <div class="grid items-end gap-10 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-14 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div>
-          <p class="kicker">Elijah Ogunbiyi · Full-stack &amp; AI engineer · Lagos, Nigeria</p>
+          <div class="hero-byline md:hidden">
+            <picture><source type="image/webp" srcset="/assets/img/portrait-480.webp"><img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="avatar"></picture>
+            <p><span class="block font-semibold text-fg">Elijah Ogunbiyi</span><span class="block text-[0.9375rem] text-muted">Full-stack &amp; AI engineer · Lagos</span></p>
+          </div>
+          <p class="kicker hidden md:inline-flex">Elijah Ogunbiyi · Full-stack &amp; AI engineer · Lagos, Nigeria</p>
           <h1 id="intro-title" class="h1 mt-6">
             I build websites and apps for businesses, and I keep them running.
           </h1>
@@ -199,7 +203,7 @@
             <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="link">CV (PDF)</a>
           </p>
         </div>
-        <figure class="order-first max-w-[5.5rem] sm:max-w-[7.5rem] md:order-none md:max-w-none">
+        <figure class="hidden md:block">
           <picture>
             <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="(min-width: 1024px) 304px, (min-width: 768px) 256px, 208px">
             <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="portrait-oval aspect-[4/5] w-full object-cover">
