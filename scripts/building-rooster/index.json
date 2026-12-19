@@ -59,8 +59,8 @@
   "title": "The crash my telemetry couldn't see",
   "slug": "the-crash-my-telemetry-couldnt-see",
   "path": "/blog/building-rooster/the-crash-my-telemetry-couldnt-see",
-  "mins": 6,
-  "hook": "My crash dashboard said three. The people using Rooster said it kept closing on them. They were right, and it took me two months and one wrong theory to see why."
+  "mins": 7,
+  "hook": "My crash dashboard said three, while the people using the app said it kept closing on them. They were right, and it took me two months and one wrong theory to understand why."
  },
  {
   "num": 8,
