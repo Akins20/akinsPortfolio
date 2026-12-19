@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The one emulator that kept dying | Building Rooster</title>
-  <meta name="description" content="I could afford exactly one emulator at a time, on a budget Windows machine with power cuts. Here is the boot recipe I earned the hard way.">
+  <meta name="description" content="I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="The one emulator that kept dying | Building Rooster">
-  <meta property="og:description" content="I could afford exactly one emulator at a time, on a budget Windows machine with power cuts. Here is the boot recipe I earned the hard way.">
+  <meta property="og:description" content="I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-one-emulator-that-kept-dying">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="The one emulator that kept dying | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The one emulator that kept dying | Building Rooster">
-  <meta name="twitter:description" content="I could afford exactly one emulator at a time, on a budget Windows machine with power cuts. Here is the boot recipe I earned the hard way.">
+  <meta name="twitter:description" content="I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-one-emulator-that-kept-dying#post",
         "headline": "The one emulator that kept dying",
-        "description": "I could afford exactly one emulator at a time, on a budget Windows machine with power cuts. Here is the boot recipe I earned the hard way.",
+        "description": "I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-one-emulator-that-kept-dying",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-one-emulator-that-kept-dying",
         "datePublished": "2027-06-16",
         "dateModified": "2027-06-16",
         "inLanguage": "en",
         "keywords": "android, emulator, tooling, solo-dev",
-        "wordCount": 427,
+        "wordCount": 1058,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,21 +248,30 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 8: Android &amp; on-device</p>
             <h1 class="h1 mt-6">The one emulator that kept dying</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-16">16 June 2027</time> · 2 min read · Post 79 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-16">16 June 2027</time> · 5 min read · Post 79 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">I could afford exactly one emulator at a time, on a budget Windows machine with power cuts. Here is the boot recipe I earned the hard way.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>As a solo developer I could only run a single emulator at a time, and I did all device verification on a budget Windows machine. Power cuts, the host GPU driver, and auto-updating Google apps each kept breaking the test device, sometimes wiping the signed-in test account’s keys and history.</p>
-<p>A power cut on 2026-10-23 corrupted an AVD’s data partition. system_server crash-looped reading permission state (AccessPersistence.readSystemState, then “read failed: EIO”). Because it was a Play Store image there was no adb root, so the only repair was <code>-wipe-data</code>, which signs the test account out and loses its keys.</p>
-<p>Exit-139 boot crashes were traced on 2026-11-17 to the emulator log line “Failed to unbox VkDevice,” printed right after a Play-updated Google component (the Rive Android Runtime) created a VkInstance. SwiftShader’s Vulkan could not handle it and took the whole emulator down. The fix was to boot every AVD with <code>-feature -Vulkan</code>. Solid-black screenshots, home screen included, came from the host GPU path and cleared up with <code>-gpu swiftshader_indirect</code>. The emulator’s default DNS timed out from inside, so it needed <code>-dns-server 8.8.8.8,1.1.1.1</code>.</p>
-<p>A stale quick-boot snapshot silently reverted the whole disk, app version, sign-in and keys, to an earlier day. <code>-no-snapshot-save</code> does not stop loading, so every boot has to pass <code>-no-snapshot-load</code>. INSTALL_FAILED_INSUFFICIENT_STORAGE at about 250 MB free was cured by <code>pm uninstall-system-updates</code> on bundled Google apps, which freed about 700 MB. Both <code>-gpu host</code> and a <code>-memory 6144</code> override segfault (exit 139) on this machine. A freshly booted emulator thrashes for 3 to 5 minutes, with load average over 100 and kswapd busy. An ANR in that window with 0% user time and thousands of major page faults is the environment, not the app. One test device had been seen on app version 1.85.3.</p>
-<p>I standardised a boot recipe: <code>-no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -dns-server 8.8.8.8,1.1.1.1 -feature -Vulkan</code>. I always capture the emulator’s stdout to a log so the real cause is visible, and I wait out the post-boot thrash before trusting any result.</p>
-<p>Device checks became reliable enough to keep shipping, and a whole class of phantom “ANR” bug reports went away once I recognised boot-time thrash and GPU and Vulkan failures as environment problems. Software rendering is slower than GPU, and only one emulator can run at once, so parallel device testing is off the table. I lost several test-account sign-ins and key reclaims to power cuts along the way.</p>
+<p>An emulator is a pretend phone that runs as a program on your computer, and for a solo developer it’s the cheapest way to see an app actually working. Mine was the only test phone I could run, because the machine I did all my device checks on couldn’t cope with two at once. So when it broke, everything stopped, and over a few months it broke in more ways than I knew were possible.</p>
+<h2>A power cut and a wiped account</h2>
+<p>The worst failure came on 23 October, after a power cut. When the emulator next started, Android’s core system process, the part that keeps the phone running, crashed in a loop while reading its saved permission settings. Each time it failed with “read failed: EIO”, which is the operating system admitting it couldn’t read the disk. The cut had corrupted the emulator’s data partition, the slice of its virtual disk where apps and settings live.</p>
+<p>On an emulator image without Google’s apps, I could have reached in with root access, the all-powerful administrator mode, and repaired the damaged file. But I was using a Play Store image, the kind that comes with Google’s apps so I can test things like notifications properly, and those images don’t allow root. The only repair was <code>-wipe-data</code>, which resets the emulator to factory state, and that signs the test account out and throws away its encryption keys and history. On an encrypted messenger, losing the keys means going through the whole business of reclaiming them, and I lost several test-account sign-ins and key reclaims to power cuts along the way.</p>
+<p>The emulator had a way of haunting me even after I’d stopped using one. On 17 November I deleted and reinstalled the app, and it still demanded my recovery phrase instead of letting me in with my password. That was because my account still listed an emulator as an approved device, one that hadn’t run for weeks and could never approve anything again, so the app thought another phone was in use. I fixed it that afternoon so that only a phone heard from in the last week counts as one that can approve.</p>
+<h2>Crashes that weren’t mine</h2>
+<p>That same day I finally traced a different problem, which was the emulator crashing on boot with exit code 139, the code a program leaves behind when it dies from touching memory it shouldn’t. Buried in the emulator’s own log was the line “Failed to unbox VkDevice”, printed just after a Google component called the Rive Android Runtime had started up. Rive draws animations, and it had arrived quietly through a Play Store update, the kind Google’s apps install on their own. When it started, it reached for Vulkan, a modern graphics system, and SwiftShader, the software stand-in the emulator uses for graphics, couldn’t handle what it asked for and took the whole emulator down with it. The fix was to boot with <code>-feature -Vulkan</code>, which simply switches Vulkan off.</p>
+<p>Graphics caused another oddity, too. For a while every screenshot came back solid black, even of the home screen, and that came from the emulator trying to use my computer’s graphics card through its driver. Switching to <code>-gpu swiftshader_indirect</code>, which draws everything in software instead, cleared it up. Meanwhile the emulator’s default DNS, the service that turns web addresses into the numbers computers actually connect to, kept timing out from inside, so I had to hand it a pair of public DNS servers with <code>-dns-server</code>.</p>
+<h2>The snapshot that turned back time</h2>
+<p>Then there were the quiet failures, which were worse because they didn’t look like failures at all. Emulators save a snapshot when they close so the next start can resume instantly, like waking a laptop from sleep. One day a stale snapshot loaded and silently put the whole disk back to an earlier day, including an older version of the app, an older sign-in and older keys. I’d assumed <code>-no-snapshot-save</code> would stop all that, but it only stops saving, not loading, so now every boot passes <code>-no-snapshot-load</code> as well.</p>
+<p>Storage ran out too. The emulator refused to install the app at about 250 MB free, and the cure was a command, <code>pm uninstall-system-updates</code>, run against the bundled Google apps, which threw away their accumulated updates and freed about 700 MB. I also learned what not to try on that machine, since both <code>-gpu host</code> and asking for 6 GB of memory with <code>-memory 6144</code> crashed with the same exit code 139.</p>
+<h2>Waiting out the thrash</h2>
+<p>By then I’d noticed a pattern in the bug reports I was filing against my own app. A freshly booted emulator thrashes for three to five minutes, meaning it spends nearly all its time shuffling memory to and from disk rather than doing real work. The load average, a rough count of how many things are waiting for the processor, goes over 100, and kswapd, the part of the system that does the shuffling, never stops. If the app froze in that window and Android called it an ANR, short for “application not responding”, the tell was 0 percent of time spent in the app’s own code. Alongside that came thousands of major page faults, which are moments when memory has to be fetched back from disk. That’s the environment struggling, not the app.</p>
+<p>So I standardised a boot recipe, and it’s really a list of scars. Every emulator starts with <code>-no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -feature -Vulkan</code>, plus the DNS servers, and I always capture its output to a log file so that when it dies the real cause is sitting there in writing. Then I wait out the thrash before trusting anything I see.</p>
+<p>That made device checks reliable enough to keep shipping, and a whole class of phantom ANR reports disappeared once I recognised boot-time thrash and graphics failures for what they were. It isn’t free, though. Software drawing is slower than using the graphics card, and with only one emulator at a time there’s no testing on several devices in parallel. Every check happens in sequence, on one pretend phone, and that phone now starts the same careful way every single time.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>android</li><li>emulator</li><li>tooling</li><li>solo-dev</li></ul>
       </div>
@@ -271,7 +280,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

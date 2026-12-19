@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>“The live server isn’t in Git”, a deploy that shipped a commit GitHub never had | Building Rooster</title>
-  <meta name="description" content="After a routine deploy, my server’s health endpoint reported a build hash that GitHub had never seen. Production was running a commit that existed nowhere but one laptop.">
+  <meta name="description" content="After an ordinary deploy, my server cheerfully reported that it was running a version GitHub had never heard of. The code itself was fine, but the commit the live server named existed on exactly one laptop.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="“The live server isn’t in Git”, a deploy that shipped a commit GitHub never had | Building Rooster">
-  <meta property="og:description" content="After a routine deploy, my server’s health endpoint reported a build hash that GitHub had never seen. Production was running a commit that existed nowhere but one laptop.">
+  <meta property="og:description" content="After an ordinary deploy, my server cheerfully reported that it was running a version GitHub had never heard of. The code itself was fine, but the commit the live server named existed on exactly one laptop.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-live-server-isnt-in-git-a-deploy-that-shipped-a-commit">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="“The live server isn’t in Git”, a deploy that shipped a commit GitHub never had | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="“The live server isn’t in Git”, a deploy that shipped a commit GitHub never had | Building Rooster">
-  <meta name="twitter:description" content="After a routine deploy, my server’s health endpoint reported a build hash that GitHub had never seen. Production was running a commit that existed nowhere but one laptop.">
+  <meta name="twitter:description" content="After an ordinary deploy, my server cheerfully reported that it was running a version GitHub had never heard of. The code itself was fine, but the commit the live server named existed on exactly one laptop.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-live-server-isnt-in-git-a-deploy-that-shipped-a-commit#post",
         "headline": "“The live server isn’t in Git”, a deploy that shipped a commit GitHub never had",
-        "description": "After a routine deploy, my server’s health endpoint reported a build hash that GitHub had never seen. Production was running a commit that existed nowhere but one laptop.",
+        "description": "After an ordinary deploy, my server cheerfully reported that it was running a version GitHub had never heard of. The code itself was fine, but the commit the live server named existed on exactly one laptop.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-live-server-isnt-in-git-a-deploy-that-shipped-a-commit",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-live-server-isnt-in-git-a-deploy-that-shipped-a-commit",
         "datePublished": "2027-03-24",
         "dateModified": "2027-03-24",
         "inLanguage": "en",
         "keywords": "deploys, git, tooling",
-        "wordCount": 337,
+        "wordCount": 983,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,17 +246,32 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 4: Backend</p>
         <h1 class="h1 mt-6 max-w-[22ch]">“The live server isn’t in Git”, a deploy that shipped a commit GitHub never had</h1>
-        <p class="lede measure mt-8">After a routine deploy, my server’s health endpoint reported a build hash that GitHub had never seen. Production was running a commit that existed nowhere but one laptop.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-24">24 March 2027</time> · 2 min read · Post 41 of 85</p>
+        <p class="lede measure mt-8">After an ordinary deploy, my server cheerfully reported that it was running a version GitHub had never heard of. The code itself was fine, but the commit the live server named existed on exactly one laptop.</p>
+        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-24">24 March 2027</time> · 5 min read · Post 41 of 85</p>
         <div class="part-cover part-cover-band mt-12"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>This was December 2026. The sequence that caused it was innocent. I deployed, then rebased onto my own pushes from another machine. The live build was still named after a commit that now existed only locally. Its server code was byte-identical to pushed main, so nothing was actually wrong with what was running, but the hash was not on origin. That meant production was not traceable back to the repository, which is its own kind of wrong. I caught it on /health and flagged it.</p>
-<p>The real problem was that my deploy process trusted discipline. The fix was to encode the rule into the tooling instead. The deploy script change (83f26878) now fetches and refuses to deploy a HEAD that is not on origin/main. It also refuses if there are uncommitted or untracked files under the server or ops paths. An override environment variable exists for genuine emergencies, and when it is used the resulting build is branded -unpushed or -dirty so the state is obvious from the version string.</p>
-<p>One detail saved me from a worse version of this tool: I scoped the dirty and unpushed checks to the server and ops paths only. I am usually part way through unrelated app edits when I deploy, and I did not want the deploy script forcing me to stash front-end work just to ship a server change. Scoping the check to the paths that actually ship kept the guard strict without making it annoying.</p>
-<p>The standing order I adopted afterward is short: commit, fetch, rebase, retest, push, then deploy. Never deploy before pushing. After the change I verified that subsequent deploys had live equal to origin/main. The point was not to be more careful. It was to make it impossible to be careless, by moving the rule out of my head and into the script that does the deploy.</p>
+<p>Every build of my server carries a label saying exactly which version of the code it was made from, and the health check, the small address the server answers to say it’s alive, reports that label to anyone who asks. The label is a commit hash, which needs a word of explanation. Every time I save a set of changes in Git, the tool I use to track the history of the code, it gives that save a long unique fingerprint made from its contents and its place in the history. That fingerprint is the commit hash. If the health check names a hash, I should be able to look it up on GitHub, where the official copy of the code lives, and see precisely what’s running.</p>
+<p>In December I looked it up, and GitHub had never seen it.</p>
+<h2>How a fingerprint goes missing</h2>
+<p>The sequence that caused it was completely innocent, which is part of why it bothered me. On 8 December I deployed the server from my laptop, and only afterwards did I bring my laptop up to date with changes I’d pushed to GitHub from my other machine. I did that with a rebase, which takes the commits I’d made locally and replays them on top of the latest official history, as if I’d written them after everything else.</p>
+<p>The catch is that replaying a commit gives it a brand new fingerprint, because a commit’s hash depends on what came before it, and what came before it had changed. So the commit the server was named after vanished from my history, replaced by an identical copy with a different hash, and that identical copy was what I then pushed to GitHub. The live server was still proudly naming the old hash, a fingerprint that existed only on my laptop and nowhere else in the world.</p>
+<p>To be clear, nothing was actually wrong with what was running. When I compared them, the server code in the running build was byte-for-byte the same as the code on GitHub’s main branch, just filed under a different name. But production no longer traced back to the repository, and that’s its own kind of wrong, because the whole point of the label is that I can walk from what’s live to the exact code behind it without trusting my memory. I spotted it by reading the health check and flagged it straight away.</p>
+<h2>Rules that lived only in my head</h2>
+<p>The deeper problem wasn’t the rebase. It was that my deploy process relied entirely on me doing things in the right order every time, and I’d just shown that I wouldn’t. So rather than promise to be more careful, I put the rule into the tool, and on 10 December I changed the deploy script, the small program that builds the server and copies it onto the machine it runs on.</p>
+<p>Now, before it builds anything, the script fetches the latest history from GitHub and checks that the commit I’m about to deploy is already part of the official main branch. If it isn’t, the script refuses to go on. It also refuses if there are uncommitted changes, or new files Git isn’t tracking yet, in the parts of the code that end up on the server, because a build containing unsaved edits would name a commit that doesn’t fully describe it.</p>
+<p>For a genuine emergency there’s a way to override the check, a setting I have to switch on deliberately for that one deploy. Even then, the build gets branded so the state is obvious, with “-unpushed” or “-dirty” tacked onto the end of the label, so anyone reading the health check would see at a glance that this build isn’t something they can look up.</p>
+<h2>Strict about the right files</h2>
+<p>One detail saved me from building a guard I’d have learned to hate. The checks only look at the server’s code, its operations scripts and the deploy script itself, rather than the whole repository. That’s because the same repository holds the Android app, and I’m very often halfway through some unrelated change to the app when I need to ship a server fix.</p>
+<p>If the script had insisted on a perfectly clean repository, I’d have had to tuck away my half-finished app work every time I deployed the server, and a guard that gets in the way that often is a guard you end up switching off. The app’s files never go into the server build anyway, so there’s nothing to protect by checking them. Before this change, those open app edits had even been marking perfectly clean server builds as dirty, which made the label less trustworthy, not more.</p>
+<p>Scoping the check to the files that actually ship kept it strict where it matters and quiet everywhere else. That combination is what makes a rule survive, since it only ever stops me when stopping me is right.</p>
+<blockquote>The point was never to be more careful. It was to make carelessness impossible.</blockquote>
+<h2>The order I deploy in now</h2>
+<p>The order I follow now is short. I commit, fetch, rebase, run the tests again, push, and only then deploy, and I never deploy before pushing. The difference is that the last step is no longer a promise I make to myself, because the script will simply refuse if I get the order wrong.</p>
+<p>After the change I checked the deploys that followed, and in each of them the hash the live server reported was the same as the latest commit on GitHub’s main branch. The point was never to be more careful. It was to make carelessness impossible, by moving the rule out of my head and into the script that does the deploying.</p>
+<p>Now when I read the label on the health check and paste it into GitHub, it’s there.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>deploys</li><li>git</li><li>tooling</li></ul>
       </div>
@@ -265,7 +280,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

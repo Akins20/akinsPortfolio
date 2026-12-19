@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Saying no to “just run several copies” for zero-downtime deploys | Building Rooster</title>
-  <meta name="description" content="My own scaling plan was to run several copies of the server for zero-downtime deploys. Working through it, I had to talk myself out of the thing I had asked for.">
+  <meta name="description" content="My plan for updating the server without anyone noticing was to run several copies of it at once. When I traced what each copy would actually be holding, I had to talk myself out of the very thing I’d asked for.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Saying no to “just run several copies” for zero-downtime deploys | Building Rooster">
-  <meta property="og:description" content="My own scaling plan was to run several copies of the server for zero-downtime deploys. Working through it, I had to talk myself out of the thing I had asked for.">
+  <meta property="og:description" content="My plan for updating the server without anyone noticing was to run several copies of it at once. When I traced what each copy would actually be holding, I had to talk myself out of the very thing I’d asked for.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/saying-no-to-just-run-several-copies-for-zero-downtime-deploys">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Saying no to “just run several copies” for zero-downtime deploys | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Saying no to “just run several copies” for zero-downtime deploys | Building Rooster">
-  <meta name="twitter:description" content="My own scaling plan was to run several copies of the server for zero-downtime deploys. Working through it, I had to talk myself out of the thing I had asked for.">
+  <meta name="twitter:description" content="My plan for updating the server without anyone noticing was to run several copies of it at once. When I traced what each copy would actually be holding, I had to talk myself out of the very thing I’d asked for.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/saying-no-to-just-run-several-copies-for-zero-downtime-deploys#post",
         "headline": "Saying no to “just run several copies” for zero-downtime deploys",
-        "description": "My own scaling plan was to run several copies of the server for zero-downtime deploys. Working through it, I had to talk myself out of the thing I had asked for.",
+        "description": "My plan for updating the server without anyone noticing was to run several copies of it at once. When I traced what each copy would actually be holding, I had to talk myself out of the very thing I’d asked for.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/saying-no-to-just-run-several-copies-for-zero-downtime-deploys",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/saying-no-to-just-run-several-copies-for-zero-downtime-deploys",
         "datePublished": "2027-03-19",
         "dateModified": "2027-03-19",
         "inLanguage": "en",
         "keywords": "architecture, scaling, deploys",
-        "wordCount": 373,
+        "wordCount": 1122,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,19 +246,30 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 4: Backend</p>
         <h1 class="h1 mt-6 max-w-[20ch]">Saying no to “just run several copies” for zero-downtime deploys</h1>
-        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">My own scaling plan was to run several copies of the server for zero-downtime deploys. Working through it, I had to talk myself out of the thing I had asked for.</blockquote>
-        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-19">19 March 2027</time> · 2 min read · Post 39 of 85</p>
+        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">My plan for updating the server without anyone noticing was to run several copies of it at once. When I traced what each copy would actually be holding, I had to talk myself out of the very thing I’d asked for.</blockquote>
+        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-19">19 March 2027</time> · 5 min read · Post 39 of 85</p>
       </header>
       <div class="wrap mt-12"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div></div>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>The plan looked sensible on paper: keep the old box as file storage, move compute to a bigger VPS, and run several copies of the server at once so updates and migrations caused no downtime. Then I traced what each copy actually holds.</p>
-<p>Each server process keeps three things in memory: who is online, which calls are running, and which sockets to deliver to. And SQLite takes a single writer. Put those together and the “several copies” plan falls apart. A message sent through copy A never reaches someone connected to copy B. A call cannot span two copies. Both copies would fight over one SQLite file. The shared-nothing illusion was hiding shared state that lived in RAM.</p>
-<p>I also refused a related idea: putting the databases on the remote storage box. A database reached across the Atlantic would add that round trip to every message and turn the measured 1.6 ms median into hundreds of milliseconds. The storage was in the wrong place to be a database.</p>
-<p>What I did instead was aim at the real goal, invisible rollouts, delivered the cheap and correct way. Zero-downtime now means graceful shutdown plus socket handover: start the new copy, let the proxy send new connections to it, and let the old copy finish its calls and hand its sockets over. That was about a day of work, because the server had no shutdown handler yet. True multi-copy later needs sockets shared through Redis (already installed), call-ownership routing, and messages moved from SQLite to Postgres. That is several days, and it only earns its keep once a single box genuinely is not enough.</p>
-<p>The tradeoff is honest on both sides. A graceful handover still costs a few seconds of liveness per rollout, because phones reconnect and backfill. And true multi-copy was declined for now even though it was the first thing on the plan.</p>
-<p>In the end, files-on-storage-box was approved. Databases-on-storage-box and several-copies-now were refused, each with a concrete reason rather than a vibe, and graceful shutdown came out as the cheapest real win.</p>
+<p>On 29 October, alongside a question about how many people the server could hold, I wrote down a plan for the next step. I’d keep the old rented server, which had a huge disk, purely for storing files, then move the actual work to a bigger and faster machine, and on that new machine I’d run several copies of the server side by side. The point of the copies was updates. If one copy could keep serving people while another restarted with new code, then shipping a change or reshaping the database would never cause a moment of downtime.</p>
+<h2>What each copy keeps in its head</h2>
+<p>The plan looked sensible on paper, so the next morning I traced what a single copy of the server actually holds while it runs, and that’s where it came apart. Each copy keeps three things in its own memory, namely who is online right now, which calls are in progress, and which socket belongs to which phone. A socket is the always-open line a phone keeps to the server so that messages arrive the instant they’re sent.</p>
+<p>None of that is written down anywhere the other copies could see, which matters more than it sounds. Imagine two receptionists at two separate front desks, each with their own list of who’s in the building. If you hand a note to the first one for someone who checked in at the second, it never gets delivered, because the first receptionist has never heard of them. That’s what would happen to a message sent through one copy to a person connected to the other.</p>
+<p>Calls would break in the same way, since a call can’t be split across two copies that don’t know about each other. Underneath all of it sits SQLite, the database that holds the messages, which lives in a single file and accepts only one writer at a time, so two copies would end up fighting over the same file. The copies looked independent from the outside, but they were hiding shared state that lived in memory, and splitting it in two would have quietly broken chat.</p>
+<h2>The databases stay home</h2>
+<p>I also turned down a related idea, which was to put the databases on the storage server along with the files. The storage server was an ocean away from where the new machine would be, and a database is something the server asks questions of many times for every single message. Each of those questions would have had to cross the ocean and back, which would have turned the 1.6 millisecond median send I’d just measured into hundreds of milliseconds.</p>
+<p>So the decision split three ways, and each part had a concrete reason behind it. Files on the storage server were approved, since photos, videos and documents are fetched once and don’t mind a little distance. Databases on the storage server were refused, because of that round trip, and several copies now were refused too, because they would break chat on day one.</p>
+<h2>The cheap version of the same goal</h2>
+<p>That said, the goal underneath the plan was a good one, so I aimed at it directly. What I really wanted was updates that nobody notices, and that doesn’t need several copies running all the time. My first idea was a handover, where the new copy starts up beside the old one and the reverse proxy starts sending new connections to it. The reverse proxy is the gatekeeper program that receives requests from the internet and passes them inside, and in this plan the old copy would finish its calls, hand its sockets over and stop.</p>
+<p>The catch was that the server had no proper way to stop at all. Until then, when it was told to shut down, it simply died on the spot, so a message caught halfway through was lost, and phones sat waiting for a timeout before they noticed the line was gone. I estimated about a day of work to fix that, against several days for true multiple copies. Those would need sockets shared through Redis, a fast shared memory store I already had installed, a way to route each call to the copy that owns it, and messages moved from SQLite to Postgres, a database built for many writers. That bigger project only earns its keep once a single machine genuinely isn’t enough, and one machine had just measured comfortably above 5,000 people.</p>
+<h2>What I actually built</h2>
+<p>As it turned out, I never built the side-by-side handover either. On 13 November the server learned to shut down gracefully. When it’s told to stop, it now lets the requests already in progress finish, saves what it’s been keeping in memory, and closes every socket with a “going away” message, which the app answers by reconnecting immediately. It gives itself five seconds for all that and no more, because a long AI reply still streaming out could otherwise hold every deploy hostage.</p>
+<p>Then on 27 November I made the deploy itself safer, and in writing it down I said plainly that two copies serving at once wasn’t an option, because one process owns both the sockets and the database. So the new deploy keeps a single stop and start, but protects everything around it. Before touching anything, it tries the new database changes on a copy of the database and stops right there if they fail. Then it insists that the new build answers its health check with its own version stamp, so I know the right code is running, and if the new build never comes up, it puts the old one back. The first version had a bug where redeploying the same build overwrote the rollback copy with itself, which I caught and fixed an hour later.</p>
+<p>That left the few seconds of the restart itself, and the reverse proxy covers those now. I set it to hold requests that only read data until the server is back, instead of failing them. When I measured it on my own machine, 31 of 60 such requests failed across a three-second restart without that setting, and none failed with it. Requests that send something, like posting a message, can still fail in that gap, since the proxy can’t always safely resend them, and I’ve left that as a known gap.</p>
+<blockquote>Splitting it in two would have quietly broken chat.</blockquote>
+<p>So every update still costs a few seconds of liveness while phones reconnect and fetch what they missed. The several copies I’d put at the top of the plan are still sitting there, waiting for the day one machine runs out of room.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>architecture</li><li>scaling</li><li>deploys</li></ul>
       </div>
@@ -267,7 +278,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

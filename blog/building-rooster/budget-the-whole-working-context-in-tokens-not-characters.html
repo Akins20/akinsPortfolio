@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Budget the whole working context in tokens, not characters | Building Rooster</title>
-  <meta name="description" content="My AI context limits were counted in characters, and they only capped history. That meant a run’s own tool rounds could grow a request without bound, and input tokens are exactly what dominate the bill.">
+  <meta name="description" content="My AI limits were counted in characters and only ever capped the conversation history, which left the most expensive part of a request free to grow. Fixing that took one morning, and fixing what the fix did to the cache took most of November.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Budget the whole working context in tokens, not characters | Building Rooster">
-  <meta property="og:description" content="My AI context limits were counted in characters, and they only capped history. That meant a run’s own tool rounds could grow a request without bound, and input tokens are exactly what dominate the bill.">
+  <meta property="og:description" content="My AI limits were counted in characters and only ever capped the conversation history, which left the most expensive part of a request free to grow. Fixing that took one morning, and fixing what the fix did to the cache took most of November.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Budget the whole working context in tokens, not characters | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Budget the whole working context in tokens, not characters | Building Rooster">
-  <meta name="twitter:description" content="My AI context limits were counted in characters, and they only capped history. That meant a run’s own tool rounds could grow a request without bound, and input tokens are exactly what dominate the bill.">
+  <meta name="twitter:description" content="My AI limits were counted in characters and only ever capped the conversation history, which left the most expensive part of a request free to grow. Fixing that took one morning, and fixing what the fix did to the cache took most of November.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters#post",
         "headline": "Budget the whole working context in tokens, not characters",
-        "description": "My AI context limits were counted in characters, and they only capped history. That meant a run’s own tool rounds could grow a request without bound, and input tokens are exactly what dominate the bill.",
+        "description": "My AI limits were counted in characters and only ever capped the conversation history, which left the most expensive part of a request free to grow. Fixing that took one morning, and fixing what the fix did to the cache took most of November.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters",
         "datePublished": "2027-03-10",
         "dateModified": "2027-03-10",
         "inLanguage": "en",
         "keywords": "cost, context-management, tokens, architecture",
-        "wordCount": 377,
+        "wordCount": 1091,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,21 +248,31 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 3: AI cost</p>
             <h1 class="h1 mt-6">Budget the whole working context in tokens, not characters</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-10">10 March 2027</time> · 2 min read · Post 34 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-10">10 March 2027</time> · 5 min read · Post 34 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><polyline points="80,330 200,300 320,250 440,180 560,120 640,200 760,140 880,90 960,170 1100,110"/><line x1="80" y1="120" x2="1120" y2="120" stroke-dasharray="10 10"/></g><g class="cv-f"><circle cx="200" cy="300" r="9"/><circle cx="440" cy="180" r="9"/><circle cx="640" cy="200" r="9"/><circle cx="880" cy="90" r="9"/><circle cx="1100" cy="110" r="9"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">My AI context limits were counted in characters, and they only capped history. That meant a run’s own tool rounds could grow a request without bound, and input tokens are exactly what dominate the bill.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">My AI limits were counted in characters and only ever capped the conversation history, which left the most expensive part of a request free to grow. Fixing that took one morning, and fixing what the fix did to the cache took most of November.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 12 November 2026 I made the rule explicit to myself: budget in tokens, not characters. I set a working-context budget of 64k tokens for Rooster AI sessions and 128k for the Assistant. The budget covers the whole request: instructions, tool declarations and guides, history, and a run’s own tool rounds. Not just history.</p>
-<p>The old limits had been character counts that capped only history: the session draft was 20 lines of 600 characters, and the Assistant was 160,000 characters, about 40k tokens. The gap was the tool rounds inside a single run, which could pile up without anything stopping them.</p>
-<p>The token estimate is deliberately cheap: UTF-8 bytes divided by 4, which is Gemini’s four-characters-per-token rule, and it errs high for other scripts. It is implemented as aisession.estimateTokens on the server and WorkingContext.estimateTokens in the app. I chose the rough estimate over a true tokenizer on purpose, so it would err on the high side rather than let a request slip over.</p>
-<p>The trim runs before every model turn. It drops oldest history first, then shortens earlier tool rounds’ results, and it never touches the question or the newest round. That lives in Engine.fit on the server and WorkingContext.fit in the app, one shared fit() discipline across client and server.</p>
-<p>Cost honesty is baked into the numbers. At full context, a session turn is about $0.05 and an Assistant turn about $0.10 at 2026 Flash prices. The session guard is kept deliberately small, the last 16 lines, because it runs every few seconds, and anything that executes that often has to stay tiny.</p>
-<p>The decision underneath all of this was to express every AI budget in tokens, cap the entire request rather than just history, and trim oldest-first so the newest turn always survives. The cost of the approach is accuracy in the estimate, since byte-over-four is not a real tokenizer. That was the point. An estimate that rounds up protects the budget, where one that rounds down would quietly let requests grow past the ceiling I was trying to hold.</p>
+<p>The rule I set myself on 12 November was short. Every AI budget would be counted in tokens, not characters, and it would cover the whole request rather than one part of it. A token is the unit these models actually read and charge by, a chunk of text of about four characters, and since input tokens were already the largest part of my bill, it made no sense to be measuring something else.</p>
+<h2>What the old limits missed</h2>
+<p>Before that morning, the limits looked sensible on paper. The draft of an AI session, the feature where Rooster AI joins a conversation between people, kept the last 20 lines of the chat at up to 600 characters each. The Assistant, the AI helper inside the app, kept up to 160,000 characters of history, which is roughly 40,000 tokens.</p>
+<p>The trouble was what those numbers left out. Each request carries far more than the history, starting with the system prompt, the standing instructions that tell the model who it is and how to behave. Then come the tool declarations, the formal descriptions of every action the model can ask the app to take, along with guides for any apps it has loaded. Worst of all was the work done within a single reply. When the Assistant handles a job, it might search, open a page, read a chat and search again, and every one of those rounds adds its result to the request for the next step. Nothing capped that, so a long job could keep growing its own request with nobody watching.</p>
+<p>So that morning I gave each feature a working context, meaning the total amount of text the model is handed on each step, the part of its context window I’m willing to fill. Sessions got 64,000 tokens and the Assistant 128,000, and the budget covers everything a request carries, from the instructions and tools to the history and the reply’s own tool rounds. The history now gets whatever room the rest leaves, after keeping a reserve for the answer.</p>
+<h2>A deliberately rough count</h2>
+<p>To count tokens exactly you need a tokenizer, the model’s own routine for chopping text into tokens, but I chose a rough estimate on purpose. It’s the size of the text in bytes divided by four, which follows Google’s own rule of thumb of four characters per token. I chose bytes rather than letters on purpose. English letters take one byte each, but many other scripts and emoji take two to four, so the estimate errs high for them, and erring high was the point. An estimate that rounds up keeps a request inside the budget, while one that rounds down would let requests slip past the very ceiling I was trying to hold.</p>
+<p>The same estimate lives in two places, on the server for sessions and in the app for the Assistant, because the Assistant builds its requests on the phone. Both follow the same discipline before every model turn. If the request is over budget, it’s trimmed back. Sessions drop the oldest history first, a line at a time, then shorten the results of the run’s earlier rounds, while the Assistant shortens earlier tool results first and then drops its oldest turns. Neither ever touches the question being answered or the newest round of work.</p>
+<p>I kept one part deliberately tiny. Sessions have a guard, a small check that decides whether the AI should speak up at all, and because it runs every few seconds, it only ever looks at the last 16 lines. Anything that runs that often has to stay small, whatever the budget allows.</p>
+<p>The ceilings also gave me an honest worst case. At full context, at Gemini Flash’s 2026 prices, a session turn costs about 5 cents and an Assistant turn about 10. Those figures were what I wanted written down, because each one is the price of the biggest single step the feature is allowed to take.</p>
+<h2>Where trimming the oldest went wrong</h2>
+<p>That said, the budget had a side effect I didn’t see until later in November, and it came from the very thing that made it feel safe. Google charges far less for the start of a request when it’s identical to a recent one, because it can serve that part from its cache, but the moment anything near the start changes, everything after it is billed at full price. Trimming from the oldest end keeps the newest turns, which is right, but it also means the start of the request moves.</p>
+<p>Sessions were hit first. Their history was filled from the newest line backwards, so in a long session the request began one line later with every line anyone said, and a new answer never shared its opening with the last. On 26 November I changed that so the starting point holds steady from answer to answer while everything since it still fits, and when it no longer fits, it jumps forward far enough to leave a quarter of the budget spare. That way it moves rarely, and by a lot, instead of a little every time.</p>
+<p>The Assistant had the same problem on a bigger scale. By 30 November its chats were about three quarters of the whole AI bill, and a long conversation could send up to about 90,000 tokens of itself with every question. Once a chat outgrew its budget, its start slid forward by one turn per question, so Google billed the entire history at full price each time. The 128,000 ceiling had held the whole time, and it had still let each question cost far more than it needed to.</p>
+<p>So I brought the Assistant’s opening window down. Each request now starts with at most 24,000 tokens of the newest turns, always beginning on a question, and that starting point holds while everything from it fits, then jumps forward with a quarter to spare, just as sessions do. A line at the start tells the model that older parts aren’t shown, and the recall tool it already had for long tool results can now search those earlier turns too, so nothing is really lost.</p>
+<p>The token budgets stayed exactly as I set them on 12 November, 64,000 and 128,000, counted roughly and always rounding up. What changed is that the start of each request now holds still while the end keeps moving.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>cost</li><li>context-management</li><li>tokens</li><li>architecture</li></ul>
       </div>
@@ -271,7 +281,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

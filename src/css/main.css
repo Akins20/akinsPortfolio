@@ -926,8 +926,15 @@ html {
   .btn {
     min-height: 2.75rem;
   }
-  :where(main) .link:not(p .link):not(li .link):not(dd .link) {
+  :where(main) .link:not(p .link):not(li .link):not(dd .link):not(.block) {
     display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+  /* links meant to sit on their own line (back links) keep it, at full tap height */
+  :where(main) .link.block {
+    display: flex;
+    width: fit-content;
     min-height: 2.75rem;
     align-items: center;
   }

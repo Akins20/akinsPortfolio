@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The crash my telemetry couldn’t see | Building Rooster</title>
-  <meta name="description" content="My crash dashboard showed three crashes. Users said the app was constantly crashing. The real count lived in a place my Java handler could never reach.">
+  <meta name="description" content="My crash dashboard said three, while the people using the app said it kept closing on them. They were right, and it took me two months and one wrong theory to understand why.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="The crash my telemetry couldn’t see | Building Rooster">
-  <meta property="og:description" content="My crash dashboard showed three crashes. Users said the app was constantly crashing. The real count lived in a place my Java handler could never reach.">
+  <meta property="og:description" content="My crash dashboard said three, while the people using the app said it kept closing on them. They were right, and it took me two months and one wrong theory to understand why.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-crash-my-telemetry-couldnt-see">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="The crash my telemetry couldn’t see | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The crash my telemetry couldn’t see | Building Rooster">
-  <meta name="twitter:description" content="My crash dashboard showed three crashes. Users said the app was constantly crashing. The real count lived in a place my Java handler could never reach.">
+  <meta name="twitter:description" content="My crash dashboard said three, while the people using the app said it kept closing on them. They were right, and it took me two months and one wrong theory to understand why.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-my-telemetry-couldnt-see#post",
         "headline": "The crash my telemetry couldn’t see",
-        "description": "My crash dashboard showed three crashes. Users said the app was constantly crashing. The real count lived in a place my Java handler could never reach.",
+        "description": "My crash dashboard said three, while the people using the app said it kept closing on them. They were right, and it took me two months and one wrong theory to understand why.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-my-telemetry-couldnt-see",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-my-telemetry-couldnt-see",
         "datePublished": "2026-12-18",
         "dateModified": "2026-12-18",
         "inLanguage": "en",
         "keywords": "android, sqlcipher, crash-reporting, debugging",
-        "wordCount": 388,
+        "wordCount": 1372,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,22 +248,35 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 1: Encryption</p>
             <h1 class="h1 mt-6">The crash my telemetry couldn’t see</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-18">18 December 2026</time> · 2 min read · Post 7 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-18">18 December 2026</time> · 7 min read · Post 7 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">My crash dashboard showed three crashes. Users said the app was constantly crashing. The real count lived in a place my Java handler could never reach.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">My crash dashboard said three, while the people using the app said it kept closing on them. They were right, and it took me two months and one wrong theory to understand why.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 2026-10-05, release 1.85.3, people told me the app was “constantly crashing.” My dashboard showed three events, and I believed the dashboard, which was my first mistake. The working theory blamed database threading: two threads resizing a cursor window at the same time. I had already disabled WAL and funnelled every query onto a single-thread executor. The crashes kept coming.</p>
-<aside class="plain-terms"><p class="kicker part-kicker">In plain terms</p><p>The app was crashing far more than my crash reports showed, because the crash happened deep below the layer my reporting tool could see. Once I read the phone’s low-level crash log, the cause turned out to be a bug in an outside library, fixed by updating it.</p></aside>
-<p>The reason the numbers lied is that this was a native SIGSEGV, not a Java exception. It died in android::CursorWindow::putBlobOrString under SQLiteCursor.fillWindow, so my Java uncaught-exception handler never ran and telemetry under-counted it. I only found it by reading native backtraces from <code>adb logcat -b crash</code>, where you look for “Fatal signal” rather than “FATAL EXCEPTION.”</p>
-<p>Once I was reading the right log, the cause was plain. The defect came from sqlcipher-android 4.7.0: a window resize on a fragmented heap during a large result set. It had been fixed upstream in 4.7.2. I reproduced it 3 times out of 3 on the Calls tab’s observeCalls query. After bumping to 4.19.1 it was 0 out of 3, and the encrypted message store and identity store opened with no data loss. The earlier “impossible” Java crashes, an IllegalStateException on a row’s first column and an NPE on a NOT NULL senderId, all traced back to the same memory corruption.</p>
-<p>The embarrassing part: my old code comments blamed two threads resizing windows at once. That was wrong. The crash still happened on the single thread. I had built a whole mitigation, the single-thread executor and the disabled WAL, on a misdiagnosis, and left performance on the table for it. The actual fix was a one-line dependency bump.</p>
-<p>I kept the defensive column caps anyway. SAFE_MSG_COLS and SAFE_CONV_COLS bound every growable text column to a 48 KB cap, cheap insurance even though the library was the real culprit. I also added crash_native, anr, killed_low_memory and init_failure reporting through ApplicationExitInfo, so the next native death would show up on a dashboard instead of only in complaints. And I made a rule: smoke-test a release (R8) build on a spare emulator before shipping on a new SQLCipher version, so a signature change never wipes the populated test account.</p>
-<aside class="takeaway"><p class="kicker part-kicker">The takeaway</p><p class="takeaway-line">When the dashboard and your users disagree, believe the users and look lower.</p></aside>
+<p>On 5 October, with version 1.85.3 out, I had two very different stories in front of me. The people using Rooster were telling me the app was “constantly crashing”, while my crash dashboard, the service that collects a report every time the app falls over, insisted there had been three crashes in total. I believed the dashboard, which turned out to be my first mistake, and to be fair to myself it wasn’t the first time this particular bug had fooled me.</p>
+<h2>August, and a fix that looked like a fix</h2>
+<p>The crash had actually shown up two months earlier, and back then it was anything but subtle, because the app was dying on somewhere between 40 and 90 percent of cold starts. A cold start is simply opening the app fresh, when it isn’t already sitting in the phone’s memory, so in practice you’d tap the icon, the screen would flash, and you’d find yourself staring at your home screen again.</p>
+<p>To understand where it was dying, you need to know that the app keeps your messages in a small database on the phone. Since those messages are private, the database is encrypted with a library called SQLCipher, which is essentially the standard phone database with a lock built into it. The crash was happening deep inside that library, right at the moment it was pulling messages out to show them to you. On top of that, the database doesn’t hand rows over one at a time. Instead it fills a fixed-size container, known as a cursor window, with as many rows as will fit, passes you the container and then refills it, and the crash kept happening while that container was being filled.</p>
+<p>My theory was all about timing. The database was running in a mode called WAL, short for write-ahead logging, which lets one part of the app read while another part writes by keeping fresh changes in a side file until they’re folded in. That’s normally a good thing, but I convinced myself it was the culprit: a read was filling the container at the exact moment a write was changing the data underneath it, and the memory was getting scrambled as a result.</p>
+<p>So I built three defences around that idea. First I switched WAL off, so that reads and writes had to take turns, and then I pushed every database query through a single worker thread so that two reads could never run side by side either. Finally, in case one enormous message was what set it off, I added a guard that ran at startup and trimmed any value in the database that had grown suspiciously large. When I tested the result, the improvement looked decisive, since only 6 cold starts out of 10 had survived before the change and now 15 out of 15 did, so I shipped it on 12 August and moved on.</p>
+<p>Nine days later, though, I discovered that the startup guard was slowing down every single launch. It checked each text column in a table separately, and because the database is encrypted, every one of those checks meant decrypting the same data all over again. A table with fifteen text columns was being decrypted fifteen times whenever you opened the app. I rewrote it to look at every column in a single pass, without realising that I was now carefully optimising a workaround for a cause I had never actually found.</p>
+<h2>October, when the numbers stopped adding up</h2>
+<p>By October the complaints were back, and yet the dashboard still showed almost nothing. When I finally understood why, the answer was simple and more than a little humbling.</p>
+<p>My crash reporting worked by catching errors in the app’s own code, meaning the Kotlin I write, which runs on top of Android’s Java machinery, but this crash wasn’t happening up there at all. It was happening a floor below, in SQLCipher’s C code, the native layer that does the heavy lifting. When code down there touches memory it has no right to touch, the operating system ends the app instantly with a signal called SIGSEGV, a segmentation fault. There’s no polite error message for a crash reporter to catch in that situation, because the app is simply gone, so the alarm I’d fitted upstairs never had a chance to go off.</p>
+<p>In other words, the real crash count had never been on my dashboard; it was sitting in the phone’s own crash log the whole time. You can read that log from a computer with <code>adb logcat -b crash</code>, adb being the tool that lets a computer talk to an Android phone over a cable. The trick is to search for “Fatal signal” rather than “FATAL EXCEPTION”, since the second is what a crash in your own code looks like and the first is what a native one looks like. Once I was finally reading the right log, every backtrace, which is the trail of function calls leading up to a crash, pointed at exactly the same place. It was the code that copies a value into the cursor window while the database is filling it with a large set of results.</p>
+<h2>As it turned out, the bug was never mine</h2>
+<p>That sent me to SQLCipher’s own history, where I found that the version I was using, 4.7.1, had a known defect. Whenever the phone’s memory was fragmented and a query returned a lot of data, resizing that container could corrupt memory, and the library’s maintainers had already fixed it in version 4.7.2.</p>
+<p>I wanted to see it with my own eyes before I believed it, so I went to the Calls tab, whose list of past calls runs exactly that kind of large query, and it crashed three times out of three. After upgrading to SQLCipher 4.19.1 I tried again and got zero out of three, and better still, both the encrypted message store and the identity store, where the encryption keys live, opened with nothing lost. That upgrade went out in version 1.85.4 the very same day.</p>
+<p>Looking back, the part that stung most was rereading my own comments from August, which explained with total confidence that two threads were resizing containers at the same time. My own fix had already forced everything onto a single thread, and the crash had kept happening anyway, so the theory couldn’t possibly have been right. Because of a misdiagnosis I had switched off a useful database mode and pushed every query into a queue, and the app had been slower for it ever since. Even two errors I’d filed away as impossible, a row whose first column seemed to vanish and a field that could never be empty suddenly coming back empty, turned out to be the same memory corruption surfacing in different places. The actual fix for all of it was a single line that changed a library’s version number.</p>
+<h2>What stayed, and what changed</h2>
+<p>That said, I didn’t rip everything out. Every text field that can grow is still capped at 48 KB, partly because it’s cheap insurance and partly because it doesn’t hurt, even though a giant message was never the real cause.</p>
+<p>What really changed was the way I listen. Android keeps a record of why an app’s process ended, through something called ApplicationExitInfo, and it can tell apart a native crash, the app freezing (an ANR, short for “application not responding”), the system closing it to free up memory, and a failure during startup. I now report all four, so the next time something dies a floor below, it will show up on a dashboard instead of only in people’s messages to me.</p>
+<p>I also gave myself a rule for the future. Before I ship a new version of SQLCipher, I test the release build first, which is the shrunk and optimised copy that actually goes to the Play Store, on a spare emulator, a pretend phone running on my computer. That way, if a library update ever changes how data is signed, it wipes a throwaway test account rather than a full one.</p>
+<p>Three crashes, the dashboard had said, and all along the people using the app had been the ones telling the truth.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>android</li><li>sqlcipher</li><li>crash-reporting</li><li>debugging</li></ul>
       </div>
@@ -272,7 +285,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

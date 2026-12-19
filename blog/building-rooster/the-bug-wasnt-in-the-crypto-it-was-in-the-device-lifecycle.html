@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The bug wasn’t in the crypto, it was in the device lifecycle | Building Rooster</title>
-  <meta name="description" content="My one hard rule was that a person must never see an unreadable message. Keeping it meant fixing the device model, not the ratchet.">
+  <meta name="description" content="For two months people kept opening chats full of messages their phone couldn’t read, and I kept looking at the encryption. The encryption was fine; what was broken was the way the app handled phones arriving and leaving.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="The bug wasn’t in the crypto, it was in the device lifecycle | Building Rooster">
-  <meta property="og:description" content="My one hard rule was that a person must never see an unreadable message. Keeping it meant fixing the device model, not the ratchet.">
+  <meta property="og:description" content="For two months people kept opening chats full of messages their phone couldn’t read, and I kept looking at the encryption. The encryption was fine; what was broken was the way the app handled phones arriving and leaving.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="The bug wasn’t in the crypto, it was in the device lifecycle | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The bug wasn’t in the crypto, it was in the device lifecycle | Building Rooster">
-  <meta name="twitter:description" content="My one hard rule was that a person must never see an unreadable message. Keeping it meant fixing the device model, not the ratchet.">
+  <meta name="twitter:description" content="For two months people kept opening chats full of messages their phone couldn’t read, and I kept looking at the encryption. The encryption was fine; what was broken was the way the app handled phones arriving and leaving.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle#post",
         "headline": "The bug wasn’t in the crypto, it was in the device lifecycle",
-        "description": "My one hard rule was that a person must never see an unreadable message. Keeping it meant fixing the device model, not the ratchet.",
+        "description": "For two months people kept opening chats full of messages their phone couldn’t read, and I kept looking at the encryption. The encryption was fine; what was broken was the way the app handled phones arriving and leaving.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle",
         "datePublished": "2026-12-21",
         "dateModified": "2026-12-21",
         "inLanguage": "en",
         "keywords": "e2e-encryption, device-lifecycle, android, security-review",
-        "wordCount": 399,
+        "wordCount": 1309,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chat.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,22 +246,30 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 1: Encryption</p>
         <h1 class="h1 mt-6 max-w-[22ch]">The bug wasn’t in the crypto, it was in the device lifecycle</h1>
-        <p class="lede measure mt-8">My one hard rule was that a person must never see an unreadable message. Keeping it meant fixing the device model, not the ratchet.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-21">21 December 2026</time> · 2 min read · Post 8 of 85</p>
+        <p class="lede measure mt-8">For two months people kept opening chats full of messages their phone couldn’t read, and I kept looking at the encryption. The encryption was fine; what was broken was the way the app handled phones arriving and leaving.</p>
+        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-21">21 December 2026</time> · 6 min read · Post 8 of 85</p>
         <div class="part-cover part-cover-band mt-12"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>I kept hitting encryption “problems that just don’t make sense,” so I wrote down a rule for myself: a person must never see an unreadable message. The app has to either prevent it or heal it. That reframed the whole thing.</p>
-<aside class="plain-terms"><p class="kicker part-kicker">In plain terms</p><p>Encrypted messages kept becoming unreadable, and it looked like a problem with the encryption itself. It wasn’t: when people signed out or reinstalled, their old phone was never properly retired, so messages kept being locked for devices that no longer existed.</p></aside>
-<p>I ran a six-slice audit. It produced 43 findings, and the root cause was not in the cryptography at all. It was in device lifecycle. Signing out or reinstalling destroyed the account signing key and never retired the old device. So peers kept sealing messages to dead phones, while the new phone could never attest that it belonged to the account. New keys, old ciphertext, nothing to open it.</p>
-<figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-chat.webp"><img src="/assets/shots/rooster-chat.jpg" alt="A one-to-one chat in Rooster" width="540" height="960" loading="lazy" decoding="async"></picture><figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>
-<p>The overhaul from 2026-10-05 shipped in 1.85.4 (build 110, server schema v43). It added an account signing key escrowed under a cloud master key, so a reinstall plus the recovery phrase self-attests with no reset. Enrolment re-checks directory standing roughly every 10 minutes. Seal and Open became typed results (Sealed, Plain, Refused), with Plain allowed only for a peer that was never pinned, has no keys and has no device. The receive path heals itself: healSealed retries, then sends an /e2e/resend request, and senders answer via /message/reseal or decline. Runs of unreadable messages collapse to a single line in the UI instead of a wall of errors. A server-side sweep retires devices that have gone 45 days without keys, and it cleared 10 dead devices on its first run.</p>
-<p>The account key is a client-held pin. The server only relays, it never decides trust.</p>
-<p>A follow-up review found 55 findings, all verified as real, and I fixed the critical one and every high before 1.85.4 shipped. I also tuned recovery: Argon2id at 32 MiB, t=3, and an automatic chat backup every 12 hours with the previous snapshot kept.</p>
-<p>This was a very large surface change in one release: device enrolment, escrow, the resend protocol, the UI collapse. I knowingly left several second-order issues open and wrote them down rather than hiding them: the account-slice AAD is bound only to userId, a union-merge can resurrect a “delete for me” on restore, and account-key rotation on device removal is still unsolved. The “never see an unreadable message” rule became enforceable in most paths, which was the point.</p>
-<aside class="takeaway"><p class="kicker part-kicker">The takeaway</p><p class="takeaway-line">Most ‘crypto’ bugs are really about the lifecycle of devices and keys.</p></aside>
+<p>By the start of October I had a pile of encryption complaints that, as I put it to myself at the time, were “problems that just don’t make sense”. Someone would open a chat and find a line reading “This message can’t be read on this device” where a message should be, and someone else would be stuck on a screen waiting for approval that never came. So before touching any code I wrote down a single rule for myself, which was that a person must never see an unreadable message, and that the app has to either prevent one or heal it. That one sentence changed where I looked.</p>
+<h2>How a message gets locked to a phone</h2>
+<p>To follow what went wrong, you need a rough picture of how the app’s end-to-end encryption works. End-to-end means a message is locked on the sender’s phone and only opened on the recipient’s, so the server in the middle carries a sealed box it has no way to open. The locking uses keys, which come in pairs: a public half that anyone may see and use to seal something for you, and a private half that never leaves your phone and is the only thing that can open it. Each phone has its own pair, and the lock on each conversation keeps changing as messages flow, through a mechanism called a ratchet, so that stealing today’s key doesn’t open yesterday’s messages.</p>
+<p>On top of that sits an account key, a long-term signing key that belongs to the person rather than to any one phone. When you add a phone, which I call enrolling it, the account key signs that phone’s public key, rather like a parent countersigning a form, and everyone else’s app checks that signature before trusting the phone. That’s what stops a server from quietly slipping in a phone of its own and reading along.</p>
+<h2>August, and a hole I had already seen</h2>
+<p>The uncomfortable part is that I’d found the root of this two months earlier and only treated the symptom. On 6 August an audit of what happens when people come and go turned up something ugly. Signing out, reinstalling or moving to a new handset destroyed the private half of the account key, and since the server only accepts the first account key it ever sees, the new phone could never sign for itself. Meanwhile the old phone was still listed, still signed and still looking healthy, so every contact went on sealing messages to a phone that no longer existed.</p>
+<p>My fix in August was a way out rather than a cure. I added a “set up encryption again” option that retired every phone on the account and published a fresh account key. On 18 August I made it easier to find, because it had been hidden in the Devices screen where nobody staring at an unreadable chat would ever look. It worked, but it was a reset, which meant contacts had to accept a new security code and anything sealed to the dead phone stayed sealed for good. People were losing messages to sign-outs and reinstalls, which are about the most ordinary things anyone does with an app.</p>
+<h2>Forty-three findings and the same answer</h2>
+<p>So in early October I ran a proper audit, split into six slices that each looked at one part of the system, and it came back with 43 findings. When I lined them up, the cause wasn’t in the cryptography at all, since the maths was doing exactly what it should. It was in the device lifecycle, meaning how a phone is born into an account, lives in it and is eventually retired. Old phones were never retired, so peers kept sealing to dead phones, while the new phone could never prove it belonged. New keys, old sealed messages and nothing to open them with.</p>
+<p>The overhaul went out on 5 October in version 1.85.4, build 110, alongside a server update to schema version 43, and it’s the biggest single change the encryption has had. The account key is now escrowed, meaning a locked copy is kept on the server under the master key that protects your encrypted backups. That way a reinstall plus your recovery phrase can bring the account key back and sign the new phone with no reset at all. Enrolment also re-checks the phone’s standing in the directory roughly every ten minutes, so a phone that has drifted out of step notices quickly.</p>
+<p>I also made sealing and opening give typed answers instead of vague failures. A message is now Sealed, Plain or Refused, and Plain, meaning sent without encryption, is only allowed for a contact who has never had a key pinned on this phone, has no keys at all and has no device. Anything else that can’t be sealed is refused out loud rather than quietly sent in the clear.</p>
+<p>The receive side learned to heal itself. When a message won’t open, the app first retries from the sealed copy it already stored, and if that fails it sends a resend request asking the sender’s phones to seal it again for this phone. The sender either reseals it or declines, but a decline only counts once every live phone of the sender has looked, and only people who were in the conversation when the message was sent are allowed to ask. Reseals got their own rate limit too, so a backlog of requests can’t block someone’s normal sending. And while all that is happening, a run of unreadable messages collapses into one quiet line instead of a wall of lock icons.</p>
+<p>On the server, a sweep now retires any device that has gone 45 days without keys, and on its first run it cleared out 10 dead devices that people had been sealing messages to. Removing a phone now signs it out as well, and it can only come back as a brand new phone. Through all of it the account key stays a pin held on each phone, which means the server only passes keys along and never gets to decide who is trusted.</p>
+<h2>Fifty-five more, and the ones I left open</h2>
+<p>Before shipping I ran a second review over the new code, which found 55 issues, and every one of them was real when I checked it. I fixed the critical one and every high before 1.85.4 went out. I also tuned recovery while I was in there. The recovery phrase is turned into a key with Argon2id, a deliberately slow and memory-hungry way of scrambling a password so that guessing it by brute force costs an attacker real time and hardware. I set it to use 32 MiB of memory over three passes. Chat backups became automatic every 12 hours, the previous snapshot is kept, and a backup will never write over one it couldn’t open.</p>
+<p>That was a very large surface to change in one release, covering enrolment, escrow, the resend protocol and the interface, so I wrote down what I knowingly left open rather than pretending it was finished. The associated data on the account copy of a message, which is the extra context bound into the seal so it can’t be moved elsewhere, is tied only to the user’s ID. Merging two backups during a restore can bring back a message you’d deleted just for yourself. And rotating the account key when you remove a device is still unsolved.</p>
+<p>Even so, the rule became something the code could enforce in most paths, which had been the whole point. Six weeks later the heal path picked up one more case on 16 November, when people added to a group late were finally allowed to ask for the messages sent before they joined, so their phones went back once and asked again.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>e2e-encryption</li><li>device-lifecycle</li><li>android</li><li>security-review</li></ul>
       </div>
@@ -270,7 +278,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

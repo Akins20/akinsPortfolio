@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Call waiting, without ending both calls when you switch | Building Rooster</title>
-  <meta name="description" content="Switching to a second incoming call could tear down both calls at once. The new call’s setup was racing the old call’s teardown over one microphone.">
+  <meta name="description" content="Switching to a second incoming call could tear down both calls at once. The new call was starting up over the same microphone that the old call was still in the middle of letting go.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Call waiting, without ending both calls when you switch | Building Rooster">
-  <meta property="og:description" content="Switching to a second incoming call could tear down both calls at once. The new call’s setup was racing the old call’s teardown over one microphone.">
+  <meta property="og:description" content="Switching to a second incoming call could tear down both calls at once. The new call was starting up over the same microphone that the old call was still in the middle of letting go.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/call-waiting-without-ending-both-calls-when-you-switch">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Call waiting, without ending both calls when you switch | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Call waiting, without ending both calls when you switch | Building Rooster">
-  <meta name="twitter:description" content="Switching to a second incoming call could tear down both calls at once. The new call’s setup was racing the old call’s teardown over one microphone.">
+  <meta name="twitter:description" content="Switching to a second incoming call could tear down both calls at once. The new call was starting up over the same microphone that the old call was still in the middle of letting go.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/call-waiting-without-ending-both-calls-when-you-switch#post",
         "headline": "Call waiting, without ending both calls when you switch",
-        "description": "Switching to a second incoming call could tear down both calls at once. The new call’s setup was racing the old call’s teardown over one microphone.",
+        "description": "Switching to a second incoming call could tear down both calls at once. The new call was starting up over the same microphone that the old call was still in the middle of letting go.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/call-waiting-without-ending-both-calls-when-you-switch",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/call-waiting-without-ending-both-calls-when-you-switch",
         "datePublished": "2027-02-17",
         "dateModified": "2027-02-17",
         "inLanguage": "en",
         "keywords": "calls, concurrency, audio, android",
-        "wordCount": 372,
+        "wordCount": 989,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-call.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,19 +246,30 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 2: Calls</p>
         <h1 class="h1 mt-6 max-w-[20ch]">Call waiting, without ending both calls when you switch</h1>
-        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">Switching to a second incoming call could tear down both calls at once. The new call’s setup was racing the old call’s teardown over one microphone.</blockquote>
-        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-02-17">17 February 2027</time> · 2 min read · Post 24 of 85</p>
+        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">Switching to a second incoming call could tear down both calls at once. The new call was starting up over the same microphone that the old call was still in the middle of letting go.</blockquote>
+        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-02-17">17 February 2027</time> · 5 min read · Post 24 of 85</p>
       </header>
       <div class="wrap mt-12"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-f"><rect x="80" y="185.0" width="16" height="30" rx="8"/><rect x="114" y="165.0" width="16" height="70" rx="8"/><rect x="148" y="140.0" width="16" height="120" rx="8"/><rect x="182" y="100.0" width="16" height="200" rx="8"/><rect x="216" y="125.0" width="16" height="150" rx="8"/><rect x="250" y="155.0" width="16" height="90" rx="8"/><rect x="284" y="80.0" width="16" height="240" rx="8"/><rect x="318" y="110.0" width="16" height="180" rx="8"/><rect x="352" y="145.0" width="16" height="110" rx="8"/><rect x="386" y="170.0" width="16" height="60" rx="8"/><rect x="420" y="130.0" width="16" height="140" rx="8"/><rect x="454" y="90.0" width="16" height="220" rx="8"/><rect x="488" y="120.0" width="16" height="160" rx="8"/><rect x="522" y="160.0" width="16" height="80" rx="8"/><rect x="556" y="180.0" width="16" height="40" rx="8"/><rect x="590" y="150.0" width="16" height="100" rx="8"/><rect x="624" y="105.0" width="16" height="190" rx="8"/><rect x="658" y="135.0" width="16" height="130" rx="8"/><rect x="692" y="165.0" width="16" height="70" rx="8"/><rect x="726" y="185.0" width="16" height="30" rx="8"/><rect x="760" y="170.0" width="16" height="60" rx="8"/><rect x="794" y="145.0" width="16" height="110" rx="8"/><rect x="828" y="115.0" width="16" height="170" rx="8"/><rect x="862" y="155.0" width="16" height="90" rx="8"/><rect x="896" y="175.0" width="16" height="50" rx="8"/><rect x="930" y="190.0" width="16" height="20" rx="8"/><rect x="964" y="180.0" width="16" height="40" rx="8"/><rect x="998" y="160.0" width="16" height="80" rx="8"/><rect x="1032" y="140.0" width="16" height="120" rx="8"/><rect x="1066" y="170.0" width="16" height="60" rx="8"/><rect x="1100" y="185.0" width="16" height="30" rx="8"/><rect x="1134" y="190.0" width="16" height="20" rx="8"/><rect x="1168" y="180.0" width="16" height="40" rx="8"/></g></svg></div></div>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 2026-08-24 I replaced the old behaviour, where a second call during an active one was silently auto-rejected, with real call waiting. A second call is now held off the engine in a single waiting slot, and a third concurrent ring is auto-rejected. It is announced with a looping beep (<code>ToneGenerator.TONE_SUP_CALL_WAITING</code> every 4 seconds on the voice-call stream) on a silent channel, rather than a full ring blasting over a live call, and the caller is told through a <code>/call/busy</code> relay so their screen reads “On another call...”.</p>
-<p>Then the bug. Starting the new call’s microphone and foreground service raced the old call’s leave-audio and FGS-stop, and whichever landed last won. The result was broken audio, or the new call’s foreground service getting stopped by the old call’s teardown. Ending one call ended both.</p>
-<figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-call.webp"><img src="/assets/shots/rooster-call.jpg" alt="A voice call in Rooster" width="540" height="960" loading="lazy" decoding="async"></picture><figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>
-<p>The fix was to make teardown explicit and awaitable. I split <code>end()</code> into two parts. <code>claimForEnd()</code> is the synchronized claim, and it stores a <code>teardownGate</code> CompletableDeferred. <code>disposeNative()</code> is the worker that does the real work in order: stop the foreground service, leave call audio, dispose peers and tracks, and complete the gate in a <code>finally</code> block. A new suspend function <code>endAndAwaitTeardown()</code> awaits that disposal inline. Crucially, <code>setupLocalMedia</code> now awaits any in-flight <code>teardownGate</code>, capped at 3 seconds, before it starts the foreground service and enters call audio. Accepting a waiting call clears the slot first, ends and awaits teardown of the current call, then rings and accepts the waiting one.</p>
-<p>The tradeoff is up to a 3 second wait before the switched-to call starts media. I accepted that to guarantee that exactly one call ever owns the microphone. A short pause is a far better outcome than two calls fighting over the mic and both losing.</p>
-<p>I re-verified it on device with normal setup and teardown and 0 fatals. The full 3-party scenario stayed unverified, because a single emulator plus a curl-driven peer cannot exercise three WebRTC endpoints at once. That gap shows up again and again in this project: the real multi-endpoint case is the one the budget setup could not reach.</p>
+<p>Until late August, if someone rang you while you were already on a call, the app quietly turned them away. Your phone gave no sign, and the person calling simply got rejected, as if you’d pressed Decline without ever seeing them. On 24 August I replaced that with real call waiting, and the hard part wasn’t the waiting at all but the switch.</p>
+<h2>Making room for a second call</h2>
+<p>The waiting half was mostly about manners. A second call is now held off to one side in a single waiting slot, outside the call engine, the code that actually runs calls, and if a third call rings while both of those are busy, it’s turned away automatically. You hear about the waiting call through a short beep that repeats every 4 seconds on the same audio stream as your call, rather than a full ringtone blasting over the person you’re already talking to. The notification for it sits on a silent channel for the same reason, and a banner on the call screen offers to switch or decline.</p>
+<p>The caller isn’t left guessing either. My server passes them a small “busy” message, so their screen reads “On another call…” instead of ringing into nothing.</p>
+<p>Some groundwork had gone in five days earlier, on 19 August, as part of a round of ring and teardown fixes. Each ring notification got tagged with its own call, so that two rings could exist side by side and ending one could no longer silence the other, which call waiting would depend on completely.</p>
+<h2>Whichever lands last wins</h2>
+<p>Then came the switch, and that’s where both calls died. Starting a call involves two pieces of setup that touch the whole phone. One is a foreground service, which is a part of the app Android lets keep running with a visible notification, and which is how a call holds on to the microphone. The other is putting the phone into call audio, the special mode that routes sound to the earpiece and cleans up echo.</p>
+<p>Ending a call undoes both, by stopping the service and leaving call audio. When you switched calls, the new call started its service and entered call audio at the same moment the old call was stopping its service and leaving call audio, and nothing decided which went first. Whichever landed last won. Sometimes that left the new call with broken audio, and sometimes the old call’s teardown stopped the service the new call had just started, so ending one call ended both.</p>
+<p>In other words, I had two calls politely sharing one microphone with no agreement about who was holding it. Ending the old call had always been fire-and-forget, which was fine when nothing came after it, and the moment something did, fire-and-forget became fire-and-hope.</p>
+<h2>Teardown you can wait for</h2>
+<p>The fix was to make ending a call something the next call could wait on. I split the function that ends a call into two parts. The first is a quick claim, taken under a lock, which marks the call as ending and hands out what programmers call a deferred, an IOU that says “this teardown will be finished at some point, and you can wait for that moment”. The second part is a worker that does the real teardown in a fixed order, stopping the foreground service, leaving call audio and disposing of the connections and video tracks. It settles the IOU at the very end, in a block that runs even if something along the way fails.</p>
+<p>On top of that there’s a new way to end a call and wait for it, which waits for the worker to finish before returning. The important change sits in the code that sets up a call’s microphone and camera, which now checks for any teardown still in flight and waits for it before starting the foreground service or entering call audio.</p>
+<p>So accepting a waiting call now happens in a strict order. The app clears the waiting slot first, ends the current call and waits for its teardown to finish, and only then rings through and accepts the waiting one. The same wait also covers a quieter version of the race, which is hanging up and immediately starting a new call, where the old call might otherwise still be cleaning up underneath the new one.</p>
+<h2>Three seconds of patience</h2>
+<p>That said, I didn’t want a slow teardown to hold a call hostage. The wait is capped at 3 seconds, so in the worst case the call you switched to takes up to 3 seconds to start its sound, and after that it goes ahead regardless. I accepted that because it guarantees that only one call ever owns the microphone, and a short pause is a far better outcome than two calls fighting over the mic and both losing.</p>
+<p>I re-checked it on a real phone with normal setup and teardown, and there were no fatal errors. The full scenario with three people stayed unverified, though, because a single emulator, which is a pretend phone running on my computer, plus a second caller faked by sending raw requests to my server, can’t act as three real call endpoints at once. That gap shows up again and again in this project, since the real case with several endpoints is exactly the one a budget setup can’t reach.</p>
+<p>When I rewrote the call engine as shared code in December, so that the iPhone app could run the same one, the IOU and the 3-second wait came with it. The very next day I found that the iPhone’s engine was holding the waiting call and playing the beep, but its call screen never showed the banner, so a second caller on an iPhone rang out unseen. It now shows the same banner Android does, with Decline and Switch.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>calls</li><li>concurrency</li><li>audio</li><li>android</li></ul>
       </div>
@@ -267,7 +278,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

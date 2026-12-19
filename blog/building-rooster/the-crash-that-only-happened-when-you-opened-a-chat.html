@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The crash that only happened when you opened a chat | Building Rooster</title>
-  <meta name="description" content="My build was tagged “device-verified” and still crashed every chat on open. The cause was a dex register count I had never thought to watch.">
+  <meta name="description" content="Half an hour after a small change to the unread count, every chat in the app crashed the moment you opened it, while the list of chats worked perfectly. The culprit was a number inside the compiled app that I had never once thought to look at.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="The crash that only happened when you opened a chat | Building Rooster">
-  <meta property="og:description" content="My build was tagged “device-verified” and still crashed every chat on open. The cause was a dex register count I had never thought to watch.">
+  <meta property="og:description" content="Half an hour after a small change to the unread count, every chat in the app crashed the moment you opened it, while the list of chats worked perfectly. The culprit was a number inside the compiled app that I had never once thought to look at.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="The crash that only happened when you opened a chat | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The crash that only happened when you opened a chat | Building Rooster">
-  <meta name="twitter:description" content="My build was tagged “device-verified” and still crashed every chat on open. The cause was a dex register count I had never thought to watch.">
+  <meta name="twitter:description" content="Half an hour after a small change to the unread count, every chat in the app crashed the moment you opened it, while the list of chats worked perfectly. The culprit was a number inside the compiled app that I had never once thought to look at.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat#post",
         "headline": "The crash that only happened when you opened a chat",
-        "description": "My build was tagged “device-verified” and still crashed every chat on open. The cause was a dex register count I had never thought to watch.",
+        "description": "Half an hour after a small change to the unread count, every chat in the app crashed the moment you opened it, while the list of chats worked perfectly. The culprit was a number inside the compiled app that I had never once thought to look at.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat",
         "datePublished": "2027-06-09",
         "dateModified": "2027-06-09",
         "inLanguage": "en",
         "keywords": "android, compose, dex, debugging",
-        "wordCount": 377,
+        "wordCount": 1137,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,21 +248,32 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 8: Android &amp; on-device</p>
             <h1 class="h1 mt-6">The crash that only happened when you opened a chat</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-09">9 June 2027</time> · 2 min read · Post 76 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-09">9 June 2027</time> · 5 min read · Post 76 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">My build was tagged “device-verified” and still crashed every chat on open. The cause was a dex register count I had never thought to watch.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">Half an hour after a small change to the unread count, every chat in the app crashed the moment you opened it, while the list of chats worked perfectly. The culprit was a number inside the compiled app that I had never once thought to look at.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 2026-10-13 every chat screen crashed the instant it opened. The chat list worked fine. Unit tests passed. The build had already shipped under a commit marked “device-verified,” because that verification had only opened the list, never an actual chat. The stack trace was a java.lang.VerifyError: a register “has type Undefined but expected Integer.”</p>
-<p>The ChatView composable is about 1,000 lines. Compose’s Column, Box and Row are inline functions, so the whole thing compiles into a single JVM method. Every <code>var x by remember { mutableStateOf() }</code> holds a dex register for the length of that method. One extra state local pushed the method to 259 registers. Past 256, D8 (AGP 8.11.2) relocates the method arguments into 16-bit registers and emitted a read of a register that is never written. That bytecode looks valid, so it compiled and passed tests, but the ART verifier rejects it at class-load time. That is why it only died when the screen opened.</p>
-<p>I found it by unzipping classes*.dex from the APK and reading <code>registers :</code> under <code>name : 'ChatView'</code> with dexdump. The disassembly from <code>dexdump -d</code> pointed at the never-written read. The fix (commit ce5000c) was to hoist all the screen-level flags into one <code>@Stable internal class ChatUiState</code>, held by a single <code>remember</code>, instead of adding new locals. Register count fell from 259 to 235. I set a standing rule to keep it under about 245.</p>
-<p>I decided to treat the dex register count as a build-time budget. After any build that touches a big composable, I run a dexdump register check. Per-screen state lives in one Stable holder, and when the count creeps up the next lever is to extract inline UI chunks into their own composables.</p>
-<p>I accepted that one enormous composable is fragile under D8 and has to be policed by tooling rather than fully refactored. A rewrite of ChatView was too risky to take on that day.</p>
-<p>The other fix was to my own process. Any check that calls a build “device-verified” now has to open the actual screen that changed, a real chat, not just the list that hosts it.</p>
+<p>On 13 October, at 11:24 in the morning, I pushed a change that made notifications behave more like a proper messenger’s. Among other things, tapping a notification now opened the chat at your first unread message, with a little divider saying how many messages you’d missed. The build had been checked on a device and the tests passed, so it went out, and within half an hour I knew that every single chat screen now closed the app the instant it opened.</p>
+<h2>A green build that couldn’t open a chat</h2>
+<p>The strange part was how selective the crash was. The list of conversations loaded perfectly, and you could scroll it, search it and tap around it, but the moment you opened any actual chat, the app vanished. My device check had only opened that list, never a conversation inside it, which is how a build I considered verified had gone out with the one screen people use most completely broken.</p>
+<p>The error said <code>java.lang.VerifyError</code>, and it complained that a register “has type Undefined but expected Integer”. That needs a little unpacking. Android apps are compiled into a format called dex, which the phone’s runtime, known as ART, loads and runs. Inside dex, every function gets a set of numbered slots called registers, which are where it keeps its working values while it runs, a bit like the numbered pigeonholes on a sorting desk. Before ART runs any piece of code for the first time, it checks that code to make sure it’s sane, and this check is the verifier. It had found code trying to read a pigeonhole that nothing had ever put anything into, so it refused to load the whole screen.</p>
+<h2>Two hundred and fifty-nine pigeonholes</h2>
+<p>To see why, you need to know a little about how the screen was built. The app’s interface is written in Compose, Google’s toolkit for describing what should be on screen in Kotlin code. In Compose a screen is a function, called a composable, and the chat screen’s composable, ChatView, had grown to about a thousand lines. The building blocks it’s made of, such as columns, rows and boxes, are what’s called inline functions, which means the compiler pastes their contents straight into whatever calls them. So all thousand lines compiled into one single enormous function.</p>
+<p>On top of that, every piece of screen state, such as whether a dialog is open or a viewer is showing, was its own little variable declared with <code>remember</code>, and each one held on to a register for the whole length of that function. The unread divider added one more of those variables, and that pushed ChatView to 259 registers. That number matters because 256 is a boundary. Past it, D8, the tool in Android’s build chain that turns compiled Kotlin into dex, has to shuffle the function’s inputs into a different range of registers, and the version I was using, the one bundled with Android Gradle Plugin 8.11, got that shuffle wrong. It read one of the function’s arguments from a register it had never filled.</p>
+<p>Everything about that bytecode looked valid to the compiler, which is why the build succeeded and the unit tests, which never load that screen on a real Android runtime, all passed. Only ART’s verifier, at the moment the screen’s code was first loaded on a phone, could see the problem, and that’s exactly why the crash waited until you opened a chat.</p>
+<p>I found it by doing something I’d never needed to do before. I unzipped the app’s package, pulled out its dex files and ran them through <code>dexdump</code>, a tool that prints what’s inside a dex file, and under ChatView it showed 259 registers. The full disassembly, which is the compiled code printed back out as readable instructions, then pointed straight at the read of the register nobody had ever written to.</p>
+<h2>Moving the clutter into one box</h2>
+<p>By 11:54, thirty minutes after the change that caused it, the fix was out. Rather than adding yet another loose variable, I gathered the screen’s twenty dialog, viewer and bookkeeping flags into one class called <code>ChatUiState</code>, held by a single <code>remember</code>. The class is marked <code>@Stable</code>, which tells Compose it can trust the object to report its own changes, so the screen still redraws when a flag flips. Twenty pigeonholes became one, the register count fell from 259 to 235, and I left a comment on the class explaining why, so that any new flag would go in there too.</p>
+<p>I did think about the obvious alternative, which was to break ChatView into smaller pieces properly, and I decided against it that day. Rewriting the most heavily used screen in the app in a hurry felt more dangerous than the bug, so I accepted that one enormous composable is fragile under D8 and would have to be watched by tooling rather than rebuilt.</p>
+<p>That watching started the same afternoon. At 13:10 I added a script, <code>scripts/check-dex-registers.sh</code>, which unzips the built app, reads every method’s register count and fails if any of the app’s own methods reaches 245, which leaves a little headroom below the real limit. It became one of the steps every push has to pass. When it fails, it tells you what to do, which is to move state into a holder like ChatUiState or pull a chunk of interface out into its own composable.</p>
+<h2>The guard that guarded nothing</h2>
+<p>That said, the guard had blind spots of its own. On 26 October I noticed that if <code>dexdump</code> printed nothing at all, the script read zero methods, found nothing over the limit and happily reported a pass. I changed it so that reading no methods counts as a failure, since a check that didn’t run shouldn’t look like a check that passed.</p>
+<p>The same thing nearly happened again on 18 December, when a new version of Android’s build tools arrived half installed. Its folder existed but <code>dexdump</code> wasn’t in it yet, so the script now goes looking through every installed version for one that really has the tool. Every larger plan I’ve written since tells me to run the guard at the end of each phase and to keep new code in its own files, so that no single function quietly creeps back towards the line.</p>
+<p>Looking back, the bigger fix was to my own process. The build that crashed had been checked on a device, but the check had opened the list and stopped there. Now anything I call verified on a device has to open the actual screen that changed, which in this case meant opening a real chat rather than only the list of chats that leads to it.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>android</li><li>compose</li><li>dex</li><li>debugging</li></ul>
       </div>
@@ -271,7 +282,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

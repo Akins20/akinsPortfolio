@@ -74,7 +74,38 @@ def words(p):
     return sum(len(x.split()) for x in p["paras"]) + len(p["hook"].split())
 
 
+# Rewritten posts: rewrites/post-NN.md replaces the original body. A first line
+# "Hook: ..." replaces the hook; "## " lines are subheadings, "> " lines quotes,
+# and {{diagram}} / {{screenshot}} mark where those go. Rewritten posts carry no
+# template boxes: explanations live in the prose.
+REWRITES = HERE / "rewrites"
+
+
+def load_rewrite(p):
+    f = REWRITES / f"post-{p['num']:02d}.md"
+    if not f.exists():
+        return
+    text = f.read_text().strip()
+    if text.startswith("Hook:"):
+        first, _, text = text.partition("\n")
+        p["hook"] = first[len("Hook:"):].strip()
+    blocks = []
+    for raw in re.split(r"\n\s*\n", text.strip()):
+        b = " ".join(line.strip() for line in raw.strip().splitlines())
+        if b.startswith("## "):
+            blocks.append(("h2", b[3:]))
+        elif b.startswith("> "):
+            blocks.append(("quote", b[2:]))
+        elif b in ("{{diagram}}", "{{screenshot}}"):
+            blocks.append((b.strip("{}"), ""))
+        else:
+            blocks.append(("p", b))
+    p["blocks"] = blocks
+    p["paras"] = [t for kind, t in blocks if kind in ("p", "quote")]
+
+
 for p in POSTS:
+    load_rewrite(p)
     p["slug"] = slugify(p["title"])
     p["path"] = f"{SERIES}{p['slug']}"
     p["mins"] = max(2, round((words(p) + 60) / 220))
@@ -223,8 +254,20 @@ def post_page(i, p):
     body = []
     diag = DIAGRAMS.get(num)
     shot = None if diag else screenshot_for(p)
-    extra = EXTRAS.get(num)
-    for k, para in enumerate(p["paras"]):
+    extra = None if p.get("blocks") else EXTRAS.get(num)
+    if p.get("blocks"):
+        for kind, text in p["blocks"]:
+            if kind == "h2":
+                body.append(f"<h2>{inline(text)}</h2>")
+            elif kind == "quote":
+                body.append(f"<blockquote>{inline(text)}</blockquote>")
+            elif kind == "diagram" and diag:
+                body.append(diag[1]())
+            elif kind == "screenshot" and screenshot_for(p):
+                body.append(shot_html(*screenshot_for(p)))
+            elif kind == "p":
+                body.append(f"<p>{inline(text)}</p>")
+    for k, para in enumerate([] if p.get("blocks") else p["paras"]):
         body.append(f"<p>{inline(para)}</p>")
         if k == 0 and extra:
             body.append(f'<aside class="plain-terms"><p class="kicker part-kicker">In plain terms</p><p>{H.escape(extra[0])}</p></aside>')
@@ -261,7 +304,7 @@ def post_page(i, p):
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="{SERIES}" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="{SERIES}" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 
@@ -314,7 +357,7 @@ def hub_page():
       <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
       <p class="kicker mt-10">A series in nine parts</p>
       <h1 class="h1 mt-6 max-w-[14ch]">Building <em>Rooster</em></h1>
-      <p class="lede measure mt-8">How a small Android chatbot became a chat, calls and social app on Google Play in five months, built solo with an AI coding assistant as the only other pair of hands. Eighty-five short posts, each one problem, the decision behind it, the tradeoff accepted and what happened next. New posts arrive every Monday, Wednesday and Friday.</p>
+      <p class="lede measure mt-8">In July 2026 I started building a small Android chatbot, and by December it had grown into a messaging app with calls, a social feed and spaces for teams, available on Google Play. I built it on my own, with an AI coding assistant as my only help, and these posts tell how it actually went, including the wrong turns, the bugs that fooled me and the decisions I’d make differently. You don’t need to be a developer to follow along, because every technical idea is explained as it comes up, and a new post arrives every Monday, Wednesday and Friday.</p>
       <nav class="series-toc mt-10" aria-label="Parts">{toc}</nav>
     </header>
 
@@ -360,7 +403,7 @@ band = f'''<!-- rooster-band -->
         <div>
           <p class="kicker">Series · new posts Monday, Wednesday and Friday</p>
           <h2 id="series-title" class="h2 mt-4">Building <em>Rooster</em></h2>
-          <p class="lede measure mt-5">How a small Android chatbot became a chat, calls and social app on Google Play in five months, built solo. Encryption, calls, AI costs, the backend, design and shipping.</p>
+          <p class="lede measure mt-5">How a small Android chatbot grew into a full messaging app on Google Play in five months, built by one person and told with the wrong turns left in, so you can follow it without being a developer.</p>
         </div>
         <a href="{SERIES}" class="btn btn-primary">Read the series</a>
       </div>

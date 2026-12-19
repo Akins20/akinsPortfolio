@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Feature flags you flip from the box in ten seconds | Building Rooster</title>
-  <meta name="description" content="I wanted to switch costly features off in seconds without shipping an app update. An audit showed most of my existing flags only hid buttons while the server kept doing the expensive work anyway.">
+  <meta name="description" content="I wanted to be able to switch an expensive feature off in seconds, without shipping an app update and waiting for people to install it. Then an audit showed that most of my switches only hid a button, while the server carried on doing the costly work behind it.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Feature flags you flip from the box in ten seconds | Building Rooster">
-  <meta property="og:description" content="I wanted to switch costly features off in seconds without shipping an app update. An audit showed most of my existing flags only hid buttons while the server kept doing the expensive work anyway.">
+  <meta property="og:description" content="I wanted to be able to switch an expensive feature off in seconds, without shipping an app update and waiting for people to install it. Then an audit showed that most of my switches only hid a button, while the server carried on doing the costly work behind it.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/feature-flags-you-flip-from-the-box-in-ten-seconds">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Feature flags you flip from the box in ten seconds | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Feature flags you flip from the box in ten seconds | Building Rooster">
-  <meta name="twitter:description" content="I wanted to switch costly features off in seconds without shipping an app update. An audit showed most of my existing flags only hid buttons while the server kept doing the expensive work anyway.">
+  <meta name="twitter:description" content="I wanted to be able to switch an expensive feature off in seconds, without shipping an app update and waiting for people to install it. Then an audit showed that most of my switches only hid a button, while the server carried on doing the costly work behind it.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/feature-flags-you-flip-from-the-box-in-ten-seconds#post",
         "headline": "Feature flags you flip from the box in ten seconds",
-        "description": "I wanted to switch costly features off in seconds without shipping an app update. An audit showed most of my existing flags only hid buttons while the server kept doing the expensive work anyway.",
+        "description": "I wanted to be able to switch an expensive feature off in seconds, without shipping an app update and waiting for people to install it. Then an audit showed that most of my switches only hid a button, while the server carried on doing the costly work behind it.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/feature-flags-you-flip-from-the-box-in-ten-seconds",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/feature-flags-you-flip-from-the-box-in-ten-seconds",
         "datePublished": "2027-03-22",
         "dateModified": "2027-03-22",
         "inLanguage": "en",
         "keywords": "feature-flags, operations, ai",
-        "wordCount": 398,
+        "wordCount": 1137,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-ai.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,21 +248,32 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 4: Backend</p>
             <h1 class="h1 mt-6">Feature flags you flip from the box in ten seconds</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-22">22 March 2027</time> · 2 min read · Post 40 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-22">22 March 2027</time> · 5 min read · Post 40 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">I wanted to switch costly features off in seconds without shipping an app update. An audit showed most of my existing flags only hid buttons while the server kept doing the expensive work anyway.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">I wanted to be able to switch an expensive feature off in seconds, without shipping an app update and waiting for people to install it. Then an audit showed that most of my switches only hid a button, while the server carried on doing the costly work behind it.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>Some features cost real money to run, the AI ones most of all, so I needed to kill them instantly without an app release. I built the flag system on 26 October 2026. Flags live in one JSON file on the box. Edit it and the server re-reads within about 10 seconds: no restart, no release, nobody’s socket dropped. Deleting the file turns everything back on. Environment variables set the startup defaults, and the file wins over them.</p>
-<p>The invariant I cared about most is that anything not named is on. I enforce that in three independent places, so an older server that sends no flag set, a newer server naming a feature a build has never heard of, and a plain mistyped file all leave working features standing. Fail-open was a deliberate choice: a config mistake should never silently hide something that works.</p>
-<figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-ai.webp"><img src="/assets/shots/rooster-ai.jpg" alt="Rooster AI planning a day" width="540" height="960" loading="lazy" decoding="async"></picture><figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>
-<p>Then came the uncomfortable part. On 6 November 2026 I audited what the server actually enforced and found it honored only about four features. Everything else merely hid UI, so the client stopped showing a button while the server happily kept doing the work behind it. I reworked it across commits 3880ce4, c24c440, 50c1640 and b7b7862. Now one Features object is built in main and passed to every route, and the AI gateway returns 403 feature_off for any purpose whose switch is off. Enforcement moved out of the UI and into the server, where it belongs.</p>
-<p>A couple of details that mattered. Per-account tester allowlists live in a separate file, so a rollback reads the main file exactly as it was before. And a companion AI meter counts calls and bytes rather than tokens, because the proxy streams responses straight through without parsing them, so tokens are not something it can see.</p>
-<p>The tradeoff of fail-open is that a brand-new feature is live until someone explicitly names and disables it. To contain that, I configured the AI assistant I build with to refuse writes to the flag files without my explicit per-change approval. The result: the costly features (assistant, AI-in-calls, transcription, cloud, calls) are now genuinely gated server-side, and I can kill any of them from the box within seconds.</p>
+<p>Some parts of the app cost real money every time someone uses them, and the AI features cost the most, because every question to the assistant or every call transcribed is a bill from Google for the Gemini model behind it. If one of those ever started running away, or a bug made it loop, I didn’t want my only option to be building a new version of the app, getting it through the Play Store and then waiting for people to update. Pausing something expensive should take a minute, not a release.</p>
+<h2>A file the server rereads every ten seconds</h2>
+<p>So on 26 October I built feature flags, which are simply named on and off switches that the app checks before it shows or runs a feature. Mine live in one small JSON file, a plain text format of names and values, sitting beside the server’s data. When I edit that file, the server notices and rereads it within about ten seconds, with no restart, no release and nobody’s connection dropped, and it passes the current set of switches to each phone on a request the app already makes regularly. Deleting the file turns everything back on, while the server’s startup settings provide the defaults and the file overrides them.</p>
+<p>The rule I cared about most was that anything not named in the file is on. I enforced that in three separate places, because there are three different ways a name can go missing. An older server might send no switches at all, a newer server might name a feature that an older copy of the app has never heard of, and I might simply mistype the file, in which case the last good set stays in force. In each of those cases, working features stay standing.</p>
+<p>That choice is called failing open, and I made it on purpose. The alternative, failing closed, would mean that a typo in a config file could quietly hide something that works perfectly well, and a feature nobody had thought about must never vanish just because nobody remembered to mention it. I also gave chat AI its own switch, separate from the assistant, so I could pause the expensive assistant while keeping cheap things like translation running.</p>
+<h2>The audit on 6 November</h2>
+<p>For eleven days I believed I had kill switches. Then on the morning of 6 November I went through what the server actually enforced, feature by feature, and the answer was uncomfortable. The server honoured only about four of them, namely AI in calls, Status, the organisation features and the official account. For almost everything else, the switch only hid a button in the app. Turning off the assistant, chat AI, routines or research made the button disappear, but anyone holding the app’s key could still call the server directly and spend my money, so the switches I’d built to stop spending mostly stopped people from seeing it.</p>
+<p>I reworked it that same morning, in four changes over about twenty minutes. Now one set of switches is built when the server starts and handed to every route, a route being one of the addresses the app talks to, so every part of the server reads the same answer. The AI gateway, which is the doorway every AI request passes through on its way to Google, now refuses any request whose switch is off with a clear “feature off” reply. Research and automatic titles refuse too, and the scheduler that runs people’s routines stops.</p>
+<p>The same audit caught calls, cloud storage, stickers and the social side of the app, whose switches had only hidden screens or, in some cases, done nothing at all. With calls switched off, the server now refuses to hand out relay credentials or ring anyone, which matters because the relay that carries call audio and video when two phones can’t reach each other directly bills by the gigabyte. Ending a call always works, though, since a switch should never trap someone in one. Cloud storage stops taking new files but keeps existing ones readable, and Social stops taking posts and comments.</p>
+<p>It went the other way too. The audit found that the app had never even read some of the switches, chat AI, calls, stickers and transcription among them, and that the assistant could be reached around its own switch through a couple of side doors. Those were closed in the app at the same time, and a refusal from the server now reads, in plain words, “This is switched off right now.”</p>
+<blockquote>The switches I’d built to stop spending mostly stopped people from seeing it.</blockquote>
+<h2>Testers, rollbacks and what the meter can see</h2>
+<p>A few minutes later I added one more piece. A second, separate file lists named test accounts per feature, so I can switch something on for a handful of people while it stays off for everyone else. Keeping it in its own file was deliberate, because if I ever roll the server back to an older build, that build reads the main switch file exactly as it always did, and a mistyped testers file turns nothing on.</p>
+<p>Alongside the switches sits a meter, also built on 26 October, which counts what the AI is being used for, per purpose, per day. It counts calls and bytes rather than tokens, which are the chunks of text Google actually bills by, and that’s a limitation I wrote down plainly. The gateway streams each answer straight through to the phone without reading it, so the token counts that Google tucks into its reply never pass through anything that could count them, and bytes are only a rough stand-in. The honest signal is the ratio between purposes, which tells me which feature is spending the most, rather than an exact bill.</p>
+<h2>The cost of failing open</h2>
+<p>Failing open has a real cost, and I’d rather name it than pretend it away. A brand-new feature is live the moment it ships, until someone explicitly names it in the file and switches it off, so the safety net only catches what I remember to hang in it. To make sure the file itself can’t be changed carelessly, I set up the AI coding assistant I build with so that it refuses to write to the flag files without my explicit approval for each change.</p>
+<p>What I have now is the thing I thought I had on 26 October. The assistant, AI in calls, transcription, cloud storage and calls are switched on the server, where the money is actually spent. I can turn any of them off in about ten seconds, and nobody’s phone needs to know anything more than the reply it gets back.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>feature-flags</li><li>operations</li><li>ai</li></ul>
       </div>
@@ -271,7 +282,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

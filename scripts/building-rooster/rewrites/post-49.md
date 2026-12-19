@@ -1,0 +1,33 @@
+Hook: On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn't run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.
+
+Status started life as the WhatsApp kind, where photos and short videos disappear after a day and only your contacts see them, but in late October I rebuilt it to work more like reels on TikTok. Statuses fill the whole screen, you swipe from one to the next, and if you post one to "Everyone", people who don't have you as a contact can find it. That discovery was the whole point of the rework, and it was also the reason the Everyone audience needed a content check, because anything posted there could land in front of a stranger.
+
+The check itself is an AI model, Google's Gemini, which looks at the picture (or the first frame of a video) and the words, and answers yes or no for each kind of unsafe content. I made it answer category by category rather than give one overall score, so that the line between allowed and refused is drawn in my code instead of being left to the model's sense of a threshold. Statuses for contacts or chosen people are never sent to the model at all, since they go to people the author already knows.
+
+## A check that failed closed, for an hour
+
+So the first version, which went out at the same time as comments on statuses and lifespans of up to two weeks, failed closed. That's the cautious design, where if the check can't give an answer, the status simply doesn't go to Everyone, the way a bouncer who can't read your ID doesn't let you in. I'd also made the free refusals run first and given the paid checks an hourly allowance, so that someone posting a refused picture over and over couldn't run the bill up.
+
+The trouble was that the check couldn't give an answer most of the time. My main AI key was coming back with a 402, the web's code for "payment required", because the prepaid credits had run out, while the backup key was coming back with a 429, which means "too many requests". Topping the credits up wasn't an option at that point, so in practice a failing-closed check meant hardly anyone could post to Everyone at all, and the feature I'd just rebuilt around discovery couldn't discover anything.
+
+About an hour after shipping it, I changed my mind and made the check fail open. Now, when the model can't answer, the status goes up anyway, but it's marked as pending, which means it hasn't been checked and isn't trusted yet. A pending status is kept off the public website, so it can't be found by anyone browsing from outside the app. Meanwhile a background loop wakes every five minutes, takes the oldest pending statuses in small batches, and asks the model again. If the model flags one, it's moved from Everyone down to contacts only, where it stays up for the people who know its author but never reaches strangers. If the model still can't answer, the loop stops at the first failure, since the rest would fail the same way. After any failure the check also rests for five minutes, so a model that's out of credit isn't asked again by every new post.
+
+> A security control bent to a budget, and I wanted to know exactly where it bent.
+
+## Where the gap actually is
+
+I want to be precise about what that decision gave away, because it's easy to make fail-open sound safer than it is. While a status is pending, the author is never blocked, and the status reaches only the author's own contacts inside the app, people who'd see it anyway, until the loop catches up and either clears it or moves it down. What fail-open never does is overrule a real answer, so if the model is working when you post and it flags your status, that's a refusal, and the status never goes to Everyone. The only gap is the window between posting and the next successful check, and keeping pending statuses off the website is what stops that window from being open to the whole internet.
+
+In plain terms, a security control bent to a budget, and I wanted to know exactly where it bent. That residual risk was a conscious call, and I wrote it into the code's own comments with the date, so that nobody, including me later, could mistake it for an accident.
+
+## Birth years and 1080p
+
+The moderation gate wasn't the only safety work in that rework, though. Three days earlier I'd added a birth year, asked once and never changeable, and never sent back to the phone. Since a year alone can't tell me whether someone has had their birthday yet, anyone turning 18 in the current year counted as under 18 until the year ended. An account under 18 couldn't post a status to Everyone, and a message request from a stranger to that account was dropped silently, because a refusal would have told the stranger they'd found a child. Reporting a status also worked without a social profile, since anyone who can see content needs a way to report it.
+
+The video side got a correction too. My first pass had held status videos to 540p, which would have made the server, which has a single processor, re-encode every 1080p video and throw the quality away, even though I'd already decided statuses should go out at full 1080p. A status fills the screen, which makes it the one place soft video really shows. Now a video exported by the app at 1080p is copied straight through without being encoded again, and statuses stay at 30 seconds, which keeps the data bill in check. On top of that came comments one level deep, a "reply privately" option that sends a normal chat message quoting the status, and share links that show a preview card when pasted elsewhere.
+
+## A meter that came too late
+
+Four days later, on 2 November, I added the thing that should have existed first, which was a meter. Every call to the AI now records how much it cost, priced from the token counts the service reports, which are the small chunks of text it bills by. Once a daily budget of $5 is spent, nothing more goes out until midnight UTC, and I'm warned at 80 percent and again at 100. The status checks are charged against the same meter. The commit for it admits plainly that the credits had run out the week before and nothing had told me, until statuses stopped being checked.
+
+That same day the rules for younger people changed underneath everything, too, because I made the whole app 18 and over. Gemini's own terms don't allow apps likely to be used by under-18s, so sign-up now asks for a birth year and month and refuses anyone under 18 before anything is stored. The rules I'd written for minors on Status stayed in the code, but they were no longer the main protection. The five-minute loop is still there, waking up, looking for anything marked pending and asking again.

@@ -1,0 +1,31 @@
+Hook: I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.
+
+An emulator is a pretend phone that runs as a program on your computer, and for a solo developer it's the cheapest way to see an app actually working. Mine was the only test phone I could run, because the machine I did all my device checks on couldn't cope with two at once. So when it broke, everything stopped, and over a few months it broke in more ways than I knew were possible.
+
+## A power cut and a wiped account
+
+The worst failure came on 23 October, after a power cut. When the emulator next started, Android's core system process, the part that keeps the phone running, crashed in a loop while reading its saved permission settings. Each time it failed with "read failed: EIO", which is the operating system admitting it couldn't read the disk. The cut had corrupted the emulator's data partition, the slice of its virtual disk where apps and settings live.
+
+On an emulator image without Google's apps, I could have reached in with root access, the all-powerful administrator mode, and repaired the damaged file. But I was using a Play Store image, the kind that comes with Google's apps so I can test things like notifications properly, and those images don't allow root. The only repair was `-wipe-data`, which resets the emulator to factory state, and that signs the test account out and throws away its encryption keys and history. On an encrypted messenger, losing the keys means going through the whole business of reclaiming them, and I lost several test-account sign-ins and key reclaims to power cuts along the way.
+
+The emulator had a way of haunting me even after I'd stopped using one. On 17 November I deleted and reinstalled the app, and it still demanded my recovery phrase instead of letting me in with my password. That was because my account still listed an emulator as an approved device, one that hadn't run for weeks and could never approve anything again, so the app thought another phone was in use. I fixed it that afternoon so that only a phone heard from in the last week counts as one that can approve.
+
+## Crashes that weren't mine
+
+That same day I finally traced a different problem, which was the emulator crashing on boot with exit code 139, the code a program leaves behind when it dies from touching memory it shouldn't. Buried in the emulator's own log was the line "Failed to unbox VkDevice", printed just after a Google component called the Rive Android Runtime had started up. Rive draws animations, and it had arrived quietly through a Play Store update, the kind Google's apps install on their own. When it started, it reached for Vulkan, a modern graphics system, and SwiftShader, the software stand-in the emulator uses for graphics, couldn't handle what it asked for and took the whole emulator down with it. The fix was to boot with `-feature -Vulkan`, which simply switches Vulkan off.
+
+Graphics caused another oddity, too. For a while every screenshot came back solid black, even of the home screen, and that came from the emulator trying to use my computer's graphics card through its driver. Switching to `-gpu swiftshader_indirect`, which draws everything in software instead, cleared it up. Meanwhile the emulator's default DNS, the service that turns web addresses into the numbers computers actually connect to, kept timing out from inside, so I had to hand it a pair of public DNS servers with `-dns-server`.
+
+## The snapshot that turned back time
+
+Then there were the quiet failures, which were worse because they didn't look like failures at all. Emulators save a snapshot when they close so the next start can resume instantly, like waking a laptop from sleep. One day a stale snapshot loaded and silently put the whole disk back to an earlier day, including an older version of the app, an older sign-in and older keys. I'd assumed `-no-snapshot-save` would stop all that, but it only stops saving, not loading, so now every boot passes `-no-snapshot-load` as well.
+
+Storage ran out too. The emulator refused to install the app at about 250 MB free, and the cure was a command, `pm uninstall-system-updates`, run against the bundled Google apps, which threw away their accumulated updates and freed about 700 MB. I also learned what not to try on that machine, since both `-gpu host` and asking for 6 GB of memory with `-memory 6144` crashed with the same exit code 139.
+
+## Waiting out the thrash
+
+By then I'd noticed a pattern in the bug reports I was filing against my own app. A freshly booted emulator thrashes for three to five minutes, meaning it spends nearly all its time shuffling memory to and from disk rather than doing real work. The load average, a rough count of how many things are waiting for the processor, goes over 100, and kswapd, the part of the system that does the shuffling, never stops. If the app froze in that window and Android called it an ANR, short for "application not responding", the tell was 0 percent of time spent in the app's own code. Alongside that came thousands of major page faults, which are moments when memory has to be fetched back from disk. That's the environment struggling, not the app.
+
+So I standardised a boot recipe, and it's really a list of scars. Every emulator starts with `-no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -feature -Vulkan`, plus the DNS servers, and I always capture its output to a log file so that when it dies the real cause is sitting there in writing. Then I wait out the thrash before trusting anything I see.
+
+That made device checks reliable enough to keep shipping, and a whole class of phantom ANR reports disappeared once I recognised boot-time thrash and graphics failures for what they were. It isn't free, though. Software drawing is slower than using the graphics card, and with only one emulator at a time there's no testing on several devices in parallel. Every check happens in sequence, on one pretend phone, and that phone now starts the same careful way every single time.

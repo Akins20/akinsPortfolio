@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Honestly end-to-end: signing SDPs so a compromised server can’t sit in the middle | Building Rooster</title>
-  <meta name="description" content="The calls already rode WebRTC’s built-in DTLS-SRTP encryption. But the fingerprints that bootstrap it travelled through my server in the clear and nobody checked them. I could not honestly call the calls end-to-end encrypted until I did.">
+  <meta name="description" content="My calls were already encrypted, but the details that set up that encryption passed through my server and nobody ever checked them. Until I did, I couldn’t honestly tell anyone their calls were end-to-end encrypted.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Honestly end-to-end: signing SDPs so a compromised server can’t sit in the middle | Building Rooster">
-  <meta property="og:description" content="The calls already rode WebRTC’s built-in DTLS-SRTP encryption. But the fingerprints that bootstrap it travelled through my server in the clear and nobody checked them. I could not honestly call the calls end-to-end encrypted until I did.">
+  <meta property="og:description" content="My calls were already encrypted, but the details that set up that encryption passed through my server and nobody ever checked them. Until I did, I couldn’t honestly tell anyone their calls were end-to-end encrypted.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/honestly-end-to-end-signing-sdps-so-a-compromised-server-cant">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Honestly end-to-end: signing SDPs so a compromised server can’t sit in the middle | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Honestly end-to-end: signing SDPs so a compromised server can’t sit in the middle | Building Rooster">
-  <meta name="twitter:description" content="The calls already rode WebRTC’s built-in DTLS-SRTP encryption. But the fingerprints that bootstrap it travelled through my server in the clear and nobody checked them. I could not honestly call the calls end-to-end encrypted until I did.">
+  <meta name="twitter:description" content="My calls were already encrypted, but the details that set up that encryption passed through my server and nobody ever checked them. Until I did, I couldn’t honestly tell anyone their calls were end-to-end encrypted.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/honestly-end-to-end-signing-sdps-so-a-compromised-server-cant#post",
         "headline": "Honestly end-to-end: signing SDPs so a compromised server can’t sit in the middle",
-        "description": "The calls already rode WebRTC’s built-in DTLS-SRTP encryption. But the fingerprints that bootstrap it travelled through my server in the clear and nobody checked them. I could not honestly call the calls end-to-end encrypted until I did.",
+        "description": "My calls were already encrypted, but the details that set up that encryption passed through my server and nobody ever checked them. Until I did, I couldn’t honestly tell anyone their calls were end-to-end encrypted.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/honestly-end-to-end-signing-sdps-so-a-compromised-server-cant",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/honestly-end-to-end-signing-sdps-so-a-compromised-server-cant",
         "datePublished": "2027-02-19",
         "dateModified": "2027-02-19",
         "inLanguage": "en",
         "keywords": "security, encryption, webrtc, identity",
-        "wordCount": 388,
+        "wordCount": 1096,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-call.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,21 +248,33 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 2: Calls</p>
             <h1 class="h1 mt-6">Honestly end-to-end: signing SDPs so a compromised server can’t sit in the middle</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-02-19">19 February 2027</time> · 2 min read · Post 25 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-02-19">19 February 2027</time> · 5 min read · Post 25 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-f"><rect x="80" y="185.0" width="16" height="30" rx="8"/><rect x="114" y="165.0" width="16" height="70" rx="8"/><rect x="148" y="140.0" width="16" height="120" rx="8"/><rect x="182" y="100.0" width="16" height="200" rx="8"/><rect x="216" y="125.0" width="16" height="150" rx="8"/><rect x="250" y="155.0" width="16" height="90" rx="8"/><rect x="284" y="80.0" width="16" height="240" rx="8"/><rect x="318" y="110.0" width="16" height="180" rx="8"/><rect x="352" y="145.0" width="16" height="110" rx="8"/><rect x="386" y="170.0" width="16" height="60" rx="8"/><rect x="420" y="130.0" width="16" height="140" rx="8"/><rect x="454" y="90.0" width="16" height="220" rx="8"/><rect x="488" y="120.0" width="16" height="160" rx="8"/><rect x="522" y="160.0" width="16" height="80" rx="8"/><rect x="556" y="180.0" width="16" height="40" rx="8"/><rect x="590" y="150.0" width="16" height="100" rx="8"/><rect x="624" y="105.0" width="16" height="190" rx="8"/><rect x="658" y="135.0" width="16" height="130" rx="8"/><rect x="692" y="165.0" width="16" height="70" rx="8"/><rect x="726" y="185.0" width="16" height="30" rx="8"/><rect x="760" y="170.0" width="16" height="60" rx="8"/><rect x="794" y="145.0" width="16" height="110" rx="8"/><rect x="828" y="115.0" width="16" height="170" rx="8"/><rect x="862" y="155.0" width="16" height="90" rx="8"/><rect x="896" y="175.0" width="16" height="50" rx="8"/><rect x="930" y="190.0" width="16" height="20" rx="8"/><rect x="964" y="180.0" width="16" height="40" rx="8"/><rect x="998" y="160.0" width="16" height="80" rx="8"/><rect x="1032" y="140.0" width="16" height="120" rx="8"/><rect x="1066" y="170.0" width="16" height="60" rx="8"/><rect x="1100" y="185.0" width="16" height="30" rx="8"/><rect x="1134" y="190.0" width="16" height="20" rx="8"/><rect x="1168" y="180.0" width="16" height="40" rx="8"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">The calls already rode WebRTC’s built-in DTLS-SRTP encryption. But the fingerprints that bootstrap it travelled through my server in the clear and nobody checked them. I could not honestly call the calls end-to-end encrypted until I did.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">My calls were already encrypted, but the details that set up that encryption passed through my server and nobody ever checked them. Until I did, I couldn’t honestly tell anyone their calls were end-to-end encrypted.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 2026-11-10 I made the call. The DTLS fingerprints inside each SDP passed through the server unchecked against the identities the chat already trusts, which means a compromised server could in principle swap them and sit in the middle. My decision was to sign, not seal. Each phone signs every SDP with its device identity key. The other phone checks that signature against the device the account vouches for, reusing the chat’s existing Signal identities, then pins it for the rest of the call. A failed signature ends the call as “Couldn’t connect securely.” Older builds carry on unlabelled, so nothing breaks for people who have not updated.</p>
-<p>The label is deliberately conservative. “End-to-end encrypted” shows only on a verified, connected 1:1 call, and only when the verified account is the chat’s own other member. Group calls stay unlabelled until phones can compare legs over the data channel.</p>
-<figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-call.webp"><img src="/assets/shots/rooster-call.jpg" alt="A voice call in Rooster" width="540" height="960" loading="lazy" decoding="async"></picture><figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>
-<p>I ran two adversarial reviews. One of them showed something I had to respect: the server can forge or hold back relayed transcript and Rooster-AI frames. That means any “no transcript, no AI” guarantee has to come from the other phone, inside the encrypted connection, with a heartbeat, not from the server’s word. So the label stays dormant until that data-channel slice is built. I also made the trust direction one-way. The server switch can only ever take the label away, never add it. And a leg that applied an unchecked SDP while the switch was off is never treated as verified again, so you cannot launder an unverified call into a verified one.</p>
-<p>The tradeoff is honest about its limits. The strongest guarantees and group calls wait for the data-channel work. Signing rather than sealing accepts that the server still sees the fingerprints; it just cannot substitute them without being caught. I would rather ship a label that is true for exactly the case it covers than a reassuring badge that overstates what I can prove.</p>
-<p>It is built and device-tested for 1:1, and the label shows on verified, connected 1:1 calls. Group verification is deferred until phones can compare legs themselves.</p>
+<p>Every call in the app was encrypted from the very first day, because WebRTC, the technology that carries the calls, encrypts everything by default. The trouble was in how the two phones agree on that encryption, and on 10 November I finally faced the fact that the agreement went through the one place I’d been promising people it didn’t need to trust, which was my own server.</p>
+<h2>The envelope everyone could open</h2>
+<p>To start a call, each phone sends the other a description of itself, called an SDP, which lists things like the sound and video formats it supports and how to reach it on the network. It also carries a fingerprint, a short summary of that phone’s encryption certificate, which works like the seal on an envelope. When the call connects, the encryption handshake, known as DTLS, checks that the phone on the other end really holds the certificate matching that fingerprint, and only then does the encrypted audio and video start to flow.</p>
+<p>The weak point was that these descriptions travelled through my server, and nothing checked the fingerprints against anything the phones already trusted. In principle, a compromised server could swap both fingerprints for its own and sit quietly in the middle of the call, decrypting one side and re-encrypting for the other, while both phones happily reported a secure connection. I had no reason to think anyone had done that, but I also had no way to show they couldn’t, and that’s the bar a label like “end-to-end encrypted” should have to clear.</p>
+<h2>Sign, don’t seal</h2>
+<p>There were two ways to close that gap. I could seal the descriptions, encrypting them so the server couldn’t read them at all, or I could sign them, leaving them readable but adding a signature that proves which phone wrote them, much like a handwritten signature on a letter that anyone can read. I chose to sign, because it closed the hole I actually cared about with far less machinery.</p>
+<p>So each phone now signs every description it sends with its device identity key. That’s the same key the chat already uses for its encrypted messages, built on Signal’s design, so I wasn’t inventing a second identity system. The phone on the other end checks the signature against the device the other person’s account vouches for, and then pins it, so that the same phone has to be on the other end for the rest of the call. If a signature doesn’t match, the call ends with “Couldn’t connect securely”, and older versions of the app that don’t sign anything carry on as before, without a label, so nobody who hasn’t updated loses their calls.</p>
+<p>The label itself was deliberately cautious. “End-to-end encrypted” would only show on a one-to-one call that was verified and connected, and only when the verified account was the other member of that same chat.</p>
+<h2>What the reviews wouldn’t let me claim</h2>
+<p>I ran two adversarial reviews, sets of independent checks each told to find a way around what I’d built, and the first one showed me something I had to respect. Calls could carry live transcripts and the in-call AI, and the frames that switched those on and off, including each person’s yes to being heard, were still relayed by my server. That meant the server could forge someone’s consent and have their voice sent to the AI, or hide that a transcript was running while the call claimed to be private.</p>
+<p>In other words, a promise of “no transcript and no AI on this call” couldn’t rest on the server’s word. It had to come from the other phone itself, from inside the encrypted connection. So at first I left the label switched off until I’d built a way for the phones to talk directly.</p>
+<p>That way arrived twenty-five minutes later, as a data channel, which is a private side lane inside the call’s encrypted connection for small messages rather than sound. Where both phones signed that they supported it, transcripts and the AI’s frames moved inside it and any relayed copies were ignored. Every four seconds each phone also reports there whether a transcript or the AI is on and which of its connections it verified, and the label now needs that report, fresh, from every phone on the call.</p>
+<h2>The second review, and the label today</h2>
+<p>The second review, about half an hour after that, found that the server could still forge a yes through the old relay in a few narrow ways. It could do it from a phone the other side had no connection to yet, from a connection still being checked, or by stripping one side’s signature block off a message. Since no released version of the app had transcripts or the AI in calls yet, nothing needed the relay for them, so those frames now travel inside the channel or not at all.</p>
+<p>The same review tightened smaller things. A yes now belongs to the specific connection it was given on, so a reused ID can never borrow someone else’s consent, and a one-to-one call checks that the other phone has nobody else on its side. Freshness is measured over a round trip, so a server holding messages back makes the channel go stale instead of looking healthy.</p>
+<p>I also made the trust run in one direction only. The server switch for this feature can only ever take the label away and never add it. A connection that accepted an unchecked description while that switch was off is never treated as verified again, so you can’t launder an unverified call into a verified one.</p>
+<p>The honest limit is that the server still sees the fingerprints, since I signed rather than sealed; it just can’t substitute them without the call ending. Because every phone now vouches for its own connections over the channel, group calls could carry the label too, and it was tested on real phones for both one-to-one and group calls. I’d rather show a label that’s true for exactly the case it covers than a reassuring badge that claims more than I can prove.</p>
+<p>That principle got its test in December. When the AI joins a call, its voice reaches people through my server rather than inside the encrypted audio, so on voice calls its little “the AI is here” line took the place of the end-to-end line. On 18 December I switched the AI in calls off for now, and the end-to-end line went back where it belongs.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>security</li><li>encryption</li><li>webrtc</li><li>identity</li></ul>
       </div>
@@ -271,7 +283,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

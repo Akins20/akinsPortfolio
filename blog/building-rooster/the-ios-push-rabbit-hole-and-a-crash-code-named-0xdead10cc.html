@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The iOS push rabbit-hole and a crash code named 0xdead10cc | Building Rooster</title>
-  <meta name="description" content="My push stack was built for Android: data-only FCM messages. On iPhone those are silent background pushes that Apple throttles and drops, and the natural fix runs straight into an OS kill code.">
+  <meta name="description" content="Every notification the app sent was shaped for Android, and on an iPhone most of them would have arrived late or not at all. The obvious fix ran straight into an iOS crash code, 0xdead10cc.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="The iOS push rabbit-hole and a crash code named 0xdead10cc | Building Rooster">
-  <meta property="og:description" content="My push stack was built for Android: data-only FCM messages. On iPhone those are silent background pushes that Apple throttles and drops, and the natural fix runs straight into an OS kill code.">
+  <meta property="og:description" content="Every notification the app sent was shaped for Android, and on an iPhone most of them would have arrived late or not at all. The obvious fix ran straight into an iOS crash code, 0xdead10cc.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-ios-push-rabbit-hole-and-a-crash-code-named-0xdead10cc">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="The iOS push rabbit-hole and a crash code named 0xdead10cc | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The iOS push rabbit-hole and a crash code named 0xdead10cc | Building Rooster">
-  <meta name="twitter:description" content="My push stack was built for Android: data-only FCM messages. On iPhone those are silent background pushes that Apple throttles and drops, and the natural fix runs straight into an OS kill code.">
+  <meta name="twitter:description" content="Every notification the app sent was shaped for Android, and on an iPhone most of them would have arrived late or not at all. The obvious fix ran straight into an iOS crash code, 0xdead10cc.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-ios-push-rabbit-hole-and-a-crash-code-named-0xdead10cc#post",
         "headline": "The iOS push rabbit-hole and a crash code named 0xdead10cc",
-        "description": "My push stack was built for Android: data-only FCM messages. On iPhone those are silent background pushes that Apple throttles and drops, and the natural fix runs straight into an OS kill code.",
+        "description": "Every notification the app sent was shaped for Android, and on an iPhone most of them would have arrived late or not at all. The obvious fix ran straight into an iOS crash code, 0xdead10cc.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-ios-push-rabbit-hole-and-a-crash-code-named-0xdead10cc",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-ios-push-rabbit-hole-and-a-crash-code-named-0xdead10cc",
         "datePublished": "2027-05-28",
         "dateModified": "2027-05-28",
         "inLanguage": "en",
         "keywords": "ios, push, apns, media",
-        "wordCount": 430,
+        "wordCount": 1310,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,20 +248,33 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 7: Shipping &amp; growth</p>
             <h1 class="h1 mt-6">The iOS push rabbit-hole and a crash code named 0xdead10cc</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-05-28">28 May 2027</time> · 2 min read · Post 70 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-05-28">28 May 2027</time> · 6 min read · Post 70 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><path d="M120 320 Q 600 -40 1080 320"/><path d="M220 320 Q 600 40 980 320"/><path d="M320 320 Q 600 120 880 320"/><line x1="80" y1="320" x2="1120" y2="320"/></g><g class="cv-f"><circle cx="120" cy="320" r="10"/><circle cx="220" cy="320" r="10"/><circle cx="320" cy="320" r="10"/><circle cx="600" cy="320" r="10"/><circle cx="880" cy="320" r="10"/><circle cx="980" cy="320" r="10"/><circle cx="1080" cy="320" r="10"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">My push stack was built for Android: data-only FCM messages. On iPhone those are silent background pushes that Apple throttles and drops, and the natural fix runs straight into an OS kill code.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">Every notification the app sent was shaped for Android, and on an iPhone most of them would have arrived late or not at all. The obvious fix ran straight into an iOS crash code, 0xdead10cc.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>I built the groundwork on 2026-12-04 with migration v87. Devices now register a platform field (android, ios, or ios_voip) with separate APNs and PushKit tokens, and a new APNs sender uses a cached ES256 provider token.</p>
-<p>The push types split by behaviour. Messages go as visible alerts with mutable-content:1 so a Notification Service Extension can decrypt them and show the real preview. Incoming calls go as VoIP pushes (apns-push-type: voip via PushKit), which FCM cannot send at all. Quiet events like reads, mute probes, reactions taken back and a call ending go as background pushes. Official broadcast posts reach iPhones as one APNs alert per device (collapsing, priority 5), because an iPhone cannot join an FCM topic.</p>
-<p>The extension design is shaped entirely by crash code 0xdead10cc. iOS kills a suspended process that holds a lock on a file in a shared App Group container, and SQLite in WAL mode holds locks for as long as a connection is open. So the app’s main database must not live in the group. Only the Signal and Olm identity store moves there, opened per-decrypt under a file lock and then closed. The extension hands decrypted results back to the app as small sealed files named by message id, all inside its roughly 24 MB memory limit. One subtlety I had to preserve: opening a sealed message advances Olm’s ratchet, so the same message can never be opened twice, and the extension must honour that from its own process.</p>
-<p>On media, I taught the Social service to transcode iPhone formats. HDR HEVC is written as 8-bit 4:2:0 H.264, HLG and PQ video is tone-mapped to SDR BT.709 with zscale and Hable, and HEIC, HEIF and AVIF are converted via libheif with an ffmpeg 7.1+ fallback. I tested on the build machine’s ffmpeg 8.0.1 and on a macOS-written HEIC via libheif 1.21.</p>
-<p>The tradeoffs are visible. An iPhone with no PushKit token hears a call only as a plain alert. HDR video is not fully tone-mapped in every path yet, so some clips may look flat. And HEIC photos are not decoded server-side, so the iPhone app has to upload JPEG for photos. The server push and media groundwork deployed to a staging copy on 2026-12-04, all behind config that stays off until the Apple keys are set. The extension itself is still to be built in the iOS messenger phase.</p>
+<p>When the iPhone work began in early December, the server already sent notifications to every Android phone, so it looked as if only the delivery would need to change. Then I read how iPhones treat the kind of message I’d been sending, and the job got a great deal bigger.</p>
+<h2>Pushes that Apple would quietly drop</h2>
+<p>A push notification is the small message a server sends to a phone through the phone maker’s own delivery service, which can wake the app even when it isn’t running. On Android that service is Firebase Cloud Messaging, or FCM, and the app had always used data-only messages, which carry information for the app to act on and leave it to the app to decide what, if anything, to show. That works well on Android, but on an iPhone a data-only message counts as a silent background push, and Apple throttles those and drops them when it decides the phone has better things to do. So a message from a friend might reach an iPhone minutes late, or never.</p>
+<p>So on 4 December I rebuilt the server’s side of it. Each device now registers which platform it is, Android or iPhone, and an iPhone registers two separate tokens, which are the addresses Apple’s delivery service uses to find that one phone. One is for APNs, Apple’s ordinary push service, and the other is for PushKit, the special channel reserved for incoming calls. A new sender talks to APNs directly, signing in with a short-lived token it makes from Apple’s key and keeps cached so it isn’t rebuilt for every push.</p>
+<p>Once I could reach iPhones properly, I had to sort every push by how it behaves. Messages go as visible alerts with a flag set that lets a small helper program on the phone, called a Notification Service Extension, rewrite the text before you see it. That matters because messages are end-to-end encrypted, so the server only knows that someone sent you something and can’t put the actual words in the notification. The extension’s job is to decrypt the message on the phone and show the real preview.</p>
+<p>Incoming calls go as VoIP pushes through PushKit, which ring the phone like a real call, and FCM can’t send those at all. Quiet events go as background pushes, such as a chat being read on your other phone, a reaction being taken back or a call ending, since being throttled is fine for those. Finally, posts from the official app account reach iPhones as one alert per device. On Android those posts go to a topic, a kind of mailing list that every phone joins, but an iPhone can’t join an FCM topic, so the server sends each one individually and skips anyone who has muted the official chat.</p>
+<h2>The crash code that decided the design</h2>
+<p>The extension was where it got difficult, and the shape of it was decided entirely by a crash code. The extension runs as its own separate process, apart from the main app, so to decrypt a message it needs to share some files with the app. On an iPhone that shared space is called an App Group container, a folder that both the app and its helpers can reach.</p>
+<p>The catch is a rule iOS enforces without mercy. If a process is suspended, meaning frozen in the background, while it holds a lock on a file in that shared folder, iOS kills it. The crash report carries the code 0xdead10cc, which fittingly reads like “dead lock”. The database I use, SQLite, holds locks on its files for as long as a connection stays open, especially in the WAL mode that lets reads and writes overlap. So the obvious design, putting the app’s message database in the shared folder where the extension can read it, is a well-known way to get your app killed at random.</p>
+<p>So the main database stays out of the shared folder entirely, and the extension never touches it. Only the identity store, the small database that holds this phone’s encryption keys and sessions, moves into the group, and it’s opened for the length of one decryption under a file lock that both processes respect, then closed again. Whatever the extension decrypts, it hands back to the app as a small sealed file named after the message, and the app collects those files the next time it runs. All of that has to fit inside about 24 MB of memory, which is the limit iOS gives a notification extension.</p>
+<p>There was one subtle rule I had to carry across from Android as well. The encryption uses a ratchet, a mechanism that moves forward to a new key with every message so that an old key can never open new messages. Opening a sealed message advances the ratchet, which means the same message can never be opened twice. If the extension opened a message and the app then tried to open it again, the second attempt would fail, so the handoff files are what let the app use what the extension already opened instead of trying again.</p>
+<h2>Photos and video from an iPhone camera</h2>
+<p>Meanwhile the iPhone’s camera created its own problem, because it doesn’t produce the files Android phones do. An iPhone records 10-bit HDR video in a format called HEVC by default, and saves photos as HEIC rather than JPEG. My first pass that afternoon only handled half of it. The video encoder now always writes standard 8-bit H.264, which nearly every phone can play, but I noted that HDR wasn’t tone-mapped yet, so some clips might look flat. Tone mapping is the process of squeezing the extra brightness range of HDR into what a normal screen can show. I also noted that the server couldn’t decode HEIC photos, so the iPhone app would have to upload JPEG.</p>
+<p>Those caveats lasted less than an hour. In the next commit the server learned to convert HEIC, HEIF and AVIF photos using libheif, with ffmpeg as a fallback, and to tone-map HDR video down to standard colour so that iPhone clips neither failed nor looked washed out. I tested it on the build machine’s ffmpeg 8.0.1 and on a HEIC photo written by a Mac, through libheif 1.21. All of this went to a separate staging copy of the server the same day, and everything stayed switched off until Apple’s keys were set.</p>
+<h2>Ten days of nothing arriving</h2>
+<p>Then there was a gap I hadn’t noticed. The server had been able to send APNs pushes since 4 December, but the iPhone app never actually gave the server its token, so no push could possibly reach one. I fixed that on 14 December, along with a smaller bug in which tapping a notification opened nothing, because the chat it pointed at was tucked inside a part of the message the app wasn’t reading.</p>
+<p>The same day I built the extension itself. It reads the sign-in from the shared folder, opens the identity store under the shared lock, fetches the chat, opens the one message the push named and writes the real words into the notification. If anything goes wrong within 20 seconds, the server’s placeholder line simply stays. PushKit followed that afternoon, so a locked or closed iPhone could finally ring for a call. Without a PushKit token, an iPhone only hears about a call as a plain alert.</p>
+<p>What I still couldn’t do was watch the extension run. The simulator never starts a notification extension for a test push, and it has no connection to Apple’s real push service. So a fresh message decrypting itself on a lock screen still needed a real iPhone, a signed build and the server’s Apple key. Everything up to that point was checked, and the last step was waiting for hardware.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>ios</li><li>push</li><li>apns</li><li>media</li></ul>
       </div>
@@ -270,7 +283,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 

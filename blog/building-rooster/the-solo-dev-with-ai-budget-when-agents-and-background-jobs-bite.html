@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The solo-dev-with-AI budget: when agents and background jobs bite back | Building Rooster</title>
-  <meta name="description" content="Spawning review agents burned 3 million tokens in a single round and halted all my work twice in four days. A trailing &amp;amp; quietly ran my whole build chain twice. Here is what I changed.">
+  <meta name="description" content="One round of AI review agents burned about 3 million tokens and, twice in four days, used up my account’s limit and stopped all my work mid-run. Around the same time, a single stray character ran my whole build chain twice.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="The solo-dev-with-AI budget: when agents and background jobs bite back | Building Rooster">
-  <meta property="og:description" content="Spawning review agents burned 3 million tokens in a single round and halted all my work twice in four days. A trailing &amp;amp; quietly ran my whole build chain twice. Here is what I changed.">
+  <meta property="og:description" content="One round of AI review agents burned about 3 million tokens and, twice in four days, used up my account’s limit and stopped all my work mid-run. Around the same time, a single stray character ran my whole build chain twice.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-solo-dev-with-ai-budget-when-agents-and-background-jobs-bite">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="The solo-dev-with-AI budget: when agents and background jobs bite back | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The solo-dev-with-AI budget: when agents and background jobs bite back | Building Rooster">
-  <meta name="twitter:description" content="Spawning review agents burned 3 million tokens in a single round and halted all my work twice in four days. A trailing &amp;amp; quietly ran my whole build chain twice. Here is what I changed.">
+  <meta name="twitter:description" content="One round of AI review agents burned about 3 million tokens and, twice in four days, used up my account’s limit and stopped all my work mid-run. Around the same time, a single stray character ran my whole build chain twice.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-solo-dev-with-ai-budget-when-agents-and-background-jobs-bite#post",
         "headline": "The solo-dev-with-AI budget: when agents and background jobs bite back",
-        "description": "Spawning review agents burned 3 million tokens in a single round and halted all my work twice in four days. A trailing &amp; quietly ran my whole build chain twice. Here is what I changed.",
+        "description": "One round of AI review agents burned about 3 million tokens and, twice in four days, used up my account’s limit and stopped all my work mid-run. Around the same time, a single stray character ran my whole build chain twice.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-solo-dev-with-ai-budget-when-agents-and-background-jobs-bite",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-solo-dev-with-ai-budget-when-agents-and-background-jobs-bite",
         "datePublished": "2027-06-28",
         "dateModified": "2027-06-28",
         "inLanguage": "en",
         "keywords": "solo-dev, ai-tools, gradle, workflow",
-        "wordCount": 469,
+        "wordCount": 1061,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-ai.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,22 +248,31 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 8: Android &amp; on-device</p>
             <h1 class="h1 mt-6">The solo-dev-with-AI budget: when agents and background jobs bite back</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-28">28 June 2027</time> · 2 min read · Post 85 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-28">28 June 2027</time> · 5 min read · Post 85 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">Spawning review agents burned 3 million tokens in a single round and halted all my work twice in four days. A trailing <code>&amp;</code> quietly ran my whole build chain twice. Here is what I changed.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">One round of AI review agents burned about 3 million tokens and, twice in four days, used up my account’s limit and stopped all my work mid-run. Around the same time, a single stray character ran my whole build chain twice.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>Working as a solo developer with an AI coding assistant, two resource limits kept biting. Spawning subagents burned the shared account token budget fast enough to halt all work, and backgrounded shell chains quietly ran twice.</p>
-<p>I had a “patch factory” pattern: a planning agent per package, plus a hostile reviewer agent, plus a reviser. It hit the account session limit twice in four days, killing runs mid-way. One factory round over five packages cost about 3 million subagent tokens, and every subagent spends from the same budget as the main session. The standing rule became: use agents and workflows only when a task is genuinely massive, truly parallel, or explicitly requested. A review, a sweep, or a “check these files” job is done inline with grep, git log and reading. Even when an agent is justified, I skip the separate reviewer and reviser, because the Gradle build, a careful read of the diff, and the emulator check catch what the reviewer caught.</p>
-<figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-ai.webp"><img src="/assets/shots/rooster-ai.jpg" alt="Rooster AI planning a day" width="540" height="960" loading="lazy" decoding="async"></picture><figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>
-<p>There is a hard constraint underneath it: one Gradle project means one builder. Two concurrent Gradle runs fight over the same <code>app/build</code>, and on Windows the loser dies with <code>Couldn't delete ...\processDebugResources\R.jar</code> because the winner holds the jar open. I also saw KSP cache wipes mid-run and <code>OutOfMemoryError: GC overhead limit exceeded</code> from two Kotlin compilers at once. Relocating the build directory to dodge it only produces bogus “internal in...” errors, because Kotlin’s friend-path wiring is computed from the build dir.</p>
-<p>The backgrounding bug taught me that a trailing <code>&amp;</code> applies to the whole <code>&amp;&amp;</code> list, not just the last command. A <code>lint &amp;&amp; test &amp;&amp; commit &amp;&amp; train &amp;</code> chain ran entirely in the background. It made a duplicate commit and started a second identical model-training run 21 seconds before the one I launched properly. Both wrote the same log, interleaved and with NUL holes, and the same checkpoint, and split the CPU for 50 minutes.</p>
-<p>So I default to doing the work inline: map, implement, test and review with reads, greps, tests and the emulator, and reserve agents for massive or truly-parallel work only. Never two Gradle builds at once. Never end a shell chain with <code>&amp;</code>: checks and commits run in the foreground, and long jobs launch as their own background call.</p>
-<p>Token-budget exhaustion stopped halting runs, build-directory contention went away once I serialised Gradle, and the duplicate-training class of bug was eliminated. The tradeoff is giving up the speed of parallel agents and concurrent builds for staying inside a fixed account budget on one machine. Slower in the moment, but it keeps work from being killed mid-run.</p>
+<p>I build the app alone, but not entirely unaided, because much of the work happens in a long conversation with an AI coding assistant. If you read the project’s commit messages you can tell, since they often describe me in the third person as “the owner”, as in “on the owner’s word”. That way of working is fast, and it has limits that aren’t obvious until you hit them, and in my case two of them kept biting. Spawning extra AI helpers burned through a shared budget fast enough to halt everything, and commands I sent to run in the background quietly ran twice.</p>
+<h2>The patch factory</h2>
+<p>The first problem grew out of something that worked well at the start. As far back as August, the commits for the social features read like a checklist of reviews, with each phase “hardened after adversarial review” and a count of the findings. An adversarial review means asking a second AI agent, a separate copy of the assistant given its own task, to attack the work and look for what’s wrong with it, rather than to admire it.</p>
+<p>Over time that grew into what I called a patch factory. For each package of work there was a planning agent, then a hostile reviewer agent, then a reviser agent that applied what the reviewer found. It felt thorough, and to be fair it did catch real bugs. A review of the on-device features on 26 November found that six of the stores holding what the phone had learned would treat an unreadable file as an empty one, which meant they could have saved over everything they’d learned.</p>
+<p>The cost was the problem. AI models charge by the token, which is roughly a word or part of a word, and every agent reads and writes a lot of them. One factory round over five packages used about 3 million tokens in the helper agents alone, and every one of those helpers spends from the same account budget as the main conversation. Twice in four days the factory hit the account’s session limit, and when that happens everything stops, so runs were killed halfway through with work half applied.</p>
+<p>So I made a standing rule. Agents and multi-step workflows are only for jobs that are genuinely massive, truly parallel, or ones I’ve explicitly asked for. A review, a sweep through the code or a “check these files” job gets done in the main conversation, with plain searches, the git history and careful reading. Even when an agent is justified, I now skip the separate reviewer and reviser, because the build, a careful read of the diff and a check on the emulator catch what the reviewer used to catch, without tripling the bill.</p>
+<h2>One project, one builder</h2>
+<p>Underneath that sits a hard limit of the machine itself, which is that one Gradle project can only have one build running at a time. Gradle is the tool that turns Android source code into an installable app, and it writes everything into a single folder, <code>app/build</code>. When two builds run at once on Windows, they fight over that folder, and the loser dies with an error saying it “Couldn’t delete” a file called <code>R.jar</code>, because the other build is holding it open.</p>
+<p>Parallel agents made this worse, since each one wants to build and test its own work. I also saw the cache for KSP, a tool that generates code during the build, wiped in the middle of a run. Once I even got an <code>OutOfMemoryError: GC overhead limit exceeded</code>, which is Java giving up because two Kotlin compilers running side by side had eaten all the memory. Moving one build into a different folder to dodge the clash only produced bogus errors about things being “internal”, because Kotlin works out which code is allowed to see which from the build folder’s location.</p>
+<h2>The ampersand at the end</h2>
+<p>Meanwhile the second problem was smaller and sillier. In a command shell you can chain commands with <code>&amp;&amp;</code>, which means “run the next one only if the last one worked”, and you can put a single <code>&amp;</code> at the end of a line to send it to run in the background. What I hadn’t appreciated was that the trailing <code>&amp;</code> applies to the entire chain, not only to the last command in it.</p>
+<p>So a line that amounted to “lint, then test, then commit, then train a model, all in the background” ran completely in the background, including the commit. It made a duplicate commit, and it started a second, identical model-training run 21 seconds before the one I launched properly. Both runs wrote to the same log file, interleaved and riddled with gaps of empty bytes, and to the same checkpoint file, and they split the processor between them for 50 minutes.</p>
+<p>The rule since then is that no shell chain ever ends with <code>&amp;</code>. Checks and commits always run in the foreground, where I can see them finish, and long jobs like training are launched as their own separate background task.</p>
+<h2>What I gave up</h2>
+<p>Putting it together, the default now is to do the work inline, in one conversation. I map the problem, make the change, run the tests and review it myself with reads, searches, the build and the emulator, and agents are kept for work that’s massive or truly parallel. There are never two Gradle builds at once, and since 3 December the project’s checks run on this machine rather than on a hosted service, through a single script, <code>scripts/ci.sh</code>, which I run before every push.</p>
+<p>Since then, running out of tokens has stopped killing runs, the fights over the build folder have gone away, and I haven’t had another duplicate training run. The price is speed, because parallel agents and concurrent builds really are faster when they work. I’ve traded that for staying inside a fixed budget on one machine, which is slower in the moment but means a job I start is a job that finishes. The commit messages still call me “the owner”, which is accurate enough, since the assistant does a great deal of the typing and I’m the one who decides when it’s allowed to spend.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>solo-dev</li><li>ai-tools</li><li>gradle</li><li>workflow</li></ul>
       </div>
@@ -272,7 +281,7 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> solo, from the Android app to the Go server. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
       </div>
     </section>
 
