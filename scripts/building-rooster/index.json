@@ -59,8 +59,8 @@
   "title": "The crash my telemetry couldn't see",
   "slug": "the-crash-my-telemetry-couldnt-see",
   "path": "/blog/building-rooster/the-crash-my-telemetry-couldnt-see",
-  "mins": 2,
-  "hook": "My crash dashboard showed three crashes. Users said the app was constantly crashing. The real count lived in a place my Java handler could never reach."
+  "mins": 6,
+  "hook": "My crash dashboard said three. The people using Rooster said it kept closing on them. They were right, and it took me two months and one wrong theory to see why."
  },
  {
   "num": 8,

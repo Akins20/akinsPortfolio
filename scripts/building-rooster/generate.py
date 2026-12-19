@@ -74,7 +74,38 @@ def words(p):
     return sum(len(x.split()) for x in p["paras"]) + len(p["hook"].split())
 
 
+# Rewritten posts: rewrites/post-NN.md replaces the original body. A first line
+# "Hook: ..." replaces the hook; "## " lines are subheadings, "> " lines quotes,
+# and {{diagram}} / {{screenshot}} mark where those go. Rewritten posts carry no
+# template boxes: explanations live in the prose.
+REWRITES = HERE / "rewrites"
+
+
+def load_rewrite(p):
+    f = REWRITES / f"post-{p['num']:02d}.md"
+    if not f.exists():
+        return
+    text = f.read_text().strip()
+    if text.startswith("Hook:"):
+        first, _, text = text.partition("\n")
+        p["hook"] = first[len("Hook:"):].strip()
+    blocks = []
+    for raw in re.split(r"\n\s*\n", text.strip()):
+        b = " ".join(line.strip() for line in raw.strip().splitlines())
+        if b.startswith("## "):
+            blocks.append(("h2", b[3:]))
+        elif b.startswith("> "):
+            blocks.append(("quote", b[2:]))
+        elif b in ("{{diagram}}", "{{screenshot}}"):
+            blocks.append((b.strip("{}"), ""))
+        else:
+            blocks.append(("p", b))
+    p["blocks"] = blocks
+    p["paras"] = [t for kind, t in blocks if kind in ("p", "quote")]
+
+
 for p in POSTS:
+    load_rewrite(p)
     p["slug"] = slugify(p["title"])
     p["path"] = f"{SERIES}{p['slug']}"
     p["mins"] = max(2, round((words(p) + 60) / 220))
@@ -223,8 +254,20 @@ def post_page(i, p):
     body = []
     diag = DIAGRAMS.get(num)
     shot = None if diag else screenshot_for(p)
-    extra = EXTRAS.get(num)
-    for k, para in enumerate(p["paras"]):
+    extra = None if p.get("blocks") else EXTRAS.get(num)
+    if p.get("blocks"):
+        for kind, text in p["blocks"]:
+            if kind == "h2":
+                body.append(f"<h2>{inline(text)}</h2>")
+            elif kind == "quote":
+                body.append(f"<blockquote>{inline(text)}</blockquote>")
+            elif kind == "diagram" and diag:
+                body.append(diag[1]())
+            elif kind == "screenshot" and screenshot_for(p):
+                body.append(shot_html(*screenshot_for(p)))
+            elif kind == "p":
+                body.append(f"<p>{inline(text)}</p>")
+    for k, para in enumerate([] if p.get("blocks") else p["paras"]):
         body.append(f"<p>{inline(para)}</p>")
         if k == 0 and extra:
             body.append(f'<aside class="plain-terms"><p class="kicker part-kicker">In plain terms</p><p>{H.escape(extra[0])}</p></aside>')
