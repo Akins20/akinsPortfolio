@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>When the free plan runs out | Elijah Ogunbiyi</title>
-  <meta name="description" content="Two live sites went dark when a shared hosting quota ran out. What was really burning it, how caching fixed it, and the traps in moving to Cloudflare.">
+  <meta name="description" content="In early December every deployment on my hosting account was frozen and two live sites were showing an error page, which forced me to find out what was really eating the free allowance, and what it would take to move.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="When the free plan runs out | Elijah Ogunbiyi">
-  <meta property="og:description" content="Two live sites went dark when a shared hosting quota ran out. What was really burning it, how caching fixed it, and the traps in moving to Cloudflare.">
+  <meta property="og:description" content="In early December every deployment on my hosting account was frozen and two live sites were showing an error page, which forced me to find out what was really eating the free allowance, and what it would take to move.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/when-the-free-plan-runs-out">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="When the free plan runs out | Elijah Ogunbiyi">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="When the free plan runs out | Elijah Ogunbiyi">
-  <meta name="twitter:description" content="Two live sites went dark when a shared hosting quota ran out. What was really burning it, how caching fixed it, and the traps in moving to Cloudflare.">
+  <meta name="twitter:description" content="In early December every deployment on my hosting account was frozen and two live sites were showing an error page, which forced me to find out what was really eating the free allowance, and what it would take to move.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,7 +146,7 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/when-the-free-plan-runs-out#post",
         "headline": "When the free plan runs out",
-        "description": "Two live sites went dark when a shared hosting quota ran out. What was really burning it, how caching fixed it, and the traps in moving to Cloudflare.",
+        "description": "In early December every deployment on my hosting account was frozen and two live sites were showing an error page, which forced me to find out what was really eating the free allowance, and what it would take to move.",
         "url": "https://elijahogunbiyi.com/blog/when-the-free-plan-runs-out",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/when-the-free-plan-runs-out",
         "datePublished": "2026-12-14",
@@ -162,7 +162,7 @@
         "isPartOf": {
           "@id": "https://elijahogunbiyi.com/blog/#blog"
         },
-        "wordCount": 643
+        "wordCount": 976
       },
       {
         "@type": "BreadcrumbList",
@@ -231,8 +231,8 @@
         <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
         <p class="kicker mt-10">Infrastructure · Hosting</p>
         <h1 class="h1 mt-6 max-w-[18ch]">When the free plan runs out</h1>
-        <p class="lede measure mt-8">Two live sites went dark when a shared hosting quota ran out. What was really burning it, how caching fixed it, and the traps in moving to Cloudflare.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-14">14 December 2026</time> · 3 min read</p>
+        <p class="lede measure mt-8">In early December every deployment on my hosting account was frozen and two live sites were showing an error page, which forced me to find out what was really eating the free allowance, and what it would take to move.</p>
+        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-14">14 December 2026</time> · 5 min read</p>
       </header>
 
       <figure class="wrap mt-12 sm:mt-16">
@@ -241,35 +241,23 @@
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>One morning every deployment on my Vercel account was frozen, and two live sites were showing an error instead of their pages. The free plan’s limits are shared across every project on an account, and one busy site had used them up for all of them. This post covers what was actually burning the quota, how I fixed it, and the traps I hit while moving the sites to Cloudflare.</p>
-
-<h2>Find what’s actually expensive</h2>
-<p>For LettsTV, a news site, the usage report pointed at two things. Every image went through the host’s paid image optimiser. And the homepage and category pages rendered from scratch on every single visit, because they read the page number and the open-article panel from the URL on the server, which quietly turns caching off.</p>
-<p>Neither of those is a hosting problem. Moving them to a different host as they were would only have moved the bill.</p>
-
-<h2>Make pages cacheable by design</h2>
-<ul>
-  <li><strong>Images go straight to the image CDN.</strong> A small custom loader asks Cloudinary for the right size and format directly, so the host does no image work at all.</li>
-  <li><strong>The URL stops fighting the cache.</strong> Page numbers moved into the path, and old links redirect. The open-article panel is read in the browser, so the server can serve one cached page to everyone.</li>
-  <li><strong>Cached pages refresh when content changes.</strong> The backend tells the site exactly which pages a new or edited story touches, so pages can stay cached for longer and still update within seconds.</li>
-</ul>
-
-<h2>Check it fits before you move</h2>
-<p>Next.js runs on Cloudflare Workers through OpenNext. Before committing to it I built both sites and checked that each Worker fit within the free plan’s size limit, which they did comfortably. Then I deployed to a test address, sent bursts of traffic, and read the CPU time per request from Cloudflare’s own logs instead of guessing. Cached pages are cheap. Pages rendered for the first time are where the time goes, so more caching was the fix there too: on the store, caching product pages cut the work on a typical visit by more than two-thirds.</p>
-
-<blockquote>Caching doesn’t just make good pages fast. It makes bad pages permanent, unless you design for failure.</blockquote>
-
-<h2>Trap one: caching makes errors sticky</h2>
-<p>On the first test build, the news API had a brief outage, and the site happily cached an empty homepage and a sitemap with no articles. The old code caught API errors and returned an empty list, which was harmless when every visit re-rendered and disastrous once pages were cached. The fix was to stop hiding failures: let the error through, so the framework keeps serving the last good page instead of caching a broken one. The same applied to the store’s sitemap.</p>
-
-<h2>Trap two: settings that lived in the old host</h2>
-<p>The store read its API address from a setting that only existed in Vercel’s dashboard, and that value is baked in at build time. The first Cloudflare build quietly fell back to a localhost address. It looked fine at a glance and would have failed for every real visitor. The public values now live in the repository, and the real secrets live in the Worker as secrets.</p>
-
-<h2>Trap three: will email still work?</h2>
-<p>The store sends email through Gmail, and that kind of connection doesn’t work on every serverless platform. Rather than guess, I ran the real Worker with a deliberately wrong password. Gmail rejected the login, which proved the connection itself worked, so with the real password the mail would go through.</p>
-
-<h2>What I took from it</h2>
-<p>Cache by default, and treat every “dynamic” page as a decision rather than an accident. Make failures loud, especially once you cache. Move settings into the code where you can see them. And test the boring paths, like email and the sitemap, before the day they matter.</p>
+<p>In early December, every deployment on my Vercel account was frozen, and two live sites, the LettsTV news site and the Ogascounty store, were showing an error page instead of their content. Vercel is the service that had been hosting them, and on its free plan the monthly limits are shared across every project on an account, so one busy site had quietly used up the allowance for all of them. The obvious reaction would have been to move everything somewhere else straight away, but moving a site that costs too much to run usually just moves the bill, so I started by finding out what was actually burning through the quota.</p>
+<h2>Finding what was really expensive</h2>
+<p>For LettsTV, the usage report pointed at two things, and neither of them was really about the host. The first was images, because every picture on the site was being passed through Vercel’s paid image optimiser, the service that resizes photos to suit each screen, even though the pictures were already stored with Cloudinary, which can do that job itself. The second was that the homepage and the category pages were being built from scratch on every single visit, which was a surprise until I worked out why.</p>
+<p>Those pages read the page number, and which article was open in a side panel, from the web address on the server, and in the framework the site uses, doing that quietly switches off caching. Caching is simply keeping a ready-made copy of a page so the next visitor can be handed it instantly, and without it, every visitor triggered a fresh build of the page and another charge against the allowance.</p>
+<h2>Making the pages easy to keep</h2>
+<p>So the fixes went into the site itself rather than the hosting. Images now go straight to Cloudinary through a small piece of code that asks it for the right size and format directly, which means the host does no image work at all. Page numbers moved into the address path itself, so the second page of a section has its own address that can be cached like any other, and old links redirect to the new ones. Meanwhile, the open-article panel is now read in the visitor’s browser, which lets the server hand the same cached page to everyone.</p>
+<p>The obvious worry with caching a news site is that readers might see a stale page after a story changes. To deal with that, the site’s backend now tells the website exactly which pages a new or edited story affects, so those pages are rebuilt within seconds while everything else stays cached for much longer.</p>
+<h2>Checking it fits before moving anything</h2>
+<p>Only after that did I look at a new home. The site is built with Next.js, and a project called OpenNext lets Next.js sites run on Cloudflare Workers, small programs that run on Cloudflare’s servers close to each visitor. Before committing to anything I built the site that way and checked that it fitted inside the free plan’s size limit, which it did comfortably. Then I put it on a test address, sent bursts of traffic at it, and read the processing time for every request from Cloudflare’s own logs rather than guessing.</p>
+<p>That testing showed the same pattern everywhere. Pages served from the cache were cheap, while pages being built for the first time were where the time went, so more caching kept paying off. On the store, for example, caching each product page for five minutes cut the work on a typical visit by more than two-thirds.</p>
+<h2>Three traps I nearly walked into</h2>
+<p>The first trap appeared on the very first test build. The news site’s backend had a brief outage at that moment, and the website happily cached an empty homepage and a sitemap with no articles in it. The old code caught any error from the backend and quietly returned an empty list, which did little harm when every visit rebuilt the page, but once pages were cached, that empty result would have been served to everyone. The fix was to stop hiding failures and let the error show, so the site keeps serving the last good copy of a page instead of saving a broken one.</p>
+<p>The second trap was on the store. It read the address of its backend from a setting that only existed in Vercel’s dashboard, and because that value is baked in when the site is built, the first build on Cloudflare quietly fell back to a local test address. At a glance everything looked fine, yet every real visitor would have hit an error, so the public settings now live in the code where they can be seen.</p>
+<p>The third was email. The store sends messages through Gmail, and that kind of connection doesn’t work on every serverless platform, so rather than guess, I ran the real code with a deliberately wrong password. Gmail rejected the login, which was exactly what I wanted to see, because it proved the connection itself was getting through.</p>
+<h2>Where each site ended up</h2>
+<p>In the end, the three sites went three different ways. This portfolio moved to Cloudflare and runs there now. LettsTV is fully prepared and tested on Cloudflare, with the switch of its domain still to come. For Ogascounty, the test run showed it would work, but I decided to serve the store from its own server instead, alongside the backend it already uses there.</p>
+<p>The habits I kept from all of it are fairly simple. I treat every page that can’t be cached as a decision that needs a reason, and I let failures show instead of hiding them, especially once caching is involved. I also keep settings in the code where I can see them, and I test the dull parts, like email and the sitemap, well before the day they matter.</p>
         </div>
       </div>
     </article>

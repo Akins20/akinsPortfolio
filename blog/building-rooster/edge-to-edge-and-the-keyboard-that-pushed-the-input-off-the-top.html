@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Edge-to-edge and the keyboard that pushed the input off the top of the screen | Building Rooster</title>
-  <meta name="description" content="A tester told me the chat composer floated to the top of the screen and stayed there while typing. The cause was two correct-looking lines doing the same job twice.">
+  <meta name="description" content="A friend testing the app told me the chat input “floats all the way to the top and stays there even while typing.” The cause was two sensible-looking settings each moving it out of the keyboard’s way, so it moved twice.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Edge-to-edge and the keyboard that pushed the input off the top of the screen | Building Rooster">
-  <meta property="og:description" content="A tester told me the chat composer floated to the top of the screen and stayed there while typing. The cause was two correct-looking lines doing the same job twice.">
+  <meta property="og:description" content="A friend testing the app told me the chat input “floats all the way to the top and stays there even while typing.” The cause was two sensible-looking settings each moving it out of the keyboard’s way, so it moved twice.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/edge-to-edge-and-the-keyboard-that-pushed-the-input-off-the-top">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Edge-to-edge and the keyboard that pushed the input off the top of the screen | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Edge-to-edge and the keyboard that pushed the input off the top of the screen | Building Rooster">
-  <meta name="twitter:description" content="A tester told me the chat composer floated to the top of the screen and stayed there while typing. The cause was two correct-looking lines doing the same job twice.">
+  <meta name="twitter:description" content="A friend testing the app told me the chat input “floats all the way to the top and stays there even while typing.” The cause was two sensible-looking settings each moving it out of the keyboard’s way, so it moved twice.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/edge-to-edge-and-the-keyboard-that-pushed-the-input-off-the-top#post",
         "headline": "Edge-to-edge and the keyboard that pushed the input off the top of the screen",
-        "description": "A tester told me the chat composer floated to the top of the screen and stayed there while typing. The cause was two correct-looking lines doing the same job twice.",
+        "description": "A friend testing the app told me the chat input “floats all the way to the top and stays there even while typing.” The cause was two sensible-looking settings each moving it out of the keyboard’s way, so it moved twice.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/edge-to-edge-and-the-keyboard-that-pushed-the-input-off-the-top",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/edge-to-edge-and-the-keyboard-that-pushed-the-input-off-the-top",
         "datePublished": "2027-06-18",
         "dateModified": "2027-06-18",
         "inLanguage": "en",
         "keywords": "android, compose, edge-to-edge, insets",
-        "wordCount": 402,
+        "wordCount": 1109,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chat.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,20 +246,28 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 8: Android &amp; on-device</p>
         <h1 class="h1 mt-6 max-w-[22ch]">Edge-to-edge and the keyboard that pushed the input off the top of the screen</h1>
-        <p class="lede measure mt-8">A tester told me the chat composer floated to the top of the screen and stayed there while typing. The cause was two correct-looking lines doing the same job twice.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-18">18 June 2027</time> · 2 min read · Post 80 of 85</p>
+        <p class="lede measure mt-8">A friend testing the app told me the chat input “floats all the way to the top and stays there even while typing.” The cause was two sensible-looking settings each moving it out of the keyboard’s way, so it moved twice.</p>
+        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-18">18 June 2027</time> · 5 min read · Post 80 of 85</p>
         <div class="part-cover part-cover-band mt-12"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>A tester reported that in chat “the input floats all the way to the top and stays there even while typing.” Turning on edge-to-edge drawing plus a keyboard-aware padding modifier had made the composer jump roughly twice the keyboard’s height and stay there until the field lost focus.</p>
-<p>The trap was <code>enableEdgeToEdge()</code> plus <code>Modifier.imePadding()</code> with no <code>android:windowSoftInputMode</code> set. The default, SOFT_INPUT_ADJUST_UNSPECIFIED, makes the system pan the whole window up by the keyboard height, and imePadding() then adds the keyboard height again. That is a double displacement, and it persists while the field is focused.</p>
-<figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-chat.webp"><img src="/assets/shots/rooster-chat.jpg" alt="A one-to-one chat in Rooster" width="540" height="960" loading="lazy" decoding="async"></picture><figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>
-<p>The fix had three parts, verified on device on 2026-07-17 (commit 92dbcf2). First, <code>android:windowSoftInputMode=&quot;adjustResize&quot;</code> on the activity. This one is load-bearing: with decorFitsSystemWindows=false the window then does not resize either, so imePadding applies exactly once. Second, the Scaffold content was wrapped in <code>Box(Modifier.padding(padding).consumeWindowInsets(padding))</code> to avoid a dead band between composer and keyboard. Third, the bottomBar got its own <code>imePadding()</code> and hides its NavigationBar while <code>WindowInsets.isImeVisible</code>. That last part matters because consumeWindowInsets only propagates down the content subtree, and ScaffoldLayout subcomposes the bottomBar as a sibling slot, so a bottomBar-hosted input has to handle the inset itself.</p>
-<p>The net result is the “WhatsApp look”: the composer sits flush on the keyboard, and the nav bar is hidden while typing. One more surface needed attention. Any WebView host needs its own imePadding() once adjustResize is set, because it had been silently relying on the window pan to reveal focused in-page inputs.</p>
-<p>There was a debugging gotcha that cost me time. An emulator AVD with <code>hw.keyboard</code> on makes Gboard render a floating companion toolbar that reports a zero ime inset, so the layout never moves and insets cannot be tested at all. You have to turn the hardware keyboard off to get a docked keyboard.</p>
-<p>The decision I settled on was to make inset handling explicit and local: set adjustResize, consume the scaffold padding once, and have every sibling slot and any WebView that the consumed inset cannot reach pad itself. The cost is that every keyboard-adjacent surface now carries its own inset logic instead of relying on one global behavior. That is more code and more places to get it wrong, but under edge-to-edge it is the only reliable structure.</p>
+<p>In the middle of July a friend and I spent some time testing the app on real phones, and the list of problems that came back was long. Hanging up a call killed the whole app, a video call died the moment it connected, and emoji seemed to be broken. The report that puzzled me most, though, was about the chat input, which according to my friend floated all the way to the top of the screen as soon as you started typing and stayed there until you tapped away.</p>
+<h2>Two helpers doing the same job</h2>
+<p>To explain what went wrong, I need two ideas. The first is edge-to-edge, which is when an app draws behind the phone’s status bar at the top and its navigation bar at the bottom, instead of inside a box between them. It looks modern, but it means the app has to keep its own buttons clear of those bars. It does that using measurements Android provides called insets, which are simply how much of each edge is covered by something, such as the bars or the on-screen keyboard. The second idea is that I’d built the interface with Compose, Google’s toolkit for describing screens in code, where a small instruction called <code>Modifier.imePadding()</code> adds space beneath something equal to the keyboard’s height, IME being the technical name for the keyboard.</p>
+<p>I had turned on edge-to-edge with <code>enableEdgeToEdge()</code> and put <code>imePadding()</code> on the input, and both of those are textbook moves. What I hadn’t done was tell Android how the window itself should react to the keyboard, which is a setting in the app’s manifest called <code>android:windowSoftInputMode</code>. Left unset, Android falls back to a default that pans the whole window upwards by the height of the keyboard, so that whatever you’re typing into stays visible. Then imePadding added the keyboard’s height again on top, so the input was lifted twice and landed somewhere near the top of the screen, where it stayed for as long as the field had focus.</p>
+<h2>Three changes, verified on 17 July</h2>
+<p>The fix went out on 17 July, in the same commit as the call crashes, and it had three parts. First I set <code>adjustResize</code> on the activity, which tells Android not to pan the window. That one was load-bearing, because with edge-to-edge switched on the window doesn’t actually resize either, which means imePadding ends up being the only thing moving the input, exactly once.</p>
+<p>Second, I had to deal with the Scaffold, the standard Compose layout that holds a screen’s main content along with slots for a top bar and a bottom bar. It hands its content a padding value describing the space those bars take up, and I wrapped the content in a box that applied that padding and then marked it as consumed with <code>consumeWindowInsets</code>. Consumed means the children are told that space is already taken care of, so they don’t add it again, which would have left a dead band between the input and the keyboard.</p>
+<p>Third, the bottom bar got its own <code>imePadding()</code>, and it now hides the app’s navigation bar while the keyboard is showing. That part matters because consuming insets only flows down to the content’s own children. The Scaffold lays out its bottom bar as a sibling slot, a neighbour rather than a child, so anything living in the bottom bar has to handle the keyboard itself. The result was the look people know from WhatsApp, with the input sitting flush on the keyboard and the navigation bar out of the way while you type. As for the broken emoji, they had never been broken at all, since they made the round trip to the server byte for byte, and the problem was simply that the panel was unreachable through the broken layout.</p>
+<h2>The places it came back</h2>
+<p>That wasn’t the end of it, because every surface near the keyboard turned out to carry its own small piece of this logic. Any screen built around a WebView, which is an embedded web page inside the app, needed its own imePadding once adjustResize was set, since it had been quietly relying on the window pan to bring focused fields on a page into view.</p>
+<p>Two weeks later, on 31 July, I found that the chat input was sitting underneath the navigation bar whenever the keyboard was closed, where it couldn’t be tapped at all. The keyboard padding is exactly zero when there’s no keyboard, and the input had been surviving only because the app’s bottom navigation bar happened to occupy that space. When I made that bar hide inside a chat, the padding it had been contributing vanished and the input dropped into the gap. That was my change, and I hadn’t rechecked what was relying on it. So I replaced the logic with a single modifier that takes the larger of the keyboard inset and the navigation bar inset, which is right whether the keyboard is up, down or replaced by the emoji panel.</p>
+<p>The same assumption bit again in November. When the tab bar started floating over the content on 2 November, the shell stopped padding the screen for the keyboard, but the keyboard slot in a chat still assumed it did. So on 12 November I had to fix an input that rose slowly and got left under the keyboard when you switched back from the emoji panel.</p>
+<h2>The emulator that couldn’t show me</h2>
+<p>There was one more gotcha, and it cost me real time. On an emulator, a pretend phone running on my computer, with the setting <code>hw.keyboard</code> switched on, the emulator assumes a physical keyboard is attached. Gboard then shows only a small floating toolbar, which reports a keyboard inset of zero, so the layout never moves and you can’t test any of this at all. You have to switch the hardware keyboard off to get a normal docked keyboard. Even in late November I was still hitting a version of it, when the emulator’s floating keyboard left the sticker panel with no height to show anything in.</p>
+<p>So the structure I settled on is explicit and local. The activity uses adjustResize, the shell consumes its scaffold padding once, and every sibling slot and WebView that the consumed inset can’t reach pads itself. That’s more code and more places to get it wrong than one global behaviour would be, but under edge-to-edge it’s the only arrangement I’ve found that holds. The chat input now sits right on top of the keyboard, where my friend expected it to be all along.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>android</li><li>compose</li><li>edge-to-edge</li><li>insets</li></ul>
       </div>

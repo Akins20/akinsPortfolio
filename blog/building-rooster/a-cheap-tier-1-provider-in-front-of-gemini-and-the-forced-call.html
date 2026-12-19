@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>A cheap tier-1 provider in front of Gemini, and the forced-call trap | Building Rooster</title>
-  <meta name="description" content="I put a cheaper provider in front of Gemini and translated at the edge so the app never knew. Then a code review found the free tier was quietly dropping every forced tool call.">
+  <meta name="description" content="I put a much cheaper AI provider in front of Gemini and had the server translate between them, so the app never had to know. Within the hour, a review found that the cheap side was quietly swallowing a whole class of requests.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="A cheap tier-1 provider in front of Gemini, and the forced-call trap | Building Rooster">
-  <meta property="og:description" content="I put a cheaper provider in front of Gemini and translated at the edge so the app never knew. Then a code review found the free tier was quietly dropping every forced tool call.">
+  <meta property="og:description" content="I put a much cheaper AI provider in front of Gemini and had the server translate between them, so the app never had to know. Within the hour, a review found that the cheap side was quietly swallowing a whole class of requests.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/a-cheap-tier-1-provider-in-front-of-gemini-and-the-forced-call">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="A cheap tier-1 provider in front of Gemini, and the forced-call trap | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="A cheap tier-1 provider in front of Gemini, and the forced-call trap | Building Rooster">
-  <meta name="twitter:description" content="I put a cheaper provider in front of Gemini and translated at the edge so the app never knew. Then a code review found the free tier was quietly dropping every forced tool call.">
+  <meta name="twitter:description" content="I put a much cheaper AI provider in front of Gemini and had the server translate between them, so the app never had to know. Within the hour, a review found that the cheap side was quietly swallowing a whole class of requests.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/a-cheap-tier-1-provider-in-front-of-gemini-and-the-forced-call#post",
         "headline": "A cheap tier-1 provider in front of Gemini, and the forced-call trap",
-        "description": "I put a cheaper provider in front of Gemini and translated at the edge so the app never knew. Then a code review found the free tier was quietly dropping every forced tool call.",
+        "description": "I put a much cheaper AI provider in front of Gemini and had the server translate between them, so the app never had to know. Within the hour, a review found that the cheap side was quietly swallowing a whole class of requests.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/a-cheap-tier-1-provider-in-front-of-gemini-and-the-forced-call",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/a-cheap-tier-1-provider-in-front-of-gemini-and-the-forced-call",
         "datePublished": "2027-03-03",
         "dateModified": "2027-03-03",
         "inLanguage": "en",
         "keywords": "cost, providers, privacy, architecture",
-        "wordCount": 415,
+        "wordCount": 1110,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-call.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,23 +248,31 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 3: AI cost</p>
             <h1 class="h1 mt-6">A cheap tier-1 provider in front of Gemini, and the forced-call trap</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-03">3 March 2027</time> · 2 min read · Post 31 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-03">3 March 2027</time> · 5 min read · Post 31 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><polyline points="80,330 200,300 320,250 440,180 560,120 640,200 760,140 880,90 960,170 1100,110"/><line x1="80" y1="120" x2="1120" y2="120" stroke-dasharray="10 10"/></g><g class="cv-f"><circle cx="200" cy="300" r="9"/><circle cx="440" cy="180" r="9"/><circle cx="640" cy="200" r="9"/><circle cx="880" cy="90" r="9"/><circle cx="1100" cy="110" r="9"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">I put a cheaper provider in front of Gemini and translated at the edge so the app never knew. Then a code review found the free tier was quietly dropping every forced tool call.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">I put a much cheaper AI provider in front of Gemini and had the server translate between them, so the app never had to know. Within the hour, a review found that the cheap side was quietly swallowing a whole class of requests.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 9 November 2026 I added a low-cost, OpenAI-compatible inference provider as tier 1, with Gemini as the fallback. I disclosed it publicly in the privacy policy. The app still speaks Gemini throughout; the server translates text-only Gemini request bodies into OpenAI format and translates the answer, whole or streamed over SSE, back into Gemini’s shape. The stored history stays pure Gemini.</p>
-<p>Privacy came first in the request itself. Every call to the cheap provider carries data_collection=deny and zdr=true (zero data retention). Anything non-trivial stays on Google: any non-text part, google_search, url_context or code_execution tools, non-text modalities, cachedContent, unknown fields, and any tts, live, image, audio or embedding model.</p>
-<figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-call.webp"><img src="/assets/shots/rooster-call.jpg" alt="A voice call in Rooster" width="540" height="960" loading="lazy" decoding="async"></picture><figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>
-<p>Failover is invisible and happens before the first byte: on a refusal, 30 seconds without words, or an untranslatable answer, the request goes to Google. A circuit breaker rests a key for 15 minutes on 401, 402 or 403, honours Retry-After on 429, and rests 30 seconds after three other failures.</p>
-<p>The review (eight findings, all fixed) caught the trap. require_parameters was tried live, and it drops every forced tool call, because the free provider declares no tool_choice. So require_parameters is not used, and forced calls answered in prose now fail over to Google instead.</p>
-<p>I gated the whole thing for honesty as much as cost. A minimum app version keeps older builds (which told users their data went ‘to Google Gemini’) on Google. A purpose allow-list excludes the Assistant. Server purposes are empty by default. The result is that no user is silently downgraded or mis-disclosed.</p>
-<p>The tradeoff is real. The free tier cannot do forced tool calls, and it cannot touch search or non-text, so the cheap path only ever covers simple chat and routine text. The honesty gates also delay the savings until a release carrying the qualifying version reaches people.</p>
-<p>It did work where it applied. Live since 9 November, a build-117 chat request went via the cheap provider in 1.6 seconds against Google’s 4.3 seconds. It runs for chat and cadence purposes behind a feature flag, with the Assistant deliberately left out, and the real savings deferred to the release that carries the right app version. I generalised the provider, serving host and key file names here; the provider itself was named publicly in the privacy policy.</p>
+<p>All of it happened on 9 November, in a little under an hour. At 14:41 I committed the first version, six minutes later I changed who it was allowed to answer, at 15:29 I fixed what a review had found, and ten minutes after that I rewrote the consent screens. Reading those four commits back now, the order says a lot about what this kind of saving costs once you take honesty seriously.</p>
+<h2>Two providers, one language</h2>
+<p>The idea was simple enough. Most of the AI work in the app is plain text, like a reply suggestion, a translation, a chat title or a routine summary, and that work doesn’t need Google’s most capable models. A low-cost provider that promises not to train on what it’s sent could answer a lot of it for far less, while Gemini stayed behind it as the fallback and kept everything it alone could do.</p>
+<p>The difficulty was that the two speak different dialects. Every AI service has an API, which is the agreed shape of a request and an answer, a bit like a form with fixed boxes, and the cheap provider uses the shape OpenAI made popular while the whole app is built around Gemini’s. I didn’t want to touch the app at all, because every copy already in people’s hands would have needed an update. So the server does the translating. When a text-only request in Gemini’s shape arrives, it’s rewritten into the other format, sent to the cheap provider, and the answer is turned back into Gemini’s shape before it goes to the phone. That includes streaming, where the answer arrives word by word as it’s written instead of all at once at the end, and the history the app stores stays purely in Gemini’s format throughout.</p>
+<p>Anything that isn’t plain text stays on Google. That covers pictures, audio and files, Google Search, running code, speech and live voice calls, plus anything the translator doesn’t recognise. Every request to the cheap provider also asks to be served only by companies that declare they don’t collect the data and keep nothing once the answer is sent, which is what zero data retention means.</p>
+<h2>Failing over before anyone notices</h2>
+<p>If the cheap side falters, the request goes to Google instead, and that switch happens before the first word reaches the phone, so the person never sees a half answer from one and the rest from the other. A refusal, a busy provider, 30 seconds with no words or an answer the translator can’t make sense of all send the same request on to Google.</p>
+<p>To stop a broken provider from adding a delay to every single request, there’s also a circuit breaker, named after the switch in a fuse box that cuts the power when something’s wrong. If the cheap side rejects the key or says the account is out of money, it’s rested for 15 minutes. If it says it’s too busy and gives a time to come back, that time is honoured, and three failures of any other kind rest it for 30 seconds. Either way it costs one failed try, not a slowdown on everything that follows.</p>
+<h2>The review, and the requests that vanished</h2>
+<p>Then I had the work reviewed adversarially, meaning the reviewer’s job was to break it rather than approve it, and it came back with eight findings. The serious one was about forced tool calls. Some features don’t want a chatty answer at all. Smart replies, translation and adding something to your tasks all force the model to respond by filling in a specific structured form, which the app then reads, and that’s what a forced call is.</p>
+<p>The cheap provider sometimes ignored the form and answered in ordinary prose instead. My translator passed that along as a success, so the feature received nothing it could use and showed nothing, and Google was never even asked. Nothing broke loudly, the features just quietly did nothing.</p>
+<p>There was a setting that looked like the cure, one that tells the provider to use only models able to honour every parameter in the request, so I tried it live. It made things worse, because the free model I was using doesn’t declare support for forcing a tool at all, so with that setting on, every forced call was refused outright. I dropped the setting. Now an answer to a forced call must actually fill in the form, or the request goes to Google, and a streamed forced answer is held back until the form has arrived. The same review caught a stream that was cut off midway being treated as finished, and gave the cheap provider 25 seconds of the app’s 60, so Google always has time left to answer.</p>
+<h2>Honest before cheap</h2>
+<p>The six-minute change before the review mattered just as much to me. Every build up to 1.91.0 told people, in Settings and on the consent screen, that their messages went to Google Gemini. If those phones’ requests had gone to another provider, the app would have been saying something untrue, so they stay on Google. Only builds from 1.92.0 onward, whose own screens describe the new arrangement, can use the cheap path.</p>
+<p>I added two more gates for the same reason. The Assistant, the AI helper inside the app, is described as powered by Google Gemini, so it stays entirely on Google, chat titles included. The server’s own background jobs, which run for people on all sorts of builds, use the cheap path only if I list them, and the list starts empty. Ten minutes after the review fixes, I also shortened the consent questions, so each one now says what is sent and that it goes to a third-party AI service, with the providers named in the privacy policy. A yes given when the question named only Google no longer counts for any feature whose text may now go elsewhere, so those features ask again.</p>
+<p>The result is a cheap path that covers only simple chat and routine text, can’t force a tool call, and can’t touch search or anything that isn’t text. The savings also wait for people to update, since nothing changes for anyone until a release carrying 1.92.0 reaches their phone. That said, where it applies it works. A chat request from a build carrying the new version went through the cheap provider in 1.6 seconds, where Google took 4.3, and it runs behind a feature switch I can turn off live, with the Assistant deliberately left out.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>cost</li><li>providers</li><li>privacy</li><li>architecture</li></ul>
       </div>

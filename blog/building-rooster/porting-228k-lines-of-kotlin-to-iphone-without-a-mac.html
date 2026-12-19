@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Porting 228k lines of Kotlin to iPhone without a Mac | Building Rooster</title>
-  <meta name="description" content="I wanted an iOS app and had hoped Jetpack could do cross-platform. Jetpack Compose is Android-only, the app is wired deep into Android APIs, and my dev machine runs Windows with no Xcode. Here is how I started the port anyway.">
+  <meta name="description" content="I wanted an iPhone app, I had a large Android codebase, and the machine I’d been building on ran Windows with no Xcode. So I wrote a plan that assumed half a year, and then watched the first week ignore it.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Porting 228k lines of Kotlin to iPhone without a Mac | Building Rooster">
-  <meta property="og:description" content="I wanted an iOS app and had hoped Jetpack could do cross-platform. Jetpack Compose is Android-only, the app is wired deep into Android APIs, and my dev machine runs Windows with no Xcode. Here is how I started the port anyway.">
+  <meta property="og:description" content="I wanted an iPhone app, I had a large Android codebase, and the machine I’d been building on ran Windows with no Xcode. So I wrote a plan that assumed half a year, and then watched the first week ignore it.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Porting 228k lines of Kotlin to iPhone without a Mac | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Porting 228k lines of Kotlin to iPhone without a Mac | Building Rooster">
-  <meta name="twitter:description" content="I wanted an iOS app and had hoped Jetpack could do cross-platform. Jetpack Compose is Android-only, the app is wired deep into Android APIs, and my dev machine runs Windows with no Xcode. Here is how I started the port anyway.">
+  <meta name="twitter:description" content="I wanted an iPhone app, I had a large Android codebase, and the machine I’d been building on ran Windows with no Xcode. So I wrote a plan that assumed half a year, and then watched the first week ignore it.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac#post",
         "headline": "Porting 228k lines of Kotlin to iPhone without a Mac",
-        "description": "I wanted an iOS app and had hoped Jetpack could do cross-platform. Jetpack Compose is Android-only, the app is wired deep into Android APIs, and my dev machine runs Windows with no Xcode. Here is how I started the port anyway.",
+        "description": "I wanted an iPhone app, I had a large Android codebase, and the machine I’d been building on ran Windows with no Xcode. So I wrote a plan that assumed half a year, and then watched the first week ignore it.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac",
         "datePublished": "2027-05-26",
         "dateModified": "2027-05-26",
         "inLanguage": "en",
         "keywords": "ios, kotlin-multiplatform, architecture, testing",
-        "wordCount": 441,
+        "wordCount": 1081,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,19 +246,30 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 7: Shipping &amp; growth</p>
         <h1 class="h1 mt-6 max-w-[20ch]">Porting 228k lines of Kotlin to iPhone without a Mac</h1>
-        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">I wanted an iOS app and had hoped Jetpack could do cross-platform. Jetpack Compose is Android-only, the app is wired deep into Android APIs, and my dev machine runs Windows with no Xcode. Here is how I started the port anyway.</blockquote>
-        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-05-26">26 May 2027</time> · 2 min read · Post 69 of 85</p>
+        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">I wanted an iPhone app, I had a large Android codebase, and the machine I’d been building on ran Windows with no Xcode. So I wrote a plan that assumed half a year, and then watched the first week ignore it.</blockquote>
+        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-05-26">26 May 2027</time> · 5 min read · Post 69 of 85</p>
       </header>
       <div class="wrap mt-12"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><path d="M120 320 Q 600 -40 1080 320"/><path d="M220 320 Q 600 40 980 320"/><path d="M320 320 Q 600 120 880 320"/><line x1="80" y1="320" x2="1120" y2="320"/></g><g class="cv-f"><circle cx="120" cy="320" r="10"/><circle cx="220" cy="320" r="10"/><circle cx="320" cy="320" r="10"/><circle cx="600" cy="320" r="10"/><circle cx="880" cy="320" r="10"/><circle cx="980" cy="320" r="10"/><circle cx="1080" cy="320" r="10"/></g></svg></div></div>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>I wrote the iOS plan on 2026-12-04 against app 1.96.0 (versionCode 126): 228k lines of Kotlin in 780 files. The approach is Kotlin Multiplatform with Compose Multiplatform for the UI, keeping native Swift only for calls, push decryption, camera and media, and the browser.</p>
-<p>Two files blocked everything in the messenger and had to be split first: RoosterViewModel at around 10,056 lines, an AndroidViewModel touching roughly 60 Android features directly, and RoosterRepository at 6,222 lines.</p>
-<p>The guiding constraint was that Android must not move. I rejected Ktor, the obvious shared HTTP library, in favour of a thin HttpTransport interface (OkHttp on Android, NSURLSession on iOS) so Android’s requests stay byte for byte identical and no new library enters the Android build. The plan’s estimate of 25 pure files in the agent package turned out wrong, because most of them use org.json, which iOS lacks. My answer was KJson, a common-Kotlin rewrite of org.json’s exact quirks: insertion order, forward-slash escaping, ‘null’ from optString, whole doubles printed without ‘.0’. KJsonParityTest runs it beside real org.json on the JVM, so the iOS behaviour is tested before Xcode even exists.</p>
-<p>That parity pattern recurs everywhere: HttpUrl encoding, okio’s readUtf8Line line-splitting, and crypto against published FIPS, RFC and NIST vectors. I pinned Compose Multiplatform at 1.7.3 so the resolved Android dependency list is identical before and after; it matches the app’s Compose BOM 2024.12.01. libsignal and LibSignalClient both sit at 0.99.2.</p>
-<p>The method is deliberately boring: move the codebase into a shared KMP module one package at a time, in small rename-then-edit PRs that each ship to Play as normal. No long-lived migration branch, no freeze, and every iOS implementation proven on the JVM before real device hardware.</p>
-<p>The tradeoff is honesty about time and risk. I estimate 5 to 6 months to a first iOS release (messenger, calls, assistant) and 8 to 11 months to full parity. A large chunk of Swift was written against library sources but stayed uncompiled until Xcode arrived on 2026-12-11, so the iOS crypto and Signal store were untested on-device at the time of writing. By 2026-12-05, Phase 0 and 1 were underway: the Daybreak theme, the network layer (auth, account, social, status, stickers, assistant services, the realtime socket, RoosterApi), settings storage, and much of the crypto and Signal protocol store had all moved to shared code, with Android call sites unchanged and shared tests passing on the JVM.</p>
+<p>I’d hoped for a while that Jetpack, the set of Android libraries the app is built on, would carry me to the iPhone more or less for free. It doesn’t. Jetpack Compose, the part that draws every screen, is Android-only, and the app was wired deep into Android itself, from its notifications and contacts to its camera, calls and encrypted storage. On top of that, the machine I’d been building on ran Windows, and you can’t build an iPhone app without Xcode, which only runs on a Mac.</p>
+<h2>A plan written for half a year</h2>
+<p>So on 4 December I wrote the plan down properly, against version 1.96.0. At that point the app was about 228,000 lines of Kotlin, the language I write Android code in, spread over 780 files. The route I chose was Kotlin Multiplatform, which lets the same Kotlin code run on both Android and iPhone, with Compose Multiplatform drawing the screens on both. Native Swift, Apple’s own language, would be kept only where iOS insists on it, which meant calls, decrypting notifications, the camera and media, screen sharing and the built-in browser.</p>
+<p>Two files stood in the way of everything else in the messenger. The main view model, which is the layer that holds a screen’s state and decides what happens when you tap things, was over ten thousand lines long and touched about 60 Android features directly. The repository, the layer that fetches and stores messages, was another six thousand. Neither could move to shared code until every Android call had been taken out of it.</p>
+<p>I was honest in the plan about time, or at least I tried to be. It estimated 5 to 6 months to a first iPhone release covering the messenger, calls and the assistant, and 8 to 11 months to full parity with Android. Underneath it I wrote that these were planning estimates and that the first phase would show the real pace.</p>
+<h2>Android must not move</h2>
+<p>The rule that shaped every decision was that the Android app must not change while all this happened, because real people were using it every day. That ruled out the obvious shortcut for networking. Ktor is the usual shared library for making web requests in Kotlin Multiplatform, and the plan named it, but adding it would have changed how every Android request was built. So instead I wrote a thin interface called <code>HttpTransport</code>, which on Android hands the request to OkHttp, the library the app already used, and on iPhone hands it to Apple’s own NSURLSession. Android’s requests stayed byte for byte identical, and no new library entered the Android build.</p>
+<p>The plan also got one thing wrong within hours. It had counted 25 “pure” files in the assistant’s code that could move across untouched, but most of them used org.json, a small library for reading and writing JSON, the text format apps use to send data to servers. Android has it built in and iOS doesn’t. So I wrote KJson, a rewrite in shared Kotlin that copies org.json’s exact quirks, such as keeping keys in the order they were added, writing a forward slash as an escaped slash, and printing a whole-number decimal without a trailing “.0”. Then I wrote a parity test, which runs KJson and the real org.json side by side on my computer and fails if they ever disagree, so the iPhone’s behaviour was tested before I’d even opened Xcode.</p>
+<p>That parity trick became the method for everything. Web address encoding, the way text gets split into lines, and all the cryptography were checked the same way. The crypto was held to the published answers in the official standards documents, so both phones had to produce exactly the expected bytes. I also pinned Compose Multiplatform at version 1.7.3, because its Android half is the very same Compose the app already used, so the list of libraries Android actually shipped was identical before and after.</p>
+<h2>Boring, and faster than the plan</h2>
+<p>The method itself was deliberately boring. Code moved into the shared module one package at a time, in small steps that each passed my local checks and could ship to the Play Store as normal, with no long-lived migration branch and no freeze on Android work.</p>
+<p>As it turned out, boring was fast. By the end of 5 December the network layer, the realtime socket, settings storage, much of the encryption and the Signal protocol store, which keeps the keys for end-to-end encrypted chats, had all moved. So had the two blocking files. That evening the main view model compiled for both iPhone targets, a little over a day after a plan that had treated splitting it as the first big obstacle.</p>
+<h2>The first real build</h2>
+<p>The catch was that a lot of the iPhone side existed only on paper. A large amount of Swift had been written against the libraries’ source code without ever being compiled. The plan noted that Xcode would arrive on 11 December, so until then the iPhone’s crypto and Signal store were untested on any Apple device.</p>
+<p>Xcode actually arrived sooner than that. On 6 December I did the first full Xcode build for the iPhone simulator, Apple’s pretend iPhone that runs on a Mac, and it found six problems that compiling the Kotlin alone never could. One was that Kotlin’s names <code>YES</code> and <code>NO</code> collided with built-in Objective-C words, another that several Signal names clashed with my shared ones.</p>
+<p>That afternoon the shared tests ran on the simulator for the first time and promptly crashed with signal 11, a segmentation fault, the same kind of native crash that had haunted the Android app’s database months earlier. This time the cause was mundane. The first warning the protocol store tried to log went through a C logging function in a way it couldn’t handle, and once I built the line in Kotlin first, the crash disappeared.</p>
+<p>Looking back, the estimate in the plan may still turn out right for the parts that matter most, since a messenger that compiles isn’t the same as one people can rely on, and calls on the iPhone hadn’t been started. But the first week showed me the real pace, which is what the plan said it would do, and it began with a crash on a pretend iPhone and a single log line that a C function couldn’t read.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>ios</li><li>kotlin-multiplatform</li><li>architecture</li><li>testing</li></ul>
       </div>

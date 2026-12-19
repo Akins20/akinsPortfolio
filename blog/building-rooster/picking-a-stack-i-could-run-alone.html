@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Picking a stack I could run alone | Building Rooster</title>
-  <meta name="description" content="Kotlin and Compose on the phone, Go on the server, SQLite beside the process, Postgres only where it earned it. The reasons were boring and specific, which is the point.">
+  <meta name="description" content="Kotlin on the phone, Go on the server, a simple database file beside it, and Postgres only where it earned its place. I knew in advance where each one would break, and the first thing that broke wasn’t on that list.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Picking a stack I could run alone | Building Rooster">
-  <meta property="og:description" content="Kotlin and Compose on the phone, Go on the server, SQLite beside the process, Postgres only where it earned it. The reasons were boring and specific, which is the point.">
+  <meta property="og:description" content="Kotlin on the phone, Go on the server, a simple database file beside it, and Postgres only where it earned its place. I knew in advance where each one would break, and the first thing that broke wasn’t on that list.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Picking a stack I could run alone | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Picking a stack I could run alone | Building Rooster">
-  <meta name="twitter:description" content="Kotlin and Compose on the phone, Go on the server, SQLite beside the process, Postgres only where it earned it. The reasons were boring and specific, which is the point.">
+  <meta name="twitter:description" content="Kotlin on the phone, Go on the server, a simple database file beside it, and Postgres only where it earned its place. I knew in advance where each one would break, and the first thing that broke wasn’t on that list.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone#post",
         "headline": "Picking a stack I could run alone",
-        "description": "Kotlin and Compose on the phone, Go on the server, SQLite beside the process, Postgres only where it earned it. The reasons were boring and specific, which is the point.",
+        "description": "Kotlin on the phone, Go on the server, a simple database file beside it, and Postgres only where it earned its place. I knew in advance where each one would break, and the first thing that broke wasn’t on that list.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone",
         "datePublished": "2027-01-11",
         "dateModified": "2027-01-11",
         "inLanguage": "en",
         "keywords": "stack, architecture, solo-dev",
-        "wordCount": 341,
+        "wordCount": 1190,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,18 +246,29 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 0: Origin</p>
         <h1 class="h1 mt-6 max-w-[22ch]">Picking a stack I could run alone</h1>
-        <p class="lede measure mt-8">Kotlin and Compose on the phone, Go on the server, SQLite beside the process, Postgres only where it earned it. The reasons were boring and specific, which is the point.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-01-11">11 January 2027</time> · 2 min read · Post 5 of 85</p>
+        <p class="lede measure mt-8">Kotlin on the phone, Go on the server, a simple database file beside it, and Postgres only where it earned its place. I knew in advance where each one would break, and the first thing that broke wasn’t on that list.</p>
+        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-01-11">11 January 2027</time> · 6 min read · Post 5 of 85</p>
         <div class="part-cover part-cover-band mt-12"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="120" cy="250" r="14"/><circle cx="280" cy="180" r="17"/><circle cx="440" cy="250" r="20"/><circle cx="600" cy="180" r="23"/><circle cx="760" cy="250" r="26"/><circle cx="920" cy="180" r="29"/><circle cx="1080" cy="250" r="32"/><polyline points="120,250 280,180 440,250 600,180 760,250 920,180 1080,250"/></g></svg></div>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>Stack choices for a solo project are not about what is fashionable. They are about what one person can build, run, and debug at two in the morning.</p>
-<p>On the client I went native: Kotlin, Jetpack Compose, Material 3. A chat app lives or dies on device integration, encryption, audio, background delivery, notifications, and native is where that control is. Compose let me move fast on UI without a second developer. I pinned the whole build toolchain to the versions already cached on my machine so a clean build never surprised me, and set the minimum Android version low enough to reach the older phones common in the markets I was aiming at.</p>
-<p>On the server I chose Go. It compiles to a single small static binary I can copy to a cheap virtual server and run under the system service manager, with no runtime to install and no framework to fight. For a one-person operation, “scp a binary and restart a service” is a feature.</p>
-<p>For storage I started with SQLite living in the same process as the server. It is the simplest thing that works, it has no separate database to operate, and it is fast until you hit its single-writer ceiling. I made that bet knowing exactly where it would break (a few hundred messages per second) and planned to move the hot path to Postgres only when the numbers forced it. The public social side, which has a different shape of data and different access patterns, did go on Postgres from the start. Calls use WebRTC so the media never touches my server at all.</p>
-<p>The theme across all of it: pick the option with the fewest moving parts you have to operate yourself, and know in advance where each one stops scaling. Every piece here is something I can hold the whole of in my head.</p>
+<p>When you build something alone, choosing your tools has very little to do with what’s fashionable. It’s about what one person can build, run and fix at two in the morning, without a colleague to ask and without a separate team keeping the servers alive. So every choice I made at the start came down to the same question, which was how few moving parts I’d have to look after myself.</p>
+<h2>On the phone, as close to Android as possible</h2>
+<p>On the phone I went native, which means building the app specifically for Android with Google’s own tools instead of writing it once in a cross-platform framework and squeezing it onto every kind of phone. The language is Kotlin, Android’s main programming language, and the screens are built with Jetpack Compose and Material 3, Google’s toolkit for building interfaces and its design system for how they look and behave. A chat app lives or dies on how well it fits the phone, from encryption and audio to delivering messages in the background and showing notifications, and native is where you get the most control over all of that. Compose also let me move quickly on the screens without needing a second developer.</p>
+<p>There were two smaller decisions alongside it. I pinned the whole build toolchain, the set of tools that turns my code into an installable app, to the versions already saved on my machine, so that a clean build would never surprise me with an update I hadn’t asked for. I also set the oldest supported version to Android 8, so the app could reach the older phones that are common in the markets I was aiming at.</p>
+<p>The pinning held until the end of July, when I started on end-to-end encryption, which is the kind where only the people in a chat can read it. The encryption library I chose, from Signal, needed a newer version of Kotlin than the one I’d pinned. Moving Kotlin then broke Room, the library that stores data on the phone, with an error that was identical on every compatible version of the tool that generates its code. So on 31 July I upgraded the whole set together, in a commit of its own, so that it could be reviewed and undone on its own if it went wrong.</p>
+<h2>On the server, one file you can copy</h2>
+<p>On the server I chose Go, a language from Google that compiles your program into a single small file, called a binary, which runs on its own. There’s no runtime to install first and no framework to fight, so I can copy that one file to a cheap virtual server and have the operating system’s service manager keep it running and restart it if it falls over. For a one-person operation, being able to copy a file and restart a service really is a feature.</p>
+<p>The very first version of the server, from 16 July, was almost entirely Go’s own standard library, with just two outside pieces. One handled the database and the other handled WebSockets, the always-open connections that let a server push a new message to your phone the moment it arrives. It also sat between the app and Gemini, Google’s AI model, so the secret key for using Gemini never had to live on anyone’s phone. Accounts were kept in a plain file of JSON, a simple text format for structured data, while messages went into SQLite.</p>
+<p>SQLite is a database that lives in a single file right next to the program using it, rather than running as a separate service that needs its own care. It’s the simplest thing that works, there’s nothing extra to operate, and it’s fast until you hit its main limit, which is that only one thing can write to it at a time. I made that bet knowing roughly where it would break, at a few hundred messages a second, and planned to move the busiest part to Postgres, a full database server, only when the numbers forced me to.</p>
+<p>The public social side was different from the start. When I built its backend on 13 August, it got its own service on Postgres, because a feed of posts, follows and likes has a very different shape from a chat. Alongside it went Redis, a very fast in-memory store, for counters, caches and rate limits. The two services meet in exactly one place, where the social service asks the messenger who a sign-in belongs to, so one account works in both. Calls went another way entirely, because they use WebRTC, a standard that connects two phones directly so the audio and video don’t pass through my server at all. When two phones can’t reach each other directly, a relay service carries the media between them, and that isn’t my server either.</p>
+<h2>What broke first</h2>
+<p>As it turned out, the first thing to buckle wasn’t the database. On 30 October I ran a load test, a simulated crowd of 3,000 people online at once, and found the whole server queuing behind a single lock. Every signed-in request updated a “last seen” time, and every one of those updates rewrote the entire accounts file, which by then was several megabytes, while holding the lock that every other write had to wait for. The median time to send a message was 1,346 milliseconds, well over a second. Once the last-seen times were saved in batches instead, written within a second rather than on every request, the same test showed a median of 1.6 milliseconds.</p>
+<p>A week later the database’s single connection taught me something similar. On 6 November something took hold of it and never let go, so the chat list, sending and every upload hung while the server’s health check went on reporting that everything was fine. A transaction is a bundle of changes that’s meant to succeed or fail as one, and when I looked, 52 of my 56 had no way of backing out if something went wrong halfway through. So an error at the wrong moment simply kept the connection. Every transaction now rolls itself back on the way out, and a watchdog checks the connection every thirty seconds and restarts the server if it stays stuck.</p>
+<p>Both of those failures fit the original idea, even though neither was the limit I’d planned for. Each piece was simple enough that I could hold the whole of it in my head, so when it broke, the fix was a contained change instead of a rebuild.</p>
+<h2>The native bet, stretched</h2>
+<p>Meanwhile the decision to go native came back around in December, when I started planning an iPhone version. Rather than rewriting the app, the plan uses Kotlin Multiplatform, which lets the same Kotlin code run on both Android and iPhone, and by early December I was moving pieces of the messenger into shared code one at a time. The server didn’t need to change language for any of it, and it’s still a single binary that I copy across and restart.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>stack</li><li>architecture</li><li>solo-dev</li></ul>
       </div>

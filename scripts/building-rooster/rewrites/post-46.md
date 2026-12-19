@@ -1,0 +1,39 @@
+Hook: I wanted a feed that learns what you like without ever becoming a black box, so I wrote the ranking down and made every post explain itself. Then I set a review loose on it whose only job was to break it, and it found 14 real faults before anyone saw the feed.
+
+Most of the For You feed was built in a single day, 17 August, and it went through more versions in that one afternoon than I'd like to admit. The idea behind it never changed, though. When you open the feed, the server picks a few hundred recent posts and gives each one a score, and the posts with the highest scores come first. I made one rule before I wrote any of it, which was that the scoring had to be deterministic, meaning the same person looking at the same posts always gets the same order. No dice are rolled anywhere, and ties go to whichever post is newer.
+
+That rule mattered to me because a deterministic feed can be explained. If nothing is random, then every post's position comes from a handful of numbers I can point at, and that's what later let the feed tell you why a post was in front of you.
+
+## Four forces, multiplied together
+
+The score is built from four parts, and they're multiplied together, so a post has to do reasonably well on all of them rather than brilliantly on one.
+
+The first part is how much the post matches your interests, which the app measures by its topics, the hashtags on it. If you've spent time on posts about football, a football post gets a lift. The catch is that I squash this number on purpose with a logarithm, which simply makes each extra bit count for less than the one before, the way a tenth slice of pizza is worth less than the first. So a topic you love lifts a post a lot, but it can never lift it so far that it drowns out everything else in the feed. I also never let this part go below zero, because a topic you dislike should give a post no help, rather than a negative number that breaks the maths.
+
+The second part is how well the post is doing, and this is where I was most careful. Counting likes, comments and shares on their own would let a big account win every time, simply because more people see its posts, so instead I divide them by how many people have viewed the post. That makes it a rate rather than a total, a bit like judging a striker by goals per game instead of career goals, so a small account whose post is landing well can beat a famous one whose post isn't. Shares count for more than comments, and comments for more than likes, because each one takes a bit more effort, and this part is squashed the same way as the first.
+
+The third part is age. A post's score fades gently as the days pass, so if two posts are equal in every other way the newer one wins, while a strong post from last week can still come back instead of vanishing.
+
+The fourth part is novelty, a small bonus for posts that have hardly been shown to anyone yet, so a brand new post gets a fair look before it has any likes at all. I capped this bonus, because otherwise it would slowly grow as the app got bigger and the balance between showing you new things and showing you proven ones would drift. Finally, the whole score is checked for the two kinds of broken number a computer can produce, "not a number" and infinity, so one bad value can't scramble the order of everything around it.
+
+## What the feed learns from
+
+By then the first version was live, and it learned only from the hashtags on posts you liked, saved or commented on, which was far too little. About twenty minutes later I replaced that with a proper interest profile, a table on the server that keeps a running score for every topic you show interest in. Watching a post for four seconds or more adds a full point to its topics, a glance adds 0.4, and scrolling straight past adds nothing. A like is worth 2, a save 3, a comment 3 and a share 4, and if you write a hashtag in a comment, that counts too. I tested it by simulating three made-up people, one who only scrolled and watched, one who only searched and one who commented. Each of them ended up with a feed that suited them from their behaviour alone.
+
+Not long after, I spotted the biggest mistake in that profile, which was that it only ever went up, so a binge from months ago would dominate your feed forever. I made interest fade instead, losing half its weight every 21 days. Fading usually means a scheduled job sweeping the whole table every night, but I apply the fade whenever a score is read or written, so there's no nightly job at all, which mattered on a server whose disk is slow. Later that afternoon the feed learned to move down as well as up, with a small penalty for scrolling quickly past a post and a "Not interested" button that pushes a topic down hard and hides that author from your next refresh.
+
+To stop the feed becoming a filter bubble, where you only ever see more of what you already like, I fill it from two separate pools. One holds posts matching your interests and the other holds popular recent posts regardless of topic, each is ranked on its own, and they're woven together three to one. Any single author is capped at two posts per page and any single topic at three. I also tried mixing in location, giving local posts a lift, and took it out seven minutes later after reading how other apps handle it. Location belongs on its own Nearby screen, and it should only ever break ties.
+
+## The review that broke it
+
+So by late afternoon I had a feed I was fairly pleased with, and I gave it to an adversarial review. That's a review set up to attack the code rather than admire it, which first hunts for every way the code could fail and then checks each finding to confirm it's real before it counts. I called the day's last batch of feed work Track 2, and the review confirmed 14 real faults in it.
+
+The worst one was the feed's memory of what you'd already seen. When you ran out of fresh posts, it fell back to showing seen ones again, behind a "load more" marker that never switched off, so the feed could scroll forever in a loop. I rewrote it so seen posts always sort behind unseen ones, "more" depends on whether you're still getting new posts, and the loop can only keep going while it's actually serving something you haven't seen.
+
+That memory lived in Redis, a fast store held entirely in the server's memory, which I run in a mode where it refuses to throw anything away when it fills up, so a list that grows forever there can eventually take the whole store down. The seen list had no size limit, so it became a sorted list that keeps only the newest 2,000 posts. The engagement rate was also dividing by the wrong views, counting only views from this one feed instead of all of them. A disliked topic could produce that broken "not a number" score, and two related writes to Redis could be split in half if your phone disconnected mid-request, leaving a record that never expired. Now they go out together, in a way a disconnect can't interrupt.
+
+## Explaining itself, and what came later
+
+Because the score is just four parts multiplied, the feed could also tell you honestly why each post was there, with short reasons such as "Because you like #football", "Popular now" or "New and worth a look". For You became the feed's default mode the day it shipped.
+
+As it turned out, it was still wrong in a way I didn't catch for months. In November I found that the interest table had been quietly dropping every fractional weight since the day I wrote it, because the database had treated those numbers as whole numbers, so every glance worth 0.4 had been lost. Then, on 16 December, I found that none of the newer post screens had ever told the server how much of a video was actually watched, even though the ranking had been ready for that since August. A feed made mostly of video had been learning from time on screen alone.

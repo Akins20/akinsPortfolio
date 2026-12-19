@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>A moderation gate that fails open because the AI credits ran out | Building Rooster</title>
-  <meta name="description" content="Status let anyone post to “Everyone”, which needed content moderation. The moderation AI was out of credits. I had to decide what happens when the safety check itself cannot run, and I chose to fail open.">
+  <meta name="description" content="On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="A moderation gate that fails open because the AI credits ran out | Building Rooster">
-  <meta property="og:description" content="Status let anyone post to “Everyone”, which needed content moderation. The moderation AI was out of credits. I had to decide what happens when the safety check itself cannot run, and I chose to fail open.">
+  <meta property="og:description" content="On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="A moderation gate that fails open because the AI credits ran out | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="A moderation gate that fails open because the AI credits ran out | Building Rooster">
-  <meta name="twitter:description" content="Status let anyone post to “Everyone”, which needed content moderation. The moderation AI was out of credits. I had to decide what happens when the safety check itself cannot run, and I chose to fail open.">
+  <meta name="twitter:description" content="On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out#post",
         "headline": "A moderation gate that fails open because the AI credits ran out",
-        "description": "Status let anyone post to “Everyone”, which needed content moderation. The moderation AI was out of credits. I had to decide what happens when the safety check itself cannot run, and I chose to fail open.",
+        "description": "On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out",
         "datePublished": "2027-04-09",
         "dateModified": "2027-04-09",
         "inLanguage": "en",
         "keywords": "moderation, fail-open, status, constraints",
-        "wordCount": 372,
+        "wordCount": 1204,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-status.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,20 +248,31 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 5: Social &amp; workspace</p>
             <h1 class="h1 mt-6">A moderation gate that fails open because the AI credits ran out</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-04-09">9 April 2027</time> · 2 min read · Post 49 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-04-09">9 April 2027</time> · 6 min read · Post 49 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><line x1="200" y1="120" x2="420" y2="220"/><line x1="420" y1="220" x2="640" y2="110"/><line x1="640" y1="110" x2="860" y2="240"/><line x1="420" y1="220" x2="560" y2="330"/><line x1="860" y1="240" x2="1040" y2="150"/><line x1="560" y1="330" x2="860" y2="240"/><line x1="200" y1="120" x2="300" y2="320"/></g><g class="cv-f"><circle cx="200" cy="120" r="18"/><circle cx="420" cy="220" r="26"/><circle cx="640" cy="110" r="16"/><circle cx="860" cy="240" r="30"/><circle cx="560" cy="330" r="14"/><circle cx="1040" cy="150" r="20"/><circle cx="300" cy="320" r="12"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">Status let anyone post to “Everyone”, which needed content moderation. The moderation AI was out of credits. I had to decide what happens when the safety check itself cannot run, and I chose to fail open.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>Status is the WhatsApp-style feature I reworked to behave like TikTok reels, so you can discover people you do not already have as contacts. That discovery is the whole point, and it is also why an “Everyone” post needs moderating before it reaches strangers. The problem was blunt: the main AI key was returning 402, prepayment credits depleted, and the fallback key was rate-limited with 429. The model I use for this is Gemini, and it simply could not answer.</p>
-<p>The explicit decision was to fail open. An unchecked “Everyone” status still goes up, but marked check_pending, and it is held off the public website. A background loop runs every five minutes, re-checks pending statuses once the AI can answer again, and demotes anything flagged to contacts-only. The author is never blocked while the check is pending. The blast radius is limited by keeping check_pending posts off the public web, so the only exposure is to the author’s own contacts for the short window before the AI catches up. That residual risk was a conscious call, because topping up AI credits was not an option at the time.</p>
-<figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-status.webp"><img src="/assets/shots/rooster-status.jpg" alt="Rooster Status" width="540" height="960" loading="lazy" decoding="async"></picture><figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>
-<p>Status carried more than the moderation gate. There is an age gate from a birth-year set once per account. Adult is defined as year-born at or before the cutoff for 19, so someone turning 18 in the current year waits. A minor cannot post to everyone, and a minor-plus-stranger DM is silently dropped. The video pipeline was corrected from a first-pass 540p to 1080p. I added status comments one level deep, a “reply privately” that sends a 1:1 chat message carrying a status quote, and /s/&lt;id&gt; public share links with an OG image. Lifespans run from 24 to 336 hours.</p>
-<p>Status shipped and deployed with the fail-open check and the five-minute re-check loop live, both servers deployed, and the share-link website pushed. The honest version of this story is that a security control bent to a budget constraint, and I wrote down exactly where it bends and why.</p>
+<p>Status started life as the WhatsApp kind, where photos and short videos disappear after a day and only your contacts see them, but in late October I rebuilt it to work more like reels on TikTok. Statuses fill the whole screen, you swipe from one to the next, and if you post one to “Everyone”, people who don’t have you as a contact can find it. That discovery was the whole point of the rework, and it was also the reason the Everyone audience needed a content check, because anything posted there could land in front of a stranger.</p>
+<p>The check itself is an AI model, Google’s Gemini, which looks at the picture (or the first frame of a video) and the words, and answers yes or no for each kind of unsafe content. I made it answer category by category rather than give one overall score, so that the line between allowed and refused is drawn in my code instead of being left to the model’s sense of a threshold. Statuses for contacts or chosen people are never sent to the model at all, since they go to people the author already knows.</p>
+<h2>A check that failed closed, for an hour</h2>
+<p>So the first version, which went out at the same time as comments on statuses and lifespans of up to two weeks, failed closed. That’s the cautious design, where if the check can’t give an answer, the status simply doesn’t go to Everyone, the way a bouncer who can’t read your ID doesn’t let you in. I’d also made the free refusals run first and given the paid checks an hourly allowance, so that someone posting a refused picture over and over couldn’t run the bill up.</p>
+<p>The trouble was that the check couldn’t give an answer most of the time. My main AI key was coming back with a 402, the web’s code for “payment required”, because the prepaid credits had run out, while the backup key was coming back with a 429, which means “too many requests”. Topping the credits up wasn’t an option at that point, so in practice a failing-closed check meant hardly anyone could post to Everyone at all, and the feature I’d just rebuilt around discovery couldn’t discover anything.</p>
+<p>About an hour after shipping it, I changed my mind and made the check fail open. Now, when the model can’t answer, the status goes up anyway, but it’s marked as pending, which means it hasn’t been checked and isn’t trusted yet. A pending status is kept off the public website, so it can’t be found by anyone browsing from outside the app. Meanwhile a background loop wakes every five minutes, takes the oldest pending statuses in small batches, and asks the model again. If the model flags one, it’s moved from Everyone down to contacts only, where it stays up for the people who know its author but never reaches strangers. If the model still can’t answer, the loop stops at the first failure, since the rest would fail the same way. After any failure the check also rests for five minutes, so a model that’s out of credit isn’t asked again by every new post.</p>
+<blockquote>A security control bent to a budget, and I wanted to know exactly where it bent.</blockquote>
+<h2>Where the gap actually is</h2>
+<p>I want to be precise about what that decision gave away, because it’s easy to make fail-open sound safer than it is. While a status is pending, the author is never blocked, and the status reaches only the author’s own contacts inside the app, people who’d see it anyway, until the loop catches up and either clears it or moves it down. What fail-open never does is overrule a real answer, so if the model is working when you post and it flags your status, that’s a refusal, and the status never goes to Everyone. The only gap is the window between posting and the next successful check, and keeping pending statuses off the website is what stops that window from being open to the whole internet.</p>
+<p>In plain terms, a security control bent to a budget, and I wanted to know exactly where it bent. That residual risk was a conscious call, and I wrote it into the code’s own comments with the date, so that nobody, including me later, could mistake it for an accident.</p>
+<h2>Birth years and 1080p</h2>
+<p>The moderation gate wasn’t the only safety work in that rework, though. Three days earlier I’d added a birth year, asked once and never changeable, and never sent back to the phone. Since a year alone can’t tell me whether someone has had their birthday yet, anyone turning 18 in the current year counted as under 18 until the year ended. An account under 18 couldn’t post a status to Everyone, and a message request from a stranger to that account was dropped silently, because a refusal would have told the stranger they’d found a child. Reporting a status also worked without a social profile, since anyone who can see content needs a way to report it.</p>
+<p>The video side got a correction too. My first pass had held status videos to 540p, which would have made the server, which has a single processor, re-encode every 1080p video and throw the quality away, even though I’d already decided statuses should go out at full 1080p. A status fills the screen, which makes it the one place soft video really shows. Now a video exported by the app at 1080p is copied straight through without being encoded again, and statuses stay at 30 seconds, which keeps the data bill in check. On top of that came comments one level deep, a “reply privately” option that sends a normal chat message quoting the status, and share links that show a preview card when pasted elsewhere.</p>
+<h2>A meter that came too late</h2>
+<p>Four days later, on 2 November, I added the thing that should have existed first, which was a meter. Every call to the AI now records how much it cost, priced from the token counts the service reports, which are the small chunks of text it bills by. Once a daily budget of $5 is spent, nothing more goes out until midnight UTC, and I’m warned at 80 percent and again at 100. The status checks are charged against the same meter. The commit for it admits plainly that the credits had run out the week before and nothing had told me, until statuses stopped being checked.</p>
+<p>That same day the rules for younger people changed underneath everything, too, because I made the whole app 18 and over. Gemini’s own terms don’t allow apps likely to be used by under-18s, so sign-up now asks for a birth year and month and refuses anyone under 18 before anything is stored. The rules I’d written for minors on Status stayed in the code, but they were no longer the main protection. The five-minute loop is still there, waking up, looking for anything marked pending and asking again.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>moderation</li><li>fail-open</li><li>status</li><li>constraints</li></ul>
       </div>

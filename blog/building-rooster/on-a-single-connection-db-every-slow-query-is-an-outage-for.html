@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>On a single-connection DB, every slow query is an outage for everyone | Building Rooster</title>
-  <meta name="description" content="Because my whole messenger database runs on one connection, there is no such thing as a slow query that only affects one user. Every scan is a shared outage.">
+  <meta name="description" content="My messenger’s whole database runs through a single connection, which means there’s no such thing as a slow query that only slows down one person. Every slow search is a small outage for everyone, and in August I went looking for them.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="On a single-connection DB, every slow query is an outage for everyone | Building Rooster">
-  <meta property="og:description" content="Because my whole messenger database runs on one connection, there is no such thing as a slow query that only affects one user. Every scan is a shared outage.">
+  <meta property="og:description" content="My messenger’s whole database runs through a single connection, which means there’s no such thing as a slow query that only slows down one person. Every slow search is a small outage for everyone, and in August I went looking for them.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/on-a-single-connection-db-every-slow-query-is-an-outage-for">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="On a single-connection DB, every slow query is an outage for everyone | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="On a single-connection DB, every slow query is an outage for everyone | Building Rooster">
-  <meta name="twitter:description" content="Because my whole messenger database runs on one connection, there is no such thing as a slow query that only affects one user. Every scan is a shared outage.">
+  <meta name="twitter:description" content="My messenger’s whole database runs through a single connection, which means there’s no such thing as a slow query that only slows down one person. Every slow search is a small outage for everyone, and in August I went looking for them.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/on-a-single-connection-db-every-slow-query-is-an-outage-for#post",
         "headline": "On a single-connection DB, every slow query is an outage for everyone",
-        "description": "Because my whole messenger database runs on one connection, there is no such thing as a slow query that only affects one user. Every scan is a shared outage.",
+        "description": "My messenger’s whole database runs through a single connection, which means there’s no such thing as a slow query that only slows down one person. Every slow search is a small outage for everyone, and in August I went looking for them.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/on-a-single-connection-db-every-slow-query-is-an-outage-for",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/on-a-single-connection-db-every-slow-query-is-an-outage-for",
         "datePublished": "2027-03-29",
         "dateModified": "2027-03-29",
         "inLanguage": "en",
         "keywords": "performance, sqlite, database",
-        "wordCount": 355,
+        "wordCount": 1062,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,20 +248,31 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 4: Backend</p>
             <h1 class="h1 mt-6">On a single-connection DB, every slow query is an outage for everyone</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-29">29 March 2027</time> · 2 min read · Post 43 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-29">29 March 2027</time> · 5 min read · Post 43 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">Because my whole messenger database runs on one connection, there is no such thing as a slow query that only affects one user. Every scan is a shared outage.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">My messenger’s whole database runs through a single connection, which means there’s no such thing as a slow query that only slows down one person. Every slow search is a small outage for everyone, and in August I went looking for them.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>The messenger database runs on a single connection, which means every query serializes. One slow query does not just hurt the person who ran it. It stalls everyone behind it. So in my August 2026 performance audit, ordinary N+1 patterns and table scans were not latency nits. They were whole-system scaling hazards, and I treated them that way.</p>
-<p>GET /conversations was the worst offender. It was N+1: a per-conversation membersOf call, plus a rightsOf call that re-queried a role the list already had in hand. I rewrote it as one batched membersOfMany plus rightsForRole with the known role passed in. The presence broadcast had a similar shape, re-reading the broadcaster’s own visibility once per peer. I hoisted that read out of the loop, added an early exit when the broadcaster is hidden from everyone, and batched the peer-settings lookup.</p>
-<p>Server /search was the scariest one. It was a full messages-table LIKE scan, so a single search blocked all users for as long as it ran. I rewrote it as FROM memberships CROSS JOIN messages. The CROSS JOIN forces memberships as the driving table, so the query rides an index instead of scanning the messages table, which I verified with EXPLAIN QUERY PLAN. canPostIn went from two queries to one. All of this shipped across commits 532bbb0, 147c9b0 and ccda6ed.</p>
-<p>One thing I deliberately did not build: full-text search with FTS5. Message bodies are stored as encrypted envelopes, so a server-side full-text index would be indexing ciphertext, which is useless. Real search happens on the client, where the plaintext is. I accepted a weaker server search in exchange for not maintaining a pointless index.</p>
-<p>The governing idea through the whole audit was simple. The single writer is the constraint that matters, so the job is to keep anything from blocking that one connection, and to prefer index-driven joins over scans everywhere it counts. The serializing hot-path queries are gone, shipped as part of a broader performance release.</p>
+<p>The messenger stores its data in SQLite, a database that lives in one file on the server, and the server talks to it through exactly one connection. A connection is the open line the code uses to ask the database questions, and having only one means every question waits its turn, like a shop with one till. I chose that on purpose, because SQLite only allows one writer at a time anyway and a single line keeps things simple and safe, but it changes what “slow” means. When a query takes a long time, it doesn’t just keep one person waiting. Everyone with a question queued behind it waits too, whatever they were trying to do.</p>
+<h2>Small habits, multiplied by everyone</h2>
+<p>So when I ran a performance audit of the paths every person hits in every session, on 21 August, I read the server’s database code with that in mind. Two patterns that most developers would file as minor were, in my setup, hazards for the whole system.</p>
+<p>The first is called an N+1 query. It happens when code fetches a list with one query and then goes back to the database once for every item on that list, so the list costs one trip plus another for every item on it, instead of one or two in all. On a big database with plenty of connections that’s wasteful, but on a single connection every one of those extra trips holds the line while everyone else waits.</p>
+<p>The second is a table scan, where the database has no shortcut to the rows it needs and so reads every row in the table to find them. Databases avoid that with indexes, which work like the index at the back of a book, letting them jump straight to the right page instead of reading the whole thing.</p>
+<p>The worst offender was the request that loads your chat list. For every conversation it asked who the members were, one conversation at a time, and then asked again what you were allowed to do there, re-checking your role even though the list had fetched it moments before. That worked out at one query plus two or three more for every conversation you had, and it ran every time anyone opened the app fresh or reconnected. I rewrote it to fetch every conversation’s members in one batched query and to work out your rights from the role it already had, so only an actual group admin costs one extra query.</p>
+<p>Presence, the little “online” indicator, had the same shape in a different place. Whenever someone came online or dropped off, which happens constantly as phones lose and regain signal, the server told each of their contacts, and for every single contact it re-read the broadcaster’s own privacy setting and then that contact’s setting, one by one. I moved the broadcaster’s setting out of the loop so it’s read once, made the whole thing stop early if they’ve chosen to hide from everyone, and fetched all the contacts’ settings in one query.</p>
+<h2>The search that froze everyone</h2>
+<p>The scariest one was message search on the server. It looked for matching text across the entire messages table, every message from every person, using a kind of pattern match that starts with a wildcard, meaning it could match anywhere inside the text. No index can help with that, so every single search read the whole table, and since the server had one connection, every search froze every other person for as long as it ran.</p>
+<p>The fix was to change which table the search starts from. Instead of starting with all messages and filtering down, it now starts with your memberships, the list of conversations you belong to, and only then looks at the messages inside those conversations, both steps riding an index. I used a CROSS JOIN, a way of writing the query that forces the database to start from memberships rather than letting it choose its own order and possibly choose badly. Then I checked it with <code>EXPLAIN QUERY PLAN</code>, which asks SQLite to describe how it will run a query without running it, and the answer showed both tables being searched by index and no scan of the messages table at all. The results came back the same as before, in the same order, with no new index needed.</p>
+<p>The smaller fixes followed the same morning. The check that decides whether you’re allowed to post in a conversation had been reading the conversation’s details twice on every message sent, and it now reads them once. That’s a tiny saving per message, but it sits on the path every single send walks.</p>
+<blockquote>Every search froze every other person for as long as it ran.</blockquote>
+<h2>The index I chose not to build</h2>
+<p>One thing I deliberately didn’t build was proper full-text search, the kind SQLite offers through a feature called FTS5, which builds a special index of every word so searches are instant. It’s the obvious answer to slow search, but it would have been useless here. Message bodies are stored on the server as encrypted envelopes, sealed so that only the people in the conversation can read them, which means a full-text index would have been an index of scrambled ciphertext, and nobody searches for gibberish. Real search happens on the phone, where the messages exist as readable text, so I accepted a weaker search on the server rather than maintain a pointless index.</p>
+<p>All of this shipped the same day in version 1.83.0, alongside changes to the app itself, and the first batch of server fixes had been deployed and health-checked that morning. The governing idea was simple. The single connection is the constraint that matters, so my job is to keep anything from holding it a moment longer than it must, and to prefer queries that ride an index over ones that read whole tables.</p>
+<p>Looking back, that idea was the same one that bit me in November, when something held the connection and never let go, and the whole messenger stopped while its health check stayed green. In August I’d been worrying about queries that held the line for too long. I hadn’t yet met one that held it forever.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>performance</li><li>sqlite</li><li>database</li></ul>
       </div>

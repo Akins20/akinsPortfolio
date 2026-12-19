@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>A production deadlock where /health stayed green while the app froze | Building Rooster</title>
-  <meta name="description" content="Messages barely sent, videos would not move at all, and a test upload timed out after four minutes. The whole time, my health check stayed green.">
+  <meta name="description" content="Messages barely went through, videos wouldn’t move at all, and a small test upload gave up after four minutes. All the while, the one check that was supposed to tell me the server was in trouble kept saying everything was fine.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="A production deadlock where /health stayed green while the app froze | Building Rooster">
-  <meta property="og:description" content="Messages barely sent, videos would not move at all, and a test upload timed out after four minutes. The whole time, my health check stayed green.">
+  <meta property="og:description" content="Messages barely went through, videos wouldn’t move at all, and a small test upload gave up after four minutes. All the while, the one check that was supposed to tell me the server was in trouble kept saying everything was fine.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/a-production-deadlock-where-health-stayed-green-while-the-app">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="A production deadlock where /health stayed green while the app froze | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="A production deadlock where /health stayed green while the app froze | Building Rooster">
-  <meta name="twitter:description" content="Messages barely sent, videos would not move at all, and a test upload timed out after four minutes. The whole time, my health check stayed green.">
+  <meta name="twitter:description" content="Messages barely went through, videos wouldn’t move at all, and a small test upload gave up after four minutes. All the while, the one check that was supposed to tell me the server was in trouble kept saying everything was fine.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/a-production-deadlock-where-health-stayed-green-while-the-app#post",
         "headline": "A production deadlock where /health stayed green while the app froze",
-        "description": "Messages barely sent, videos would not move at all, and a test upload timed out after four minutes. The whole time, my health check stayed green.",
+        "description": "Messages barely went through, videos wouldn’t move at all, and a small test upload gave up after four minutes. All the while, the one check that was supposed to tell me the server was in trouble kept saying everything was fine.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/a-production-deadlock-where-health-stayed-green-while-the-app",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/a-production-deadlock-where-health-stayed-green-while-the-app",
         "datePublished": "2027-03-15",
         "dateModified": "2027-03-15",
         "inLanguage": "en",
         "keywords": "incident, sqlite, reliability",
-        "wordCount": 373,
+        "wordCount": 1151,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,20 +248,34 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 4: Backend</p>
             <h1 class="h1 mt-6">A production deadlock where /health stayed green while the app froze</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-15">15 March 2027</time> · 2 min read · Post 37 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-15">15 March 2027</time> · 6 min read · Post 37 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">Messages barely sent, videos would not move at all, and a test upload timed out after four minutes. The whole time, my health check stayed green.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">Messages barely went through, videos wouldn’t move at all, and a small test upload gave up after four minutes. All the while, the one check that was supposed to tell me the server was in trouble kept saying everything was fine.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 6 November 2026 the symptoms were strange. Messages rarely sent, images rarely downloaded, and videos would neither send nor download. On a test device, a 1.25 MB video upload sat in the foreground for four minutes and then timed out. From the outside, the server looked completely healthy.</p>
-<p>The messenger database runs on a single SQLite connection: SetMaxOpenConns(1). That is deliberate, but it means anything that holds the connection holds everyone. To find out what was happening I hit the server directly on loopback, bypassing the reverse proxy. A conversations query and a tiny blob upload both hung for 15 to 25 seconds with no reply. A limits endpoint that touches no database answered in under a millisecond. And /health kept passing through all of it, because /health did not touch the one thing that was stuck.</p>
-<p>The likely holder was a transaction left open by a panic or an early return. When I checked, 52 of 56 transactions had no defer tx.Rollback(). I never identified the exact culprit, because restarting the process cleared it and SIGQUIT was blocked, so I could not get a stack dump at the moment it was wedged.</p>
-<p>I decided to stop trying to make a single-connection database perfectly leak-proof and instead make it self-healing. The fix (commit d0ead1c, deployed) had two parts. First, defer tx.Rollback() immediately after every Begin, which is a no-op once a transaction commits and closes the common leak. Second, a database watchdog that pings every 30 seconds with a 20-second timeout. After three misses it logs every goroutine stack under the label “database stuck” and calls os.Exit(3), so systemd restarts it (Restart=on-failure).</p>
-<p>The honest tradeoff is that the single-writer design still means one leaked transaction can take down everyone at once. I did not remove that constraint here; that is the eventual Postgres move. What I did buy was prevention plus detection, so the next time it happens the process names its own holder in a goroutine dump instead of dying as a mystery. The clearest lesson: for this failure class, my health check meant nothing.</p>
+<p>On 6 November the reports didn’t make much sense together. Messages were sending only now and then, images only sometimes downloaded, and videos would neither send nor download at all. I tried it myself on a test phone, holding the app open in front of me while it uploaded a 1.25 MB video, which is a small clip by any standard, and after four minutes it timed out. Meanwhile the server, looked at from the outside, was perfectly healthy.</p>
+<h2>The light that stayed green</h2>
+<p>That “healthy” came from my health check, which is a tiny address on the server that answers “I’m fine” when asked, so that my monitoring and the machinery that restarts crashed services can tell whether it’s alive. It kept answering through the whole episode, and to understand why, you have to know one design decision I’d made on purpose.</p>
+<p>The messenger keeps its data in SQLite, a database that lives in a single file rather than running as a separate program, and the server talks to it through exactly one connection. A connection is the open line the code uses to ask the database questions, and having only one means every request takes its turn on the same line. I chose that deliberately, since SQLite only allows one writer at a time anyway and a single connection keeps things simple, but it carries an obvious risk, because if anything grabs that line and never lets go, everyone else waits behind it for good.</p>
+<p>So I went around the front door. Normally all traffic reaches the server through a reverse proxy, a gatekeeper program that receives requests from the internet and passes them inside, and I wanted to rule it out, so I asked the server directly from the machine it runs on. The chat list request hung for somewhere between 15 and 25 seconds without a reply, and so did a tiny file upload. Then I asked an address that reports the app’s limits and touches no database at all, and it answered in under a millisecond.</p>
+<p>That told me what was wrong. The server itself was fine, but the database connection was held by something that wasn’t giving it back. It also explained the health check, which had kept passing because it never asked the database anything, so it was checking the one part that wasn’t stuck. For this kind of failure, my health check meant nothing.</p>
+<h2>Fifty-two doors left open</h2>
+<p>The likeliest culprit was a transaction left open. A transaction is a bundle of database changes that either all happen or none do, and it holds the connection from the moment it begins until it’s either committed, which means saved, or rolled back, which means cancelled. If the code hits a panic, which in Go is a sudden crash of one piece of work, or simply returns early because something went wrong, and nobody rolls the transaction back, it stays open and keeps the connection with it.</p>
+<p>Go has a neat way to guard against that, a line that says “whatever happens on the way out of here, roll this back”, which costs nothing if the transaction has already been committed. When I went through the code and counted, 52 of my 56 transactions didn’t have it, which meant 52 places where one bad moment could lock the whole app.</p>
+<p>I never found out which of them actually did it, and I’d rather admit that than pretend. Restarting the server by hand cleared the problem straight away, which was good for everyone using the app but bad for the investigation, because the evidence vanished with the old process. I’d hoped to send it SIGQUIT first, a signal that asks a Go program to print a snapshot of everything it’s doing before it exits, but that signal was blocked, so I couldn’t get the snapshot while it was stuck.</p>
+<h2>A watchdog instead of a perfect lock</h2>
+<p>That pushed me towards a different goal. Rather than trying to make a single-connection database perfectly leak-proof, which I couldn’t promise, I decided to make it heal itself, and the fix went out that same morning in two parts.</p>
+<p>First, every transaction now has that roll-back-on-the-way-out line straight after it begins, which closes the common leak. Second, I added a watchdog, a small loop that runs alongside the server and keeps an eye on the database. Every 30 seconds it tries to get hold of the connection and gives it 20 seconds to respond, and after three misses in a row, about a minute and a half of being stuck, it writes the stack of every goroutine to the log. A goroutine is one of the many small strands of work a Go server runs at the same time, and its stack shows exactly what that strand was doing, so the dump names whoever is holding the connection. Then the watchdog shuts the server down on purpose, and systemd, the part of Linux that keeps services running, starts a fresh copy because it’s set to restart anything that fails. A slow query that eventually works never trips it, since one success resets the count.</p>
+<p>As it happened, the idea of a stuck connection came back that very afternoon. I was writing the first test for a new feature that shows when a message was delivered and read, and the test hung. A check inside it was asking the database a question while an earlier answer was still open on the only connection, so it waited forever, the same freeze as the morning’s, only this time caught by a test before it reached anyone. The fix there was simply to finish reading the first answer and close it before asking the next question.</p>
+<blockquote>For this kind of failure, my health check meant nothing.</blockquote>
+<h2>What I didn’t fix</h2>
+<p>I should be honest about the limit of all this. The single-writer design still means that one leaked transaction can freeze everyone at once, and I didn’t remove that constraint here, since that’s the eventual move to Postgres, a database built to handle many connections at once. What I bought was prevention and detection, so a leak is far less likely, and if one gets through, the server restarts itself within a couple of minutes instead of waiting for me to notice.</p>
+<p>The notes I keep for running the server now say what to look for. If the main service has restarted and every route that writes was failing, the lines in the log just before the restart will hold the goroutines the watchdog printed, and that output is what to keep for the fix.</p>
+<p>The health check, for what it’s worth, still says “I’m fine” whenever it’s asked. I just no longer take its word for whether anyone can send a message.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>incident</li><li>sqlite</li><li>reliability</li></ul>
       </div>

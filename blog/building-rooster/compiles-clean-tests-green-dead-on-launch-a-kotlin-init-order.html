@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Compiles clean, tests green, dead on launch: a Kotlin init-order NPE | Building Rooster</title>
-  <meta name="description" content="One new line in a ViewModel’s init block closed the app the moment it opened. It compiled, every test passed, and it was already on main before the emulator showed me the crash.">
+  <meta name="description" content="One new line in an existing piece of code made the app close the moment it opened. It compiled cleanly and every test passed, and it was already on the main branch before an emulator showed me what it did.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Compiles clean, tests green, dead on launch: a Kotlin init-order NPE | Building Rooster">
-  <meta property="og:description" content="One new line in a ViewModel’s init block closed the app the moment it opened. It compiled, every test passed, and it was already on main before the emulator showed me the crash.">
+  <meta property="og:description" content="One new line in an existing piece of code made the app close the moment it opened. It compiled cleanly and every test passed, and it was already on the main branch before an emulator showed me what it did.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/compiles-clean-tests-green-dead-on-launch-a-kotlin-init-order">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Compiles clean, tests green, dead on launch: a Kotlin init-order NPE | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Compiles clean, tests green, dead on launch: a Kotlin init-order NPE | Building Rooster">
-  <meta name="twitter:description" content="One new line in a ViewModel’s init block closed the app the moment it opened. It compiled, every test passed, and it was already on main before the emulator showed me the crash.">
+  <meta name="twitter:description" content="One new line in an existing piece of code made the app close the moment it opened. It compiled cleanly and every test passed, and it was already on the main branch before an emulator showed me what it did.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/compiles-clean-tests-green-dead-on-launch-a-kotlin-init-order#post",
         "headline": "Compiles clean, tests green, dead on launch: a Kotlin init-order NPE",
-        "description": "One new line in a ViewModel’s init block closed the app the moment it opened. It compiled, every test passed, and it was already on main before the emulator showed me the crash.",
+        "description": "One new line in an existing piece of code made the app close the moment it opened. It compiled cleanly and every test passed, and it was already on the main branch before an emulator showed me what it did.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/compiles-clean-tests-green-dead-on-launch-a-kotlin-init-order",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/compiles-clean-tests-green-dead-on-launch-a-kotlin-init-order",
         "datePublished": "2027-06-21",
         "dateModified": "2027-06-21",
         "inLanguage": "en",
         "keywords": "kotlin, android, viewmodel, debugging",
-        "wordCount": 337,
+        "wordCount": 983,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,19 +246,30 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 8: Android &amp; on-device</p>
         <h1 class="h1 mt-6 max-w-[20ch]">Compiles clean, tests green, dead on launch: a Kotlin init-order NPE</h1>
-        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">One new line in a ViewModel’s init block closed the app the moment it opened. It compiled, every test passed, and it was already on main before the emulator showed me the crash.</blockquote>
-        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-21">21 June 2027</time> · 2 min read · Post 81 of 85</p>
+        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">One new line in an existing piece of code made the app close the moment it opened. It compiled cleanly and every test passed, and it was already on the main branch before an emulator showed me what it did.</blockquote>
+        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-21">21 June 2027</time> · 5 min read · Post 81 of 85</p>
       </header>
       <div class="wrap mt-12"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div></div>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 2026-11-20 the app closed the moment it opened. A one-line addition to an existing ViewModel, collecting a StateFlow inside an <code>init {}</code> block, threw a NullPointerException in the constructor. It compiled cleanly, every unit test passed, and the commit had already been pushed to main before the emulator showed the crash.</p>
-<p>In StatusViewModel, a <code>viewModelScope.launch { _byAuthor.collect { ... } }</code> had been added to an <code>init {}</code> block that sat above <code>private val _byAuthor = MutableStateFlow(...)</code>. Kotlin runs property initialisers and init blocks strictly top to bottom, so <code>_byAuthor</code> was still null when the init block touched it.</p>
-<p>Nothing caught it before the device. The compiler does not flag a forward reference from an init block to a later property. ViewModels are not unit-tested in this project. And an Android ViewModel only truly constructs on a device, so launching the build was the only thing that could surface it.</p>
-<p>The rule I drew from it: when adding to an existing <code>init {}</code>, verify every property it touches is declared above it, or put a fresh <code>init {}</code> directly under the new property. And never push app changes before installing and opening the build on the emulator.</p>
-<p>I adopted “install and open every build before pushing” as a hard rule, and I now prefer placing a new init block immediately below the property it depends on rather than extending an older block higher up.</p>
-<p>The forward-reference crash was fixed, and the episode reinforced a broader pattern I keep running into: the most dangerous Android bugs surface only at class-load or first-run on a real device, never in the compiler or unit tests. The tradeoff is friction. Every app change now costs an install-and-open cycle on a slow single emulator before I can push it. I accepted that friction to stop launch-crashes reaching main.</p>
+<p>The fix commit, at 8:51 in the morning on 20 November, has the most embarrassing title in the whole history of the project, which is simply “the app opens again”. Nine minutes earlier I had pushed a feature that let you add someone else’s status to your own, with a little “From Ada” credit linking back to the original, and from that moment the app wouldn’t start at all.</p>
+<h2>A feature switched off that still crashed everyone</h2>
+<p>The part that stung was that the feature itself was hidden. Reshares sat behind a server switch that stayed off unless I named it in the app’s feature list, so nobody using the app could even see the new buttons. The server half had gone out at 8:29 with all the careful rules, such as only allowing reshares of statuses shared with everyone or with contacts, letting each author opt in per status and allowing only one hop. The line that broke everything was a small piece of glue in the phone’s half. Yet the crash happened on launch, for everyone, before any switch was ever consulted.</p>
+<p>To explain why, I have to introduce a ViewModel. On Android, a ViewModel is the object that holds a screen’s data and logic, so that the data survives things like the phone being rotated, and the one for Status is created as the app starts. That means any code that runs when it’s built runs on every single launch, whether or not anybody ever opens Status.</p>
+<p>The new code needed to know about authors the person might not recognise, since a reshare names someone from outside their contacts. So I added a small watcher that kept an eye on the list of statuses grouped by author and looked up any unfamiliar names. A watcher like this, in Kotlin, is a coroutine, a lightweight background task, collecting a StateFlow, which is a value that announces every change to whoever’s listening. I put it in the obvious place, an existing <code>init {}</code> block, which is the code Kotlin runs while it’s building an object.</p>
+<h2>Top to bottom, every time</h2>
+<p>The problem was where that init block sat in the file. It was near the top of StatusViewModel, while the flow it watched, <code>_byAuthor</code>, was declared further down. Kotlin builds an object strictly from top to bottom, running each property’s starting value and each init block in the order they appear. So when the init block ran, the line that would create <code>_byAuthor</code> simply hadn’t happened yet, and the watcher reached for a flow that didn’t exist.</p>
+<p>What came back was a NullPointerException, an error that means “you used something that was empty”, thrown inside the ViewModel while it was still being built. Since that ViewModel is built on launch, the app closed as it opened.</p>
+<p>It’s a little like reading a recipe that says “stir the sauce” in step two, when the sauce is only made in step five. A person would notice the problem straight away, but the compiler, the program that turns my code into an app, doesn’t flag a forward reference from an init block to a property declared below it.</p>
+<h2>Why nothing caught it</h2>
+<p>Looking back, every safety net I had was pointed somewhere else. The compiler was happy, and the unit tests passed because this project doesn’t unit-test its ViewModels, so none of them ever built a StatusViewModel. An Android ViewModel only really comes to life inside a running app on a device, which meant that installing the build and opening it was the only thing that could have shown me, and I had pushed before doing that.</p>
+<p>The fix itself was two small moves. I took the watcher out of the old init block and gave it a fresh init block of its own, placed directly beneath the declaration of <code>_byAuthor</code>, with a comment explaining that it lives there because properties are set up in order. The comment even records the date, so that anyone tidying the file later understands why two init blocks sit apart instead of being merged.</p>
+<h2>The rules I took from it</h2>
+<p>From then on I’ve followed two rules. When I add something to an existing init block, I check that every property it touches is declared above it. If a new block depends on a property, I put a fresh init block directly under that property rather than extending an older one higher up. I’d rather have three small init blocks in the right places than one tidy block in the wrong one.</p>
+<p>The bigger rule is about process, since I never push a change to the app without first installing the build on the emulator, the pretend phone that runs on my computer, and opening it. This wasn’t the first time a bug like this had slipped through. Back in October every chat had crashed on open because of a compiler quirk that only showed itself when the screen’s code first loaded on a phone. Both times the build was perfectly fine as far as the compiler and the tests could tell.</p>
+<p>That’s the pattern I keep running into with Android. The most dangerous bugs show up at the moment a piece of code is first loaded or first run on a real device, and never earlier. The price of guarding against that is friction, because every change now costs an install and a launch on a single slow emulator before I’m allowed to push it.</p>
+<p>I accept that cost, since the alternative is what happened on 20 November, when for nine minutes the main branch held a version of the app that couldn’t get past its own opening screen. The commit that fixed it moves four lines of code, and three of the lines it adds are the comment explaining why.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>kotlin</li><li>android</li><li>viewmodel</li><li>debugging</li></ul>
       </div>

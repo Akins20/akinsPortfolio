@@ -357,7 +357,7 @@ def hub_page():
       <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
       <p class="kicker mt-10">A series in nine parts</p>
       <h1 class="h1 mt-6 max-w-[14ch]">Building <em>Rooster</em></h1>
-      <p class="lede measure mt-8">How a small Android chatbot became a chat, calls and social app on Google Play in five months, built solo with an AI coding assistant as the only other pair of hands. Eighty-five short posts, each one problem, the decision behind it, the tradeoff accepted and what happened next. New posts arrive every Monday, Wednesday and Friday.</p>
+      <p class="lede measure mt-8">In July 2026 I started building a small Android chatbot, and by December it had grown into a messaging app with calls, a social feed and spaces for teams, available on Google Play. I built it on my own, with an AI coding assistant as my only help, and these posts tell how it actually went, including the wrong turns, the bugs that fooled me and the decisions I’d make differently. You don’t need to be a developer to follow along, because every technical idea is explained as it comes up, and a new post arrives every Monday, Wednesday and Friday.</p>
       <nav class="series-toc mt-10" aria-label="Parts">{toc}</nav>
     </header>
 
@@ -403,7 +403,7 @@ band = f'''<!-- rooster-band -->
         <div>
           <p class="kicker">Series · new posts Monday, Wednesday and Friday</p>
           <h2 id="series-title" class="h2 mt-4">Building <em>Rooster</em></h2>
-          <p class="lede measure mt-5">How a small Android chatbot became a chat, calls and social app on Google Play in five months, built solo. Encryption, calls, AI costs, the backend, design and shipping.</p>
+          <p class="lede measure mt-5">How a small Android chatbot grew into a full messaging app on Google Play in five months, built by one person and told with the wrong turns left in, so you can follow it without being a developer.</p>
         </div>
         <a href="{SERIES}" class="btn btn-primary">Read the series</a>
       </div>

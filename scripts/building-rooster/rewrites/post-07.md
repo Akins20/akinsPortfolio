@@ -24,7 +24,7 @@ In other words, the real crash count had never been on my dashboard; it was sitt
 
 ## As it turned out, the bug was never mine
 
-That sent me to SQLCipher's own history, where I found that the version I was using, 4.7.0, had a known defect. Whenever the phone's memory was fragmented and a query returned a lot of data, resizing that container could corrupt memory, and the library's maintainers had already fixed it in version 4.7.2.
+That sent me to SQLCipher's own history, where I found that the version I was using, 4.7.1, had a known defect. Whenever the phone's memory was fragmented and a query returned a lot of data, resizing that container could corrupt memory, and the library's maintainers had already fixed it in version 4.7.2.
 
 I wanted to see it with my own eyes before I believed it, so I went to the Calls tab, whose list of past calls runs exactly that kind of large query, and it crashed three times out of three. After upgrading to SQLCipher 4.19.1 I tried again and got zero out of three, and better still, both the encrypted message store and the identity store, where the encryption keys live, opened with nothing lost. That upgrade went out in version 1.85.4 the very same day.
 

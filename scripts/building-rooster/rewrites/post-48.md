@@ -1,0 +1,37 @@
+Hook: When you build a whole social network's server alone, nobody is looking over your shoulder when you write a hole someone could knock it over with. So I made the review the gate, and no new phase could start until the last one had survived an attack.
+
+In the space of about a day, from lunchtime on 13 August to the following morning, I built the entire server behind the app's social side. That meant profiles, following, photos and video, posts, likes and comments, feeds, search, notifications and the tools for reporting and taking things down. I did it in nine phases, numbered 0 to 8, and the rule I set myself was simple. Each phase ended with a review set up to attack it, and the next phase didn't begin until every confirmed problem was fixed and checked again on the live server.
+
+The review worked in two steps. First it looked at the new code through several lenses, such as who's allowed to see what, how someone could overload it and whether the numbers could be faked, and listed everything that might be wrong. Then each finding was attacked in turn, to prove it was real, and plenty weren't. In one phase, four of five findings collapsed into a single real problem and two concerns were thrown out entirely, which mattered, because a review that cries wolf soon stops being listened to.
+
+## The kind of hole a review finds
+
+The holes it found were rarely about someone breaking in. Most were what's called denial of service, where someone doesn't steal anything but floods the server with cheap requests until it can't serve anyone else, like a prankster calling a restaurant all night so real customers can't get through.
+
+The first phase, which handled profiles and following, had one write the review spotted straight away. Muting someone was the only action with no speed limit at all, so a script could have filled the database with mutes as fast as it could send them. That shaped a rule for everything after it, which was that every write gets a rate limit, a check that the person's id is even the right shape, and a database link to a real profile, so it can't point at someone who doesn't exist.
+
+The posts phase had a subtler one. When a post scrolls past on your screen, the app tells the server you've seen it, and the server keeps a small marker in Redis, a fast store held in memory, so it doesn't count the same view twice. The server was creating that marker for any id that merely looked valid, before checking the post existed, so a client sending batches of random ids could have written around 30,000 junk markers an hour. Now the server first looks up the real posts in one go, checking they exist, haven't been deleted and weren't written by the person viewing them, and only then writes any markers. Fifty random ids now write none.
+
+Video uploads had the most expensive hole. Uploads arrive in chunks, and starting one only checked whether you had storage allowance left, without reserving any of it. So someone could start upload after upload, abandon each halfway and fill the shared disk entirely outside their 2 GB allowance, at a rate the review put at about 60 GB a day for each account. Now the space is set aside the moment an upload starts, handed back on every path where it fails, and a background sweeper refunds anything left behind by abandoned uploads.
+
+The video converter needed a hard ceiling too. Videos were limited to 90 seconds, but that limit trusted the video file's own description of how long it was, and a file that claimed to be zero seconds long slipped straight through and could keep the server's only processor busy for fifteen minutes. Now the converter stops after 91 seconds of output whatever the file claims, uses one processor thread, and refuses any file that won't say how long it is.
+
+## Locks that stay shut
+
+Behind those fixes sat a few deliberate choices. Redis is set so it never throws data away when it fills up, because the speed limits live there too, and if Redis quietly dropped a speed-limit record to make room, that limit would simply stop working. For the same reason, if the limiter can't reach Redis, it says no rather than yes. That's called failing closed, the way a good fire door stays shut when the power goes.
+
+The social server is its own program, separate from the chat server, but you sign in once and use both. When your phone sends its sign-in token, the social server asks the chat server who you are over a private connection on the same machine, then remembers the answer for 60 seconds. It files that answer under a scrambled fingerprint of the token, made with a one-way function called SHA-256, rather than the token itself, so a raw token is never stored, and if you sign out everywhere, the social server finds out within a minute. Blocks are checked fresh whenever you do something to another person and only remembered for reading, because one review found that a stale memory of who'd blocked whom could let a follow slip through in that minute.
+
+Notifications needed the chat server to send pushes, which meant one server telling the other to buzz a phone. Every copy of the app carries the ordinary app key, so that key couldn't be enough, and the push route uses its own secret that only the two servers know. It's also blocked from the outside by the reverse proxy, the program that stands at the front door and passes requests inward, and it only listens on the machine itself. That's three locks, and any one of them is enough on its own.
+
+## What the phase reviews couldn't see
+
+By mid-morning on the 14th all nine phases were done, built, deployed and tested end to end, and every phase review had come back clean. Even so, I ran one more review over the whole server at once, through six lenses this time, because a review that only sees one phase can't see the mistakes that sit between phases. It found around thirteen more problems.
+
+Two of those still bother me. Deleting a post cleans up its photos afterwards, and that clean-up was tied to the request itself, so if your phone disconnected halfway through deleting a post of ten photos, the clean-up stopped, the leftovers were orphaned and your storage allowance stayed used up forever. I fixed it by letting that work finish even after the phone has gone. The other was quieter. Lists such as followers or comments are loaded a page at a time, and the code never checked whether the database had stopped partway through. A failure mid-page could therefore look like a short page, and the app would decide it had reached the end of the list when it hadn't.
+
+## A small box and one big rule
+
+All of this runs on Postgres 18 and Redis 8 on a single machine with 1.6 GB of memory and one processor, which is part of why denial of service worried me so much. On a box that small, one cheap trick could take everything down.
+
+Looking back, the reviews produced about twenty rules I still follow, and one came up so often that it became the main one. Every public number, whether views, likes or shares, can be pumped up by someone trying to game it, so duplicates and people counting their own posts have to be filtered out at the moment the number is written, before any feed ever ranks on it. The share counter was the clearest case, because before its review one account could have shared its own post about 2,880 times a day. By that afternoon it counted each person once a day and never the author, and the app went out with the social side switched on.

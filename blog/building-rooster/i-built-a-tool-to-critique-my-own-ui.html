@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>I built a tool to critique my own UI | Building Rooster</title>
-  <meta name="description" content="A solo developer has no design reviewer. So I built one: a CLI that ships my screenshots to a vision model, gets back ranked findings, and verifies every fix with a before and after compare.">
+  <meta name="description" content="Working alone, nobody ever looked at my screens and told me what was wrong with them. So I built a reviewer that does, and then spent a surprising amount of time teaching it not to lie to me.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="I built a tool to critique my own UI | Building Rooster">
-  <meta property="og:description" content="A solo developer has no design reviewer. So I built one: a CLI that ships my screenshots to a vision model, gets back ranked findings, and verifies every fix with a before and after compare.">
+  <meta property="og:description" content="Working alone, nobody ever looked at my screens and told me what was wrong with them. So I built a reviewer that does, and then spent a surprising amount of time teaching it not to lie to me.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/i-built-a-tool-to-critique-my-own-ui">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="I built a tool to critique my own UI | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="I built a tool to critique my own UI | Building Rooster">
-  <meta name="twitter:description" content="A solo developer has no design reviewer. So I built one: a CLI that ships my screenshots to a vision model, gets back ranked findings, and verifies every fix with a before and after compare.">
+  <meta name="twitter:description" content="Working alone, nobody ever looked at my screens and told me what was wrong with them. So I built a reviewer that does, and then spent a surprising amount of time teaching it not to lie to me.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/i-built-a-tool-to-critique-my-own-ui#post",
         "headline": "I built a tool to critique my own UI",
-        "description": "A solo developer has no design reviewer. So I built one: a CLI that ships my screenshots to a vision model, gets back ranked findings, and verifies every fix with a before and after compare.",
+        "description": "Working alone, nobody ever looked at my screens and told me what was wrong with them. So I built a reviewer that does, and then spent a surprising amount of time teaching it not to lie to me.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/i-built-a-tool-to-critique-my-own-ui",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/i-built-a-tool-to-critique-my-own-ui",
         "datePublished": "2027-04-30",
         "dateModified": "2027-04-30",
         "inLanguage": "en",
         "keywords": "tooling, design, testing, automation",
-        "wordCount": 415,
+        "wordCount": 1041,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,21 +248,31 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 6: Design</p>
             <h1 class="h1 mt-6">I built a tool to critique my own UI</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-04-30">30 April 2027</time> · 2 min read · Post 58 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-04-30">30 April 2027</time> · 5 min read · Post 58 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-f"><rect x="150" y="80" width="100" height="100" rx="18" opacity="0.25"/><rect x="280" y="80" width="100" height="100" rx="50" opacity="0.45"/><rect x="410" y="80" width="100" height="100" rx="18" opacity="0.65"/><rect x="540" y="80" width="100" height="100" rx="50" opacity="0.8500000000000001"/><rect x="670" y="80" width="100" height="100" rx="18" opacity="0.25"/><rect x="800" y="80" width="100" height="100" rx="50" opacity="0.45"/><rect x="930" y="80" width="100" height="100" rx="18" opacity="0.65"/><rect x="150" y="210" width="100" height="100" rx="50" opacity="0.8500000000000001"/><rect x="280" y="210" width="100" height="100" rx="18" opacity="0.25"/><rect x="410" y="210" width="100" height="100" rx="50" opacity="0.45"/><rect x="540" y="210" width="100" height="100" rx="18" opacity="0.65"/><rect x="670" y="210" width="100" height="100" rx="50" opacity="0.8500000000000001"/><rect x="800" y="210" width="100" height="100" rx="18" opacity="0.25"/><rect x="930" y="210" width="100" height="100" rx="50" opacity="0.45"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">A solo developer has no design reviewer. So I built one: a CLI that ships my screenshots to a vision model, gets back ranked findings, and verifies every fix with a before and after compare.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">Working alone, nobody ever looked at my screens and told me what was wrong with them. So I built a reviewer that does, and then spent a surprising amount of time teaching it not to lie to me.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>Working alone, the gap I felt most was not code review. It was design review. Nobody was going to look at a screen and tell me the touch target was too small or the control had no label. So I built a tool to do it. The critic captures screens over adb screencap, drives the Android app by uiautomator taps on text and content-desc (never fixed coordinates, which break the moment the layout shifts), and measures real facts in the page: dp touch targets, unlabelled controls, pixel-measured contrast, crashes and ANRs. It defaults to Gemini for the vision pass, with OpenAI optional, and verifies fixes with a before and after compare.</p>
-<p>Two reliability lessons shaped the whole thing, and both were about not trusting a number.</p>
-<p>The first was a measured-contrast trap. On semi-transparent backgrounds, like hover tints or active rows, the capture reported roughly 1:1 contrast for text, which would be an instant fail. It was a lie. The layers had not been composited yet. Once I composited them, those exact same pixels measured 8:1 to 13:1. So now the critic only trusts contrast failures on opaque surfaces, and composites transparent layers before believing any reading.</p>
-<p>The second was worse because it invented work. The critic produced a false finding when an action silently failed. I told it to tap an unlabelled swatch, the tap did nothing, the screen did not change, and the critic dutifully reviewed the unchanged screen and reported a problem. Now every capture is verified to have actually changed state before anything downstream trusts it. A later desktop interaction sweep that pixel-confirms every no-feedback verdict killed 11 false findings in a single live run.</p>
-<p>The honest cost: a lot of engineering went into the critic itself, native-app capture, measurement, CI wiring, rather than into the product. And its measurements actively mislead you unless you composite layers and verify captures first. A tool that lies with authority is worse than no tool.</p>
-<p>It earned its place anyway. Independent critique became a required step for every round of visual work, run before and after the change. The tool eventually left the project too: I released it as an open-source npm package and an editor skill. The reviewer I did not have became something other people could use.</p>
+<p>When you build something by yourself, the review you miss most isn’t the one for your code, because compilers, tests and crash reports will tell you a lot about code. What nobody tells you is that a button is too small to hit, that an icon has no label for someone using a screen reader, or that the grey text on a grey row is hard to read in daylight. That’s design review, and as the only person on the project I had none of it.</p>
+<p>So I built a tool to do it. I called it the UI critic, and it’s a command-line program, meaning one I run by typing a command rather than clicking around an app. It takes screenshots of the real app, sends them to an AI model that can look at pictures, and gets back a ranked list of findings, the worst first. Then, once I’ve made a change, it takes the same screenshots again and compares before and after, so I can see whether a fix really fixed anything.</p>
+<h2>How it sees the app</h2>
+<p>Its first round on this app ran on 6 October, the day I rebuilt how the whole app looked after giving it 3 out of 10. I wrote it a brief describing the product, the people using it, the brand colours and the order of priorities, starting with whether text was readable at arm’s length on a mid-range phone. I also gave it a list of disciplines to judge, from spacing and typography to motion and accessibility, which is the practice of making an app usable by people with poorer eyesight, motor difficulties or a screen reader.</p>
+<p>To capture screens it talks to the phone through adb, the tool that lets a computer control an Android device over a cable, and grabs each screen with a command called screencap. To move around the app it taps through uiautomator, Android’s testing helper, by finding buttons from their visible text or their content description, which is the hidden label a screen reader speaks aloud. It never taps fixed coordinates on the screen, since those break the moment a layout shifts by a few pixels.</p>
+<p>Alongside the AI’s opinions, it measures real facts from the page. It checks the size of every touch target in dp, Android’s unit for on-screen size, where 48dp is roughly a fingertip. It lists controls with no label, measures contrast from the actual pixels and notes any crash or freeze. The vision pass uses Gemini by default, with OpenAI as an option.</p>
+<h2>Two numbers I learned not to trust</h2>
+<p>Both of the lessons that shaped the tool were about believing a number too quickly. The first was a contrast trap. Contrast is the ratio between how bright the text is and how bright its background is, so 21:1 is black on white and 1:1 means the text has vanished, and the accessibility standard asks for at least 4.5:1. On rows with a semi-transparent tint, like the highlight under a pressed or active item, the critic kept reporting text at roughly 1:1, which would be an instant fail.</p>
+<p>It was wrong, because it was measuring the layers before they had been composited, which is the step where a see-through tint is blended with whatever sits beneath it to produce the colour your eye actually receives. Once I composited them properly, those exact same pixels measured between 8:1 and 13:1. Since then the critic only trusts a contrast failure on a fully opaque surface, and it blends transparent layers before it believes any reading at all.</p>
+<p>The second lesson was worse, because it invented work for me. I told the critic to tap a small colour swatch that had no label, the tap quietly did nothing, the screen stayed the same, and the critic went ahead and reviewed the unchanged screen as though it were the new one. It reported a problem that didn’t exist. Now every capture is checked to confirm the screen really changed before anything downstream trusts it, and a later sweep of desktop interactions, which confirms every “no feedback” verdict against the actual pixels, removed 11 false findings in a single live run.</p>
+<h2>Teaching it what was already settled</h2>
+<p>As the rounds went on through October and November, covering the voice recorder, the Assistant, the Social screens and Workspace, I found that the critic would happily reopen arguments I’d already closed. So I gave it a file of settled decisions, which it’s told never to reopen, and a file of answers to the questions it kept asking.</p>
+<p>That file tells the story of its blind spots better than I can. One entry explains that a report measuring chat-list times at 11.5sp had measured the wrong row, since sp is the text-size version of dp and the real times are 13sp. Another says that any report measuring raw coral as text has measured the wrong colour, because text uses a darker coral made for reading. In Workspace, the critic flagged a soft white disc floating over the screens as a stuck overlay, when it was the moon in my test account’s own background picture.</p>
+<h2>What it cost, and why it stayed</h2>
+<p>The honest cost is that a lot of engineering went into the critic rather than into the app, from capturing a native Android app to measuring pixels and wiring the whole thing into my local checks. Its measurements also mislead you with complete confidence unless you composite the layers and verify each capture first, and a tool that’s wrong with authority is worse than having no tool at all.</p>
+<p>Even so, it earned its place. An independent critique became a required step for every round of visual work, run once before the change and once after, with the settled-decisions file growing alongside it. In the end the tool left the project too, since I released it as an open-source npm package, npm being the public library where JavaScript tools are shared, along with a skill for code editors. The reviewer I never had is now one that anybody can install, and it still checks that the screen actually changed before it says a word.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>tooling</li><li>design</li><li>testing</li><li>automation</li></ul>
       </div>

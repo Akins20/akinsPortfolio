@@ -1,0 +1,33 @@
+Hook: Kotlin on the phone, Go on the server, a simple database file beside it, and Postgres only where it earned its place. I knew in advance where each one would break, and the first thing that broke wasn't on that list.
+
+When you build something alone, choosing your tools has very little to do with what's fashionable. It's about what one person can build, run and fix at two in the morning, without a colleague to ask and without a separate team keeping the servers alive. So every choice I made at the start came down to the same question, which was how few moving parts I'd have to look after myself.
+
+## On the phone, as close to Android as possible
+
+On the phone I went native, which means building the app specifically for Android with Google's own tools instead of writing it once in a cross-platform framework and squeezing it onto every kind of phone. The language is Kotlin, Android's main programming language, and the screens are built with Jetpack Compose and Material 3, Google's toolkit for building interfaces and its design system for how they look and behave. A chat app lives or dies on how well it fits the phone, from encryption and audio to delivering messages in the background and showing notifications, and native is where you get the most control over all of that. Compose also let me move quickly on the screens without needing a second developer.
+
+There were two smaller decisions alongside it. I pinned the whole build toolchain, the set of tools that turns my code into an installable app, to the versions already saved on my machine, so that a clean build would never surprise me with an update I hadn't asked for. I also set the oldest supported version to Android 8, so the app could reach the older phones that are common in the markets I was aiming at.
+
+The pinning held until the end of July, when I started on end-to-end encryption, which is the kind where only the people in a chat can read it. The encryption library I chose, from Signal, needed a newer version of Kotlin than the one I'd pinned. Moving Kotlin then broke Room, the library that stores data on the phone, with an error that was identical on every compatible version of the tool that generates its code. So on 31 July I upgraded the whole set together, in a commit of its own, so that it could be reviewed and undone on its own if it went wrong.
+
+## On the server, one file you can copy
+
+On the server I chose Go, a language from Google that compiles your program into a single small file, called a binary, which runs on its own. There's no runtime to install first and no framework to fight, so I can copy that one file to a cheap virtual server and have the operating system's service manager keep it running and restart it if it falls over. For a one-person operation, being able to copy a file and restart a service really is a feature.
+
+The very first version of the server, from 16 July, was almost entirely Go's own standard library, with just two outside pieces. One handled the database and the other handled WebSockets, the always-open connections that let a server push a new message to your phone the moment it arrives. It also sat between the app and Gemini, Google's AI model, so the secret key for using Gemini never had to live on anyone's phone. Accounts were kept in a plain file of JSON, a simple text format for structured data, while messages went into SQLite.
+
+SQLite is a database that lives in a single file right next to the program using it, rather than running as a separate service that needs its own care. It's the simplest thing that works, there's nothing extra to operate, and it's fast until you hit its main limit, which is that only one thing can write to it at a time. I made that bet knowing roughly where it would break, at a few hundred messages a second, and planned to move the busiest part to Postgres, a full database server, only when the numbers forced me to.
+
+The public social side was different from the start. When I built its backend on 13 August, it got its own service on Postgres, because a feed of posts, follows and likes has a very different shape from a chat. Alongside it went Redis, a very fast in-memory store, for counters, caches and rate limits. The two services meet in exactly one place, where the social service asks the messenger who a sign-in belongs to, so one account works in both. Calls went another way entirely, because they use WebRTC, a standard that connects two phones directly so the audio and video don't pass through my server at all. When two phones can't reach each other directly, a relay service carries the media between them, and that isn't my server either.
+
+## What broke first
+
+As it turned out, the first thing to buckle wasn't the database. On 30 October I ran a load test, a simulated crowd of 3,000 people online at once, and found the whole server queuing behind a single lock. Every signed-in request updated a "last seen" time, and every one of those updates rewrote the entire accounts file, which by then was several megabytes, while holding the lock that every other write had to wait for. The median time to send a message was 1,346 milliseconds, well over a second. Once the last-seen times were saved in batches instead, written within a second rather than on every request, the same test showed a median of 1.6 milliseconds.
+
+A week later the database's single connection taught me something similar. On 6 November something took hold of it and never let go, so the chat list, sending and every upload hung while the server's health check went on reporting that everything was fine. A transaction is a bundle of changes that's meant to succeed or fail as one, and when I looked, 52 of my 56 had no way of backing out if something went wrong halfway through. So an error at the wrong moment simply kept the connection. Every transaction now rolls itself back on the way out, and a watchdog checks the connection every thirty seconds and restarts the server if it stays stuck.
+
+Both of those failures fit the original idea, even though neither was the limit I'd planned for. Each piece was simple enough that I could hold the whole of it in my head, so when it broke, the fix was a contained change instead of a rebuild.
+
+## The native bet, stretched
+
+Meanwhile the decision to go native came back around in December, when I started planning an iPhone version. Rather than rewriting the app, the plan uses Kotlin Multiplatform, which lets the same Kotlin code run on both Android and iPhone, and by early December I was moving pieces of the messenger into shared code one at a time. The server didn't need to change language for any of it, and it's still a single binary that I copy across and restart.

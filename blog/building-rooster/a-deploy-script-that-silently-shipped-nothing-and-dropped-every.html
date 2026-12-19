@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>A deploy script that silently shipped nothing, and dropped every socket doing it | Building Rooster</title>
-  <meta name="description" content="I ran my deploy script, and it dropped every connected socket to ship a change that was never actually included. A busy deploy with none of the effect.">
+  <meta name="description" content="I ran my deploy script, watched it finish without a single complaint, and kicked everyone off the server to ship a change that was never in the build. It was the third time a deploy had lied to me, and the first time I wrote down why.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="A deploy script that silently shipped nothing, and dropped every socket doing it | Building Rooster">
-  <meta property="og:description" content="I ran my deploy script, and it dropped every connected socket to ship a change that was never actually included. A busy deploy with none of the effect.">
+  <meta property="og:description" content="I ran my deploy script, watched it finish without a single complaint, and kicked everyone off the server to ship a change that was never in the build. It was the third time a deploy had lied to me, and the first time I wrote down why.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="A deploy script that silently shipped nothing, and dropped every socket doing it | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="A deploy script that silently shipped nothing, and dropped every socket doing it | Building Rooster">
-  <meta name="twitter:description" content="I ran my deploy script, and it dropped every connected socket to ship a change that was never actually included. A busy deploy with none of the effect.">
+  <meta name="twitter:description" content="I ran my deploy script, watched it finish without a single complaint, and kicked everyone off the server to ship a change that was never in the build. It was the third time a deploy had lied to me, and the first time I wrote down why.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every#post",
         "headline": "A deploy script that silently shipped nothing, and dropped every socket doing it",
-        "description": "I ran my deploy script, and it dropped every connected socket to ship a change that was never actually included. A busy deploy with none of the effect.",
+        "description": "I ran my deploy script, watched it finish without a single complaint, and kicked everyone off the server to ship a change that was never in the build. It was the third time a deploy had lied to me, and the first time I wrote down why.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every",
         "datePublished": "2027-03-26",
         "dateModified": "2027-03-26",
         "inLanguage": "en",
         "keywords": "deploys, operations, debugging",
-        "wordCount": 349,
+        "wordCount": 954,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,18 +246,30 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 4: Backend</p>
         <h1 class="h1 mt-6 max-w-[20ch]">A deploy script that silently shipped nothing, and dropped every socket doing it</h1>
-        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">I ran my deploy script, and it dropped every connected socket to ship a change that was never actually included. A busy deploy with none of the effect.</blockquote>
-        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-26">26 March 2027</time> · 2 min read · Post 42 of 85</p>
+        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">I ran my deploy script, watched it finish without a single complaint, and kicked everyone off the server to ship a change that was never in the build. It was the third time a deploy had lied to me, and the first time I wrote down why.</blockquote>
+        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-26">26 March 2027</time> · 5 min read · Post 42 of 85</p>
       </header>
       <div class="wrap mt-12"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div></div>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 8 December 2026 I “deployed” a change to the Social service with the usual server-deploy script. Nothing changed. Every connected socket got dropped anyway, so it had all the cost of a deploy and none of the result.</p>
-<p>The messenger and Social are separate binaries, built from separate commands. The Social code (Feed, posts, Explore, transcode) is served by a different command that the messenger binary does not import. I confirmed this by checking the messenger command’s dependency list: it contains none of the social package. So the standard server-deploy script never ships a Social change. Running it for one is a no-op restart that still kicks everyone off.</p>
-<p>This rhymed with an earlier and more expensive trap. On 17 July 2026, on the AI gateway, the running binary’s path and my local build output had different names. Re-deploying copied the new binary beside the one actually running, and the restart came back on the old binary. Hashes and timestamps all looked right, so I lost a full debugging loop chasing a fix that was never live.</p>
-<p>Two silent failures with the same moral: service status tells you nothing about what code is running. The rule I wrote down is to prove every deploy by observed behavior or by the running binary’s hash, never by “the service is active”. A behavior probe should be something the old build would fail, so a green result actually means the new code is live. And before deploying, map the package to the binary it ships in, so I never run the wrong deploy command for a service again.</p>
-<p>There was no clever technical fix here. This was operational discipline written down after getting burned twice. The deeper work, a safe deploy path for Social, is still a separate job I run by hand. But both traps, the no-op restart and the wrong-binary-path, are now documented with the exact check that catches each one.</p>
+<p>On 8 December I’d made a change to Social, the part of the app with the Feed, posts and Explore, and I shipped it the way I ship most server changes, with my usual deploy script. The script built the server, copied it onto the machine it runs on, restarted it and reported success. Nothing changed. The bug I’d fixed was still there, exactly as before, but every phone that had been connected to the server had been disconnected by the restart anyway, so the deploy carried all of the cost and none of the result.</p>
+<h2>Two programs, one script</h2>
+<p>The explanation was simple once I saw it, and slightly embarrassing. The server isn’t one program. The messenger, which handles chats, calls and accounts, and Social, which handles the Feed, posts, Explore and turning uploaded videos into smaller versions for phones, are separate binaries. A binary is the finished, ready-to-run program that the code gets compiled into, and these two are built from separate starting points in the code.</p>
+<p>My usual deploy script builds the messenger and only the messenger, so I checked which pieces of code actually go into it. In Go, a program pulls in other code by importing packages, which are folders of related code, and you can ask the tools for the full list of packages a program depends on. The messenger’s list didn’t contain a single piece of the Social code. Whatever I changed in Social, that script would never ship it, so running it for a Social fix was just a pointless restart that still dropped everyone’s connection.</p>
+<p>Social has its own deploy script, and I simply hadn’t used it. To be fair to myself, nothing told me so. The build passed, the copy worked, the service came back and the health check, the small address the server answers to say it’s alive, said all was well, and every one of those things was true. It was just true of a program that didn’t contain my change.</p>
+<h2>The same lie in July and August</h2>
+<p>That rhymed with an earlier and more expensive trap. Back on 17 July, on the AI gateway, which is the part of the server that passes the app’s AI requests to Google, the file the running service started from and the file my build produced had different names. So when I redeployed, the new program was copied in beside the one that was actually running, rather than over it, and when the service restarted it came back on the old program.</p>
+<p>Every check I ran looked right. The new file was there with the right fingerprint and the right timestamp, so I believed the fix was live and spent a full round of debugging chasing why it wasn’t working, when the truth was that it had never run at all.</p>
+<p>Then on 12 August a third version turned up, in the deploy script itself. It built the new program into a temporary folder, but on the Windows machine I was deploying from, the compiler and the copying tool understood that folder’s name differently. So one wrote a fresh program to one place, while the other uploaded a stale one from somewhere else. The script had been shipping a stale build while reporting success, and the fix went in alongside an unrelated search feature. The fix there was to build into a folder inside the project, which both tools read the same way.</p>
+<blockquote>Service status tells you nothing about what code is running.</blockquote>
+<h2>What “active” doesn’t mean</h2>
+<p>Three silent failures, and they all taught the same thing. Service status, the operating system’s little report that a program is up and running, tells you nothing about what code is running. A service can be perfectly active while running yesterday’s program, or the wrong program, or a program that was never rebuilt with your change in it.</p>
+<p>So the rule I wrote down in December is that every deploy has to be proved, either by watching the behaviour it was supposed to change or by checking the fingerprint of the program actually running, and never by seeing that the service is active. If I’m proving it by behaviour, the check has to be something the old build would fail. Otherwise a pass means nothing, because the old program would have passed it too. And before deploying at all, I work out which program a piece of code actually ships in, so I’m never again running the messenger’s script for a Social change.</p>
+<h2>No clever fix this time</h2>
+<p>There was no clever technical fix in this one, and I’d rather say so than dress it up. It was discipline, written down after getting burned more than once, and the most useful part was simply naming each trap next to the exact check that catches it.</p>
+<p>Some of it is in the tools now. By December every build carried a label naming the exact version of the code it came from, and the health check reports that label, which turns “is the new code live?” into a question with a definite answer rather than a feeling. Two days after the Social mix-up, on 10 December, I also made the main deploy script refuse to ship anything that wasn’t already saved on GitHub.</p>
+<p>The deeper job, a safer deploy path for Social to match the one the messenger got in late November, is still one I do by hand. But the next time I fix something in the Feed, I know which script to run, and I know the restart alone proves nothing.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>deploys</li><li>operations</li><li>debugging</li></ul>
       </div>

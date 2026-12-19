@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>An AI newsroom that knows when to ask a human | Elijah Ogunbiyi</title>
-  <meta name="description" content="How I designed LettsTV’s editorial pipeline: a newsroom of small AI roles, cheap questions first, a panel of AI editors, and a person exactly where the risk is.">
+  <meta name="description" content="LettsTV’s editors needed help keeping up with the news, but they couldn’t risk a machine publishing nonsense under their name, so I built them a newsroom of small AI roles that knows when to stop and ask a person.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="An AI newsroom that knows when to ask a human | Elijah Ogunbiyi">
-  <meta property="og:description" content="How I designed LettsTV’s editorial pipeline: a newsroom of small AI roles, cheap questions first, a panel of AI editors, and a person exactly where the risk is.">
+  <meta property="og:description" content="LettsTV’s editors needed help keeping up with the news, but they couldn’t risk a machine publishing nonsense under their name, so I built them a newsroom of small AI roles that knows when to stop and ask a person.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/ai-newsroom-that-knows-when-to-ask-a-human">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og/og-lettstv.jpg">
     <meta property="og:image:alt" content="An AI newsroom that knows when to ask a human | Elijah Ogunbiyi">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="An AI newsroom that knows when to ask a human | Elijah Ogunbiyi">
-  <meta name="twitter:description" content="How I designed LettsTV’s editorial pipeline: a newsroom of small AI roles, cheap questions first, a panel of AI editors, and a person exactly where the risk is.">
+  <meta name="twitter:description" content="LettsTV’s editors needed help keeping up with the news, but they couldn’t risk a machine publishing nonsense under their name, so I built them a newsroom of small AI roles that knows when to stop and ask a person.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og/og-lettstv.jpg">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,7 +146,7 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/ai-newsroom-that-knows-when-to-ask-a-human#post",
         "headline": "An AI newsroom that knows when to ask a human",
-        "description": "How I designed LettsTV’s editorial pipeline: a newsroom of small AI roles, cheap questions first, a panel of AI editors, and a person exactly where the risk is.",
+        "description": "LettsTV’s editors needed help keeping up with the news, but they couldn’t risk a machine publishing nonsense under their name, so I built them a newsroom of small AI roles that knows when to stop and ask a person.",
         "url": "https://elijahogunbiyi.com/blog/ai-newsroom-that-knows-when-to-ask-a-human",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/ai-newsroom-that-knows-when-to-ask-a-human",
         "datePublished": "2026-12-14",
@@ -162,7 +162,7 @@
         "isPartOf": {
           "@id": "https://elijahogunbiyi.com/blog/#blog"
         },
-        "wordCount": 807
+        "wordCount": 1235
       },
       {
         "@type": "BreadcrumbList",
@@ -231,8 +231,8 @@
         <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
         <p class="kicker mt-10">AI systems · LettsTV</p>
         <h1 class="h1 mt-6 max-w-[18ch]">An AI newsroom that knows when to ask a human</h1>
-        <p class="lede measure mt-8">How I designed LettsTV’s editorial pipeline: a newsroom of small AI roles, cheap questions first, a panel of AI editors, and a person exactly where the risk is.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-14">14 December 2026</time> · 4 min read</p>
+        <p class="lede measure mt-8">LettsTV’s editors needed help keeping up with the news, but they couldn’t risk a machine publishing nonsense under their name, so I built them a newsroom of small AI roles that knows when to stop and ask a person.</p>
+        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-14">14 December 2026</time> · 6 min read</p>
       </header>
 
       <figure class="wrap mt-12 sm:mt-16">
@@ -241,49 +241,25 @@
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>News moves faster than a small team can type. When I built LettsTV, a Nigerian news platform, the editors needed help keeping up, but they couldn’t afford a machine that publishes nonsense under their name. So the question was never “can AI write a story?” It was “how do you build something that writes, checks itself, and knows when to stop and ask a person?”</p>
-
-<h2>A newsroom, not a chatbot</h2>
-<p>The mistake I wanted to avoid was one giant prompt that does everything. Instead, the pipeline is laid out like a real newsroom, and the AI model is just one part inside each role:</p>
-<ul>
-  <li><strong>Scouts</strong> watch Nigerian and international news feeds and turn each new item into a lead.</li>
-  <li><strong>Triage</strong> decides whether a lead is worth anyone’s time.</li>
-  <li><strong>The desk</strong> applies editorial policy: is this a section we cover, and is it more than a story every other outlet already ran?</li>
-  <li><strong>A local-angle stage</strong> asks whether an international story has a real Nigerian angle, and only then rewrites it around that angle.</li>
-  <li><strong>The reporter</strong> drafts from the sources it gathered, and is told to give up rather than pad a story when the sources are thin.</li>
-  <li><strong>A panel of editors</strong> reviews the draft, and a <strong>publisher</strong> makes the final call.</li>
-</ul>
-<p>Each stage is its own worker on the message bus the site already used. One stage can be switched off, scaled up or replaced without touching the others, and if one crashes halfway through a story, the work is handed back instead of lost.</p>
-
-<h2>Cheap questions first</h2>
-<p>Most of the cost of an AI pipeline is spent on stories that never get published, so the order of the questions matters. Triage starts with free, rule-based checks. Then it compares the new item with recent articles by meaning rather than by link, so a rewritten copy of yesterday’s story is caught even when the wording changed. Only after that does a small, fast model score relevance.</p>
-<p>The same thinking runs through the local-angle stage: a cheap yes-or-no question comes before any expensive rewrite. Strong models are saved for the parts where quality is the product, which is drafting and the safety checks.</p>
-
-<blockquote>The model is the least interesting part. The structure around it is what makes it trustworthy.</blockquote>
-
-<h2>Four editors, one verdict</h2>
-<p>Every draft goes to four AI editors at the same time: fact-check, legal, style and SEO. Fact-check holds each claim against the sources. Legal looks for defamation, unverified claims about named people and private details. Their notes are merged into one rewrite request, so the reporter isn’t hit four times per round, and a fact or legal problem sends the draft back straight away without waiting for the others.</p>
-<p>The editors also fail differently on purpose. If the fact-check or legal reviewer can’t run, the story stops. If style or SEO can’t run, the story goes ahead. A cosmetic hiccup should never hold up the news, and a safety check should never be skipped quietly.</p>
-
-<h2>Where the human sits</h2>
-<p>It would be easy to claim a person approves everything. It wouldn’t be true, and it wouldn’t scale. Review is based on risk instead. Routine stories publish once the AI editors pass them. Health and legal stories, and anything that might repeat earlier coverage, wait in the admin until an editor approves them.</p>
-<p>That’s a deliberate trade of complete oversight for speed, so the human checkpoint sits exactly where a mistake would hurt most. And when a person does approve a story, the system respects it, so automatic limits don’t override a human’s decision.</p>
-
-<h2>Guardrails that aren’t prompts</h2>
-<p>Instructions in a prompt are suggestions. The real guardrails live in code:</p>
-<ul>
-  <li>Every AI call goes through one spending ledger with a daily ceiling. When it’s reached, paid calls stop, whatever the agents want.</li>
-  <li>Only so many stories can be in flight at once, because a burst at startup can spend a day’s budget in minutes.</li>
-  <li>A watchdog flags any story stuck at a stage for too long.</li>
-  <li>Health checks on the AI providers and social platforms let the pipeline skip a service that’s down, instead of paying to fail.</li>
-  <li>Each task chooses its model through a routing table with fallbacks across providers, so one vendor’s outage isn’t the newsroom’s outage.</li>
-</ul>
-
-<h2>AI stories are just stories</h2>
-<p>When the publisher accepts a story, it becomes an ordinary post. Caching, reader notifications, search indexing and social sharing don’t know or care that an AI drafted it. There are no special cases spread through the codebase, which is usually where AI features rot.</p>
-
-<h2>What I’d tell anyone adding AI to a business</h2>
-<p>Put the model inside a structure. Decide which questions are cheap and ask them first. Make the safety checks fail closed. Put the human where the risk is, not everywhere and not nowhere. And make the guardrails code, not wishes.</p>
+<p>News moves faster than a small team can type, and that was the problem LettsTV, a Nigerian news site, brought to me. The editors wanted help keeping up, yet they couldn’t afford a machine that published rubbish under their name, so the question I kept coming back to was never whether AI could write a story. It was how to build something that writes, checks its own work, and knows when to stop and hand things to a person.</p>
+<h2>A newsroom rather than a chatbot</h2>
+<p>The easy version would have been one enormous instruction to an AI model, something like “find the news and write it up”, and I avoided that from the start because there’s no way to see what went wrong when it does. Instead I laid the system out like a real newsroom, where the AI model is just one part inside each role and every role has a narrow job. Scouts watch Nigerian and international news feeds and turn each new item into a lead, and triage decides whether that lead deserves anyone’s time. Next, a desk applies editorial policy, such as whether it’s a section LettsTV covers and whether every other outlet has already run the same story. After that, a reporter drafts the piece, a panel of editors reviews it, and a publisher makes the final call.</p>
+<p>Each of those roles runs as its own small program, and they pass work to each other through a message queue, which is essentially a shared to-do list that any role can add to and take from. The site already used one for other jobs, so the newsroom needed no new infrastructure, and because each role only takes a job when it’s ready, one of them can be switched off, sped up or swapped out without touching the others. Better still, if a role crashes halfway through a story, the job goes back on the list rather than disappearing.</p>
+<h2>Asking the cheap questions first</h2>
+<p>Almost all the money an AI pipeline spends goes on stories that never get published, so the order of the questions matters a great deal. Triage starts with checks that cost nothing at all, such as throwing out items that are empty, very short or obviously promotional, and then it compares each new item with articles published over the last few days. That comparison works by meaning rather than wording, because each article is turned into a numeric fingerprint, so a rewritten copy of yesterday’s story gets caught even when every sentence is different. Anything that’s close but not identical is flagged for a person instead of being thrown away.</p>
+<p>Only after all of that does a small, fast model score how relevant the story is. The same habit shows up later on: for an international story, a cheap model first answers a simple yes-or-no question about whether there’s a genuine Nigerian angle, and only if the answer is yes does a stronger, more expensive model rewrite the brief around it. That stage exists because a local take on a global story is worth something to Nigerian readers, while yet another generic rewrite of a wire story isn’t.</p>
+<h2>Four editors and one verdict</h2>
+<p>When the reporter finishes a draft, it goes to four AI editors at the same time, each with a single job. Fact-check holds every claim against the sources, legal looks for defamation, unverified claims about named people and private details, style checks the writing, and SEO prepares the search title and description. The reporter is told up front never to invent quotes or figures, and to give up on a story rather than pad it out when the sources are thin.</p>
+<p>Their notes come back as one combined set of changes, so the reporter isn’t hit four separate times in each round, and if fact-check or legal finds a problem, the draft goes straight back without waiting for the others. The editors also fail in different ways on purpose. If the fact-check or legal model can’t be reached, the story stops, whereas if style or SEO can’t be reached, it carries on, since a cosmetic hiccup should never hold up the news but a safety check should never be skipped quietly.</p>
+<h2>Where a person still decides</h2>
+<p>It would have been easy to promise that a human approves every story, but that wouldn’t have been true and it wouldn’t have scaled either. Instead, review depends on risk. Routine stories publish once the AI editors pass them, while health and legal stories, along with anything that might repeat earlier coverage, wait in the admin until an editor approves them. Politics started out in that careful group too and was later moved to publish automatically, which was an editorial decision on their side, and it shows how much of this is an editorial choice rather than a technical one.</p>
+<p>When a person does approve a story, the system respects that decision completely, so the automatic daily limits and search checks don’t get to override them. A human sign-off that the machine then ignored wouldn’t mean very much.</p>
+<h2>The bills that taught me where to put the guardrails</h2>
+<p>Most of the real safeguards came from things going wrong, and the code still carries notes about each one. On one occasion the system started up with a backlog and fired off so many stories at once that it spent a whole day’s AI budget in minutes. That’s why there’s now a limit on how many stories can be in progress at any time and how many can start each day. On another, the reasoning that newer models do before answering, which the provider bills for, simply wasn’t being counted, so the spending looked healthier than it was. Perhaps the most absurd one was a forgotten test of image generation that was quietly costing more than the entire newsroom.</p>
+<p>So every paid AI call now passes through a single spending ledger, a running record of what each call cost and why, with a daily ceiling. Once that ceiling is reached, paid calls simply stop, whatever any role wants to do, and the ceiling is lower at weekends. Alongside it, a watchdog flags any story that has been stuck at one stage for too long. Small automatic test calls also check whether the AI providers and social platforms are actually working, so the pipeline can skip a service that’s down instead of paying to fail against it.</p>
+<h2>Stories that come out as ordinary posts</h2>
+<p>When the publisher accepts a story, it becomes an ordinary post on the site, written through the same system human editors use, so caching, reader notifications, search indexing and social sharing all treat it exactly like anything else. That was deliberate, because AI features tend to rot when special cases for them spread through a codebase.</p>
+<p>It isn’t finished, and I’d rather say so. There’s no hard limit yet on how many times a draft can bounce between the reporter and the editors, so the loop is held in check by the spending ceiling and the watchdog rather than by a rule of its own. On top of that, when a safety check can’t run, the story is dropped rather than handed to a person. Both are on my list. Even so, the shape has held up: a newsroom of small roles, cheap questions before expensive ones, and a person standing exactly where a mistake would hurt most.</p>
         </div>
       </div>
     </article>

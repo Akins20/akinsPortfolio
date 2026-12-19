@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Full-screen dialogs that hid buttons under the gesture bar | Building Rooster</title>
-  <meta name="description" content="My full-screen Compose dialogs let their save and share buttons slide under the gesture bar, and the inset-padding modifiers inside read zero. The window simply did not fit the way the activity did.">
+  <meta name="description" content="The save and share buttons in my photo viewer kept sliding under the phone’s gesture bar, and the code meant to keep them clear insisted there was nothing to avoid. I had already fixed it once in July, and that fix was built on a wrong idea.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
   <meta property="og:title" content="Full-screen dialogs that hid buttons under the gesture bar | Building Rooster">
-  <meta property="og:description" content="My full-screen Compose dialogs let their save and share buttons slide under the gesture bar, and the inset-padding modifiers inside read zero. The window simply did not fit the way the activity did.">
+  <meta property="og:description" content="The save and share buttons in my photo viewer kept sliding under the phone’s gesture bar, and the code meant to keep them clear insisted there was nothing to avoid. I had already fixed it once in July, and that fix was built on a wrong idea.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
     <meta property="og:image:alt" content="Full-screen dialogs that hid buttons under the gesture bar | Building Rooster">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Full-screen dialogs that hid buttons under the gesture bar | Building Rooster">
-  <meta name="twitter:description" content="My full-screen Compose dialogs let their save and share buttons slide under the gesture bar, and the inset-padding modifiers inside read zero. The window simply did not fit the way the activity did.">
+  <meta name="twitter:description" content="The save and share buttons in my photo viewer kept sliding under the phone’s gesture bar, and the code meant to keep them clear insisted there was nothing to avoid. I had already fixed it once in July, and that fix was built on a wrong idea.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -146,14 +146,14 @@
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar#post",
         "headline": "Full-screen dialogs that hid buttons under the gesture bar",
-        "description": "My full-screen Compose dialogs let their save and share buttons slide under the gesture bar, and the inset-padding modifiers inside read zero. The window simply did not fit the way the activity did.",
+        "description": "The save and share buttons in my photo viewer kept sliding under the phone’s gesture bar, and the code meant to keep them clear insisted there was nothing to avoid. I had already fixed it once in July, and that fix was built on a wrong idea.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar",
         "datePublished": "2027-06-23",
         "dateModified": "2027-06-23",
         "inLanguage": "en",
         "keywords": "android, compose, dialogs, insets",
-        "wordCount": 409,
+        "wordCount": 1076,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -246,19 +246,29 @@
         <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
         <p class="kicker part-kicker mt-10">Building Rooster · Part 8: Android &amp; on-device</p>
         <h1 class="h1 mt-6 max-w-[22ch]">Full-screen dialogs that hid buttons under the gesture bar</h1>
-        <p class="lede measure mt-8">My full-screen Compose dialogs let their save and share buttons slide under the gesture bar, and the inset-padding modifiers inside read zero. The window simply did not fit the way the activity did.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-23">23 June 2027</time> · 2 min read · Post 83 of 85</p>
+        <p class="lede measure mt-8">The save and share buttons in my photo viewer kept sliding under the phone’s gesture bar, and the code meant to keep them clear insisted there was nothing to avoid. I had already fixed it once in July, and that fix was built on a wrong idea.</p>
+        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-23">23 June 2027</time> · 5 min read · Post 83 of 85</p>
         <div class="part-cover part-cover-band mt-12"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On Android 11 and up (seen on an API 36 emulator on 2026-10-13), full-screen black Compose Dialogs let their content hang under the system navigation bar. The video player’s seek bar, the photo viewer’s save and share buttons, and the avatar cropper’s controls all sat under the gesture handle. Worse, the inset-padding modifiers inside the dialog read zero.</p>
-<p>A Compose <code>Dialog(properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false))</code> still gets a window with <code>fitTypes=STATUS_BARS NAVIGATION_BARS</code>. Its measured frame was <code>[0,63][1079,2337]</code> while Compose requested the full 2399 px height, so content overflowed the frame by the nav-bar height. Because the window touches neither bar, <code>navigationBarsPadding()</code> and <code>statusBarsPadding()</code> inside read zero. The cause: the activity is edge-to-edge enforced (targetSdk 35+), but dialog windows are not, and <code>decorFitsSystemWindows = false</code> alone does not change a window’s fit types.</p>
-<p>The fix was a <code>FullScreenDialogWindow()</code> helper, called first inside any full-screen dialog. On API 30+ it sets <code>window.attributes.fitInsetsTypes = 0</code> via <code>(LocalView.current.parent as DialogWindowProvider).window</code>, and it fixes the light bar icons. I diagnosed it with <code>adb shell dumpsys window windows</code>, reading the dialog window’s fitTypes and Frames, plus <code>uiautomator dump</code> for bounds.</p>
-<p>A related issue lives in the same family. AppRoot’s Scaffold gives every inner, non-tab page a 0 dp bottom inset, because Material3’s Scaffold uses the bottomBar slot’s measured height, and that slot always holds a gesture strip that is 0 dp while the nav bar is hidden. So each inner page has to clear the gesture bar itself, with bottomSafePadding(), navigationBarsPadding(), or list contentPadding. I left that deliberately so a chat’s wallpaper can extend under the floating composer.</p>
-<p>My decision was to treat edge-to-edge as a whole-app tax rather than a one-time activity flag. Full-screen dialogs get an explicit fit-types reset, and every inner page pads its own bottom instead of expecting the shell to do it. Dialog controls now clear the gesture bar, and inner pages (Settings, Files, Workspace org pages) consistently handle their own bottom inset with a consumption-aware helper, so nesting does not double the gap.</p>
-<p>The tradeoff is that the shell intentionally does not add a bottom inset. That keeps chat wallpaper flush under the floating composer, but it means every new inner page has to remember to pad itself, a repeated and easy-to-forget obligation.</p>
+<p>On 13 October, on an emulator running Android 16, I noticed that three of the app’s black, full-screen viewers all had the same flaw. The video player’s seek bar was cut off by the gesture handle, the little pill at the bottom of the screen you swipe to go home. The photo viewer’s save and share buttons sat underneath it, and so did the controls of the avatar cropper, the tool you use to frame a new profile photo. The strangest part was that the code meant to keep things clear of the bars was running perfectly and reporting that there was nothing to keep clear of.</p>
+<h2>The July fix that only looked like one</h2>
+<p>The avatar cropper had actually been here before. On 31 July I’d fixed a whole family of buttons sitting under the navigation bar, and the cropper’s Cancel and Use photo buttons were among them, completely unreachable. My explanation at the time was that a dialog window doesn’t receive the main screen’s insets at all, insets being Android’s measurements of how much of each edge is covered by the status bar, the navigation bar or the keyboard. So I switched on a setting called <code>decorFitsSystemWindows = false</code> and, to be safe, forced a gap of at least 40 dp under the buttons regardless. A dp is Android’s unit of on-screen size, which stays the same physical size on any phone. A control you can’t press felt worse than one with too much space under it.</p>
+<p>That got the cropper working, but it didn’t explain anything, and by October it was clear the problem was bigger than one screen. The video player and photo viewer had no floor of their own, and their controls were sinking under the gesture bar exactly as the cropper’s had.</p>
+<h2>Reading the window’s own measurements</h2>
+<p>This time I asked Android what it thought was going on, using <code>adb shell dumpsys window windows</code>, a command that prints every window on the phone with its size and rules. Adb is the tool that lets a computer talk to an Android device. I also used <code>uiautomator dump</code>, which reports where every element on screen actually sits. The answer was right there in the dialog’s entry.</p>
+<p>My viewers were Compose dialogs, Compose being Google’s toolkit for describing screens in code, and I’d told each one not to use the standard dialog width and not to fit itself inside the system bars. Even so, the window Android created still carried <code>fitTypes=STATUS_BARS NAVIGATION_BARS</code>, which means “keep this window inside the status bar and the navigation bar”. Its measured frame ran from 63 pixels down to 2,337, while Compose, believing it had the whole screen, laid out content for the full 2,399 pixels of height. So the content overflowed the bottom of its own window by about the height of the navigation bar.</p>
+<p>That also explained the zero insets. Since the window itself had been shrunk to sit between the bars, it wasn’t touching either of them, so as far as it was concerned the bars were nowhere near it. The helpers that add space for those bars, <code>navigationBarsPadding()</code> and <code>statusBarsPadding()</code>, both read zero and added nothing. Meanwhile the content hung off the edge of a window it thought was full-screen.</p>
+<p>The root cause was a mismatch. Since apps targeting Android 15 and later are drawn edge to edge by force, meaning right behind the bars, the main activity was edge to edge. Dialog windows aren’t covered by that rule, though, and <code>decorFitsSystemWindows = false</code> on its own doesn’t change a window’s fit types. My July explanation had been half right, because the insets did read zero, but the reason was the window’s shape, not that dialogs are cut off from insets altogether.</p>
+<h2>A helper that goes first</h2>
+<p>The fix that day was a small helper called <code>FullScreenDialogWindow()</code>, which every full-screen dialog calls before anything else. On Android 11 and later it reaches the dialog’s real window through Compose’s dialog provider and sets its fit types to zero, so the window genuinely covers the whole screen. Once it does, the existing inset padding works as designed. It also switches the bar icons to light, since all three viewers are black. It has since spread to other full-screen surfaces, including the view-once viewer, the media editor and the link video player.</p>
+<h2>The other half of the same problem</h2>
+<p>That said, there’s a related trap that I’ve decided to keep on purpose. The app’s main shell uses Material 3’s Scaffold, the standard layout with slots for a top bar, a bottom bar and the content. The Scaffold decides how much bottom space to give the content from the measured height of whatever is in the bottom bar slot. That slot always holds a thin gesture strip, which measures 0 dp whenever the navigation bar is hidden. So every inner page that isn’t one of the main tabs gets no bottom padding from the shell at all.</p>
+<p>On 3 November I spotted the consequence on the Files page, where the storage line and the New button were sitting right on top of the gesture bar. Settings pages already cleared it themselves, but the Workspace pages never had, so the page host for Workspace now pads its content by the navigation bar’s height, which fixed Files, Pages, People and the rest in one go. The Add contact button needed the same lift.</p>
+<p>I could have made the shell add the bottom inset for everyone, and it would have been simpler. But it would also have stopped a chat’s wallpaper above the gesture bar, when the whole point is for the wallpaper to run underneath the floating message box. So the shell deliberately adds nothing, and every inner page clears the gesture bar itself, with a helper that knows when the space has already been taken care of, so nested pages don’t double the gap.</p>
+<p>Looking back, edge to edge was never a single switch I could flip on the activity and forget. It’s more like a small tax that every new screen pays, and the price is remembering to pay it. The photo viewer’s save and share buttons now sit clear of the gesture handle, held there by one line at the top of the dialog rather than a guess about how tall the bar might be.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>android</li><li>compose</li><li>dialogs</li><li>insets</li></ul>
       </div>
