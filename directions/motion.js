@@ -5,35 +5,38 @@
   const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  // --- 1. Theme toggle synced with device preference ---
+  // --- 1. Theme toggle (Light is ALWAYS default; dark only when explicitly chosen & saved) ---
   function isDark() {
-    const pinned = root.dataset.theme;
-    if (pinned === "dark") return true;
-    if (pinned === "light") return false;
-    return colorScheme.matches;
+    return root.dataset.theme === "dark";
   }
 
-  function syncThemeButtons() {
+  function syncThemeUI() {
     const dark = isDark();
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(dark));
     });
+    if (themeMeta) {
+      themeMeta.setAttribute("content", dark ? "#090a0d" : "#ffffff");
+    }
   }
 
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const next = isDark() ? "light" : "dark";
-      root.dataset.theme = next;
+      if (next === "dark") {
+        root.dataset.theme = "dark";
+      } else {
+        delete root.dataset.theme;
+      }
       try {
         localStorage.setItem("theme", next);
       } catch {}
-      syncThemeButtons();
+      syncThemeUI();
     });
   });
-  colorScheme.addEventListener("change", syncThemeButtons);
-  syncThemeButtons();
+  syncThemeUI();
 
   // --- 2. Live Lagos WAT clock ---
   const clocks = document.querySelectorAll("[data-clock]");

@@ -1,17 +1,33 @@
 {
   "name": "Elijah Ogunbiyi",
-  "short_name": "Elijah O.",
+  "short_name": "Eli",
   "description": "Portfolio of Elijah Ogunbiyi, full-stack & AI engineer in Lagos, Nigeria.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#161616",
-  "theme_color": "#161616",
+  "background_color": "#090a0d",
+  "theme_color": "#090a0d",
   "icons": [
     {
       "src": "/assets/img/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
