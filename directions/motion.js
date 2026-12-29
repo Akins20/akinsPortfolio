@@ -57,6 +57,35 @@
     setInterval(updateClock, 30000);
   }
 
+  // --- 3b. Lightweight scroll-spy for sidebar navigation ---
+  const spyLinks = Array.from(document.querySelectorAll("[data-nav-spy]"));
+  if ("IntersectionObserver" in window && spyLinks.length) {
+    const spyTargets = spyLinks
+      .map((a) => ({ link: a, id: a.dataset.navSpy, el: document.getElementById(a.dataset.navSpy) }))
+      .filter((x) => x.el);
+    const setActiveSpy = (id) => {
+      spyLinks.forEach((a) => {
+        if (a.dataset.navSpy === id) {
+          a.setAttribute("aria-current", "location");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+    };
+    const spyObs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSpy(entry.target.id);
+            break;
+          }
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: 0.01 }
+    );
+    spyTargets.forEach((t) => spyObs.observe(t.el));
+  }
+
   // Stop all motion if user prefers reduced motion
   if (reducedMotion.matches) return;
 
@@ -68,12 +97,12 @@
   const chapterTabs = Array.from(document.querySelectorAll("[data-rooster-tab]"));
   const chapterNote = document.querySelector("[data-rooster-caption]");
   const tintZones = Array.from(document.querySelectorAll("[data-tint-zone]"));
-  const tintLayers = new Map(
-    Array.from(document.querySelectorAll("[data-tint-layer]")).map((el) => [
-      el.dataset.tintLayer,
-      el,
-    ])
-  );
+  const tintLayers = new Map();
+  document.querySelectorAll("[data-tint-layer]").forEach((el) => {
+    const key = el.dataset.tintLayer;
+    if (!tintLayers.has(key)) tintLayers.set(key, []);
+    tintLayers.get(key).push(el);
+  });
 
   const CHAPTER_CAPTIONS = [
     "Daily chats, voice notes and group polls in one clean thread.",
@@ -178,8 +207,11 @@
           const next = best.target.dataset.tintZone || "";
           if (next !== currentTint) {
             currentTint = next;
-            tintLayers.forEach((layer, key) => {
-              layer.style.opacity = key === next ? "1" : "0";
+            tintLayers.forEach((layers, key) => {
+              const op = key === next ? "1" : "0";
+              layers.forEach((layer) => {
+                layer.style.opacity = op;
+              });
             });
           }
         }
