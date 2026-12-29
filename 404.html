@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Page not found · Elijah Ogunbiyi</title>
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -134,23 +134,25 @@
   <!-- /header -->
 
   <main id="main">
-    <section class="wrap grid items-center gap-12 pt-16 pb-24 sm:pt-24 lg:grid-cols-2">
-      <div>
-        <p class="meta">404</p>
-        <h1 class="h1 mt-3">This page doesn’t exist</h1>
-        <p class="measure mt-5 text-lg leading-[1.65] text-muted">It may have moved, or the link was mistyped. Everything else is still where you left it.</p>
-        <p class="mt-8 flex flex-wrap gap-3">
-          <a href="/" class="btn btn-primary">Back to the homepage</a>
-          <a href="/work/" class="btn btn-secondary">See my work</a>
-        </p>
-      </div>
-      <figure>
-        <div class="relative border border-line" style="aspect-ratio: 560 / 360">
-          <canvas data-maze class="absolute inset-0 size-full" aria-hidden="true"></canvas>
-          <span class="meta absolute bottom-2 left-3 bg-bg px-1.5" data-maze-label>Level 1</span>
+    <section class="pad pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <div>
+          <p class="page-eyebrow">404</p>
+          <h1 class="page-h1">This page doesn’t exist</h1>
+          <p class="page-lede">It may have moved, or the link was mistyped. Everything else is still where you left it.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
+            <a href="/" class="btn-primary">Back to the homepage</a>
+            <a href="/work/" class="quiet-link">See my work &rarr;</a>
+          </div>
         </div>
-        <figcaption class="meta mt-3">At least this maze always has a way out.</figcaption>
-      </figure>
+        <figure>
+          <div class="relative overflow-hidden rounded-[14px] border border-line bg-surface" style="aspect-ratio: 560 / 360">
+            <canvas data-maze class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+            <span class="meta absolute bottom-2.5 left-3 rounded bg-bg px-2 py-0.5" data-maze-label>Level 1</span>
+          </div>
+          <figcaption class="meta mt-3">At least this maze always has a way out.</figcaption>
+        </figure>
+      </div>
     </section>
   </main>
 

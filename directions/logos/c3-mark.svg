@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Square Glasses mark">
-<path fill-rule="evenodd" d="M10 17H24C27.31 17 30 19.69 30 23V24H34V23C34 19.69 36.69 17 40 17H54C57.31 17 60 19.69 60 23V41C60 44.31 57.31 47 54 47H40C36.69 47 34 44.31 34 41V30H30V41C30 44.31 27.31 47 24 47H10C6.69 47 4 44.31 4 41V23C4 19.69 6.69 17 10 17ZM10 23V41H24V23H10ZM40 23V41H54V23H40Z" fill="currentColor"/>
-  <path d="M9 30H20V34.5H9Z" fill="currentColor"/>
-</svg>
