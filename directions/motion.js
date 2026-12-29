@@ -1,6 +1,6 @@
-// Lean progressive motion, parallax, sticky showcase chapters, ambient tint,
-// tactile pointer tilt, theme toggle, and Lagos WAT clock.
-// Uses only transform and opacity. Zero dependencies. Zero layout thrash.
+// Lean progressive motion, bold depth parallax, whole-scene sticky Rooster spotlight,
+// ambient tint, tactile pointer tilt, theme toggle, and Lagos WAT clock.
+// Strictly transform and opacity only. Zero libraries. Zero layout thrash.
 (() => {
   const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,13 +54,14 @@
     setInterval(updateClock, 30000);
   }
 
-  // Stop here if user prefers reduced motion
+  // Stop all motion if user prefers reduced motion
   if (reducedMotion.matches) return;
 
-  // --- 3. Cached scroll-linked parallax + sticky Rooster chapters + ambient tint ---
+  // --- 3. Parallax + whole-scene sticky Rooster spotlight + ambient colour ---
   const parallaxNodes = Array.from(document.querySelectorAll("[data-parallax]"));
   const roosterTrack = document.querySelector("[data-rooster-track]");
-  const chapterSlides = Array.from(document.querySelectorAll("[data-rooster-slide]"));
+  const roosterGlow = document.querySelector("[data-rooster-glow]");
+  const phoneActors = Array.from(document.querySelectorAll("[data-phone-actor]"));
   const chapterTabs = Array.from(document.querySelectorAll("[data-rooster-tab]"));
   const chapterNote = document.querySelector("[data-rooster-caption]");
   const tintZones = Array.from(document.querySelectorAll("[data-tint-zone]"));
@@ -72,17 +73,16 @@
   );
 
   const CHAPTER_CAPTIONS = [
-    "Daily chats, voice notes and group polls without clutter.",
-    "Status updates shared with the people you choose.",
-    "Team channels and Rooster AI built into the same app.",
+    "Daily chats, voice notes and group polls in one clean thread.",
+    "Full-bleed Status updates shared only with the people you choose.",
+    "Team rooms, shared files and Rooster AI built into the same app.",
   ];
 
-  // Geometry cache (recomputed ONLY on resize, never inside scroll frames)
   let vw = window.innerWidth;
   let vh = window.innerHeight;
   let itemCache = [];
   let trackCache = null;
-  let activeChapter = 0;
+  let activeChapter = -1;
   let currentTint = "";
 
   function absTop(el) {
@@ -95,16 +95,46 @@
     return y;
   }
 
+  function setChapter(idx) {
+    if (idx === activeChapter) return;
+    activeChapter = idx;
+
+    phoneActors.forEach((actor, i) => {
+      if (i === idx) {
+        actor.dataset.state = "active";
+      } else if (i < idx) {
+        actor.dataset.state = "back-left";
+      } else {
+        actor.dataset.state = "back-right";
+      }
+    });
+
+    chapterTabs.forEach((tab, i) => {
+      tab.setAttribute("aria-pressed", i === idx ? "true" : "false");
+    });
+
+    if (chapterNote && CHAPTER_CAPTIONS[idx]) {
+      chapterNote.textContent = CHAPTER_CAPTIONS[idx];
+    }
+
+    if (roosterGlow) {
+      const shiftX = idx === 0 ? -90 : idx === 1 ? 0 : 90;
+      roosterGlow.dataset.shiftX = String(shiftX);
+    }
+  }
+
   function rebuildCache() {
     vw = window.innerWidth;
     vh = window.innerHeight;
-    const damp = vw < 880 ? 0.45 : 1;
+    const damp = vw < 880 ? 0.52 : 1;
 
     itemCache = parallaxNodes.map((el) => {
       const anchor = el.closest("[data-parallax-group]") || el.parentElement || el;
       return {
         el,
         speed: parseFloat(el.dataset.parallax || "0") * damp,
+        isGlow: el.hasAttribute("data-rooster-glow"),
+        inRooster: Boolean(el.closest("[data-rooster-track]")),
         top: absTop(anchor),
         height: anchor.offsetHeight || vh,
       };
@@ -116,26 +146,10 @@
       trackCache = { top, span: Math.max(1, height - vh) };
     } else {
       trackCache = null;
-      // Ensure default chapter 0 is cleanly shown on mobile
       setChapter(0);
     }
   }
 
-  function setChapter(idx) {
-    if (idx === activeChapter && chapterSlides.length) return;
-    activeChapter = idx;
-    chapterSlides.forEach((slide, i) => {
-      slide.dataset.active = i === idx ? "true" : "false";
-    });
-    chapterTabs.forEach((tab, i) => {
-      tab.setAttribute("aria-pressed", i === idx ? "true" : "false");
-    });
-    if (chapterNote && CHAPTER_CAPTIONS[idx]) {
-      chapterNote.textContent = CHAPTER_CAPTIONS[idx];
-    }
-  }
-
-  // Clickable chapter controls scroll smoothly to that chapter within the sticky track
   chapterTabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => {
       if (!trackCache) {
@@ -148,7 +162,6 @@
     });
   });
 
-  // Ambient colour that follows each project section via GPU opacity only
   if ("IntersectionObserver" in window && tintZones.length) {
     const zoneObserver = new IntersectionObserver(
       (entries) => {
@@ -168,12 +181,11 @@
           }
         }
       },
-      { rootMargin: "-20% 0px -30% 0px", threshold: [0.15, 0.4, 0.7] }
+      { rootMargin: "-18% 0px -28% 0px", threshold: [0.1, 0.35, 0.65] }
     );
     tintZones.forEach((z) => zoneObserver.observe(z));
   }
 
-  // Single rAF-coalesced scroll tick (only touches transform)
   let rafId = 0;
 
   function renderScroll() {
@@ -181,21 +193,32 @@
     const scrollY = window.scrollY;
     const viewMid = scrollY + vh * 0.5;
 
-    for (let i = 0; i < itemCache.length; i++) {
-      const item = itemCache[i];
-      // Skip offscreen elements cleanly
-      if (item.top + item.height < scrollY - 220 || item.top > scrollY + vh + 220) continue;
-      const itemMid = item.top + item.height * 0.5;
-      const progress = Math.max(-1, Math.min(1, (viewMid - itemMid) / (vh * 0.75 + item.height * 0.5)));
-      const y = (progress * item.speed).toFixed(2);
-      item.el.style.transform = `translate3d(0, ${y}px, 0)`;
-    }
-
+    let trackP = 0;
     if (trackCache) {
       const raw = (scrollY - trackCache.top) / trackCache.span;
-      const p = Math.max(0, Math.min(1, raw));
-      const idx = p < 0.36 ? 0 : p < 0.7 ? 1 : 2;
+      trackP = Math.max(0, Math.min(1, raw));
+      const idx = trackP < 0.34 ? 0 : trackP < 0.68 ? 1 : 2;
       setChapter(idx);
+    }
+
+    for (let i = 0; i < itemCache.length; i++) {
+      const item = itemCache[i];
+      if (item.top + item.height < scrollY - 260 || item.top > scrollY + vh + 260) continue;
+      let progress;
+      if (item.inRooster && trackCache) {
+        // Map full sticky pass cleanly from -1 to +1
+        progress = trackP * 2 - 1;
+      } else {
+        const itemMid = item.top + item.height * 0.5;
+        progress = Math.max(-1, Math.min(1, (viewMid - itemMid) / (vh * 0.55 + item.height * 0.35)));
+      }
+      const y = (progress * item.speed).toFixed(2);
+      if (item.isGlow) {
+        const x = parseFloat(item.el.dataset.shiftX || "0");
+        item.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      } else {
+        item.el.style.transform = `translate3d(0, ${y}px, 0)`;
+      }
     }
   }
 
@@ -226,7 +249,7 @@
     scheduleRender();
   });
 
-  // --- 4. Subtle tactile pointer lean on project plates (fine pointers only) ---
+  // --- 4. Tactile pointer lean on project plates (fine pointers only) ---
   if (finePointer.matches) {
     document.querySelectorAll("[data-tilt]").forEach((plate) => {
       let rect = null;
@@ -249,8 +272,8 @@
           if (!rect) rect = plate.getBoundingClientRect();
           const nx = (e.clientX - rect.left) / rect.width - 0.5;
           const ny = (e.clientY - rect.top) / rect.height - 0.5;
-          targetY = nx * 3.6;
-          targetX = -ny * 3.2;
+          targetY = nx * 4.2;
+          targetX = -ny * 3.6;
           if (!tiltRaf) tiltRaf = window.requestAnimationFrame(applyTilt);
         },
         { passive: true }

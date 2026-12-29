@@ -34,11 +34,10 @@
       --ok: #126b3f;
       --ok-dot: #188c53;
       --rooster-bg: #760c20;
-      --rooster-deep: #4e0715;
       --ogas-bg: #181427;
       --bold-bg: #f3ede6;
       --letts-bg: #11151e;
-      --tint-opacity: 0.065;
+      --tint-opacity: 0.075;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -57,11 +56,10 @@
         --ok: #5be09d;
         --ok-dot: #38c97f;
         --rooster-bg: #580917;
-        --rooster-deep: #37050e;
         --ogas-bg: #141022;
         --bold-bg: #1d1814;
         --letts-bg: #10141d;
-        --tint-opacity: 0.14;
+        --tint-opacity: 0.16;
       }
     }
 
@@ -80,18 +78,13 @@
       --ok: #5be09d;
       --ok-dot: #38c97f;
       --rooster-bg: #580917;
-      --rooster-deep: #37050e;
       --ogas-bg: #141022;
       --bold-bg: #1d1814;
       --letts-bg: #10141d;
-      --tint-opacity: 0.14;
+      --tint-opacity: 0.16;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       -webkit-text-size-adjust: 100%;
@@ -112,32 +105,12 @@
       overflow-x: clip;
     }
 
-    img,
-    svg {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    h1, h2, h3, p, ul, ol, figure {
-      margin: 0;
-    }
-
-    ul, ol {
-      padding: 0;
-      list-style: none;
-    }
-
-    h1, h2, h3 {
-      text-wrap: balance;
-    }
-
-    p {
-      text-wrap: pretty;
-    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
 
     :focus-visible {
       outline: 2px solid var(--accent);
@@ -157,10 +130,8 @@
       border: 0;
     }
 
-    /* Automatic light/dark image & icon swap */
     .show-dark { display: none; }
     .show-light { display: block; }
-
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) .show-dark { display: block; }
       :root:not([data-theme="light"]) .show-light { display: none; }
@@ -168,7 +139,7 @@
     :root[data-theme="dark"] .show-dark { display: block; }
     :root[data-theme="dark"] .show-light { display: none; }
 
-    /* Ambient colour tint layers following the work (GPU opacity-only crossfade) */
+    /* Ambient page tint following the active work section (GPU opacity only) */
     .ambient-stage {
       position: fixed;
       inset: 0;
@@ -190,16 +161,16 @@
       opacity: var(--tint-opacity);
     }
     .ambient-layer[data-tint-layer="rooster"]::before {
-      background: radial-gradient(70% 55% at 50% 25%, #8f1128 0%, transparent 72%);
+      background: radial-gradient(75% 58% at 50% 25%, #8f1128 0%, transparent 72%);
     }
     .ambient-layer[data-tint-layer="ogascounty"]::before {
-      background: radial-gradient(70% 55% at 50% 45%, #4a2f8f 0%, transparent 72%);
+      background: radial-gradient(75% 58% at 50% 45%, #4a2f8f 0%, transparent 72%);
     }
     .ambient-layer[data-tint-layer="boldpetals"]::before {
-      background: radial-gradient(70% 55% at 35% 50%, #a56e4e 0%, transparent 72%);
+      background: radial-gradient(75% 58% at 35% 50%, #a56e4e 0%, transparent 72%);
     }
     .ambient-layer[data-tint-layer="lettstv"]::before {
-      background: radial-gradient(70% 55% at 65% 50%, #1e3a5f 0%, transparent 72%);
+      background: radial-gradient(75% 58% at 65% 50%, #1e3a5f 0%, transparent 72%);
     }
 
     .page-content {
@@ -212,10 +183,15 @@
       margin-inline: auto;
       padding-inline: clamp(1.125rem, 4vw, 3rem);
     }
+    .wrap-wide {
+      width: min(100%, 86rem);
+      margin-inline: auto;
+      padding-inline: clamp(1.125rem, 3.5vw, 3rem);
+    }
 
-    /* Quiet Personal Top Bar (no CTA button in nav) */
+    /* Quiet Personal Top Bar */
     .topbar {
-      padding: 1.1rem 0;
+      padding: 0.8rem 0;
       border-bottom: 1px solid var(--line);
     }
     .topbar-row {
@@ -241,12 +217,8 @@
       text-decoration: none;
       transition: color 140ms ease, transform 120ms ease;
     }
-    .nav-links a:hover {
-      color: var(--fg);
-    }
-    .nav-links a:active {
-      transform: scale(0.97);
-    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-links a:active { transform: scale(0.97); }
     .top-actions {
       display: flex;
       align-items: center;
@@ -264,13 +236,8 @@
       cursor: pointer;
       transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
     }
-    .icon-btn:hover {
-      border-color: var(--line-strong);
-      background: var(--surface);
-    }
-    .icon-btn:active {
-      transform: scale(0.94);
-    }
+    .icon-btn:hover { border-color: var(--line-strong); background: var(--surface); }
+    .icon-btn:active { transform: scale(0.94); }
     .mob-menu summary {
       list-style: none;
       display: grid;
@@ -281,9 +248,7 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    .mob-menu summary::-webkit-details-marker {
-      display: none;
-    }
+    .mob-menu summary::-webkit-details-marker { display: none; }
     .mob-drawer {
       position: absolute;
       left: 0;
@@ -301,18 +266,33 @@
       font-weight: 500;
     }
 
-    /* Opening: Headline from 3 + Real Portrait from 1, tight enough that Rooster shows on screen 1 */
+    /* Compact Opening so Rooster phones show right on screen 1 (wide AND phone) */
     .opening {
-      padding: clamp(1.35rem, 3.2vw, 2.75rem) 0 clamp(1.65rem, 3.2vw, 2.75rem);
+      padding: clamp(1rem, 2.4vw, 1.85rem) 0 clamp(1.15rem, 2.4vw, 2rem);
     }
     .opening-grid {
       display: grid;
-      gap: 1.25rem 3rem;
-      align-items: end;
+      gap: 0.95rem 2.75rem;
+      align-items: center;
+    }
+    .avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ok);
+      margin-bottom: 0.4rem;
+    }
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ok-dot);
     }
     .opening-h1 {
-      font-size: clamp(1.95rem, 1.35rem + 2.5vw, 3.65rem);
-      line-height: 1.06;
+      font-size: clamp(1.75rem, 1.25rem + 2.4vw, 3.45rem);
+      line-height: 1.05;
       font-weight: 600;
       letter-spacing: -0.036em;
       max-width: 19ch;
@@ -323,19 +303,16 @@
       padding-bottom: 0.06em;
       margin-bottom: -0.06em;
     }
-    .line-inner {
-      display: block;
-    }
+    .line-inner { display: block; }
 
-    /* Portrait + personal intro paired cleanly so on a phone it stays compact and shows full pose (4:5) */
     .owner-block {
       display: grid;
-      grid-template-columns: 88px minmax(0, 1fr);
-      gap: 1rem;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 0.9rem;
       align-items: center;
     }
     .owner-portrait {
-      width: 88px;
+      width: 78px;
       aspect-ratio: 4 / 5;
       border-radius: 10px;
       overflow: hidden;
@@ -349,8 +326,8 @@
       object-position: center;
     }
     .owner-bio {
-      font-size: 0.9625rem;
-      line-height: 1.56;
+      font-size: 0.925rem;
+      line-height: 1.48;
       color: var(--muted);
     }
     .owner-bio strong {
@@ -358,12 +335,12 @@
       font-weight: 600;
     }
     .owner-links {
-      margin-top: 0.7rem;
+      margin-top: 0.4rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.25rem 1.15rem;
-      font-size: 0.9rem;
+      gap: 0.15rem 1rem;
+      font-size: 0.875rem;
     }
     .owner-links a {
       text-decoration: none;
@@ -379,26 +356,10 @@
       text-decoration: underline;
       text-underline-offset: 0.24em;
     }
-    .owner-links a:active {
-      transform: scale(0.97);
-    }
-    .avail {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--ok);
-      margin-bottom: 0.55rem;
-    }
-    .avail-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--ok-dot);
-    }
+    .owner-links a:active { transform: scale(0.97); }
 
-    /* Full-width Rooster Band: sticky scroll chapter progression on desktop, crisp clipped parallax on mobile */
+    /* Full-width Rooster Band: BIG phones, phones-first on mobile so screens show above the fold,
+       sticky whole-scene spotlight choreography on desktop */
     .rooster-track {
       position: relative;
     }
@@ -407,68 +368,75 @@
       background: var(--rooster-bg);
       color: #ffffff;
       overflow: clip;
-      padding: clamp(1.75rem, 4vw, 3.25rem) 0 clamp(2rem, 4.5vw, 3.5rem);
+      padding: clamp(1.35rem, 3vw, 2.5rem) 0 clamp(1.75rem, 3.5vw, 2.75rem);
     }
     .rooster-glow {
       position: absolute;
-      inset: -18% -10%;
-      background: radial-gradient(60% 60% at 68% 45%, rgba(255, 255, 255, 0.11) 0%, transparent 68%);
+      inset: -25% -15%;
+      background: radial-gradient(48% 58% at 62% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 66%);
       pointer-events: none;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
     .rooster-inner {
       position: relative;
       z-index: 1;
       display: grid;
-      gap: clamp(1.5rem, 3.5vw, 3rem);
+      gap: clamp(1.35rem, 3vw, 2.75rem);
       align-items: center;
     }
+
+    /* Mobile: show the compact header + phones FIRST so real Rooster screens appear on screen 1 */
+    .rooster-copy {
+      display: flex;
+      flex-direction: column;
+    }
     .rooster-meta {
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       color: rgba(255, 255, 255, 0.82);
     }
     .rooster-title {
-      margin-top: 0.45rem;
-      font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.95rem);
-      line-height: 1.06;
+      margin-top: 0.3rem;
+      font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.95rem);
+      line-height: 1.05;
       font-weight: 600;
       letter-spacing: -0.032em;
     }
     .rooster-desc {
-      margin-top: 0.85rem;
-      font-size: 1.025rem;
-      line-height: 1.6;
+      margin-top: 0.8rem;
+      font-size: 1rem;
+      line-height: 1.58;
       color: rgba(255, 255, 255, 0.88);
-      max-width: 42ch;
+      max-width: 40ch;
     }
 
-    /* Chapter indicator rail (desktop interactive & scroll-linked) */
+    /* 44px+ accessible chapter switcher */
     .chapter-rail {
-      margin-top: 1.35rem;
+      margin-top: 1.1rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem 1.25rem;
-      padding-top: 1rem;
+      gap: 0.25rem 1.25rem;
+      padding-top: 0.65rem;
       border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
     .chapter-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.25rem;
       background: transparent;
       border: 0;
-      padding: 0.35rem 0;
       font: inherit;
-      font-size: 0.9rem;
+      font-size: 0.9375rem;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.62);
+      color: rgba(255, 255, 255, 0.66);
       cursor: pointer;
       position: relative;
       transition: color 180ms ease, transform 120ms ease;
     }
-    .chapter-btn:hover {
-      color: #ffffff;
-    }
-    .chapter-btn:active {
-      transform: scale(0.97);
-    }
+    .chapter-btn:hover { color: #ffffff; }
+    .chapter-btn:active { transform: scale(0.96); }
     .chapter-btn[aria-pressed="true"] {
       color: #ffffff;
       font-weight: 600;
@@ -476,21 +444,22 @@
     .chapter-btn[aria-pressed="true"]::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0.25rem;
+      right: 0.25rem;
+      bottom: 6px;
       height: 2px;
       background: #ffffff;
       border-radius: 2px;
     }
     .chapter-caption {
-      margin-top: 0.55rem;
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.84);
-      min-height: 1.5em;
+      margin-top: 0.25rem;
+      font-size: 0.925rem;
+      color: rgba(255, 255, 255, 0.88);
+      min-height: 2.8em;
+      max-width: 38ch;
     }
     .rooster-link {
-      margin-top: 1.15rem;
+      margin-top: 0.65rem;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -504,24 +473,30 @@
       text-decoration: underline;
       text-underline-offset: 0.24em;
     }
-    .rooster-link:active {
-      transform: scale(0.97);
-    }
+    .rooster-link:active { transform: scale(0.97); }
 
-    /* Three-layer parallax Rooster phones */
+    /* Three-layer parallax + whole-scene choreography phones
+       Outer .phone-col = parallax (JS transform ONLY, zero CSS animation!)
+       Middle .phone-actor = spotlight scale/tilt/opacity (CSS transition ONLY!)
+       Inner .arrive-phone-* = one-shot entrance animation (CSS animation ONLY!) */
     .phone-stage {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(0.75rem, 2vw, 1.4rem);
+      gap: clamp(0.75rem, 2vw, 1.5rem);
       align-items: center;
-      padding-bottom: 0.5rem;
+      order: -1;
       view-transition-name: project-rooster;
     }
     .phone-col {
+      position: relative;
       will-change: transform;
     }
     .phone-col.desktop-third {
       display: none;
+    }
+    .phone-actor {
+      transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
+      will-change: transform, opacity;
     }
     .phone-shell {
       position: relative;
@@ -530,7 +505,7 @@
       background: #0e0e11;
       overflow: hidden;
       aspect-ratio: 9 / 20;
-      box-shadow: 0 22px 42px -18px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.56);
     }
     .phone-shell img {
       width: 100%;
@@ -539,32 +514,26 @@
       border-radius: 18px;
     }
 
-    /* Stacked crossfading screens inside the focal center phone */
-    .slide-stack {
-      position: relative;
-      width: 100%;
-      height: 100%;
-    }
-    .slide-layer {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transform: scale(0.985);
-      transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-    .slide-layer[data-active="true"] {
-      opacity: 1;
-      transform: scale(1);
-      z-index: 2;
-    }
-    @media (max-width: 959px) {
-      .slide-layer[data-active="false"] {
-        display: none;
+    /* Whole-scene desktop spotlight choreography (active phone steps forward & grows, others step back & tilt) */
+    @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+      html.has-motion .phone-actor[data-state="active"] {
+        transform: translate3d(0, -14px, 0) scale(1.07) rotate(0deg);
+        opacity: 1;
+      }
+      html.has-motion .phone-actor[data-state="back-left"] {
+        transform: translate3d(6px, 22px, 0) scale(0.87) rotate(-4deg);
+        opacity: 0.66;
+      }
+      html.has-motion .phone-actor[data-state="back-right"] {
+        transform: translate3d(-6px, 22px, 0) scale(0.87) rotate(4deg);
+        opacity: 0.66;
+      }
+      html.has-motion .phone-col:has(.phone-actor[data-state="active"]) {
+        z-index: 3;
       }
     }
 
-    /* Selected Work: Ogascounty wide, Bold Petals & LettsTV side by side, each with wide + phone parallax */
+    /* Selected Work: Ogascounty wide, Bold Petals & LettsTV side by side, bold dual-layer parallax */
     .section-band {
       padding: clamp(3.25rem, 6.5vw, 5.5rem) 0;
     }
@@ -599,9 +568,7 @@
       text-decoration: underline;
       text-underline-offset: 0.24em;
     }
-    .quiet-link:active {
-      transform: scale(0.97);
-    }
+    .quiet-link:active { transform: scale(0.97); }
 
     .work-grid {
       display: grid;
@@ -611,31 +578,19 @@
       display: block;
       text-decoration: none;
     }
-    .project-item:hover .project-name {
-      color: var(--accent);
-    }
+    .project-item:hover .project-name { color: var(--accent); }
     .project-plate {
       position: relative;
       border-radius: 18px;
-      padding: clamp(1.1rem, 2.8vw, 2.4rem) clamp(1.1rem, 2.8vw, 2.4rem) clamp(1.4rem, 3.2vw, 2.75rem);
+      padding: clamp(1.25rem, 3vw, 2.6rem) clamp(1.1rem, 2.8vw, 2.4rem) clamp(1.75rem, 3.8vw, 3.25rem);
       overflow: clip;
       transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
-    .project-plate.ogas {
-      background: var(--ogas-bg);
-      view-transition-name: project-ogascounty;
-    }
-    .project-plate.bold {
-      background: var(--bold-bg);
-      view-transition-name: project-boldpetals;
-    }
-    .project-plate.letts {
-      background: var(--letts-bg);
-      view-transition-name: project-lettstv;
-    }
+    .project-plate.ogas { background: var(--ogas-bg); view-transition-name: project-ogascounty; }
+    .project-plate.bold { background: var(--bold-bg); view-transition-name: project-boldpetals; }
+    .project-plate.letts { background: var(--letts-bg); view-transition-name: project-lettstv; }
 
-    /* Dual-layer device composition: desktop shot behind + floating phone shot in foreground */
     .device-pair {
       position: relative;
       display: grid;
@@ -648,29 +603,22 @@
       box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.45);
       will-change: transform;
     }
-    .desktop-shot img {
-      width: 100%;
-      height: auto;
-    }
+    .desktop-shot img { width: 100%; height: auto; }
     .mobile-shot {
       position: absolute;
       right: 0;
-      bottom: -0.35rem;
+      bottom: -0.75rem;
       width: 24%;
-      min-width: 76px;
-      max-width: 185px;
+      min-width: 78px;
+      max-width: 190px;
       border-radius: 14px;
       border: 3px solid #0e0e11;
       background: #0e0e11;
       overflow: hidden;
-      box-shadow: 0 20px 38px -14px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 44px -14px rgba(0, 0, 0, 0.58);
       will-change: transform;
     }
-    .mobile-shot img {
-      width: 100%;
-      height: auto;
-      border-radius: 11px;
-    }
+    .mobile-shot img { width: 100%; height: auto; border-radius: 11px; }
 
     .project-head {
       margin-top: 1.2rem;
@@ -712,30 +660,12 @@
       align-items: center;
       transition: transform 140ms ease;
     }
-    .short-row:hover .short-name {
-      color: var(--accent);
-    }
-    .short-row:active {
-      transform: scale(0.995);
-    }
-    .short-name {
-      font-weight: 600;
-      font-size: 1.05rem;
-      transition: color 140ms ease;
-    }
-    .short-desc {
-      font-size: 0.9625rem;
-      color: var(--muted);
-    }
-    .short-status {
-      font-size: 0.9rem;
-      color: var(--subtle);
-      white-space: nowrap;
-    }
-    .freya-pair {
-      display: flex;
-      gap: 6px;
-    }
+    .short-row:hover .short-name { color: var(--accent); }
+    .short-row:active { transform: scale(0.995); }
+    .short-name { font-weight: 600; font-size: 1.05rem; transition: color 140ms ease; }
+    .short-desc { font-size: 0.9625rem; color: var(--muted); }
+    .short-status { font-size: 0.9rem; color: var(--subtle); white-space: nowrap; }
+    .freya-pair { display: flex; gap: 6px; }
     .freya-pair img {
       width: 58px;
       height: 36px;
@@ -745,13 +675,8 @@
     }
 
     /* Writing & Experience */
-    .notes-grid {
-      display: grid;
-      gap: clamp(3rem, 6vw, 4.75rem);
-    }
-    .line-list {
-      border-top: 1px solid var(--line);
-    }
+    .notes-grid { display: grid; gap: clamp(3rem, 6vw, 4.75rem); }
+    .line-list { border-top: 1px solid var(--line); }
     .line-row {
       display: grid;
       gap: 0.25rem 1.5rem;
@@ -760,31 +685,13 @@
       text-decoration: none;
       align-items: baseline;
     }
-    a.line-row:hover .row-title {
-      color: var(--accent);
-    }
-    .row-title {
-      font-weight: 500;
-      font-size: 1.025rem;
-      line-height: 1.42;
-      transition: color 140ms ease;
-    }
-    .row-org {
-      color: var(--muted);
-      font-weight: 400;
-    }
-    .row-note {
-      font-size: 0.9rem;
-      color: var(--subtle);
-      white-space: nowrap;
-    }
+    a.line-row:hover .row-title { color: var(--accent); }
+    .row-title { font-weight: 500; font-size: 1.025rem; line-height: 1.42; transition: color 140ms ease; }
+    .row-org { color: var(--muted); font-weight: 400; }
+    .row-note { font-size: 0.9rem; color: var(--subtle); white-space: nowrap; }
 
     /* Closing with ONE main button */
-    .closing-grid {
-      display: grid;
-      gap: 1.75rem 3rem;
-      align-items: end;
-    }
+    .closing-grid { display: grid; gap: 1.75rem 3rem; align-items: end; }
     .closing-h2 {
       font-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.45rem);
       line-height: 1.14;
@@ -792,17 +699,8 @@
       letter-spacing: -0.03em;
       max-width: 24ch;
     }
-    .closing-copy {
-      margin-top: 0.85rem;
-      color: var(--muted);
-      max-width: 50ch;
-    }
-    .closing-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1.5rem;
-    }
+    .closing-copy { margin-top: 0.85rem; color: var(--muted); max-width: 50ch; }
+    .closing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
     .main-btn {
       display: inline-flex;
       align-items: center;
@@ -819,13 +717,8 @@
       white-space: nowrap;
       transition: background-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .main-btn:hover {
-      background: var(--btn-hover);
-      transform: translateY(-1px);
-    }
-    .main-btn:active {
-      transform: scale(0.97);
-    }
+    .main-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+    .main-btn:active { transform: scale(0.97); }
 
     /* Single-row personal footer */
     .site-footer {
@@ -841,166 +734,98 @@
       justify-content: space-between;
       gap: 0.75rem 2rem;
     }
-    .footer-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.35rem;
-    }
-    .footer-nav a {
-      text-decoration: none;
-      color: var(--muted);
-    }
-    .footer-nav a:hover {
-      color: var(--fg);
-      text-decoration: underline;
-      text-underline-offset: 0.24em;
-    }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.35rem; }
+    .footer-nav a { text-decoration: none; color: var(--muted); }
+    .footer-nav a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 0.24em; }
 
-    /* Opening choreographed arrival (runs ONLY when JS flags .has-motion AND reduced-motion is off) */
+    /* Opening choreographed arrival (strictly on inner wrappers, NEVER on [data-parallax]!) */
     @keyframes lineRise {
-      from {
-        transform: translate3d(0, 108%, 0);
-        opacity: 0;
-      }
-      to {
-        transform: translate3d(0, 0, 0);
-        opacity: 1;
-      }
+      from { transform: translate3d(0, 108%, 0); opacity: 0; }
+      to { transform: translate3d(0, 0, 0); opacity: 1; }
     }
     @keyframes itemRise {
-      from {
-        transform: translate3d(0, 18px, 0);
-        opacity: 0;
-      }
-      to {
-        transform: translate3d(0, 0, 0);
-        opacity: 1;
-      }
+      from { transform: translate3d(0, 22px, 0); opacity: 0; }
+      to { transform: translate3d(0, 0, 0); opacity: 1; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      html.has-motion .line-1 {
-        animation: lineRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
-      }
-      html.has-motion .line-2 {
-        animation: lineRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
-      }
-      html.has-motion .line-3 {
-        animation: lineRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
-      }
-      html.has-motion .arrive-owner {
-        animation: itemRise 540ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
-      }
-      html.has-motion .arrive-phone-1 {
-        animation: itemRise 600ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
-      }
-      html.has-motion .arrive-phone-2 {
-        animation: itemRise 600ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
-      }
-      html.has-motion .arrive-phone-3 {
-        animation: itemRise 600ms cubic-bezier(0.22, 1, 0.36, 1) 450ms both;
-      }
+      html.has-motion .line-1 { animation: lineRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+      html.has-motion .line-2 { animation: lineRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+      html.has-motion .line-3 { animation: lineRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
+      html.has-motion .arrive-owner { animation: itemRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }
+      html.has-motion .arrive-phone-1 { animation: itemRise 580ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+      html.has-motion .arrive-phone-2 { animation: itemRise 580ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both; }
+      html.has-motion .arrive-phone-3 { animation: itemRise 580ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .ambient-stage {
-        display: none;
-      }
+      .ambient-stage { display: none; }
     }
 
     /* Breakpoints */
     @media (min-width: 640px) {
-      .phone-stage {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .phone-col.desktop-third {
-        display: block;
-      }
-      .phone-shell {
-        border-radius: 26px;
-        border-width: 5px;
-      }
-      .phone-shell img {
-        border-radius: 21px;
-      }
-      .line-row {
-        grid-template-columns: minmax(0, 1fr) auto;
-      }
-      .mobile-shot {
-        border-radius: 18px;
-        border-width: 4px;
-      }
-      .mobile-shot img {
-        border-radius: 14px;
-      }
+      .phone-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .phone-col.desktop-third { display: block; }
+      .phone-shell { border-radius: 28px; border-width: 5px; }
+      .phone-shell img { border-radius: 23px; }
+      .line-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .mobile-shot { border-radius: 18px; border-width: 4px; }
+      .mobile-shot img { border-radius: 14px; }
     }
 
     @media (min-width: 880px) {
-      .nav-links {
-        display: flex;
-      }
-      .mob-menu {
-        display: none;
-      }
+      .nav-links { display: flex; }
+      .mob-menu { display: none; }
       .opening-grid {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-        align-items: center;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.92fr);
       }
       .owner-block {
-        grid-template-columns: 188px minmax(0, 1fr);
-        gap: 1.5rem;
-        align-items: center;
+        grid-template-columns: 164px minmax(0, 1fr);
+        gap: 1.4rem;
       }
       .owner-portrait {
-        width: 188px;
+        width: 164px;
         border-radius: 14px;
       }
+      .owner-bio {
+        font-size: 0.975rem;
+        line-height: 1.56;
+      }
       .rooster-inner {
-        grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+        grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.44fr);
+        gap: clamp(2rem, 4vw, 3.75rem);
       }
-      .work-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .phone-stage {
+        order: 0;
+        gap: clamp(1rem, 2.2vw, 1.9rem);
       }
-      .project-item.wide {
-        grid-column: 1 / -1;
-      }
-      .project-item.wide .desktop-shot {
-        width: 82%;
-      }
-      .project-item.wide .mobile-shot {
-        width: 22%;
-        max-width: 205px;
-      }
-      .short-row {
-        grid-template-columns: 11rem minmax(0, 1fr) auto;
-      }
-      .notes-grid {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      }
-      .closing-grid {
-        grid-template-columns: minmax(0, 1fr) auto;
-      }
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-item.wide { grid-column: 1 / -1; }
+      .project-item.wide .desktop-shot { width: 82%; }
+      .project-item.wide .mobile-shot { width: 22%; max-width: 215px; }
+      .short-row { grid-template-columns: 11rem minmax(0, 1fr) auto; }
+      .notes-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+      .closing-grid { grid-template-columns: minmax(0, 1fr) auto; }
     }
 
-    /* Sticky Rooster showcase on wide desktop when motion is enabled */
+    /* Tall held Rooster showcase on desktop (>= 960px) with big phones filling the band */
     @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
       html.has-motion .rooster-track {
-        min-height: 175vh;
+        min-height: 245vh;
       }
       html.has-motion .rooster-band {
         position: sticky;
         top: 0;
-        min-height: min(100vh, 840px);
+        min-height: min(100vh, 880px);
         display: flex;
         align-items: center;
+        padding: 2rem 0;
       }
     }
   </style>
@@ -1015,7 +840,7 @@
   </script>
 </head>
 <body id="top">
-  <!-- Ambient background tint layers (GPU opacity only) -->
+  <!-- Ambient colour tint layers following the work (GPU opacity only) -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-layer" data-tint-layer="rooster"></div>
     <div class="ambient-layer" data-tint-layer="ogascounty"></div>
@@ -1079,7 +904,7 @@
           <div class="owner-block arrive-owner">
             <figure class="owner-portrait">
               <picture>
-                <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="(min-width: 880px) 188px, 88px">
+                <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="(min-width: 880px) 164px, 78px">
                 <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high">
               </picture>
             </figure>
@@ -1100,13 +925,14 @@
         </div>
       </section>
 
-      <!-- Full-width Rooster Band: already visible on screen 1, sticky scroll story + 3-layer parallax -->
-      <section class="rooster-track" data-rooster-track data-tint-zone="rooster" aria-labelledby="rooster-title">
-        <div class="rooster-band" data-parallax-group>
-          <div class="rooster-glow" data-parallax="-14" aria-hidden="true"></div>
+      <!-- Full-width Rooster Band: BIG phones visible right on screen 1 on BOTH wide & phone,
+           held whole-scene spotlight choreography + bold 3-layer parallax -->
+      <section class="rooster-track" data-rooster-track data-parallax-group data-tint-zone="rooster" aria-labelledby="rooster-title">
+        <div class="rooster-band">
+          <div class="rooster-glow" data-rooster-glow data-parallax="-36" aria-hidden="true"></div>
 
-          <div class="wrap rooster-inner">
-            <div>
+          <div class="wrap-wide rooster-inner">
+            <div class="rooster-copy">
               <p class="rooster-meta">Live on Google Play &middot; Built solo in Kotlin and Go</p>
               <h2 id="rooster-title" class="rooster-title">Rooster</h2>
               <p class="rooster-desc">
@@ -1118,7 +944,7 @@
                 <button type="button" class="chapter-btn" data-rooster-tab="1" aria-pressed="false">Status</button>
                 <button type="button" class="chapter-btn" data-rooster-tab="2" aria-pressed="false">Workspace</button>
               </div>
-              <p class="chapter-caption" data-rooster-caption aria-live="polite">Daily chats, voice notes and group polls without clutter.</p>
+              <p class="chapter-caption" data-rooster-caption aria-live="polite">Daily chats, voice notes and group polls in one clean thread.</p>
 
               <a href="/work/rooster" class="rooster-link">
                 Read the Rooster case study
@@ -1127,46 +953,46 @@
             </div>
 
             <div class="phone-stage">
-              <!-- Phone 1 (left, glides upward faster) -->
-              <div class="phone-col arrive-phone-1" data-parallax="-26">
-                <figure class="phone-shell">
-                  <img class="show-light" src="/assets/shots/v2/group-sm.webp" srcset="/assets/shots/v2/group-sm.webp 360w, /assets/shots/v2/group-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster group conversation in light mode">
-                  <img class="show-dark" src="/assets/shots/v2/group-dark-sm.webp" srcset="/assets/shots/v2/group-dark-sm.webp 360w, /assets/shots/v2/group-dark-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster group conversation in dark mode">
-                </figure>
-              </div>
-
-              <!-- Phone 2 (center focal: crossfades Chats -> Status -> Workspace as you scroll on desktop) -->
-              <div class="phone-col arrive-phone-2" data-parallax="24">
-                <figure class="phone-shell">
-                  <div class="slide-stack">
-                    <div class="slide-layer" data-rooster-slide="0" data-active="true">
-                      <img class="show-light" src="/assets/shots/v2/chats-sm.webp" srcset="/assets/shots/v2/chats-sm.webp 360w, /assets/shots/v2/chats-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Android chats list in light mode">
-                      <img class="show-dark" src="/assets/shots/v2/chats-dark-sm.webp" srcset="/assets/shots/v2/chats-dark-sm.webp 360w, /assets/shots/v2/chats-dark-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Android chats list in dark mode">
-                    </div>
-                    <div class="slide-layer" data-rooster-slide="1" data-active="false">
-                      <img src="/assets/shots/v2/status-sm.webp" srcset="/assets/shots/v2/status-sm.webp 360w, /assets/shots/v2/status-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Status screen">
-                    </div>
-                    <div class="slide-layer" data-rooster-slide="2" data-active="false">
-                      <img class="show-light" src="/assets/shots/v2/workspace-sm.webp" srcset="/assets/shots/v2/workspace-sm.webp 360w, /assets/shots/v2/workspace-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Workspace channels in light mode">
-                      <img class="show-dark" src="/assets/shots/v2/workspace-dark-sm.webp" srcset="/assets/shots/v2/workspace-dark-sm.webp 360w, /assets/shots/v2/workspace-dark-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Workspace channels in dark mode">
-                    </div>
+              <!-- Phone 0: Chats (outer = parallax ONLY, middle = spotlight scale/tilt, inner = entrance ONLY) -->
+              <div class="phone-col" data-parallax="-54">
+                <div class="phone-actor" data-phone-actor="0" data-state="active">
+                  <div class="arrive-phone-1">
+                    <figure class="phone-shell">
+                      <img class="show-light" src="/assets/shots/v2/chats-sm.webp" srcset="/assets/shots/v2/chats-sm.webp 360w, /assets/shots/v2/chats-md.webp 520w" sizes="(min-width: 880px) 270px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Android chats list in light mode">
+                      <img class="show-dark" src="/assets/shots/v2/chats-dark-sm.webp" srcset="/assets/shots/v2/chats-dark-sm.webp 360w, /assets/shots/v2/chats-dark-md.webp 520w" sizes="(min-width: 880px) 270px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Android chats list in dark mode">
+                    </figure>
                   </div>
-                </figure>
+                </div>
               </div>
 
-              <!-- Phone 3 (right, desktop & tablet only so mobile stays lean) -->
-              <div class="phone-col desktop-third arrive-phone-3" data-parallax="-40">
-                <figure class="phone-shell">
-                  <img class="show-light" src="/assets/shots/v2/rooster-ai-sm.webp" srcset="/assets/shots/v2/rooster-ai-sm.webp 360w, /assets/shots/v2/rooster-ai-md.webp 520w" sizes="220px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster AI assistant screen in light mode">
-                  <img class="show-dark" src="/assets/shots/v2/rooster-ai-dark-sm.webp" srcset="/assets/shots/v2/rooster-ai-dark-sm.webp 360w, /assets/shots/v2/rooster-ai-dark-md.webp 520w" sizes="220px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster AI assistant screen in dark mode">
-                </figure>
+              <!-- Phone 1: Status (moves opposite direction -> ~175px separation against Phone 0 & ~215px against Phone 2!) -->
+              <div class="phone-col" data-parallax="48">
+                <div class="phone-actor" data-phone-actor="1" data-state="back-right">
+                  <div class="arrive-phone-2">
+                    <figure class="phone-shell">
+                      <img src="/assets/shots/v2/status-sm.webp" srcset="/assets/shots/v2/status-sm.webp 360w, /assets/shots/v2/status-md.webp 520w" sizes="(min-width: 880px) 270px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Status screen">
+                    </figure>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phone 2: Workspace (desktop & tablet only so mobile opening stays ~100 KB at 3x) -->
+              <div class="phone-col desktop-third" data-parallax="-76">
+                <div class="phone-actor" data-phone-actor="2" data-state="back-right">
+                  <div class="arrive-phone-3">
+                    <figure class="phone-shell">
+                      <img class="show-light" src="/assets/shots/v2/workspace-sm.webp" srcset="/assets/shots/v2/workspace-sm.webp 360w, /assets/shots/v2/workspace-md.webp 520w" sizes="270px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Workspace channels in light mode">
+                      <img class="show-dark" src="/assets/shots/v2/workspace-dark-sm.webp" srcset="/assets/shots/v2/workspace-dark-sm.webp 360w, /assets/shots/v2/workspace-dark-md.webp 520w" sizes="270px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Workspace channels in dark mode">
+                    </figure>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Selected Work: Ogascounty wide, Bold Petals & LettsTV side by side, each with wide + phone parallax -->
+      <!-- Selected Work: Ogascounty wide, Bold Petals & LettsTV side by side, bold dual-layer parallax -->
       <section id="work" class="section-band" aria-labelledby="work-heading">
         <div class="wrap">
           <div class="band-head">
@@ -1179,11 +1005,11 @@
             <a href="/work/ogascounty" class="project-item wide" data-tint-zone="ogascounty">
               <div class="project-plate ogas" data-parallax-group data-tilt>
                 <div class="device-pair">
-                  <figure class="desktop-shot" data-parallax="-12">
+                  <figure class="desktop-shot" data-parallax="-26">
                     <img src="/assets/shots/v2/ogascounty-640.webp" srcset="/assets/shots/v2/ogascounty-640.webp 640w, /assets/shots/ogascounty-960.webp 960w, /assets/shots/ogascounty-1600.webp 1600w" sizes="(min-width: 880px) 840px, 210px" width="960" height="600" loading="lazy" decoding="async" alt="Ogascounty desktop storefront">
                   </figure>
-                  <figure class="mobile-shot" data-parallax="24">
-                    <img src="/assets/shots/v2/ogascounty-mobile-sm.webp" srcset="/assets/shots/v2/ogascounty-mobile-sm.webp 280w, /assets/shots/ogascounty-product-mobile.webp 390w" sizes="(min-width: 880px) 205px, 85px" width="390" height="720" loading="lazy" decoding="async" alt="Ogascounty mobile product page">
+                  <figure class="mobile-shot" data-parallax="94">
+                    <img src="/assets/shots/v2/ogascounty-mobile-sm.webp" srcset="/assets/shots/v2/ogascounty-mobile-sm.webp 280w, /assets/shots/ogascounty-product-mobile.webp 390w" sizes="(min-width: 880px) 215px, 85px" width="390" height="720" loading="lazy" decoding="async" alt="Ogascounty mobile product page">
                   </figure>
                 </div>
               </div>
@@ -1200,10 +1026,10 @@
             <a href="/work/boldpetals" class="project-item" data-tint-zone="boldpetals">
               <div class="project-plate bold" data-parallax-group data-tilt>
                 <div class="device-pair">
-                  <figure class="desktop-shot" data-parallax="-10">
+                  <figure class="desktop-shot" data-parallax="-22">
                     <img src="/assets/shots/v2/boldpetals-640.webp" srcset="/assets/shots/v2/boldpetals-640.webp 640w, /assets/shots/boldpetals-960.webp 960w, /assets/shots/boldpetals-1600.webp 1600w" sizes="(min-width: 880px) 460px, 210px" width="960" height="600" loading="lazy" decoding="async" alt="Bold Petals booking marketplace">
                   </figure>
-                  <figure class="mobile-shot" data-parallax="20">
+                  <figure class="mobile-shot" data-parallax="84">
                     <img src="/assets/shots/v2/boldpetals-mobile-sm.webp" srcset="/assets/shots/v2/boldpetals-mobile-sm.webp 280w, /assets/shots/boldpetals-mobile.webp 390w" sizes="(min-width: 880px) 160px, 85px" width="390" height="720" loading="lazy" decoding="async" alt="Bold Petals mobile booking screen">
                   </figure>
                 </div>
@@ -1221,10 +1047,10 @@
             <a href="/work/lettstv" class="project-item" data-tint-zone="lettstv">
               <div class="project-plate letts" data-parallax-group data-tilt>
                 <div class="device-pair">
-                  <figure class="desktop-shot" data-parallax="-10">
+                  <figure class="desktop-shot" data-parallax="-22">
                     <img src="/assets/shots/v2/lettstv-640.webp" srcset="/assets/shots/v2/lettstv-640.webp 640w, /assets/shots/lettstv-960.webp 960w, /assets/shots/lettstv-1600.webp 1600w" sizes="(min-width: 880px) 460px, 210px" width="960" height="600" loading="lazy" decoding="async" alt="LettsTV news platform">
                   </figure>
-                  <figure class="mobile-shot" data-parallax="20">
+                  <figure class="mobile-shot" data-parallax="84">
                     <img src="/assets/shots/v2/lettstv-mobile-sm.webp" srcset="/assets/shots/v2/lettstv-mobile-sm.webp 280w, /assets/shots/lettstv-mobile.webp 390w" sizes="(min-width: 880px) 160px, 85px" width="390" height="720" loading="lazy" decoding="async" alt="LettsTV mobile news reader">
                   </figure>
                 </div>
