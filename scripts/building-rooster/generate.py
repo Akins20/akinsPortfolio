@@ -74,8 +74,8 @@ def words(p):
     return sum(len(x.split()) for x in p["paras"]) + len(p["hook"].split())
 
 
-# Rewritten posts: rewrites/post-NN.md replaces the original body. A first line
-# "Hook: ..." replaces the hook; "## " lines are subheadings, "> " lines quotes,
+# Rewritten posts: rewrites/post-NN.md replaces the original body. First lines
+# "Title: ..." and "Hook: ..." replace the title and the hook; "## " lines are subheadings, "> " lines quotes,
 # and {{diagram}} / {{screenshot}} mark where those go. Rewritten posts carry no
 # template boxes: explanations live in the prose.
 REWRITES = HERE / "rewrites"
@@ -86,9 +86,11 @@ def load_rewrite(p):
     if not f.exists():
         return
     text = f.read_text().strip()
-    if text.startswith("Hook:"):
+    while text.startswith(("Title:", "Hook:")):
         first, _, text = text.partition("\n")
-        p["hook"] = first[len("Hook:"):].strip()
+        name, _, value = first.partition(":")
+        p[name.lower()] = value.strip()
+        text = text.lstrip("\n")
     blocks = []
     for raw in re.split(r"\n\s*\n", text.strip()):
         b = " ".join(line.strip() for line in raw.strip().splitlines())
@@ -104,9 +106,12 @@ def load_rewrite(p):
     p["paras"] = [t for kind, t in blocks if kind in ("p", "quote")]
 
 
+# Addresses never change once a post has one, whatever its title becomes.
+SLUGS = json.load(open(HERE / "slugs.json"))
+
 for p in POSTS:
     load_rewrite(p)
-    p["slug"] = slugify(p["title"])
+    p["slug"] = SLUGS.get(str(p["num"])) or slugify(p["title"])
     p["path"] = f"{SERIES}{p['slug']}"
     p["mins"] = max(2, round((words(p) + 60) / 220))
 assert len({p["slug"] for p in POSTS}) == len(POSTS), "duplicate slugs"
