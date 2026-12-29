@@ -201,7 +201,8 @@ def page(title, desc, path, graph, main, og_type="article"):
     m = LD.search(h)
     ld = json.dumps({"@context": "https://schema.org", "@graph": BASE_GRAPH + graph}, indent=2, ensure_ascii=False)
     h = h[:m.start(2)] + "\n".join("  " + line for line in ld.split("\n")) + h[m.end(2):]
-    b = BODY[:BODY.index('  <main id="main">')] + main + BODY[BODY.index("  </main>") + len("  </main>\n"):]
+    b = BODY.replace('<body id="top">', '<body id="top" data-page-tint="rooster">', 1)
+    b = b[:b.index('  <main id="main">')] + main + b[b.index("  </main>") + len("  </main>\n"):]
     return h + b
 
 
@@ -211,44 +212,51 @@ def crumbs(items):
 
 # ---------------------------------------------------------------- post pages
 
+def related_posts(p):
+    """Two related posts from the same part, ordered with earliest releases first."""
+    same = [q for q in POSTS if q["part"] == p["part"] and q["num"] != p["num"]]
+    same.sort(key=lambda q: (0 if q["release"] <= p["release"] else 1, abs(q["num"] - p["num"])))
+    return same[:2]
+
+
 def post_page(i, p):
     part, num, color = p["part"], p["num"], PART_COLOR[p["part"]]
     variant = num % 3
     title_html, hook_html = inline(p["title"]), inline(p["hook"])
     kicker = f'Building Rooster · Part {part}: {H.escape(PART_SHORT[part])}'
-    meta = f'By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="{p['date']}">{p['date_h']}</time> · {p["mins"]} min read · Post {num} of 85'
-    back = f'<a href="{SERIES}" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>'
+    meta = f'By Elijah Ogunbiyi · <time datetime="{p["date"]}">{p["date_h"]}</time> · {p["mins"]} min read · Post {num} of 85'
+    back = f'<a href="{SERIES}" class="quiet-link">&larr; Building Rooster</a>'
 
-    if variant == 0:  # hook as a big pull quote, full-width cover below
-        header = f'''      <header class="wrap pt-12 sm:pt-20">
+    if variant == 0:  # hook as a pull quote, full-width cover below
+        header = f'''      <header class="pad page-head">
         {back}
-        <p class="kicker part-kicker mt-10">{kicker}</p>
-        <h1 class="h1 mt-6 max-w-[20ch]">{title_html}</h1>
-        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">{hook_html}</blockquote>
-        <p class="meta mt-8">{meta}</p>
+        <p class="part-kicker mt-5">{kicker}</p>
+        <h1 class="page-h1">{title_html}</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">{hook_html}</blockquote>
+        <p class="meta mt-5">{meta}</p>
       </header>
-      <div class="wrap mt-12"><div class="part-cover">{cover_svg(part)}</div></div>'''
-    elif variant == 1:  # two-column header with the cover beside it, hook in a summary box
-        header = f'''      <header class="wrap pt-12 sm:pt-20">
+      <div class="pad mt-2"><div class="part-cover">{cover_svg(part)}</div></div>'''
+    elif variant == 1:  # two-column header with cover beside it, hook in summary callout
+        header = f'''      <header class="pad page-head">
         {back}
-        <div class="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <div class="mt-5 grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
-            <p class="kicker part-kicker">{kicker}</p>
-            <h1 class="h1 mt-6">{title_html}</h1>
-            <p class="meta mt-6">{meta}</p>
+            <p class="part-kicker">{kicker}</p>
+            <h1 class="page-h1">{title_html}</h1>
+            <p class="meta mt-4">{meta}</p>
           </div>
           <div class="part-cover part-cover-square">{cover_svg(part)}</div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">{hook_html}</p></aside>
+        <aside class="short-version mt-8 max-w-[42rem]"><p class="part-kicker">The short version</p><p class="mt-2">{hook_html}</p></aside>
       </header>'''
-    else:  # editorial: hook as the standfirst, slim cover band
-        header = f'''      <header class="wrap pt-12 sm:pt-20">
+    else:  # editorial: hook as standfirst, slim cover band
+        header = f'''      <header class="pad page-head">
         {back}
-        <p class="kicker part-kicker mt-10">{kicker}</p>
-        <h1 class="h1 mt-6 max-w-[22ch]">{title_html}</h1>
-        <p class="lede measure mt-8">{hook_html}</p>
-        <p class="meta mt-6">{meta}</p>
-        <div class="part-cover part-cover-band mt-12">{cover_svg(part)}</div>
+        <p class="part-kicker mt-5">{kicker}</p>
+        <h1 class="page-h1">{title_html}</h1>
+        <p class="page-lede">{hook_html}</p>
+        <p class="meta mt-4">{meta}</p>
+        <div class="part-cover part-cover-band mt-8">{cover_svg(part)}</div>
       </header>'''
 
     body = []
@@ -270,30 +278,46 @@ def post_page(i, p):
     for k, para in enumerate([] if p.get("blocks") else p["paras"]):
         body.append(f"<p>{inline(para)}</p>")
         if k == 0 and extra:
-            body.append(f'<aside class="plain-terms"><p class="kicker part-kicker">In plain terms</p><p>{H.escape(extra[0])}</p></aside>')
+            body.append(f'<aside class="plain-terms"><p class="part-kicker">In plain terms</p><p class="mt-2">{H.escape(extra[0])}</p></aside>')
         if diag and k == diag[0]:
             body.append(diag[1]())
         if shot and k == 1:
             body.append(shot_html(*shot))
     if extra:
-        body.append(f'<aside class="takeaway"><p class="kicker part-kicker">The takeaway</p><p class="takeaway-line">{H.escape(extra[1])}</p></aside>')
+        body.append(f'<aside class="takeaway"><p class="part-kicker">The takeaway</p><p class="takeaway-line">{H.escape(extra[1])}</p></aside>')
     tags = "".join(f'<li>{H.escape(t)}</li>' for t in p["tags"])
+
+    rel_list = related_posts(p)
+    rel_section = ""
+    if rel_list:
+        rel_items = "".join(f'''
+          <li{rel(q)}><a href="{q['path']}" class="series-item" style="--part: {PART_COLOR[q['part']]}">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post {q['num']} &middot; {H.escape(PART_SHORT[q['part']])}</span>
+            <span class="series-item-title">{inline(q['title'])}</span>
+            <span class="series-item-meta">{q['mins']} min read</span>
+          </a></li>''' for q in rel_list)
+        first_rel = min(rel_list, key=lambda q: q["release"])
+        rel_section = f'''
+    <section class="pad mt-12"{rel(first_rel)} aria-labelledby="related-title">
+      <p id="related-title" class="page-eyebrow mb-4">More in Part {part}: {H.escape(PART_SHORT[part])}</p>
+      <ol class="series-list">{rel_items}
+      </ol>
+    </section>'''
 
     prev_p = POSTS[i - 1] if i > 0 else None
     next_p = POSTS[i + 1] if i < len(POSTS) - 1 else None
-    def nav_card(q, label, right=False):
+    def nav_card(q, label):
         if not q:
-            return '<span></span>'
-        cls = "sm:border-l sm:pl-8 sm:text-right" if right else "sm:pr-8"
-        return (f'<a href="{q["path"]}"{rel(q)} class="group block border-t border-line py-6 sm:border-t-0 {cls}">'
-                f'<span class="meta">{label} · Post {q["num"]}</span>'
-                f'<span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">{inline(q["title"])}</span></a>')
+            return '<span aria-hidden="true"></span>'
+        return (f'<a href="{q["path"]}"{rel(q)} class="blog-post-nav-link">'
+                f'<span class="meta">{label} &middot; Post {q["num"]}</span>'
+                f'<span class="blog-post-nav-title">{inline(q["title"])}</span></a>')
 
     main = f'''  <main id="main">
     <article class="series-post" style="--part: {color}" data-variant="{variant}">
 {header}
 
-      <div class="wrap mt-14 sm:mt-20">
+      <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 {chr(10).join(body)}
         </div>
@@ -301,15 +325,19 @@ def post_page(i, p):
       </div>
     </article>
 
-    <section class="wrap mt-20" aria-label="About the author">
-      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="{SERIES}" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+    <section class="pad mt-14" aria-label="About the author">
+      <div class="author-note">
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <div class="author-note-links">
+          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
+          <a href="{SERIES}" class="quiet-link">All Building Rooster posts &rarr;</a>
+          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+        </div>
       </div>
     </section>
-
-    <nav aria-label="Series navigation" class="wrap mt-16 mb-8">
-      <div class="grid border-y border-line sm:grid-cols-2">{nav_card(prev_p, "← Previous")}{nav_card(next_p, "Next →", True)}</div>
+{rel_section}
+    <nav aria-label="Series navigation" class="pad mt-12 mb-12">
+      <div class="blog-post-nav">{nav_card(prev_p, "&larr; Previous")}{nav_card(next_p, "Next &rarr;")}</div>
     </nav>
   </main>
 '''
@@ -328,46 +356,48 @@ def post_page(i, p):
 
 def hub_page():
     start = "".join(f'''
-          <li{rel(BY_NUM[n])}><a href="{BY_NUM[n]['path']}" class="start-card group block" style="--part: {PART_COLOR[BY_NUM[n]['part']]}">
-            <span class="meta block">Post {n} · {H.escape(PART_SHORT[BY_NUM[n]['part']])} · {BY_NUM[n]['mins']} min</span>
-            <span class="mt-3 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">{inline(BY_NUM[n]['title'])}</span>
+          <li{rel(BY_NUM[n])}><a href="{BY_NUM[n]['path']}" class="series-item" style="--part: {PART_COLOR[BY_NUM[n]['part']]}">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post {n} &middot; {H.escape(PART_SHORT[BY_NUM[n]['part']])}</span>
+            <span class="series-item-title">{inline(BY_NUM[n]['title'])}</span>
+            <span class="series-item-meta">{BY_NUM[n]['mins']} min read</span>
           </a></li>''' for n in START_HERE)
     parts = []
     for part in range(9):
         ps = [p for p in POSTS if p["part"] == part]
         items = "".join(f'''
-              <li{rel(p)}><a href="{p['path']}" class="part-post group"><span class="meta">{p['num']:02d}</span><span class="group-hover:text-accent">{inline(p['title'])}</span><span class="meta hidden sm:inline">{p['mins']} min</span></a></li>''' for p in ps)
+              <li{rel(p)}><a href="{p['path']}" class="part-post"><span class="meta">{p['num']:02d}</span><span class="part-post-title">{inline(p['title'])}</span><span class="meta hidden sm:inline">{p['mins']} min</span></a></li>''' for p in ps)
         parts.append(f'''
-      <section id="part-{part}"{rel(min(ps, key=lambda q: q["release"]))} class="part-block" style="--part: {PART_COLOR[part]}" aria-labelledby="part-{part}-title">
+      <section id="part-{part}"{rel(min(ps, key=lambda q: q["release"]))} class="pad part-block" style="--part: {PART_COLOR[part]}" aria-labelledby="part-{part}-title">
         <div class="part-cover part-cover-band">{cover_svg(part)}</div>
-        <div class="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-14">
+        <div class="mt-8 grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
           <div>
-            <p class="kicker part-kicker">Part {part}</p>
-            <h2 id="part-{part}-title" class="h2 mt-4">{H.escape(ps[0]['part_title'])}</h2>
-            <p class="mt-4 text-muted">{inline(ps[0]['part_desc'])}</p>
+            <p class="part-kicker">Part {part}</p>
+            <h2 id="part-{part}-title" class="section-h2 mt-2">{H.escape(ps[0]['part_title'])}</h2>
+            <p class="mt-3 text-muted">{inline(ps[0]['part_desc'])}</p>
           </div>
           <ol class="part-list">{items}
           </ol>
         </div>
       </section>''')
     first = {k: min((q for q in POSTS if q["part"] == k), key=lambda q: q["release"]) for k in range(9)}
-    toc = "".join(f'<a href="#part-{k}"{rel(first[k])} style="--part: {PART_COLOR[k]}"><span>{k}</span>{H.escape(PART_SHORT[k])}</a>' for k in range(9))
+    toc = "".join(f'<a href="#part-{k}"{rel(first[k])} style="--part: {PART_COLOR[k]}"><span class="series-dot" aria-hidden="true"></span><span>{k} &middot; {H.escape(PART_SHORT[k])}</span></a>' for k in range(9))
     main = f'''  <main id="main">
-    <header class="wrap pt-14 pb-10 sm:pt-24 sm:pb-14">
-      <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
-      <p class="kicker mt-10">A series in nine parts</p>
-      <h1 class="h1 mt-6 max-w-[14ch]">Building <em>Rooster</em></h1>
-      <p class="lede measure mt-8">In July 2026 I started building a small Android chatbot, and by December it had grown into a messaging app with calls, a social feed and spaces for teams, available on Google Play. I built it on my own, with an AI coding assistant as my only help, and these posts tell how it actually went, including the wrong turns, the bugs that fooled me and the decisions I’d make differently. You don’t need to be a developer to follow along, because every technical idea is explained as it comes up, and a new post arrives every Monday, Wednesday and Friday.</p>
-      <nav class="series-toc mt-10" aria-label="Parts">{toc}</nav>
+    <header class="pad page-head">
+      <a href="/blog/" class="quiet-link">&larr; All posts</a>
+      <p class="page-eyebrow mt-5">A series in nine parts</p>
+      <h1 class="page-h1">Building Rooster</h1>
+      <p class="page-lede">In July 2026 I started building a small Android chatbot, and by December it had grown into a messaging app with calls, a social feed and spaces for teams, available on Google Play. I built it on my own, with an AI coding assistant as my only help, and these posts tell how it actually went, including the wrong turns, the bugs that fooled me and the decisions I’d make differently. You don’t need to be a developer to follow along, because every technical idea is explained as it comes up, and a new post arrives every Monday, Wednesday and Friday.</p>
+      <nav class="series-toc mt-8" aria-label="Parts">{toc}</nav>
     </header>
 
-    <section class="wrap" aria-labelledby="start-title">
-      <h2 id="start-title" class="h2">Start here</h2>
-      <p class="mt-4 text-muted">Ten posts that read well with no context.</p>
-      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{start}
+    <section class="pad mt-4" aria-labelledby="start-title">
+      <h2 id="start-title" class="section-h2">Start here</h2>
+      <p class="mt-2 text-muted">Ten posts that read well with no context.</p>
+      <ol class="series-list mt-6">{start}
       </ol>
     </section>
 {''.join(parts)}
+    <div class="pad mt-12 mb-12"></div>
   </main>
 '''
     graph = [{"@type": "CreativeWorkSeries", "@id": f"{BASE}{SERIES}#series", "name": "Building Rooster", "url": BASE + SERIES,
@@ -392,22 +422,25 @@ schedule = {p["path"]: p["release"] for p in sorted(POSTS, key=lambda q: q["rele
 
 band_posts = [BY_NUM[n] for n in ORDER[:6]]
 cards = "".join(f'''
-            <li{rel(p)}><a href="{p['path']}" class="start-card group block" style="--part: {PART_COLOR[p['part']]}">
-              <span class="meta block">Post {p['num']} · {p['mins']} min read</span>
-              <span class="mt-3 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">{inline(p['title'])}</span>
+            <li{rel(p)}><a href="{p['path']}" class="series-item" style="--part: {PART_COLOR[p['part']]}">
+              <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post {p['num']} &middot; {H.escape(PART_SHORT[p['part']])}</span>
+              <span class="series-item-title">{inline(p['title'])}</span>
+              <span class="series-item-meta">{p['mins']} min read</span>
             </a></li>''' for p in band_posts)
 band = f'''<!-- rooster-band -->
-    <section class="wrap" aria-labelledby="series-title">
-      <div class="grid items-end gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,1fr)_auto]">
-        <div>
-          <p class="kicker">Series · new posts Monday, Wednesday and Friday</p>
-          <h2 id="series-title" class="h2 mt-4">Building <em>Rooster</em></h2>
-          <p class="lede measure mt-5">How a small Android chatbot grew into a full messaging app on Google Play in five months, built by one person and told with the wrong turns left in, so you can follow it without being a developer.</p>
+    <section class="section-band" aria-labelledby="series-title">
+      <div class="pad">
+        <div class="closing-grid mb-8">
+          <div>
+            <p class="page-eyebrow">Series &middot; new posts Monday, Wednesday and Friday</p>
+            <h2 id="series-title" class="section-h2 mt-2">Building Rooster</h2>
+            <p class="page-lede mt-3">How a small Android chatbot grew into a full messaging app on Google Play in five months, built by one person and told with the wrong turns left in, so you can follow it without being a developer.</p>
+          </div>
+          <a href="{SERIES}" class="btn-primary">Read the series</a>
         </div>
-        <a href="{SERIES}" class="btn btn-primary">Read the series</a>
+        <ol class="series-list">{cards}
+        </ol>
       </div>
-      <ol class="mt-10 grid gap-4 md:grid-cols-3">{cards}
-      </ol>
     </section>
     <!-- /rooster-band -->'''
 blog_index = ROOT / "blog" / "index.html"

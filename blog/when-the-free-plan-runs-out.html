@@ -310,19 +310,48 @@
 
   <main id="main">
     <article>
-      <header class="wrap pt-12 sm:pt-20">
-        <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
-        <p class="kicker mt-10">Infrastructure · Hosting</p>
-        <h1 class="h1 mt-6 max-w-[18ch]">When the free plan runs out</h1>
-        <p class="lede measure mt-8">In early December every deployment on my hosting account was frozen and two live sites were showing an error page, which forced me to find out what was really eating the free allowance, and what it would take to move.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-14">14 December 2026</time> · 5 min read</p>
+      <header class="pad page-head">
+        <a href="/blog/" class="quiet-link">&larr; All posts</a>
+        <p class="page-eyebrow mt-5">Infrastructure &middot; Hosting</p>
+        <h1 class="page-h1">When the free plan runs out</h1>
+        <p class="page-lede">In early December every deployment on my hosting account was frozen and two live sites were showing an error page, which forced me to find out what was really eating the free allowance, and what it would take to move.</p>
+        <p class="meta mt-4">By Elijah Ogunbiyi &middot; <time datetime="2026-12-14">14 December 2026</time> &middot; 5 min read</p>
       </header>
 
-      <figure class="wrap mt-12 sm:mt-16">
-        <span class="type-cover block aspect-[16/9] border border-line"><span class="meta">Infrastructure</span><span class="mt-1 block text-[clamp(1.75rem,1.2rem+2.5vw,3.25rem)] leading-none tracking-[-0.03em] text-fg">Off the free plan</span></span>
+      <figure class="pad mt-2">
+        <div class="arch-stage" style="background: linear-gradient(155deg, #161822 0%, #242938 100%)">
+          <svg viewBox="0 0 880 320" fill="none" role="img" aria-label="Architecture diagram showing traffic moving from a capped hosting tier to direct Cloudinary images, cached routes, and Cloudflare Workers">
+            <rect x="28" y="88" width="212" height="144" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+            <text x="52" y="132" fill="#ffffff" font-size="16" font-weight="600" font-family="IBM Plex Sans, sans-serif">Shared free tier</text>
+            <text x="52" y="158" fill="rgba(255,255,255,0.72)" font-size="13" font-family="IBM Plex Sans, sans-serif">Uncached SSR on every hit</text>
+            <text x="52" y="180" fill="rgba(255,255,255,0.72)" font-size="13" font-family="IBM Plex Sans, sans-serif">Image proxy burning quota</text>
+            <text x="52" y="206" fill="#fda4af" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">Deployments frozen</text>
+
+            <path d="M240 160 H322" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="5 5"/>
+            <circle cx="282" cy="160" r="5" fill="#93c5fd" class="arch-pulse"/>
+
+            <rect x="328" y="48" width="224" height="224" rx="14" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+            <text x="352" y="90" fill="#ffffff" font-size="16" font-weight="600" font-family="IBM Plex Sans, sans-serif">Fix inside the site</text>
+            <rect x="352" y="108" width="176" height="40" rx="8" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+            <text x="366" y="133" fill="rgba(255,255,255,0.9)" font-size="13" font-family="IBM Plex Sans, sans-serif">Direct Cloudinary resize</text>
+            <rect x="352" y="158" width="176" height="40" rx="8" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+            <text x="366" y="183" fill="rgba(255,255,255,0.9)" font-size="13" font-family="IBM Plex Sans, sans-serif">Cacheable page paths</text>
+            <rect x="352" y="208" width="176" height="40" rx="8" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+            <text x="366" y="233" fill="rgba(255,255,255,0.9)" font-size="13" font-family="IBM Plex Sans, sans-serif">Fail loud, keep good copy</text>
+
+            <path d="M552 160 H634" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="5 5"/>
+            <circle cx="594" cy="160" r="5" fill="#86efac" class="arch-pulse-delay"/>
+
+            <rect x="640" y="88" width="212" height="144" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+            <text x="664" y="132" fill="#ffffff" font-size="16" font-weight="600" font-family="IBM Plex Sans, sans-serif">Right home per site</text>
+            <text x="664" y="158" fill="rgba(255,255,255,0.78)" font-size="13" font-family="IBM Plex Sans, sans-serif">Portfolio on Cloudflare</text>
+            <text x="664" y="180" fill="rgba(255,255,255,0.78)" font-size="13" font-family="IBM Plex Sans, sans-serif">LettsTV tested on OpenNext</text>
+            <text x="664" y="202" fill="rgba(255,255,255,0.78)" font-size="13" font-family="IBM Plex Sans, sans-serif">Ogascounty beside its API</text>
+          </svg>
+        </div>
       </figure>
 
-      <div class="wrap mt-14 sm:mt-20">
+      <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 <p>In early December, every deployment on my Vercel account was frozen, and two live sites, the LettsTV news site and the Ogascounty store, were showing an error page instead of their content. Vercel is the service that had been hosting them, and on its free plan the monthly limits are shared across every project on an account, so one busy site had quietly used up the allowance for all of them. The obvious reaction would have been to move everything somewhere else straight away, but moving a site that costs too much to run usually just moves the bill, so I started by finding out what was actually burning through the quota.</p>
 <h2>Finding what was really expensive</h2>
@@ -345,24 +374,27 @@
       </div>
     </article>
 
-    <section class="wrap mt-20" aria-label="About the author">
-      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> is a developer in Lagos who builds websites and apps for businesses and keeps them running long after launch. <a href="/journey" class="link">How I got here</a> · <a href="/contact" class="link">Work with me</a></p>
+    <section class="pad mt-16" aria-label="About the author">
+      <div class="author-note">
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> is a full-stack and AI engineer in Lagos who builds websites and apps end to end and keeps them running long after launch.</p>
+        <div class="author-note-links">
+          <a href="/journey" class="quiet-link">How I got here &rarr;</a>
+          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <nav aria-label="More posts" class="wrap mt-16 mb-8">
-      <p class="kicker">Keep reading</p>
-      <div class="mt-6 grid border-y border-line sm:grid-cols-2">
-          <a href="/blog/ai-newsroom-that-knows-when-to-ask-a-human" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8">
-            <span class="meta">AI systems · LettsTV</span>
-            <span class="mt-2 block font-serif text-[1.5rem] leading-tight group-hover:text-accent">An AI newsroom that knows when to ask a human</span>
-          </a>
-          <a href="/blog/selling-clothes-that-dont-exist-yet" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8">
-            <span class="meta">E-commerce · Ogascounty</span>
-            <span class="mt-2 block font-serif text-[1.5rem] leading-tight group-hover:text-accent">Selling clothes that don’t exist yet</span>
-          </a>
+    <nav aria-label="More posts" class="pad mt-12 mb-12">
+      <p class="page-eyebrow mb-4">Keep reading</p>
+      <div class="blog-post-nav">
+        <a href="/blog/ai-newsroom-that-knows-when-to-ask-a-human" class="blog-post-nav-link">
+          <span class="meta">AI systems &middot; LettsTV</span>
+          <span class="blog-post-nav-title">An AI newsroom that knows when to ask a human</span>
+        </a>
+        <a href="/blog/selling-clothes-that-dont-exist-yet" class="blog-post-nav-link">
+          <span class="meta">E-commerce &middot; Ogascounty</span>
+          <span class="blog-post-nav-title">Selling clothes that don’t exist yet</span>
+        </a>
       </div>
     </nav>
   </main>

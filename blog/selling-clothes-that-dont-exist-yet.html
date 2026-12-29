@@ -206,7 +206,7 @@
   </script>
 </head>
 
-<body id="top">
+<body id="top" data-page-tint="ogascounty">
   <!-- header -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-layer" data-tint-layer="rooster"></div>
@@ -310,19 +310,24 @@
 
   <main id="main">
     <article>
-      <header class="wrap pt-12 sm:pt-20">
-        <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
-        <p class="kicker mt-10">E-commerce · Ogascounty</p>
-        <h1 class="h1 mt-6 max-w-[18ch]">Selling clothes that don’t exist yet</h1>
-        <p class="lede measure mt-8">Ogascounty sells faith-inspired clothing that doesn’t exist until somebody buys it, so the store had to work as a switchboard between the shopper, the payment provider and the printer.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-14">14 December 2026</time> · 4 min read</p>
+      <header class="pad page-head">
+        <a href="/blog/" class="quiet-link">&larr; All posts</a>
+        <p class="page-eyebrow mt-5">E-commerce &middot; Ogascounty</p>
+        <h1 class="page-h1">Selling clothes that don’t exist yet</h1>
+        <p class="page-lede">Ogascounty sells faith-inspired clothing that doesn’t exist until somebody buys it, so the store had to work as a switchboard between the shopper, the payment provider and the printer.</p>
+        <p class="meta mt-4">By Elijah Ogunbiyi &middot; <time datetime="2026-12-14">14 December 2026</time> &middot; 4 min read</p>
       </header>
 
-      <figure class="wrap mt-12 sm:mt-16">
-        <picture><source type="image/webp" srcset="/assets/shots/ogascounty-shop-1600.webp"><img src="/assets/shots/ogascounty-shop-1600.jpg" alt="The Ogascounty shop" width="1600" height="1000" decoding="async" class="shot aspect-[16/9] object-cover object-top"></picture>
+      <figure class="pad mt-2">
+        <div class="blog-shot-frame">
+          <picture>
+            <source type="image/webp" srcset="/assets/shots/v2/ogascounty-shop-640.webp 640w, /assets/shots/ogascounty-shop-960.webp 960w, /assets/shots/ogascounty-shop-1600.webp 1600w" sizes="(min-width: 1024px) 62rem, 100vw">
+            <img src="/assets/shots/ogascounty-shop-1600.jpg" alt="The Ogascounty shop" width="1600" height="1000" decoding="async">
+          </picture>
+        </div>
       </figure>
 
-      <div class="wrap mt-14 sm:mt-20">
+      <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 <p>Ogascounty sells faith-inspired hoodies, tees, sweatshirts and gifts, and none of it exists until somebody buys it. Until an order comes in, a hoodie is really just a design, a list of sizes and a set of colours, and only then does a print-on-demand partner print it and ship it to the customer. That changes what the store has to be, because instead of a warehouse with stock on shelves, it’s closer to a switchboard connecting three parties who never meet: the shopper, the payment provider and the printer.</p>
 <h2>Who owns the product</h2>
@@ -342,24 +347,28 @@
       </div>
     </article>
 
-    <section class="wrap mt-20" aria-label="About the author">
-      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> is a developer in Lagos who builds websites and apps for businesses and keeps them running long after launch. The project itself is written up as a <a href="/work/ogascounty" class="link">case study</a>. <a href="/journey" class="link">How I got here</a> · <a href="/contact" class="link">Work with me</a></p>
+    <section class="pad mt-16" aria-label="About the author">
+      <div class="author-note">
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> is a full-stack and AI engineer in Lagos who builds websites and apps end to end and keeps them running long after launch.</p>
+        <div class="author-note-links">
+          <a href="/work/ogascounty" class="quiet-link">Read the Ogascounty case study &rarr;</a>
+          <a href="/journey" class="quiet-link">How I got here &rarr;</a>
+          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <nav aria-label="More posts" class="wrap mt-16 mb-8">
-      <p class="kicker">Keep reading</p>
-      <div class="mt-6 grid border-y border-line sm:grid-cols-2">
-          <a href="/blog/ai-newsroom-that-knows-when-to-ask-a-human" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8">
-            <span class="meta">AI systems · LettsTV</span>
-            <span class="mt-2 block font-serif text-[1.5rem] leading-tight group-hover:text-accent">An AI newsroom that knows when to ask a human</span>
-          </a>
-          <a href="/blog/when-the-free-plan-runs-out" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8">
-            <span class="meta">Infrastructure · Hosting</span>
-            <span class="mt-2 block font-serif text-[1.5rem] leading-tight group-hover:text-accent">When the free plan runs out</span>
-          </a>
+    <nav aria-label="More posts" class="pad mt-12 mb-12">
+      <p class="page-eyebrow mb-4">Keep reading</p>
+      <div class="blog-post-nav">
+        <a href="/blog/ai-newsroom-that-knows-when-to-ask-a-human" class="blog-post-nav-link">
+          <span class="meta">AI systems &middot; LettsTV</span>
+          <span class="blog-post-nav-title">An AI newsroom that knows when to ask a human</span>
+        </a>
+        <a href="/blog/when-the-free-plan-runs-out" class="blog-post-nav-link">
+          <span class="meta">Infrastructure &middot; Hosting</span>
+          <span class="blog-post-nav-title">When the free plan runs out</span>
+        </a>
       </div>
     </nav>
   </main>

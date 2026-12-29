@@ -167,6 +167,7 @@
         "inLanguage": "en",
         "keywords": "authorization, workspaces, permissions, go",
         "wordCount": 1302,
+        "articleSection": "The public side: Social, Workspace, Status, Space",
         "image": "https://elijahogunbiyi.com/assets/img/og.png",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -221,7 +222,7 @@
   </script>
 </head>
 
-<body id="top">
+<body id="top" data-page-tint="rooster">
   <!-- header -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-layer" data-tint-layer="rooster"></div>
@@ -325,16 +326,16 @@
 
   <main id="main">
     <article class="series-post" style="--part: #16a34a" data-variant="0">
-      <header class="wrap pt-12 sm:pt-20">
-        <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
-        <p class="kicker part-kicker mt-10">Building Rooster · Part 5: Social &amp; workspace</p>
-        <h1 class="h1 mt-6 max-w-[20ch]">Turning “workspaces” into real organisations, a permission engine with bundles, deny-beats-allow and deepest-wins</h1>
-        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">The brief was a workspace that behaves “exactly how organisational structure works”, with a team tree, roles, shared files and an org chart. You can’t build that out of if-statements scattered across the code, so I built one small engine whose only job is to say yes or no.</blockquote>
-        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-04-14">14 April 2027</time> · 6 min read · Post 51 of 85</p>
+      <header class="pad page-head">
+        <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
+        <p class="part-kicker mt-5">Building Rooster · Part 5: Social &amp; workspace</p>
+        <h1 class="page-h1">Turning “workspaces” into real organisations, a permission engine with bundles, deny-beats-allow and deepest-wins</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">The brief was a workspace that behaves “exactly how organisational structure works”, with a team tree, roles, shared files and an org chart. You can’t build that out of if-statements scattered across the code, so I built one small engine whose only job is to say yes or no.</blockquote>
+        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-04-14">14 April 2027</time> · 6 min read · Post 51 of 85</p>
       </header>
-      <div class="wrap mt-12"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><line x1="200" y1="120" x2="420" y2="220"/><line x1="420" y1="220" x2="640" y2="110"/><line x1="640" y1="110" x2="860" y2="240"/><line x1="420" y1="220" x2="560" y2="330"/><line x1="860" y1="240" x2="1040" y2="150"/><line x1="560" y1="330" x2="860" y2="240"/><line x1="200" y1="120" x2="300" y2="320"/></g><g class="cv-f"><circle cx="200" cy="120" r="18"/><circle cx="420" cy="220" r="26"/><circle cx="640" cy="110" r="16"/><circle cx="860" cy="240" r="30"/><circle cx="560" cy="330" r="14"/><circle cx="1040" cy="150" r="20"/><circle cx="300" cy="320" r="12"/></g></svg></div></div>
+      <div class="pad mt-2"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><line x1="200" y1="120" x2="420" y2="220"/><line x1="420" y1="220" x2="640" y2="110"/><line x1="640" y1="110" x2="860" y2="240"/><line x1="420" y1="220" x2="560" y2="330"/><line x1="860" y1="240" x2="1040" y2="150"/><line x1="560" y1="330" x2="860" y2="240"/><line x1="200" y1="120" x2="300" y2="320"/></g><g class="cv-f"><circle cx="200" cy="120" r="18"/><circle cx="420" cy="220" r="26"/><circle cx="640" cy="110" r="16"/><circle cx="860" cy="240" r="30"/><circle cx="560" cy="330" r="14"/><circle cx="1040" cy="150" r="20"/><circle cx="300" cy="320" r="12"/></g></svg></div></div>
 
-      <div class="wrap mt-14 sm:mt-20">
+      <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 <p>Until late October, a workspace in the app was a fairly simple thing, a named collection of channels with an owner and some members. On 26 October I wrote a plan to turn it into a real organisation. That meant a tree of teams, job titles and managers, an org chart and a directory, roles whose rights flow down the tree, announcements people confirm they’ve read, an audit log, rules for how long messages are kept, a team drive and team pages. That plan estimated about 112 days across four releases for this and the Status rework together, and it listed 25 decisions for me to make, each with a recommendation. I settled them the next morning, and the organisation server was deployed that same day, 27 October.</p>
 <p>The reason I started with a permission engine, rather than the screens, is that every single feature in that list depends on one question. Can this person do this thing, here? If the answer to that lives in a hundred separate checks, each written slightly differently, they drift apart and somebody ends up able to do something they shouldn’t, so I wanted exactly one place that answers it.</p>
@@ -358,15 +359,34 @@
       </div>
     </article>
 
-    <section class="wrap mt-20" aria-label="About the author">
-      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+    <section class="pad mt-14" aria-label="About the author">
+      <div class="author-note">
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <div class="author-note-links">
+          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
+          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <nav aria-label="Series navigation" class="wrap mt-16 mb-8">
-      <div class="grid border-y border-line sm:grid-cols-2"><a href="/blog/building-rooster/open-the-feed-on-whats-new-when-a-single-like-outweighed-all-of" data-release="2027-04-12T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8"><span class="meta">← Previous · Post 50</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">“Open the feed on what’s new”, when a single like outweighed all of freshness</span></a><a href="/blog/building-rooster/making-workspace-a-second-whole-app-mode-a-discord-style-rail" data-release="2027-04-16T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"><span class="meta">Next → · Post 52</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">Making Workspace a second whole-app mode, a Discord-style rail, while fighting a 9,600-line view model</span></a></div>
+    <section class="pad mt-12" data-release="2027-04-09T06:00:00Z" aria-labelledby="related-title">
+      <p id="related-title" class="page-eyebrow mb-4">More in Part 5: Social &amp; workspace</p>
+      <ol class="series-list">
+          <li data-release="2027-04-12T06:00:00Z"><a href="/blog/building-rooster/open-the-feed-on-whats-new-when-a-single-like-outweighed-all-of" class="series-item" style="--part: #16a34a">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 50 &middot; Social &amp; workspace</span>
+            <span class="series-item-title">“Open the feed on what’s new”, when a single like outweighed all of freshness</span>
+            <span class="series-item-meta">5 min read</span>
+          </a></li>
+          <li data-release="2027-04-09T06:00:00Z"><a href="/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out" class="series-item" style="--part: #16a34a">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 49 &middot; Social &amp; workspace</span>
+            <span class="series-item-title">A moderation gate that fails open because the AI credits ran out</span>
+            <span class="series-item-meta">6 min read</span>
+          </a></li>
+      </ol>
+    </section>
+    <nav aria-label="Series navigation" class="pad mt-12 mb-12">
+      <div class="blog-post-nav"><a href="/blog/building-rooster/open-the-feed-on-whats-new-when-a-single-like-outweighed-all-of" data-release="2027-04-12T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 50</span><span class="blog-post-nav-title">“Open the feed on what’s new”, when a single like outweighed all of freshness</span></a><a href="/blog/building-rooster/making-workspace-a-second-whole-app-mode-a-discord-style-rail" data-release="2027-04-16T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 52</span><span class="blog-post-nav-title">Making Workspace a second whole-app mode, a Discord-style rail, while fighting a 9,600-line view model</span></a></div>
     </nav>
   </main>
 

@@ -167,6 +167,7 @@
         "inLanguage": "en",
         "keywords": "git, tooling, windows, solo-dev",
         "wordCount": 996,
+        "articleSection": "Android traps, on-device intelligence, and building solo",
         "image": "https://elijahogunbiyi.com/assets/img/og.png",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -221,7 +222,7 @@
   </script>
 </head>
 
-<body id="top">
+<body id="top" data-page-tint="rooster">
   <!-- header -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-layer" data-tint-layer="rooster"></div>
@@ -325,16 +326,16 @@
 
   <main id="main">
     <article class="series-post" style="--part: #0891b2" data-variant="0">
-      <header class="wrap pt-12 sm:pt-20">
-        <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
-        <p class="kicker part-kicker mt-10">Building Rooster · Part 8: Android &amp; on-device</p>
-        <h1 class="h1 mt-6 max-w-[20ch]">Two GitHub identities on one machine, and the pushes that went out as the wrong account</h1>
-        <blockquote class="pull hook-quote mt-10 max-w-[38rem]">My personal projects kept receiving pushes from my work account, and a few pushes I thought had finished had done nothing at all. Both problems came from small assumptions about my own machine that I’d never once questioned.</blockquote>
-        <p class="meta mt-8">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-25">25 June 2027</time> · 5 min read · Post 84 of 85</p>
+      <header class="pad page-head">
+        <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
+        <p class="part-kicker mt-5">Building Rooster · Part 8: Android &amp; on-device</p>
+        <h1 class="page-h1">Two GitHub identities on one machine, and the pushes that went out as the wrong account</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">My personal projects kept receiving pushes from my work account, and a few pushes I thought had finished had done nothing at all. Both problems came from small assumptions about my own machine that I’d never once questioned.</blockquote>
+        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-06-25">25 June 2027</time> · 5 min read · Post 84 of 85</p>
       </header>
-      <div class="wrap mt-12"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div></div>
+      <div class="pad mt-2"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div></div>
 
-      <div class="wrap mt-14 sm:mt-20">
+      <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 <p>One Windows laptop carries two GitHub identities for me, a personal account for side projects and a separate one for my day job. For a long time that worked fine, or at least I thought it did, until I noticed that pushes to my personal repositories were going out under my work account. On top of that, a couple of pushes that had looked finished in my terminal had quietly done nothing at all, and the two problems had completely different causes.</p>
 <h2>The two ways to talk to GitHub</h2>
@@ -358,15 +359,34 @@
       </div>
     </article>
 
-    <section class="wrap mt-20" aria-label="About the author">
-      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+    <section class="pad mt-14" aria-label="About the author">
+      <div class="author-note">
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <div class="author-note-links">
+          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
+          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <nav aria-label="Series navigation" class="wrap mt-16 mb-8">
-      <div class="grid border-y border-line sm:grid-cols-2"><a href="/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar" data-release="2027-06-23T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8"><span class="meta">← Previous · Post 83</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">Full-screen dialogs that hid buttons under the gesture bar</span></a><a href="/blog/building-rooster/the-solo-dev-with-ai-budget-when-agents-and-background-jobs-bite" data-release="2027-06-28T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"><span class="meta">Next → · Post 85</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">The solo-dev-with-AI budget: when agents and background jobs bite back</span></a></div>
+    <section class="pad mt-12" data-release="2027-01-04T06:00:00Z" aria-labelledby="related-title">
+      <p id="related-title" class="page-eyebrow mb-4">More in Part 8: Android &amp; on-device</p>
+      <ol class="series-list">
+          <li data-release="2027-06-23T06:00:00Z"><a href="/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar" class="series-item" style="--part: #0891b2">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 83 &middot; Android &amp; on-device</span>
+            <span class="series-item-title">Full-screen dialogs that hid buttons under the gesture bar</span>
+            <span class="series-item-meta">5 min read</span>
+          </a></li>
+          <li data-release="2027-01-04T06:00:00Z"><a href="/blog/building-rooster/features-built-then-deleted-the-same-day-on-principle" class="series-item" style="--part: #0891b2">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 82 &middot; Android &amp; on-device</span>
+            <span class="series-item-title">Features built, then deleted the same day, on principle</span>
+            <span class="series-item-meta">6 min read</span>
+          </a></li>
+      </ol>
+    </section>
+    <nav aria-label="Series navigation" class="pad mt-12 mb-12">
+      <div class="blog-post-nav"><a href="/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar" data-release="2027-06-23T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 83</span><span class="blog-post-nav-title">Full-screen dialogs that hid buttons under the gesture bar</span></a><a href="/blog/building-rooster/the-solo-dev-with-ai-budget-when-agents-and-background-jobs-bite" data-release="2027-06-28T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 85</span><span class="blog-post-nav-title">The solo-dev-with-AI budget: when agents and background jobs bite back</span></a></div>
     </nav>
   </main>
 

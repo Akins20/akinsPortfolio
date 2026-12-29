@@ -206,7 +206,7 @@
   </script>
 </head>
 
-<body id="top">
+<body id="top" data-page-tint="lettstv">
   <!-- header -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-layer" data-tint-layer="rooster"></div>
@@ -310,19 +310,24 @@
 
   <main id="main">
     <article>
-      <header class="wrap pt-12 sm:pt-20">
-        <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
-        <p class="kicker mt-10">AI systems · LettsTV</p>
-        <h1 class="h1 mt-6 max-w-[18ch]">An AI newsroom that knows when to ask a human</h1>
-        <p class="lede measure mt-8">LettsTV’s editors needed help keeping up with the news, but they couldn’t risk a machine publishing nonsense under their name, so I built them a newsroom of small AI roles that knows when to stop and ask a person.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2026-12-14">14 December 2026</time> · 6 min read</p>
+      <header class="pad page-head">
+        <a href="/blog/" class="quiet-link">&larr; All posts</a>
+        <p class="page-eyebrow mt-5">AI systems &middot; LettsTV</p>
+        <h1 class="page-h1">An AI newsroom that knows when to ask a human</h1>
+        <p class="page-lede">LettsTV’s editors needed help keeping up with the news, but they couldn’t risk a machine publishing nonsense under their name, so I built them a newsroom of small AI roles that knows when to stop and ask a person.</p>
+        <p class="meta mt-4">By Elijah Ogunbiyi &middot; <time datetime="2026-12-14">14 December 2026</time> &middot; 6 min read</p>
       </header>
 
-      <figure class="wrap mt-12 sm:mt-16">
-        <picture><source type="image/webp" srcset="/assets/shots/lettstv-1600.webp"><img src="/assets/shots/lettstv-1600.jpg" alt="LettsTV’s home page" width="1600" height="1000" decoding="async" class="shot aspect-[16/9] object-cover object-top"></picture>
+      <figure class="pad mt-2">
+        <div class="blog-shot-frame">
+          <picture>
+            <source type="image/webp" srcset="/assets/shots/v2/lettstv-640.webp 640w, /assets/shots/lettstv-960.webp 960w, /assets/shots/lettstv-1600.webp 1600w" sizes="(min-width: 1024px) 62rem, 100vw">
+            <img src="/assets/shots/lettstv-1600.jpg" alt="LettsTV’s home page" width="1600" height="1000" decoding="async">
+          </picture>
+        </div>
       </figure>
 
-      <div class="wrap mt-14 sm:mt-20">
+      <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 <p>News moves faster than a small team can type, and that was the problem LettsTV, a Nigerian news site, brought to me. The editors wanted help keeping up, yet they couldn’t afford a machine that published rubbish under their name, so the question I kept coming back to was never whether AI could write a story. It was how to build something that writes, checks its own work, and knows when to stop and hand things to a person.</p>
 <h2>A newsroom rather than a chatbot</h2>
@@ -347,24 +352,28 @@
       </div>
     </article>
 
-    <section class="wrap mt-20" aria-label="About the author">
-      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> is a developer in Lagos who builds websites and apps for businesses and keeps them running long after launch. The project itself is written up as a <a href="/work/lettstv" class="link">case study</a>. <a href="/journey" class="link">How I got here</a> · <a href="/contact" class="link">Work with me</a></p>
+    <section class="pad mt-16" aria-label="About the author">
+      <div class="author-note">
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> is a full-stack and AI engineer in Lagos who builds websites and apps end to end and keeps them running long after launch.</p>
+        <div class="author-note-links">
+          <a href="/work/lettstv" class="quiet-link">Read the LettsTV case study &rarr;</a>
+          <a href="/journey" class="quiet-link">How I got here &rarr;</a>
+          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <nav aria-label="More posts" class="wrap mt-16 mb-8">
-      <p class="kicker">Keep reading</p>
-      <div class="mt-6 grid border-y border-line sm:grid-cols-2">
-          <a href="/blog/selling-clothes-that-dont-exist-yet" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8">
-            <span class="meta">E-commerce · Ogascounty</span>
-            <span class="mt-2 block font-serif text-[1.5rem] leading-tight group-hover:text-accent">Selling clothes that don’t exist yet</span>
-          </a>
-          <a href="/blog/when-the-free-plan-runs-out" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8">
-            <span class="meta">Infrastructure · Hosting</span>
-            <span class="mt-2 block font-serif text-[1.5rem] leading-tight group-hover:text-accent">When the free plan runs out</span>
-          </a>
+    <nav aria-label="More posts" class="pad mt-12 mb-12">
+      <p class="page-eyebrow mb-4">Keep reading</p>
+      <div class="blog-post-nav">
+        <a href="/blog/selling-clothes-that-dont-exist-yet" class="blog-post-nav-link">
+          <span class="meta">E-commerce &middot; Ogascounty</span>
+          <span class="blog-post-nav-title">Selling clothes that don’t exist yet</span>
+        </a>
+        <a href="/blog/when-the-free-plan-runs-out" class="blog-post-nav-link">
+          <span class="meta">Infrastructure &middot; Hosting</span>
+          <span class="blog-post-nav-title">When the free plan runs out</span>
+        </a>
       </div>
     </nav>
   </main>

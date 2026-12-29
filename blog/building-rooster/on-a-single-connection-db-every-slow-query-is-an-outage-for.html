@@ -167,6 +167,7 @@
         "inLanguage": "en",
         "keywords": "performance, sqlite, database",
         "wordCount": 1062,
+        "articleSection": "Backend scale and running it solo",
         "image": "https://elijahogunbiyi.com/assets/img/og.png",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -221,7 +222,7 @@
   </script>
 </head>
 
-<body id="top">
+<body id="top" data-page-tint="rooster">
   <!-- header -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-layer" data-tint-layer="rooster"></div>
@@ -325,20 +326,20 @@
 
   <main id="main">
     <article class="series-post" style="--part: #2563eb" data-variant="1">
-      <header class="wrap pt-12 sm:pt-20">
-        <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
-        <div class="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <header class="pad page-head">
+        <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
+        <div class="mt-5 grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
-            <p class="kicker part-kicker">Building Rooster · Part 4: Backend</p>
-            <h1 class="h1 mt-6">On a single-connection DB, every slow query is an outage for everyone</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-29">29 March 2027</time> · 5 min read · Post 43 of 85</p>
+            <p class="part-kicker">Building Rooster · Part 4: Backend</p>
+            <h1 class="page-h1">On a single-connection DB, every slow query is an outage for everyone</h1>
+            <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-03-29">29 March 2027</time> · 5 min read · Post 43 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">My messenger’s whole database runs through a single connection, which means there’s no such thing as a slow query that only slows down one person. Every slow search is a small outage for everyone, and in August I went looking for them.</p></aside>
+        <aside class="short-version mt-8 max-w-[42rem]"><p class="part-kicker">The short version</p><p class="mt-2">My messenger’s whole database runs through a single connection, which means there’s no such thing as a slow query that only slows down one person. Every slow search is a small outage for everyone, and in August I went looking for them.</p></aside>
       </header>
 
-      <div class="wrap mt-14 sm:mt-20">
+      <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 <p>The messenger stores its data in SQLite, a database that lives in one file on the server, and the server talks to it through exactly one connection. A connection is the open line the code uses to ask the database questions, and having only one means every question waits its turn, like a shop with one till. I chose that on purpose, because SQLite only allows one writer at a time anyway and a single line keeps things simple and safe, but it changes what “slow” means. When a query takes a long time, it doesn’t just keep one person waiting. Everyone with a question queued behind it waits too, whatever they were trying to do.</p>
 <h2>Small habits, multiplied by everyone</h2>
@@ -361,15 +362,34 @@
       </div>
     </article>
 
-    <section class="wrap mt-20" aria-label="About the author">
-      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+    <section class="pad mt-14" aria-label="About the author">
+      <div class="author-note">
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <div class="author-note-links">
+          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
+          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <nav aria-label="Series navigation" class="wrap mt-16 mb-8">
-      <div class="grid border-y border-line sm:grid-cols-2"><a href="/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every" data-release="2027-03-26T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8"><span class="meta">← Previous · Post 42</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">A deploy script that silently shipped nothing, and dropped every socket doing it</span></a><a href="/blog/building-rooster/the-budget-alerts-that-arrived-out-of-order" data-release="2027-03-31T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"><span class="meta">Next → · Post 44</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">The budget alerts that arrived out of order</span></a></div>
+    <section class="pad mt-12" data-release="2027-03-24T06:00:00Z" aria-labelledby="related-title">
+      <p id="related-title" class="page-eyebrow mb-4">More in Part 4: Backend</p>
+      <ol class="series-list">
+          <li data-release="2027-03-26T06:00:00Z"><a href="/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every" class="series-item" style="--part: #2563eb">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 42 &middot; Backend</span>
+            <span class="series-item-title">A deploy script that silently shipped nothing, and dropped every socket doing it</span>
+            <span class="series-item-meta">5 min read</span>
+          </a></li>
+          <li data-release="2027-03-24T06:00:00Z"><a href="/blog/building-rooster/the-live-server-isnt-in-git-a-deploy-that-shipped-a-commit" class="series-item" style="--part: #2563eb">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 41 &middot; Backend</span>
+            <span class="series-item-title">“The live server isn’t in Git”, a deploy that shipped a commit GitHub never had</span>
+            <span class="series-item-meta">5 min read</span>
+          </a></li>
+      </ol>
+    </section>
+    <nav aria-label="Series navigation" class="pad mt-12 mb-12">
+      <div class="blog-post-nav"><a href="/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every" data-release="2027-03-26T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 42</span><span class="blog-post-nav-title">A deploy script that silently shipped nothing, and dropped every socket doing it</span></a><a href="/blog/building-rooster/the-budget-alerts-that-arrived-out-of-order" data-release="2027-03-31T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 44</span><span class="blog-post-nav-title">The budget alerts that arrived out of order</span></a></div>
     </nav>
   </main>
 

@@ -167,6 +167,7 @@
         "inLanguage": "en",
         "keywords": "android-backup, data-leak, testing, privacy",
         "wordCount": 1026,
+        "articleSection": "End-to-end encryption and storage",
         "image": "https://elijahogunbiyi.com/assets/img/og.png",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -221,7 +222,7 @@
   </script>
 </head>
 
-<body id="top">
+<body id="top" data-page-tint="rooster">
   <!-- header -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-layer" data-tint-layer="rooster"></div>
@@ -325,16 +326,16 @@
 
   <main id="main">
     <article class="series-post" style="--part: #0d9488" data-variant="2">
-      <header class="wrap pt-12 sm:pt-20">
-        <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
-        <p class="kicker part-kicker mt-10">Building Rooster · Part 1: Encryption</p>
-        <h1 class="h1 mt-6 max-w-[22ch]">Plaintext media was riding Google’s backup off the phone</h1>
-        <p class="lede measure mt-8">The whole point of the encryption was to keep readable messages off other people’s servers. A backup audit in December found decrypted photos and voice notes being copied quietly into Google’s cloud, and the door they went through was one I had built myself in July.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-01-20">20 January 2027</time> · 5 min read · Post 11 of 85</p>
-        <div class="part-cover part-cover-band mt-12"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div>
+      <header class="pad page-head">
+        <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
+        <p class="part-kicker mt-5">Building Rooster · Part 1: Encryption</p>
+        <h1 class="page-h1">Plaintext media was riding Google’s backup off the phone</h1>
+        <p class="page-lede">The whole point of the encryption was to keep readable messages off other people’s servers. A backup audit in December found decrypted photos and voice notes being copied quietly into Google’s cloud, and the door they went through was one I had built myself in July.</p>
+        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-20">20 January 2027</time> · 5 min read · Post 11 of 85</p>
+        <div class="part-cover part-cover-band mt-8"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div>
       </header>
 
-      <div class="wrap mt-14 sm:mt-20">
+      <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 <p>On 7 December I sat down to audit exactly what leaves the phone through Android’s own backup. I found that decrypted media from end-to-end encrypted chats was being copied into Google’s cloud backup, and into the transfer that runs when you move to a new phone. End-to-end encryption means a message is locked on the sender’s phone and only opened on the recipient’s, so the servers in between never see the contents. Those photos and voice notes were precisely the plain, readable material the encryption exists to keep off servers, and they were leaving through a side door.</p>
 <h2>A rule written in July</h2>
@@ -356,15 +357,34 @@
       </div>
     </article>
 
-    <section class="wrap mt-20" aria-label="About the author">
-      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+    <section class="pad mt-14" aria-label="About the author">
+      <div class="author-note">
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <div class="author-note-links">
+          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
+          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <nav aria-label="Series navigation" class="wrap mt-16 mb-8">
-      <div class="grid border-y border-line sm:grid-cols-2"><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" data-release="2027-01-18T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8"><span class="meta">← Previous · Post 10</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">The ghost device the server could add for free</span></a><a href="/blog/building-rooster/reinstall-and-your-whole-history-reads-cant-be-read-on-this" data-release="2027-01-22T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"><span class="meta">Next → · Post 12</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">Reinstall, and your whole history reads “can’t be read on this device”</span></a></div>
+    <section class="pad mt-12" data-release="2027-01-15T06:00:00Z" aria-labelledby="related-title">
+      <p id="related-title" class="page-eyebrow mb-4">More in Part 1: Encryption</p>
+      <ol class="series-list">
+          <li data-release="2027-01-18T06:00:00Z"><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" class="series-item" style="--part: #0d9488">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 10 &middot; Encryption</span>
+            <span class="series-item-title">The ghost device the server could add for free</span>
+            <span class="series-item-meta">6 min read</span>
+          </a></li>
+          <li data-release="2027-01-15T06:00:00Z"><a href="/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank" class="series-item" style="--part: #0d9488">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 9 &middot; Encryption</span>
+            <span class="series-item-title">Encrypt once, fan out the key, and the group forgery that sank revision 1</span>
+            <span class="series-item-meta">7 min read</span>
+          </a></li>
+      </ol>
+    </section>
+    <nav aria-label="Series navigation" class="pad mt-12 mb-12">
+      <div class="blog-post-nav"><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" data-release="2027-01-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 10</span><span class="blog-post-nav-title">The ghost device the server could add for free</span></a><a href="/blog/building-rooster/reinstall-and-your-whole-history-reads-cant-be-read-on-this" data-release="2027-01-22T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 12</span><span class="blog-post-nav-title">Reinstall, and your whole history reads “can’t be read on this device”</span></a></div>
     </nav>
   </main>
 

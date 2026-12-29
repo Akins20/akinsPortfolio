@@ -167,6 +167,7 @@
         "inLanguage": "en",
         "keywords": "deploys, git, tooling",
         "wordCount": 983,
+        "articleSection": "Backend scale and running it solo",
         "image": "https://elijahogunbiyi.com/assets/img/og.png",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -221,7 +222,7 @@
   </script>
 </head>
 
-<body id="top">
+<body id="top" data-page-tint="rooster">
   <!-- header -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-layer" data-tint-layer="rooster"></div>
@@ -325,16 +326,16 @@
 
   <main id="main">
     <article class="series-post" style="--part: #2563eb" data-variant="2">
-      <header class="wrap pt-12 sm:pt-20">
-        <a href="/blog/building-rooster/" class="link block w-fit text-[0.9375rem] text-muted">← Building Rooster</a>
-        <p class="kicker part-kicker mt-10">Building Rooster · Part 4: Backend</p>
-        <h1 class="h1 mt-6 max-w-[22ch]">“The live server isn’t in Git”, a deploy that shipped a commit GitHub never had</h1>
-        <p class="lede measure mt-8">After an ordinary deploy, my server cheerfully reported that it was running a version GitHub had never heard of. The code itself was fine, but the commit the live server named existed on exactly one laptop.</p>
-        <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-03-24">24 March 2027</time> · 5 min read · Post 41 of 85</p>
-        <div class="part-cover part-cover-band mt-12"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div>
+      <header class="pad page-head">
+        <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
+        <p class="part-kicker mt-5">Building Rooster · Part 4: Backend</p>
+        <h1 class="page-h1">“The live server isn’t in Git”, a deploy that shipped a commit GitHub never had</h1>
+        <p class="page-lede">After an ordinary deploy, my server cheerfully reported that it was running a version GitHub had never heard of. The code itself was fine, but the commit the live server named existed on exactly one laptop.</p>
+        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-03-24">24 March 2027</time> · 5 min read · Post 41 of 85</p>
+        <div class="part-cover part-cover-band mt-8"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div>
       </header>
 
-      <div class="wrap mt-14 sm:mt-20">
+      <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 <p>Every build of my server carries a label saying exactly which version of the code it was made from, and the health check, the small address the server answers to say it’s alive, reports that label to anyone who asks. The label is a commit hash, which needs a word of explanation. Every time I save a set of changes in Git, the tool I use to track the history of the code, it gives that save a long unique fingerprint made from its contents and its place in the history. That fingerprint is the commit hash. If the health check names a hash, I should be able to look it up on GitHub, where the official copy of the code lives, and see precisely what’s running.</p>
 <p>In December I looked it up, and GitHub had never seen it.</p>
@@ -360,15 +361,34 @@
       </div>
     </article>
 
-    <section class="wrap mt-20" aria-label="About the author">
-      <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+    <section class="pad mt-14" aria-label="About the author">
+      <div class="author-note">
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <div class="author-note-links">
+          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
+          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <nav aria-label="Series navigation" class="wrap mt-16 mb-8">
-      <div class="grid border-y border-line sm:grid-cols-2"><a href="/blog/building-rooster/feature-flags-you-flip-from-the-box-in-ten-seconds" data-release="2027-03-22T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8"><span class="meta">← Previous · Post 40</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">Feature flags you flip from the box in ten seconds</span></a><a href="/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every" data-release="2027-03-26T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"><span class="meta">Next → · Post 42</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">A deploy script that silently shipped nothing, and dropped every socket doing it</span></a></div>
+    <section class="pad mt-12" data-release="2027-03-19T06:00:00Z" aria-labelledby="related-title">
+      <p id="related-title" class="page-eyebrow mb-4">More in Part 4: Backend</p>
+      <ol class="series-list">
+          <li data-release="2027-03-22T06:00:00Z"><a href="/blog/building-rooster/feature-flags-you-flip-from-the-box-in-ten-seconds" class="series-item" style="--part: #2563eb">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 40 &middot; Backend</span>
+            <span class="series-item-title">Feature flags you flip from the box in ten seconds</span>
+            <span class="series-item-meta">5 min read</span>
+          </a></li>
+          <li data-release="2027-03-19T06:00:00Z"><a href="/blog/building-rooster/saying-no-to-just-run-several-copies-for-zero-downtime-deploys" class="series-item" style="--part: #2563eb">
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 39 &middot; Backend</span>
+            <span class="series-item-title">Saying no to “just run several copies” for zero-downtime deploys</span>
+            <span class="series-item-meta">5 min read</span>
+          </a></li>
+      </ol>
+    </section>
+    <nav aria-label="Series navigation" class="pad mt-12 mb-12">
+      <div class="blog-post-nav"><a href="/blog/building-rooster/feature-flags-you-flip-from-the-box-in-ten-seconds" data-release="2027-03-22T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 40</span><span class="blog-post-nav-title">Feature flags you flip from the box in ten seconds</span></a><a href="/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every" data-release="2027-03-26T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 42</span><span class="blog-post-nav-title">A deploy script that silently shipped nothing, and dropped every socket doing it</span></a></div>
     </nav>
   </main>
 
