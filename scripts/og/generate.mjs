@@ -382,7 +382,7 @@ function siteCards(baseUrl) {
             <div>
               <p class="eyebrow" style="color:#6d1020">Contact</p>
               <h1>Tell me what you are building.</h1>
-              <p class="sub">Email, WhatsApp, or a short message. You deal directly with the person writing the code.</p>
+              <p class="sub">Email, WhatsApp, or a short message. I read and answer every message myself.</p>
               <p class="avail"><span class="dot" style="background:#16a34a"></span>Available for freelance work · Lagos</p>
             </div>
             <div class="portrait-big"><img src="${baseUrl}/assets/img/portrait-640.jpg" alt=""></div>
