@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" role="img" aria-label="Eli monogram">
-  <path d="M6 12H28V19.5H13.5V28.25H34.5V12H42V52H34.5V35.75H13.5V44.5H28V52H6Z"/>
-  <path d="M49.5 12H57V19.5H49.5Z"/>
-  <path d="M49.5 28.25H57V52H49.5Z"/>
+  <path d="M5 11H29V20H14V27.5H33.5V11H42.5V53H33.5V36.5H14V44H29V53H5Z"/>
+  <path d="M48 11H57V20H48Z"/>
+  <path d="M48 25.5H57V53H48Z"/>
 </svg>
