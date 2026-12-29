@@ -409,6 +409,9 @@
   cursor: pointer;
 }
 .mob-menu summary::-webkit-details-marker { display: none; }
+.mob-menu .mob-icon-close { display: none; }
+.mob-menu[open] .mob-icon-open { display: none; }
+.mob-menu[open] .mob-icon-close { display: block; }
 
 .mob-drawer {
   position: fixed;
@@ -1397,6 +1400,27 @@ textarea.field { min-height: 150px; resize: vertical; }
   width: 100%;
   height: auto;
 }
+.how-steps {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  padding: 0;
+}
+.how-step {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.how-step-plain {
+  font-size: 1.0125rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+.how-step-tech {
+  font-size: 0.9rem;
+  color: var(--subtle);
+}
 @media (prefers-reduced-motion: no-preference) {
   .arch-pulse {
     animation: archFlow 2.8s ease-in-out infinite;
@@ -1811,6 +1835,7 @@ textarea.field { min-height: 150px; resize: vertical; }
 
   .mob-menu { display: none; }
   .mobile-owner { display: none; }
+  .mobile-only-block { display: none !important; }
   .opening-avail-mob { display: none; }
   .closing-secondary { display: none; }
   .about-portrait { display: none; }

@@ -1,7 +1,7 @@
 // Copies the deployable site into dist/, which is what Cloudflare Pages (or Vercel) serves.
 // Working files (src/, scripts/, notes, package files) stay out of it.
 
-import { access, cp, mkdir, rm } from 'node:fs/promises';
+import { access, cp, mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -24,18 +24,45 @@ const ENTRIES = [
   '_headers', // Cloudflare Pages: caching and security headers
 ];
 
-// Refuse to ship a broken page: an empty or truncated HTML file (for example
-// from two builds writing at once) fails the build instead of going live.
+// Refuse to ship a broken page or a missing local image/srcset asset.
 async function checkPages(dir) {
-  const { readdir, readFile } = await import('node:fs/promises');
   const bad = [];
+  const missingAssets = new Set();
+  const checked = new Map();
+
+  const exists = async (urlPath) => {
+    const clean = urlPath.split('?')[0].split('#')[0];
+    if (!clean.startsWith('/')) return true;
+    if (checked.has(clean)) return checked.get(clean);
+    const ok = await access(join(dir, clean)).then(() => true, () => false);
+    checked.set(clean, ok);
+    return ok;
+  };
+
   for (const entry of await readdir(dir, { recursive: true })) {
     if (!entry.endsWith('.html')) continue;
     const html = await readFile(join(dir, entry), 'utf8');
     if (html.length < 200 || !html.trimEnd().endsWith('</html>')) bad.push(entry);
+
+    // Check every local image src and srcset URL
+    for (const m of html.matchAll(/<(?:img|source)\b[^>]*\bsrc="(\/[^"]+)"/g)) {
+      if (!(await exists(m[1]))) missingAssets.add(`${entry} -> ${m[1]}`);
+    }
+    for (const m of html.matchAll(/<(?:img|source)\b[^>]*\bsrcset="([^"]+)"/g)) {
+      for (const part of m[1].split(',')) {
+        const url = part.trim().split(/\s+/)[0];
+        if (url && url.startsWith('/') && !(await exists(url))) {
+          missingAssets.add(`${entry} -> ${url}`);
+        }
+      }
+    }
   }
   if (bad.length) throw new Error(`Empty or truncated pages, not shipping: ${bad.join(', ')}`);
+  if (missingAssets.size) {
+    throw new Error(`Missing local image assets, not shipping:\n  ${[...missingAssets].join('\n  ')}`);
+  }
 }
+
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT);
 
@@ -51,4 +78,4 @@ for (const entry of ENTRIES) {
 }
 console.log(`dist: ${copied.join(', ')}`);
 await checkPages(OUT);
-console.log('dist: every page is complete');
+console.log('dist: every page and local image asset is complete');
