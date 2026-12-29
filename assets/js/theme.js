@@ -1,29 +1,36 @@
-// Theme: light (paper) by default, dark on request. The choice is remembered.
-// A tiny inline script in each page's <head> applies the saved theme before
-// first paint so there is no flash; this module wires up the toggle button.
+// Theme: light is ALWAYS the default for every visitor (even on dark devices).
+// Dark activates only when toggled by the visitor and is remembered in localStorage.
 
 const KEY = 'theme';
-const COLORS = { dark: '#121016', light: '#f7f3ec' };
+const COLORS = { light: '#ffffff', dark: '#090a0d' };
 
 export function currentTheme() {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
 export function setTheme(theme) {
   const root = document.documentElement;
-  if (theme === 'light') root.dataset.theme = 'light';
-  else delete root.dataset.theme;
+  if (theme === 'dark') {
+    root.dataset.theme = 'dark';
+  } else {
+    delete root.dataset.theme;
+  }
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', COLORS[theme]);
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(theme === 'dark'));
+  });
   try {
     localStorage.setItem(KEY, theme);
   } catch {
-    /* storage unavailable (private mode): the toggle still works for this visit */
+    /* private mode: toggle still works for this visit */
   }
   document.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
 }
 
 export function initTheme() {
+  const dark = currentTheme() === 'dark';
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(dark));
     btn.addEventListener('click', () => setTheme(currentTheme() === 'dark' ? 'light' : 'dark'));
   });
 }

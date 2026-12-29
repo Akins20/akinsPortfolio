@@ -5,7 +5,7 @@
 export const SITE = {
   name: 'Elijah Ogunbiyi',
   role: 'Full-Stack & AI Engineer',
-  location: 'Lagos, Nigeria',
+  location: 'Lagos',
   timeZone: 'Africa/Lagos',
   timeZoneLabel: 'WAT',
 
@@ -13,8 +13,8 @@ export const SITE = {
   contactEmail: 'contact@elijahogunbiyi.com',
 
   // WhatsApp: digits only, international format, no "+".
-  whatsapp: '2348113209561',
-  whatsappDisplay: '+234 811 320 9561',
+  whatsapp: '2349032944913',
+  whatsappDisplay: '+234 903 294 4913',
   whatsappMessage: "Hi Elijah, I found your portfolio and I'd like to talk about a project.",
 
   github: 'https://github.com/Akins20',

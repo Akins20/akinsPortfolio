@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://elijahogunbiyi.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://elijahogunbiyi.com/about</loc></url>
+  <url><loc>https://elijahogunbiyi.com/contact</loc></url>
+  <url><loc>https://elijahogunbiyi.com/</loc><image:image><image:loc>https://elijahogunbiyi.com/assets/img/og.png</image:loc></image:image></url>
   <url><loc>https://elijahogunbiyi.com/journey</loc></url>
   <url><loc>https://elijahogunbiyi.com/services</loc></url>
-  <url><loc>https://elijahogunbiyi.com/contact</loc></url>
-  <url><loc>https://elijahogunbiyi.com/work/boldpetals</loc></url>
-  <url><loc>https://elijahogunbiyi.com/work/freya</loc></url>
+  <url><loc>https://elijahogunbiyi.com/work/boldpetals</loc><image:image><image:loc>https://elijahogunbiyi.com/assets/img/og/og-boldpetals.jpg</image:loc></image:image></url>
+  <url><loc>https://elijahogunbiyi.com/work/freya</loc><image:image><image:loc>https://elijahogunbiyi.com/assets/img/og/og-freya.jpg</image:loc></image:image></url>
   <url><loc>https://elijahogunbiyi.com/work/</loc></url>
-  <url><loc>https://elijahogunbiyi.com/work/lettstv</loc></url>
-  <url><loc>https://elijahogunbiyi.com/work/ogascounty</loc></url>
+  <url><loc>https://elijahogunbiyi.com/work/lettstv</loc><image:image><image:loc>https://elijahogunbiyi.com/assets/img/og/og-lettstv.jpg</image:loc></image:image></url>
+  <url><loc>https://elijahogunbiyi.com/work/ogascounty</loc><image:image><image:loc>https://elijahogunbiyi.com/assets/img/og/og-ogascounty.jpg</image:loc></image:image></url>
   <url><loc>https://elijahogunbiyi.com/work/otesc-store</loc></url>
   <url><loc>https://elijahogunbiyi.com/work/postal</loc></url>
-  <url><loc>https://elijahogunbiyi.com/work/rooster</loc></url>
+  <url><loc>https://elijahogunbiyi.com/work/rooster</loc><image:image><image:loc>https://elijahogunbiyi.com/assets/img/og/og-rooster.jpg</image:loc></image:image></url>
   <url><loc>https://elijahogunbiyi.com/blog/ai-newsroom-that-knows-when-to-ask-a-human</loc></url>
   <url><loc>https://elijahogunbiyi.com/blog/building-rooster/a-30-second-storage-restart-that-silently-destroyed-every-queued</loc></url>
   <url><loc>https://elijahogunbiyi.com/blog/building-rooster/a-64-kb-scam-classifier-and-the-honesty-of-its-numbers</loc></url>

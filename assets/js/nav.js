@@ -1,26 +1,19 @@
-// Header: hairline once the page scrolls, and the mobile menu.
+// Mobile drawer close on Escape, link tap, or desktop resize.
 
 export function initNav() {
-  const header = document.querySelector('[data-site-header]');
-  if (!header) return;
+  const menu = document.querySelector('[data-mob-menu]');
+  if (!menu) return;
 
-  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  const toggle = header.querySelector('[data-menu-toggle]');
-  if (!toggle) return;
-  const setOpen = (open) => {
-    header.toggleAttribute('data-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
+  const close = () => {
+    if (menu.open) menu.open = false;
   };
-  toggle.addEventListener('click', () => setOpen(!header.hasAttribute('data-open')));
-  header.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && header.hasAttribute('data-open')) {
-      setOpen(false);
-      toggle.focus();
+    if (e.key === 'Escape' && menu.open) {
+      close();
+      menu.querySelector('summary')?.focus();
     }
   });
-  window.matchMedia('(min-width: 48rem)').addEventListener('change', (e) => e.matches && setOpen(false));
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matches && close());
 }
