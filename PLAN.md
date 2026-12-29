@@ -186,3 +186,5 @@ greys (#161616), square corners, 1px rules, blue links (#78a9ff), green only for
 - 2026-12-04 — Vercel free plan paused for usage. Added Cloudflare Pages support (functions ported to Web APIs).
   Rebuilt as a multi-page site on the same Plex/Carbon system; purple accent from the logo. Employer name kept
   on the site (Elijah confirmed).
+- 2026-12-29: Rooster 2.0: screenshots, link preview and case study updated from the 2.0.0 Google Play listing. Its
+  pictures are linked with `?v=2.0` because browsers keep /assets/shots for a week; raise it when they change again.
