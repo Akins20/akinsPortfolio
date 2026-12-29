@@ -1,0 +1,453 @@
+{
+ "full-stack-engineer": {
+  "file": "Elijah_Ogunbiyi_Full_Stack_Engineer",
+  "title": "Full-Stack & AI Engineer",
+  "short": "Full-Stack",
+  "summary": "I build web, mobile and AI products from the first plan to the servers they run on, and I keep them running. Four years in, my work includes a messaging app on Google Play, an online store that runs itself, a booking marketplace and a news platform with an AI newsroom, all live.",
+  "jobs": {
+   "ai": [
+    "engine",
+    "safe",
+    "stack"
+   ],
+   "otesc": [
+    "own",
+    "api",
+    "move",
+    "host",
+    "ci"
+   ],
+   "food": [
+    "inv",
+    "conc",
+    "rbac"
+   ],
+   "bincom": [
+    "rn",
+    "perf"
+   ]
+  },
+  "projects": {
+   "rooster": [
+    "what",
+    "calls",
+    "speed",
+    "scale"
+   ],
+   "letts": [
+    "what",
+    "ai"
+   ],
+   "ogas": [
+    "what",
+    "pay"
+   ],
+   "bold": [
+    "what"
+   ],
+   "store": [
+    "what",
+    "split"
+   ],
+   "freya": [
+    "what"
+   ]
+  },
+  "skills": [
+   [
+    "Languages",
+    "TypeScript, JavaScript, Go, Python, Kotlin, SQL, C"
+   ],
+   [
+    "Frontend and mobile",
+    "Next.js, React, React Native, Expo, Tailwind CSS, native Android"
+   ],
+   [
+    "Backend",
+    "Go (chi, pgx, sqlc), Node.js, Express, FastAPI, Django REST Framework"
+   ],
+   [
+    "Data",
+    "PostgreSQL, MySQL, MongoDB, Redis, S3-compatible storage"
+   ],
+   [
+    "AI",
+    "Agents and tools, Gemini, Claude, OpenAI, cost control, human approval"
+   ],
+   [
+    "Payments",
+    "Stripe, Paystack"
+   ],
+   [
+    "Running it",
+    "Docker, Kubernetes, Caddy, Nginx, CI/CD, backups, server moves"
+   ]
+  ]
+ },
+ "ai-engineer": {
+  "file": "Elijah_Ogunbiyi_AI_Engineer",
+  "title": "AI Engineer",
+  "short": "AI",
+  "summary": "I build AI agents that do real work and know when to stop and ask. At work I build the engine of a commercial agent that operates a computer. I have also shipped the AI newsroom behind a live news site, the assistant inside a messaging app, and FREYA, an open-source agent that checks her own work.",
+  "jobs": {
+   "ai": [
+    "engine",
+    "see",
+    "ui",
+    "safe"
+   ],
+   "otesc": [
+    "own",
+    "move",
+    "host"
+   ],
+   "food": [
+    "conc"
+   ],
+   "bincom": [
+    "rn"
+   ]
+  },
+  "projects": {
+   "letts": [
+    "ai",
+    "fail"
+   ],
+   "freya": [
+    "what",
+    "safe",
+    "lean"
+   ],
+   "rooster": [
+    "what",
+    "ai"
+   ],
+   "ogas": [
+    "ai"
+   ],
+   "store": [
+    "arch"
+   ]
+  },
+  "skills": [
+   [
+    "Agents",
+    "Planning, tool design, run-time decisions, permission and approval models, checking their own work"
+   ],
+   [
+    "Models",
+    "Gemini, Claude, OpenAI, speech to text, live voice, image and document input"
+   ],
+   [
+    "Cost and safety",
+    "Token budgets, prompt caching, spending limits, fallbacks between providers, human approval"
+   ],
+   [
+    "Computer use",
+    "Chrome DevTools Protocol, Windows (Win32), Microsoft Office, Linux accessibility tree"
+   ],
+   [
+    "Languages",
+    "Go, Python, TypeScript, Kotlin, SQL"
+   ],
+   [
+    "Behind it",
+    "FastAPI, Node.js, RabbitMQ, PostgreSQL, Redis, Docker, Kubernetes"
+   ]
+  ]
+ },
+ "backend-engineer": {
+  "file": "Elijah_Ogunbiyi_Backend_Engineer",
+  "title": "Backend Engineer",
+  "short": "Backend",
+  "summary": "I build backends that stay correct when things go wrong: two people changing the same stock, a payment that arrives twice, a server that restarts halfway. Mostly in Go, also in Python and Node.js, with the database design, the deploys and the servers included.",
+  "jobs": {
+   "food": [
+    "inv",
+    "conc",
+    "rbac"
+   ],
+   "otesc": [
+    "api",
+    "move",
+    "host",
+    "ci"
+   ],
+   "ai": [
+    "engine",
+    "stack",
+    "safe"
+   ],
+   "bincom": [
+    "perf"
+   ]
+  },
+  "projects": {
+   "rooster": [
+    "what",
+    "scale",
+    "ws"
+   ],
+   "store": [
+    "what",
+    "split",
+    "price",
+    "arch"
+   ],
+   "postal": [
+    "what",
+    "once",
+    "doc"
+   ],
+   "ogas": [
+    "pay",
+    "sync"
+   ],
+   "letts": [
+    "fail"
+   ]
+  },
+  "skills": [
+   [
+    "Languages",
+    "Go, Python, TypeScript, SQL"
+   ],
+   [
+    "Frameworks",
+    "Go (chi, pgx, sqlc, asynq), FastAPI, Django REST Framework, Node.js, Express"
+   ],
+   [
+    "Data",
+    "PostgreSQL, MySQL, SQLite, MongoDB, Redis, S3-compatible storage (R2, MinIO), migrations"
+   ],
+   [
+    "Correctness",
+    "Safe retries, queues, backoff, concurrent updates, shared test cases, property testing"
+   ],
+   [
+    "Security",
+    "OAuth 2.0 with PKCE, JWT with rotating sessions, Argon2id, AES-256-GCM, roles, rate limits, audit logs"
+   ],
+   [
+    "Real time",
+    "WebSockets, WebRTC signalling, push notifications, RabbitMQ"
+   ],
+   [
+    "Running it",
+    "Docker, Kubernetes, Helm, Caddy, Nginx, CI/CD, load balancing, backups"
+   ]
+  ]
+ },
+ "frontend-developer": {
+  "file": "Elijah_Ogunbiyi_Frontend_Developer",
+  "title": "Frontend Developer",
+  "short": "Frontend",
+  "summary": "I build fast, clear interfaces in React and Next.js for shops, marketplaces, news and dashboards. I test on slow phones first, care about what happens while a page is loading, and know enough of the backend to agree on a good API instead of working around a bad one.",
+  "jobs": {
+   "otesc": [
+    "web",
+    "design",
+    "seo",
+    "move"
+   ],
+   "ai": [
+    "stack",
+    "ui"
+   ],
+   "food": [
+    "rbac"
+   ],
+   "bincom": [
+    "rn",
+    "perf"
+   ]
+  },
+  "projects": {
+   "ogas": [
+    "what",
+    "ux",
+    "sync"
+   ],
+   "bold": [
+    "what",
+    "two",
+    "fast"
+   ],
+   "letts": [
+    "front",
+    "look"
+   ],
+   "store": [
+    "what",
+    "price"
+   ],
+   "rooster": [
+    "what",
+    "ds"
+   ],
+   "site": [
+    "what"
+   ]
+  },
+  "skills": [
+   [
+    "Languages",
+    "TypeScript, JavaScript, HTML, CSS"
+   ],
+   [
+    "Frameworks",
+    "Next.js, React, React Native, Expo"
+   ],
+   [
+    "State and data",
+    "TanStack Query, Redux, REST, live updates over WebSockets"
+   ],
+   [
+    "Styling",
+    "Tailwind CSS, design systems, light and dark, motion that respects reduced motion"
+   ],
+   [
+    "Quality",
+    "Responsive from 320 px, keyboard and screen reader use, Core Web Vitals, SEO and link previews"
+   ],
+   [
+    "Around it",
+    "Stripe and Paystack checkouts, Firebase, Turborepo, pnpm, Docker, CI/CD"
+   ]
+  ]
+ },
+ "mobile-developer": {
+  "file": "Elijah_Ogunbiyi_Mobile_Developer",
+  "title": "Mobile App Developer",
+  "short": "Mobile",
+  "summary": "I build Android apps in Kotlin and apps for both iPhone and Android in React Native and Expo. My own messaging and calling app, Rooster, is live on Google Play. I designed it, wrote it, and run the servers behind it.",
+  "jobs": {
+   "otesc": [
+    "own",
+    "api",
+    "ci"
+   ],
+   "ai": [
+    "stack",
+    "engine"
+   ],
+   "bincom": [
+    "rn",
+    "perf"
+   ],
+   "food": [
+    "conc"
+   ]
+  },
+  "projects": {
+   "rooster": [
+    "what",
+    "calls",
+    "e2e",
+    "speed",
+    "feel",
+    "ds"
+   ],
+   "ogas": [
+    "app",
+    "ai"
+   ],
+   "store": [
+    "mob",
+    "split",
+    "price"
+   ],
+   "chomp": [
+    "what",
+    "coop"
+   ]
+  },
+  "skills": [
+   [
+    "Android",
+    "Kotlin, Jetpack Compose, coroutines, encrypted local database, foreground services, push, Play Store releases"
+   ],
+   [
+    "iPhone and Android",
+    "React Native, Expo"
+   ],
+   [
+    "Calls and media",
+    "WebRTC, call waiting, recording, camera, voice notes"
+   ],
+   [
+    "Quality",
+    "Old and low-memory phones, slow networks, offline use, crash tracing, accessibility"
+   ],
+   [
+    "Behind the app",
+    "Go, Node.js, PostgreSQL, SQLite, WebSockets, REST"
+   ],
+   [
+    "Also",
+    "C with raylib, TypeScript, Firebase Cloud Messaging"
+   ]
+  ],
+  "workFirst": true
+ },
+ "web-designer": {
+  "file": "Elijah_Ogunbiyi_Web_Designer",
+  "title": "Web & UI Designer",
+  "short": "Web Design",
+  "summary": "I design websites and apps, and I build what I design, so nothing gets lost on the way to the browser. My work is flat, content first and easy to use on a phone: online stores, a booking marketplace, a news site and a messaging app, all live.",
+  "jobs": {
+   "otesc": [
+    "design",
+    "web"
+   ],
+   "ai": [],
+   "bincom": [
+    "rn"
+   ]
+  },
+  "projects": {
+   "rooster": [
+    "what",
+    "ds"
+   ],
+   "ogas": [
+    "what",
+    "ux"
+   ],
+   "bold": [
+    "what",
+    "two"
+   ],
+   "letts": [
+    "look"
+   ],
+   "site": [
+    "what"
+   ]
+  },
+  "skills": [
+   [
+    "Design",
+    "Page and screen layout, design systems, type, colour, icons, light and dark, motion"
+   ],
+   [
+    "Use",
+    "Checkout and booking flows, dashboards, forms, empty and error states"
+   ],
+   [
+    "For everyone",
+    "Contrast, large touch targets, keyboard use, reduced motion, small and cheap phones"
+   ],
+   [
+    "Building it",
+    "HTML, CSS, Tailwind CSS, JavaScript, React, Next.js"
+   ],
+   [
+    "Being found",
+    "SEO, link previews, page speed"
+   ]
+  ],
+  "workFirst": true,
+  "compact": true
+ }
+}

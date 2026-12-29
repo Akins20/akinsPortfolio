@@ -9,6 +9,7 @@ import { initClock } from './clock.js';
 import { initMotion } from './motion.js';
 import { initContact } from './contact.js';
 import { initFilter } from './filter.js';
+import { initCv } from './cv.js';
 
 bindLinks();
 initNav();
@@ -17,6 +18,7 @@ initClock();
 initMotion();
 initContact();
 initFilter();
+initCv();
 
 // Pre-select topic on /contact?topic=... cleanly
 const topicField = document.querySelector('[data-topic-select]');

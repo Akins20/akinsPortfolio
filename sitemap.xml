@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://elijahogunbiyi.com/about</loc></url>
   <url><loc>https://elijahogunbiyi.com/contact</loc></url>
+  <url><loc>https://elijahogunbiyi.com/cv</loc></url>
   <url><loc>https://elijahogunbiyi.com/</loc><image:image><image:loc>https://elijahogunbiyi.com/assets/img/og.png</image:loc></image:image></url>
   <url><loc>https://elijahogunbiyi.com/journey</loc></url>
   <url><loc>https://elijahogunbiyi.com/services</loc></url>

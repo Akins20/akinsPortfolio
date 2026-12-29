@@ -28,26 +28,33 @@
   <meta name="twitter:image:alt" content="The Ogascounty clothing store on a computer and a hoodie page on a phone.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#f7f3ec">
+  <meta name="theme-color" content="#ffffff">
 
 
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('theme') !== 'dark') {
-        document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = '#090a0d';
+      }
+      if (sessionStorage.getItem('eli-visited') === '1') {
+        document.documentElement.classList.add('brand-seen');
       }
     } catch (e) {}
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('has-motion');
+    }
   </script>
   <script type="module" src="/assets/js/main.js"></script>
   <script type="application/ld+json">
@@ -357,11 +364,6 @@
     <div class="pad footer-row">
       <p>&copy; 2026 Elijah Ogunbiyi &middot; Lagos &middot; <time data-clock>--:--</time> WAT</p>
       <div class="footer-links">
-        <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="cv-link">CV (PDF)</a>
-        <a data-link="email" href="mailto:ogunbiye@gmail.com">Email</a>
-        <a data-link="whatsapp" href="https://wa.me/2349032944913" target="_blank" rel="noopener">WhatsApp</a>
-        <a data-link="github" href="https://github.com/Akins20" target="_blank" rel="noopener">GitHub</a>
-        <a data-link="linkedin" href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener">LinkedIn</a>
         <a href="#top">Top &uarr;</a>
       </div>
     </div>

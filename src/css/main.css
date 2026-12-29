@@ -705,13 +705,14 @@ main {
   margin-inline: auto;
   padding-inline: clamp(1.125rem, 3.5vw, 3.25rem);
   display: grid;
-  gap: clamp(1.1rem, 2vw, 1.5rem);
+  gap: 2.35rem;
 }
 .rooster-top {
   position: relative;
   z-index: 6;
   display: grid;
   gap: 0.55rem 1.5rem;
+  padding-top: 0.85rem;
 }
 .rooster-meta {
   font-size: 0.875rem;
@@ -1099,7 +1100,7 @@ a.line-row:hover .row-title { color: var(--accent); }
   border-bottom-color: var(--fg);
 }
 
-/* About Portrait & Details */
+/* About Portrait (mobile only — desktop sidebar already shows it) & At-a-Glance Facts */
 .about-hero-grid {
   display: grid;
   gap: clamp(1.75rem, 4vw, 3.25rem);
@@ -1109,13 +1110,32 @@ a.line-row:hover .row-title { color: var(--accent); }
   border-radius: 16px;
   overflow: hidden;
   background: var(--surface);
-  max-width: 23rem;
+  max-width: 17rem;
 }
 .about-portrait img {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+}
+.about-facts-aside {
+  display: none;
+}
+
+.direct-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.22em;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+.direct-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* Journey Scroll-Carried Steps */
@@ -1792,6 +1812,11 @@ textarea.field { min-height: 150px; resize: vertical; }
   .mob-menu { display: none; }
   .mobile-owner { display: none; }
   .opening-avail-mob { display: none; }
+  .closing-secondary { display: none; }
+  .about-portrait { display: none; }
+  .about-facts-aside { display: block; }
+  .rooster-wrap { gap: clamp(1.1rem, 2vw, 1.5rem); }
+  .rooster-top { padding-top: 0; }
 
   .rail-body {
     display: flex;

@@ -1,0 +1,203 @@
+{
+ "name": "Elijah Ogunbiyi",
+ "contact": [
+  [
+   "Lagos, Nigeria",
+   ""
+  ],
+  [
+   "ogunbiye@gmail.com",
+   "mailto:ogunbiye@gmail.com"
+  ],
+  [
+   "+234 903 294 4913",
+   "tel:+2349032944913"
+  ],
+  [
+   "elijahogunbiyi.com",
+   "https://elijahogunbiyi.com"
+  ],
+  [
+   "github.com/Akins20",
+   "https://github.com/Akins20"
+  ],
+  [
+   "linkedin.com/in/ogunbiyi-elijah",
+   "https://www.linkedin.com/in/ogunbiyi-elijah"
+  ]
+ ],
+ "jobs": {
+  "ai": {
+   "role": "AI Engineer",
+   "at": "AI company in Lagos (name on request)",
+   "when": "Jul 2025 to now",
+   "note": "Joined as a full-stack engineer, moved to the AI team after six months",
+   "b": {
+    "engine": "Build the engine behind a commercial AI agent that reads a person's screen and works in their applications for them: planning in steps, choosing tools, and deciding at run time instead of following a script.",
+    "see": "Designed the path that screens, documents, images and video all arrive on, so the agent reasons the same way about a web page and a spreadsheet.",
+    "ui": "Built the layer that finds buttons and fields across native Windows apps, browsers and Microsoft Office, so three very different surfaces behave like one.",
+    "safe": "Set the agent's limits and approval steps: every action is shown and confirmed before it counts, and a step that fails halfway ends cleanly.",
+    "stack": "Shipped features across the stack in the first six months, from data models and API endpoints to the screens that use them."
+   }
+  },
+  "otesc": {
+   "role": "Full-Stack Engineer",
+   "at": "OTESC, remote",
+   "when": "2023 to now",
+   "note": "",
+   "b": {
+    "own": "Build and run OTESC's products: Ogascounty, LettsTV, the Rooster app and the OTESC Store marketplace.",
+    "api": "Design the APIs, the database schema, sign-in and the web clients on top of them.",
+    "move": "Led the move off an old stack onto FastAPI and Next.js, replacing undocumented endpoints with versioned, specified ones.",
+    "host": "Moved four live apps from a hosted platform to our own server, which cut the hosting bill by 78%.",
+    "ci": "Set up automatic releases with Docker and scheduled database backups, so shipping no longer depends on someone remembering a step.",
+    "web": "Build the storefronts, reader pages and admin tools in Next.js and React, tuned for phones first.",
+    "design": "Design the screens as well as build them: storefronts, booking flows, news pages, dashboards and a messaging app.",
+    "seo": "Handle search and link previews, so products and stories show up properly on Google, WhatsApp and social media."
+   }
+  },
+  "food": {
+   "role": "Backend Engineer, contract",
+   "at": "Food Surplus Limited, remote",
+   "when": "2025, six months",
+   "note": "",
+   "b": {
+    "inv": "Built the inventory system for food distribution on FastAPI and MySQL.",
+    "conc": "Wrote the APIs behind real-time stock across five distribution centres, correct even when two people change the same item at once.",
+    "rbac": "Added roles, so admin, operations and each centre only see and do what they should."
+   }
+  },
+  "bincom": {
+   "role": "Mobile App Developer, intern",
+   "at": "Bincom Dev Center, Lagos",
+   "when": "2022 to 2023",
+   "note": "",
+   "b": {
+    "rn": "Built React Native features that shipped to both iOS and Android.",
+    "perf": "Made slow screens faster and tracked down crashes that only happened on one platform."
+   }
+  }
+ },
+ "projects": {
+  "rooster": {
+   "name": "Rooster",
+   "where": "Live on Google Play",
+   "link": "https://elijahogunbiyi.com/work/rooster",
+   "stack": "Kotlin, Go, PostgreSQL, WebRTC",
+   "b": {
+    "what": "A messaging, calling and team workspace app for Android. Designed, built and shipped alone, both the app and the servers. Version 2.0 came out in December 2026.",
+    "calls": "Voice calls for up to eight people and video for up to four, with call waiting. Sound and picture go straight between the phones.",
+    "e2e": "Personal chats and calls are end-to-end encrypted, and friends are found without uploading anyone's contacts.",
+    "speed": "Version 2.0 sends and opens messages much faster: the wait was on the phone, where the app read its whole message store to find one chat.",
+    "scale": "Three copies of the server share the work behind a load balancer, so one can be updated while the others keep going.",
+    "ai": "Rooster AI runs on Gemini with tools loaded only when needed, one spending limit for everything, and a prompt ordered so the cache keeps hitting.",
+    "ds": "Its own design system for light and dark, where each colour has one job, shared by every screen.",
+    "feel": "Works from Android 8 up, on small and cheap phones as well as large ones, with accessibility and data saving settings.",
+    "ws": "Workspaces with channels, tasks, shared files and an org chart, behind one permission engine for roles and teams."
+   }
+  },
+  "letts": {
+   "name": "LettsTV",
+   "where": "Live",
+   "link": "https://lettstv.com",
+   "stack": "Next.js, React, Node.js, RabbitMQ, Gemini, OpenAI, Claude",
+   "b": {
+    "what": "A news platform. The only engineer since the first commit: reader pages, editorial admin, hosting and everything after launch.",
+    "ai": "Built an AI newsroom of small roles: scouts, triage, a reporter, and four AI editors for facts, law, style and search. Health and legal stories wait for a person.",
+    "fail": "Every stage runs on its own over a message bus. If the fact or legal check cannot run, the story stops. All AI calls share one daily spending limit.",
+    "front": "Topic pages, social sign-in, reading a PDF inside the article, and an admin where editors publish without touching code.",
+    "look": "Every section has its own look, on a phone as well as on a desktop."
+   }
+  },
+  "ogas": {
+   "name": "Ogascounty",
+   "where": "Live, ships worldwide",
+   "link": "https://ogascounty.com",
+   "stack": "Next.js, Node.js, MongoDB, Stripe, Printify, Expo",
+   "b": {
+    "what": "An online clothing store that runs without manual order handling. Built the storefront, the Android app and the one API behind both.",
+    "pay": "An order is created only after Stripe confirms the payment, then goes to the printer with the exact product and size.",
+    "sync": "The catalogue syncs in on a schedule, so pages load fast and can be found on Google.",
+    "ai": "AI shopping helpers: style, size and gift advice, and a chat assistant that knows the catalogue.",
+    "ux": "A short checkout, search and gift ideas, and a bag that follows the shopper from guest to signed in.",
+    "app": "The Android app, built with Expo, runs on the same API as the web store, so both stay in step."
+   }
+  },
+  "bold": {
+   "name": "Bold Petals",
+   "where": "Live",
+   "link": "https://boldpetals.com",
+   "stack": "Next.js, React, Firebase, Paystack",
+   "b": {
+    "what": "A booking marketplace for beauty and wellness. Customers find a verified professional, pick a free time and pay to confirm.",
+    "two": "Two sides in one product: search and filters for customers; bookings, opening hours and services for businesses.",
+    "fast": "The payment script loads after the page, so it never slows down the first view."
+   }
+  },
+  "store": {
+   "name": "OTESC Store",
+   "where": "In development",
+   "link": "https://elijahogunbiyi.com/work/otesc-store",
+   "stack": "Go, Next.js, Expo, PostgreSQL, Redis, Paystack",
+   "b": {
+    "what": "A marketplace of seven apps on one Go backend: web for customers, sellers and admins, mobile for shopping, selling and delivery.",
+    "split": "One checkout can go to several addresses. Each becomes its own order with its own rider, on a single payment, and refunds can never exceed what was paid.",
+    "arch": "Automatic checks keep the layers apart in Go and in TypeScript, so the boundaries hold whoever writes the code.",
+    "price": "Prices show instantly in the apps and are confirmed by the server. Both run the same test cases, so they cannot drift apart.",
+    "mob": "Three Expo apps, for shopping, selling and delivery, that run on both iPhone and Android."
+   }
+  },
+  "freya": {
+   "name": "FREYA",
+   "where": "Open source",
+   "link": "https://github.com/Akins20",
+   "stack": "Go, Gemini, Claude, Chrome DevTools Protocol",
+   "b": {
+    "what": "A desktop AI assistant that builds things, checks her own work and fixes what is broken before saying she is done. About 150 tools, voice in and out.",
+    "safe": "Every action either just runs, shows exactly what will change first, or never runs at all. The most serious ones need a typed word, not a yes.",
+    "lean": "One small program in Go without a single outside library: about 52,000 lines of code and 21,000 lines of tests."
+   }
+  },
+  "postal": {
+   "name": "Postal",
+   "where": "Backend finished, web app in progress",
+   "link": "https://elijahogunbiyi.com/work/postal",
+   "stack": "Go, PostgreSQL, Redis, asynq, OpenAPI",
+   "b": {
+    "what": "A free social media scheduler: write a post once and publish it to every channel on time.",
+    "once": "Every publish has its own key, so a retry can never post twice. Access keys are encrypted before they are saved.",
+    "doc": "Roles, quotas, rate limits, an audit log and a written OpenAPI description from the start."
+   }
+  },
+  "chomp": {
+   "name": "Chomp",
+   "where": "Android game",
+   "link": "https://github.com/Akins20",
+   "stack": "C, raylib, Go",
+   "b": {
+    "what": "A maze game written in C, with mazes made on the fly and checked so that every one can be finished.",
+    "coop": "Two people play together in real time. The second phone predicts its own moves and corrects itself, so neither player feels a delay."
+   }
+  },
+  "site": {
+   "name": "roostalabs.com and elijahogunbiyi.com",
+   "where": "Live",
+   "link": "https://roostalabs.com",
+   "stack": "HTML, CSS, Tailwind, Next.js",
+   "b": {
+    "what": "Two sites built from fast, plain pages that work without scripts, in light and dark, and stay still for people who ask for less movement."
+   }
+  }
+ },
+ "education": [
+  [
+   "B.Sc. Computer Science, in progress",
+   "University of the People. Associate degree in Computer Science completed."
+  ],
+  [
+   "B.Sc. Information and Communication Technology",
+   "Federal University of Technology, Akure. 2018 to 2023."
+  ]
+ ],
+ "cert": "Oracle APEX and Database Management, Oracle University"
+}

@@ -109,11 +109,13 @@ export function initMotion() {
 
     itemCache = parallaxNodes.map((el) => {
       const anchor = el.closest('[data-parallax-group]') || el.parentElement || el;
+      const inRooster = Boolean(el.closest('[data-rooster-track]'));
+      const speedScale = vw < 1024 && inRooster ? 0.22 : damp;
       return {
         el,
-        speed: parseFloat(el.dataset.parallax || '0') * damp,
+        speed: parseFloat(el.dataset.parallax || '0') * speedScale,
         isGlow: el.hasAttribute('data-rooster-glow'),
-        inRooster: Boolean(el.closest('[data-rooster-track]')),
+        inRooster,
         top: absTop(anchor),
         height: anchor.offsetHeight || vh,
       };

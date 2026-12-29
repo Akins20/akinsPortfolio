@@ -26,27 +26,33 @@
   <meta name="twitter:image:alt" content="Elijah Ogunbiyi beside the chats screen of Rooster, with the words: I build web, mobile and AI products.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#f7f3ec">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
 
-
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
-  <!-- Apply the saved theme before first paint (no flash) and flag that JS runs -->
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('theme') !== 'dark') {
-        document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = '#090a0d';
+      }
+      if (sessionStorage.getItem('eli-visited') === '1') {
+        document.documentElement.classList.add('brand-seen');
       }
     } catch (e) {}
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('has-motion');
+    }
   </script>
   <script type="module" src="/assets/js/main.js"></script>
   <script type="application/ld+json">
@@ -57,82 +63,15 @@
         "@type": "Person",
         "@id": "https://elijahogunbiyi.com/#person",
         "name": "Elijah Ogunbiyi",
-        "alternateName": [
-          "Elijah Ogunbiyi Akintunde",
-          "Ogunbiyi Elijah"
-        ],
         "url": "https://elijahogunbiyi.com",
         "jobTitle": "Full-Stack & AI Engineer",
-        "image": "https://elijahogunbiyi.com/assets/img/portrait-640.jpg",
-        "description": "Full-Stack and AI Engineer in Lagos building end-to-end web, mobile, and AI-powered products across OTESC and RoostaLabs.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Lagos",
-          "addressCountry": "NG"
-        },
-        "alumniOf": [
-          {
-            "@type": "CollegeOrUniversity",
-            "name": "University of the People"
-          },
-          {
-            "@type": "CollegeOrUniversity",
-            "name": "Federal University of Technology Akure"
-          }
-        ],
-        "worksFor": [
-          {
-            "@id": "https://otesc.site/#organization"
-          },
-          {
-            "@id": "https://roostalabs.com/#organization"
-          }
-        ],
-        "knowsAbout": [
-          "Full-Stack Software Engineering",
-          "Artificial Intelligence",
-          "Go",
-          "Python",
-          "FastAPI",
-          "Next.js",
-          "React",
-          "Android Development",
-          "System Architecture"
-        ],
-        "sameAs": [
-          "https://github.com/Akins20",
-          "https://www.linkedin.com/in/ogunbiyi-elijah",
-          "https://otesc.site/about"
-        ]
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://otesc.site/#organization",
-        "name": "OTESC",
-        "url": "https://otesc.site"
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://roostalabs.com/#organization",
-        "name": "RoostaLabs",
-        "url": "https://roostalabs.com",
-        "parentOrganization": {
-          "@id": "https://otesc.site/#organization"
-        },
-        "alternateName": [
-          "Rooster Labs",
-          "RoosterLabs"
-        ]
+        "image": "https://elijahogunbiyi.com/assets/img/portrait-640.jpg"
       },
       {
         "@type": "WebSite",
         "@id": "https://elijahogunbiyi.com/#website",
         "url": "https://elijahogunbiyi.com/",
         "name": "Elijah Ogunbiyi",
-        "alternateName": [
-          "Elijah Ogunbiyi Portfolio",
-          "Elijah Ogunbiyi Akintunde"
-        ],
         "publisher": {
           "@id": "https://elijahogunbiyi.com/#person"
         }
@@ -275,95 +214,124 @@
   <!-- /header -->
 
   <main id="main">
-
-    <header class="wrap pt-12 pb-12 sm:pt-20 sm:pb-16">
-      <p class="kicker">Contact</p>
-      <h1 class="h1 measure mt-4">Let’s talk about what you’re building</h1>
-      <p class="lede measure mt-6">Tell me what you’re building and where you’re stuck, or book a technical consultation. I read every message myself, and if WhatsApp is easier for you, that works too.</p>
+    <header class="page-head">
+      <div class="pad">
+        <p class="page-eyebrow">Contact</p>
+        <h1 class="page-h1">Tell me what you are building.</h1>
+        <p class="page-lede">
+          Write to me about a project, a technical consultation, or an open role. I read every message myself, and if WhatsApp is easier for you, that works too.
+        </p>
+      </div>
     </header>
 
-    <section class="wrap" aria-label="Contact">
-      <div class="grid gap-14 border-t border-line pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-16">
+    <section class="section-band" style="padding-top: 0;" aria-label="Send a message or reach me directly">
+      <div class="pad contact-grid">
         <div>
-          <dl class="border-t border-line">
-            <div class="flex items-center gap-4 border-b border-line py-4">
-              <div class="min-w-0">
-                <dt class="text-sm text-subtle">Email</dt>
-                <dd><a data-link="email" href="mailto:ogunbiye@gmail.com" class="link block truncate text-lg" data-text="email">ogunbiye@gmail.com</a></dd>
+          <form data-contact-form action="/api/contact" method="POST" novalidate style="display: grid; gap: 1.25rem;">
+            <div style="display: grid; gap: 1.25rem;" class="sm:grid-cols-2">
+              <div class="field-group">
+                <label for="f-name" class="field-label">Name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required class="field" aria-describedby="e-name">
+                <p id="e-name" data-error-for="name" hidden class="field-error"></p>
               </div>
-              <button type="button" data-copy="email" class="ml-auto h-9 shrink-0 border border-line-strong px-3 font-mono text-[0.8125rem] text-muted transition-colors hover:border-fg hover:text-fg">Copy<span class="sr-only"> email address</span></button>
-            </div>
-            <div class="border-b border-line py-4">
-              <dt class="text-sm text-subtle">WhatsApp</dt>
-              <dd><a data-link="whatsapp" href="https://wa.me/2348113209561" target="_blank" rel="noopener" class="link text-lg"><span data-text="whatsappDisplay">+234 811 320 9561</span> ↗</a></dd>
-            </div>
-            <div class="border-b border-line py-4">
-              <dt class="text-sm text-subtle">LinkedIn</dt>
-              <dd><a data-link="linkedin" href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener" class="link text-lg">in/ogunbiyi-elijah ↗</a></dd>
-            </div>
-            <div class="border-b border-line py-4">
-              <dt class="text-sm text-subtle">GitHub</dt>
-              <dd><a data-link="github" href="https://github.com/Akins20" target="_blank" rel="noopener" class="link text-lg">Akins20 ↗</a></dd>
-            </div>
-          </dl>
-          <p class="meta mt-5">It’s <time data-clock class="text-fg">--:--</time> in Lagos (WAT, UTC+1)</p>
-
-          <h2 class="h3 mt-12">What happens next</h2>
-          <ol class="steps mt-5 space-y-5 text-[0.9375rem] leading-[1.6] text-muted [&>li]:grid [&>li]:grid-cols-[2.25rem_minmax(0,1fr)] [&>li::before]:mb-0">
-            <li><span>I read your message and reply personally, with questions if I need them.</span></li>
-            <li><span>We have a short call to talk through the goal, the users and the constraints.</span></li>
-            <li><span>You get a written plan and a quote, and we decide together how to start.</span></li>
-          </ol>
-        </div>
-
-        <div>
-          <form data-contact-form action="/api/contact" method="POST" novalidate class="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label for="f-name" class="field-label">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required class="field" aria-describedby="e-name">
-              <p id="e-name" data-error-for="name" hidden class="mt-2 text-sm text-danger"></p>
-            </div>
-            <div>
-              <label for="f-email" class="field-label">Email</label>
-              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required class="field" aria-describedby="e-email">
-              <p id="e-email" data-error-for="email" hidden class="mt-2 text-sm text-danger"></p>
-            </div>
-            <fieldset class="sm:col-span-2">
-              <legend class="field-label">What do you need? <span class="text-subtle">(optional)</span></legend>
-              <div class="flex flex-wrap gap-2" data-topic>
-                <label class="chip cursor-pointer has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-bg"><input type="radio" name="topic" value="New project" class="sr-only">New project</label>
-                <label class="chip cursor-pointer has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-bg"><input type="radio" name="topic" value="AI agent or automation" class="sr-only">AI agent or automation</label>
-                <label class="chip cursor-pointer has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-bg"><input type="radio" name="topic" value="Consultation" class="sr-only">Consultation</label>
-                <label class="chip cursor-pointer has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-bg"><input type="radio" name="topic" value="Take over an app" class="sr-only">Take over an app</label>
-                <label class="chip cursor-pointer has-[:checked]:border-fg has-[:checked]:bg-fg has-[:checked]:text-bg"><input type="radio" name="topic" value="Maintenance" class="sr-only">Maintenance</label>
+              <div class="field-group">
+                <label for="f-email" class="field-label">Email</label>
+                <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required class="field" aria-describedby="e-email">
+                <p id="e-email" data-error-for="email" hidden class="field-error"></p>
               </div>
-            </fieldset>
-            <div class="sm:col-span-2">
+            </div>
+
+            <div class="field-group">
+              <label for="f-topic" class="field-label">What do you need? <span style="color: var(--subtle); font-weight: 400;">(optional)</span></label>
+              <select id="f-topic" name="topic" data-topic-select class="field">
+                <option value="">Choose one (optional)</option>
+                <option value="New project" data-slug="new-project">New project</option>
+                <option value="AI agent or automation" data-slug="ai">AI agent or automation</option>
+                <option value="Consultation" data-slug="consultation">Technical consultation</option>
+                <option value="Take over an app" data-slug="takeover">Take over an existing app</option>
+                <option value="Maintenance" data-slug="maintenance">Monthly maintenance</option>
+              </select>
+            </div>
+
+            <div class="field-group">
               <label for="f-message" class="field-label">What are you building, and how can I help?</label>
-              <textarea id="f-message" name="message" rows="7" required class="field resize-y" aria-describedby="e-message"></textarea>
-              <p id="e-message" data-error-for="message" hidden class="mt-2 text-sm text-danger"></p>
+              <textarea id="f-message" name="message" rows="6" required class="field" aria-describedby="e-message"></textarea>
+              <p id="e-message" data-error-for="message" hidden class="field-error"></p>
             </div>
 
             <!-- Honeypot: hidden from people, tempting to bots -->
-            <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;">
               <label for="f-gotcha">Leave this empty</label>
               <input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="sm:col-span-2">
-              <button type="submit" class="btn btn-primary disabled:opacity-60"><span data-label>Send message</span></button>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.25rem;">
+              <button type="submit" class="main-btn"><span data-label>Send message</span></button>
+              <a data-link="whatsapp" href="https://wa.me/2349032944913" target="_blank" rel="noopener" class="quiet-link">Or message on WhatsApp &nearr;</a>
             </div>
-            <p data-form-status hidden role="alert" class="border-l-2 border-danger py-1 pl-4 text-sm text-fg sm:col-span-2"></p>
+
+            <p data-form-status hidden role="alert" style="border-left: 2px solid var(--danger); padding: 0.25rem 0 0.25rem 0.9rem; font-size: 0.925rem; color: var(--fg);"></p>
           </form>
 
-          <div data-form-success hidden tabindex="-1" class="border-t border-line pt-6 outline-none">
-            <p class="flex items-center gap-2.5 font-semibold text-ok"><span class="dot"></span>Message sent</p>
-            <p class="mt-3 max-w-md leading-relaxed text-muted">Thanks. I’ll reply to <span data-success-email class="text-fg"></span> soon. If it’s urgent, WhatsApp is the quickest way to reach me.</p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a data-link="whatsapp" href="https://wa.me/2348113209561" target="_blank" rel="noopener" class="btn btn-primary">Message on WhatsApp</a>
-              <button type="button" data-form-reset class="btn btn-secondary">Send another</button>
+          <div data-form-success hidden tabindex="-1" style="border-top: 1px solid var(--line); padding-top: 1.5rem; outline: none;">
+            <p class="avail" style="font-size: 1rem;"><span class="avail-dot" aria-hidden="true"></span>Message sent</p>
+            <p style="margin-top: 0.65rem; max-width: 44ch; color: var(--muted);">
+              Thanks. I will reply to <span data-success-email style="color: var(--fg); font-weight: 500;"></span> soon. If it is urgent, WhatsApp is the quickest way to reach me.
+            </p>
+            <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem;">
+              <a data-link="whatsapp" href="https://wa.me/2349032944913" target="_blank" rel="noopener" class="main-btn">Message on WhatsApp</a>
+              <button type="button" data-form-reset class="secondary-btn">Send another</button>
             </div>
           </div>
+        </div>
+
+        <div>
+          <p class="band-title" style="margin-bottom: 0.85rem;">Direct lines</p>
+          <ul class="line-list">
+            <li style="padding: 1rem 0; border-bottom: 1px solid var(--line);">
+              <p style="font-size: 0.85rem; color: var(--subtle);">CV</p>
+              <div style="margin-top: 0.35rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem;">
+                <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="cv-link">CV (PDF)</a>
+                <a href="/cv" class="cv-roles-link">For a specific role</a>
+              </div>
+            </li>
+            <li style="padding: 0.65rem 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <div style="min-width: 0;">
+                <p style="font-size: 0.85rem; color: var(--subtle);">Email</p>
+                <a data-link="email" href="mailto:ogunbiye@gmail.com" data-text="email" class="direct-link">ogunbiye@gmail.com</a>
+              </div>
+              <button type="button" data-copy="email" class="cv-link" style="min-height: 44px;">Copy<span class="sr-only"> email address</span></button>
+            </li>
+            <li style="padding: 0.65rem 0; border-bottom: 1px solid var(--line);">
+              <p style="font-size: 0.85rem; color: var(--subtle);">WhatsApp</p>
+              <a data-link="whatsapp" href="https://wa.me/2349032944913" target="_blank" rel="noopener" class="direct-link"><span data-text="whatsappDisplay">+234 903 294 4913</span> &nearr;</a>
+            </li>
+            <li style="padding: 0.65rem 0; border-bottom: 1px solid var(--line);">
+              <p style="font-size: 0.85rem; color: var(--subtle);">LinkedIn</p>
+              <a data-link="linkedin" href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener" class="direct-link">in/ogunbiyi-elijah &nearr;</a>
+            </li>
+            <li style="padding: 0.65rem 0; border-bottom: 1px solid var(--line);">
+              <p style="font-size: 0.85rem; color: var(--subtle);">GitHub</p>
+              <a data-link="github" href="https://github.com/Akins20" target="_blank" rel="noopener" class="direct-link">Akins20 &nearr;</a>
+            </li>
+          </ul>
+
+          <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--subtle);">
+            It is <time data-clock style="color: var(--fg); font-weight: 500;">--:--</time> in Lagos (WAT, UTC+1).
+          </p>
+
+          <h2 class="band-title" style="margin-top: 2.25rem; margin-bottom: 0.75rem;">What happens next</h2>
+          <ol class="line-list">
+            <li style="padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 0.94rem; color: var(--muted);">
+              <strong style="color: var(--fg);">1.</strong> I read your message and reply personally, with any clarifying questions.
+            </li>
+            <li style="padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 0.94rem; color: var(--muted);">
+              <strong style="color: var(--fg);">2.</strong> We have a short call to talk through the goal, users and constraints.
+            </li>
+            <li style="padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 0.94rem; color: var(--muted);">
+              <strong style="color: var(--fg);">3.</strong> You get a written plan and quote, and we decide together how to start.
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -374,11 +342,6 @@
     <div class="pad footer-row">
       <p>&copy; 2026 Elijah Ogunbiyi &middot; Lagos &middot; <time data-clock>--:--</time> WAT</p>
       <div class="footer-links">
-        <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="cv-link">CV (PDF)</a>
-        <a data-link="email" href="mailto:ogunbiye@gmail.com">Email</a>
-        <a data-link="whatsapp" href="https://wa.me/2349032944913" target="_blank" rel="noopener">WhatsApp</a>
-        <a data-link="github" href="https://github.com/Akins20" target="_blank" rel="noopener">GitHub</a>
-        <a data-link="linkedin" href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener">LinkedIn</a>
         <a href="#top">Top &uarr;</a>
       </div>
     </div>

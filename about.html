@@ -26,27 +26,33 @@
   <meta name="twitter:image:alt" content="Elijah Ogunbiyi beside the chats screen of Rooster, with the words: I build web, mobile and AI products.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
-  <meta name="theme-color" content="#f7f3ec">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
 
-
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
 
-  <!-- Apply the saved theme before first paint (no flash) and flag that JS runs -->
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('theme') !== 'dark') {
-        document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#f7f3ec';
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = '#090a0d';
+      }
+      if (sessionStorage.getItem('eli-visited') === '1') {
+        document.documentElement.classList.add('brand-seen');
       }
     } catch (e) {}
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('has-motion');
+    }
   </script>
   <script type="module" src="/assets/js/main.js"></script>
   <script type="application/ld+json">
@@ -146,15 +152,15 @@
         "isPartOf": {
           "@id": "https://elijahogunbiyi.com/#website"
         },
+        "mainEntity": {
+          "@id": "https://elijahogunbiyi.com/#person"
+        },
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://elijahogunbiyi.com/assets/img/og.png"
         },
         "breadcrumb": {
           "@id": "https://elijahogunbiyi.com/about#breadcrumb"
-        },
-        "mainEntity": {
-          "@id": "https://elijahogunbiyi.com/#person"
         }
       },
       {
@@ -278,103 +284,206 @@
   <!-- /header -->
 
   <main id="main">
-
-    <header class="wrap pt-12 pb-12 sm:pt-20 sm:pb-16">
-      <div class="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-14 lg:grid-cols-[minmax(0,1fr)_19rem]">
+    <header class="page-head">
+      <div class="pad about-hero-grid">
         <div>
-          <p class="kicker">About</p>
-          <h1 class="h1 measure mt-4">I’m Elijah, a full-stack engineer from Lagos who likes owning the whole problem</h1>
-          <div class="measure mt-8 space-y-5 text-[1.0625rem] leading-[1.7] text-muted">
-            <p>For the last four years I’ve built products from end to end: the database, the backend, the web and mobile apps on top, and the servers they run on.</p>
-            <p>That means one person understands your whole product. No passing work between five freelancers, and no finger-pointing when something breaks. I’ve done it for an online store, a marketplace, a news site and a handful of apps, and lately I’ve been doing a lot with AI, including building my own assistant, <a href="/work/freya" class="link text-fg">FREYA</a>.</p>
-            <p>I’m taking on freelance projects now, and I also do technical consultations if you want a second opinion before you build. If you’ve got a store to launch, an agent to build, a dashboard your team will actually use, or an old system that needs rescuing, I’d love to hear about it.</p>
+          <p class="page-eyebrow">About</p>
+          <h1 class="page-h1">I am Elijah, an engineer in Lagos who likes owning the whole problem.</h1>
+          <div style="margin-top: 1.25rem; display: grid; gap: 1rem; color: var(--muted); max-width: 58ch;">
+            <p>
+              For the last 4+ years I have built products from end to end: the database, the backend, the web and mobile apps on top, and the servers they run on.
+            </p>
+            <p>
+              You deal with one person, from the first call to long after launch. No passing work between five freelancers, and no finger-pointing when something breaks. I have shipped an online store, a booking marketplace, a news platform and a messaging app on Google Play, and lately a lot of my work has focused on AI agents, including my own desktop assistant, <a href="/work/freya" class="text-link">FREYA</a>.
+            </p>
+            <p>
+              I take on freelance builds and technical consultations when you want an honest second opinion before spending money on a product.
+            </p>
           </div>
-          <div class="mt-9 flex flex-wrap gap-3">
-            <a href="/contact" class="btn btn-primary">Get in touch <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-            <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="btn btn-secondary">Download CV</a>
+
+          <div style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem;">
+            <a href="/contact" class="main-btn">Get in touch</a>
+            <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="cv-link">CV (PDF)</a>
+            <a href="/cv" class="cv-roles-link">For a specific role</a>
           </div>
         </div>
-        <figure class="order-first max-w-[7.5rem] md:order-none md:max-w-none">
+
+        <figure class="about-portrait">
           <picture>
-            <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="(min-width: 1024px) 304px, (min-width: 768px) 256px, 208px">
-            <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="portrait-oval aspect-[4/5] w-full object-cover">
+            <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w" sizes="272px">
+            <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high">
           </picture>
-          <figcaption class="meta mt-3 hidden md:block">Lagos, Nigeria · <span data-availability class="text-ok">open to freelance work</span></figcaption>
+          <figcaption style="padding: 0.7rem 0.95rem; font-size: 0.875rem; color: var(--subtle); display: flex; justify-content: space-between; gap: 0.75rem;">
+            <span>Lagos</span>
+            <span class="avail" data-availability><span class="avail-dot" aria-hidden="true"></span>Available</span>
+          </figcaption>
         </figure>
+
+        <aside class="about-facts-aside" aria-label="At a glance">
+          <p class="band-title" style="margin-bottom: 0.75rem;">At a glance</p>
+          <dl class="line-list">
+            <div style="padding: 0.95rem 0; border-bottom: 1px solid var(--line);">
+              <dt style="font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1;">4+</dt>
+              <dd style="margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted);">years shipping products end to end</dd>
+            </div>
+            <div style="padding: 0.95rem 0; border-bottom: 1px solid var(--line);">
+              <dt style="font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1;">4</dt>
+              <dd style="margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted);">live products built and still maintained</dd>
+            </div>
+            <div style="padding: 0.95rem 0; border-bottom: 1px solid var(--line);">
+              <dt style="font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1;">78%</dt>
+              <dd style="margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted);">off the hosting bill after moving 4 live apps</dd>
+            </div>
+            <div style="padding: 0.95rem 0; border-bottom: 1px solid var(--line);">
+              <dt style="font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1;">7</dt>
+              <dd style="margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted);">apps sharing one Go backend in OTESC Store</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </header>
 
-    <section class="wrap" aria-labelledby="principles-title">
-      <div class="border-t border-line pt-12">
-        <p class="kicker">How I think about the work</p>
-        <h2 id="principles-title" class="h2 measure mt-3">A few things I care about</h2>
-        <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div><dt class="font-semibold">It has to run itself</dt><dd class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">If a person has to push every order along, the job isn’t finished. I automate the boring parts.</dd></div>
-          <div><dt class="font-semibold">AI with a human in the loop</dt><dd class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">AI does the heavy lifting; a person approves what matters. That’s how LettsTV publishes.</dd></div>
-          <div><dt class="font-semibold">Privacy by design</dt><dd class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Rooster finds your friends without ever seeing your address book. Data you don’t collect can’t leak.</dd></div>
-          <div><dt class="font-semibold">Cheap to run</dt><dd class="mt-2 text-[0.9375rem] leading-[1.6] text-muted">Good infrastructure should cost less, not more. Four live apps now run for 78% less.</dd></div>
+    <section class="section-band" aria-labelledby="principles-title">
+      <div class="pad">
+        <div class="band-head">
+          <h2 id="principles-title" class="section-h2">How I think about the work</h2>
+        </div>
+        <dl class="line-list">
+          <div class="line-row">
+            <dt class="row-title">It has to run itself</dt>
+            <dd class="row-org" style="max-width: 56ch; font-size: 0.95rem;">If a person has to push every order along by hand, the job is not finished. I automate the repetitive parts.</dd>
+          </div>
+          <div class="line-row">
+            <dt class="row-title">AI with a human in the loop</dt>
+            <dd class="row-org" style="max-width: 56ch; font-size: 0.95rem;">AI does the heavy lifting; a person approves what carries risk. That is how LettsTV publishes and how FREYA works.</dd>
+          </div>
+          <div class="line-row">
+            <dt class="row-title">Privacy by design</dt>
+            <dd class="row-org" style="max-width: 56ch; font-size: 0.95rem;">Rooster finds your friends without ever uploading your address book. Data you do not collect cannot leak.</dd>
+          </div>
+          <div class="line-row">
+            <dt class="row-title">Lean to run</dt>
+            <dd class="row-org" style="max-width: 56ch; font-size: 0.95rem;">Good infrastructure should cost less, not more. Moving 4 live apps onto our own server cut the hosting bill by 78%.</dd>
+          </div>
         </dl>
       </div>
     </section>
 
-    <section id="experience" class="wrap mt-24 sm:mt-32" aria-labelledby="experience-title">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-        <div><p class="kicker">Experience</p><h2 id="experience-title" class="h2 mt-3">Where I’ve worked</h2></div>
-        <span class="flex gap-6"><a href="/journey" class="link text-[0.9375rem]">How I got here</a><a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="link text-[0.9375rem]">Full CV (PDF)</a></span>
+    <section id="experience" class="section-band" aria-labelledby="experience-title">
+      <div class="pad">
+        <div class="band-head">
+          <h2 id="experience-title" class="section-h2">Where I have worked</h2>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem;">
+            <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="cv-link">CV (PDF)</a>
+            <a href="/cv" class="cv-roles-link">For a specific role</a>
+            <a href="/journey" class="quiet-link">Read the full journey &rarr;</a>
+          </div>
+        </div>
+
+        <ol class="line-list">
+          <li style="padding: 1.5rem 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.45rem 2rem;" class="md:grid-cols-[12rem_minmax(0,1fr)]">
+            <p style="font-size: 0.9rem; color: var(--subtle);">Jul 2025 to now<br>Lagos</p>
+            <div>
+              <h3 class="section-h3">AI Engineer <span class="row-org">at an AI company in Lagos</span></h3>
+              <p style="margin-top: 0.45rem; color: var(--muted); max-width: 58ch; font-size: 0.9625rem;">
+                I build the engine behind a commercial AI agent and the systems around it, including planning, multimodal input and approval guardrails. I joined as a full-stack engineer and moved onto the AI team after six months.
+              </p>
+            </div>
+          </li>
+          <li style="padding: 1.5rem 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.45rem 2rem;" class="md:grid-cols-[12rem_minmax(0,1fr)]">
+            <p style="font-size: 0.9rem; color: var(--subtle);">2023 to now<br>Remote</p>
+            <div>
+              <h3 class="section-h3">Full-Stack Engineer <span class="row-org">at OTESC</span></h3>
+              <p style="margin-top: 0.45rem; color: var(--muted); max-width: 58ch; font-size: 0.9625rem;">
+                I build and run OTESC&rsquo;s products, including Ogascounty, LettsTV, the Rooster app and the OTESC Store marketplace. I led the move onto FastAPI and Next.js, set up automatic releases with Docker, and cut the hosting bill by 78% by moving 4 live apps onto our own server.
+              </p>
+            </div>
+          </li>
+          <li style="padding: 1.5rem 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.45rem 2rem;" class="md:grid-cols-[12rem_minmax(0,1fr)]">
+            <p style="font-size: 0.9rem; color: var(--subtle);">2025 &middot; 6-month contract<br>Remote</p>
+            <div>
+              <h3 class="section-h3">Backend Engineer <span class="row-org">at Food Surplus Limited</span></h3>
+              <p style="margin-top: 0.45rem; color: var(--muted); max-width: 58ch; font-size: 0.9625rem;">
+                Built the inventory system for food distribution on FastAPI and MySQL. Stock updates in real time across five distribution centres, stays right when two people edit the same item at once, and each team only sees what it should.
+              </p>
+            </div>
+          </li>
+          <li style="padding: 1.5rem 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.45rem 2rem;" class="md:grid-cols-[12rem_minmax(0,1fr)]">
+            <p style="font-size: 0.9rem; color: var(--subtle);">2022 to 2023<br>Lagos</p>
+            <div>
+              <h3 class="section-h3">Mobile App Developer, Intern <span class="row-org">at Bincom Dev Center</span></h3>
+              <p style="margin-top: 0.45rem; color: var(--muted); max-width: 58ch; font-size: 0.9625rem;">
+                Built React Native features that shipped to both iOS and Android, made slow screens faster, and tracked down crashes that only happened on one platform.
+              </p>
+            </div>
+          </li>
+        </ol>
       </div>
-      <ol class="mt-8 border-t border-line">
-        <li class="grid gap-2 border-b border-line py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <p class="meta">Jul 2025 – now<br>Lagos</p>
-            <div class="measure"><h3 class="font-serif text-[1.5rem] leading-tight font-[480] tracking-[-0.015em]">AI Engineer <span class="font-normal text-muted">at an AI company in Lagos</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I build AI agents and the systems around them. I joined as a full-stack engineer and moved onto the AI team after six months.</p></div>
-          </li>
-        <li class="grid gap-2 border-b border-line py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <p class="meta">2023 – now<br>Remote</p>
-            <div class="measure"><h3 class="font-serif text-[1.5rem] leading-tight font-[480] tracking-[-0.015em]">Full-Stack Engineer <span class="font-normal text-muted">at OTESC</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I build and run OTESC’s products, including Ogascounty, LettsTV, the Rooster app and the OTESC Store marketplace. I moved our apps off an old stack onto FastAPI and Next.js, set up automatic releases, and cut the hosting bill by 78% by moving four live apps onto our own server.</p></div>
-          </li>
-        <li class="grid gap-2 border-b border-line py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <p class="meta">2025 · 6-month contract<br>Remote</p>
-            <div class="measure"><h3 class="font-serif text-[1.5rem] leading-tight font-[480] tracking-[-0.015em]">Backend Engineer <span class="font-normal text-muted">at Food Surplus Limited</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">I built their inventory system for food distribution. Stock updates in real time across five distribution centres, stays correct when two people change the same item at once, and each team only sees what it should.</p></div>
-          </li>
-        <li class="grid gap-2 border-b border-line py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-            <p class="meta">2022 – 2023<br>Lagos</p>
-            <div class="measure"><h3 class="font-serif text-[1.5rem] leading-tight font-[480] tracking-[-0.015em]">Mobile App Developer, Intern <span class="font-normal text-muted">at Bincom Dev Center</span></h3><p class="mt-2 text-[0.9375rem] leading-[1.65] text-muted">Built React Native features for iOS and Android, made slow screens faster, and chased down the crashes that only ever happen on one platform.</p></div>
-          </li>
-      </ol>
     </section>
 
-    <section class="wrap mt-24 sm:mt-32" aria-label="Education and tools">
-      <div class="grid gap-14 md:grid-cols-2">
+    <section class="section-band" aria-label="Education and tools">
+      <div class="pad notes-grid">
         <div>
-          <p class="kicker">Education</p>
-          <ul class="mt-6 border-t border-line text-[0.9375rem]">
-            <li class="border-b border-line py-4"><p class="font-medium">B.Sc. Computer Science</p><p class="text-muted">University of the People · expected 2026</p></li>
-            <li class="border-b border-line py-4"><p class="font-medium">B.Sc. Information &amp; Communication Technology</p><p class="text-muted">Federal University of Technology, Akure · 2023</p></li>
-            <li class="border-b border-line py-4"><p class="font-medium">Oracle APEX &amp; Database Management</p><p class="text-muted">Oracle University · certification</p></li>
+          <div class="band-head">
+            <h2 class="band-title">Education</h2>
+          </div>
+          <ul class="line-list">
+            <li style="padding: 1.05rem 0; border-bottom: 1px solid var(--line);">
+              <p class="row-title">B.Sc. Computer Science (in progress)</p>
+              <p style="margin-top: 0.2rem; font-size: 0.925rem; color: var(--muted);">University of the People. Associate degree in Computer Science completed.</p>
+            </li>
+            <li style="padding: 1.05rem 0; border-bottom: 1px solid var(--line);">
+              <p class="row-title">B.Sc. Information and Communication Technology</p>
+              <p style="margin-top: 0.2rem; font-size: 0.925rem; color: var(--muted);">Federal University of Technology, Akure &middot; 2018 to 2023</p>
+            </li>
+            <li style="padding: 1.05rem 0; border-bottom: 1px solid var(--line);">
+              <p class="row-title">Oracle APEX and Database Management</p>
+              <p style="margin-top: 0.2rem; font-size: 0.925rem; color: var(--muted);">Oracle University &middot; certification</p>
+            </li>
           </ul>
         </div>
+
         <div>
-          <p class="kicker">Tools I use</p>
-          <dl class="mt-6 border-t border-line text-[0.9375rem]">
-            <div class="border-b border-line py-4"><dt class="font-medium">Frontend &amp; mobile</dt><dd class="text-muted">Next.js, React, React Native, Expo, Kotlin, Tailwind</dd></div>
-            <div class="border-b border-line py-4"><dt class="font-medium">Backend</dt><dd class="text-muted">Go, TypeScript, Node.js, Python, FastAPI</dd></div>
-            <div class="border-b border-line py-4"><dt class="font-medium">Payments &amp; data</dt><dd class="text-muted">Stripe, Paystack, PostgreSQL, MongoDB, Redis</dd></div>
-            <div class="border-b border-line py-4"><dt class="font-medium">AI &amp; infrastructure</dt><dd class="text-muted">Claude, Gemini, AI agents, Docker, Kubernetes</dd></div>
+          <div class="band-head">
+            <h2 class="band-title">Tools I work with</h2>
+          </div>
+          <dl class="line-list">
+            <div style="padding: 1.05rem 0; border-bottom: 1px solid var(--line);">
+              <dt class="row-title">Frontend &amp; mobile</dt>
+              <dd style="margin-top: 0.2rem; font-size: 0.925rem; color: var(--muted);">Next.js, React, React Native, Expo, Kotlin, Jetpack Compose, Tailwind CSS</dd>
+            </div>
+            <div style="padding: 1.05rem 0; border-bottom: 1px solid var(--line);">
+              <dt class="row-title">Backend</dt>
+              <dd style="margin-top: 0.2rem; font-size: 0.925rem; color: var(--muted);">Go, TypeScript, Node.js, Python, FastAPI</dd>
+            </div>
+            <div style="padding: 1.05rem 0; border-bottom: 1px solid var(--line);">
+              <dt class="row-title">Payments &amp; data</dt>
+              <dd style="margin-top: 0.2rem; font-size: 0.925rem; color: var(--muted);">Stripe, Paystack, PostgreSQL, MySQL, MongoDB, SQLite, Redis</dd>
+            </div>
+            <div style="padding: 1.05rem 0; border-bottom: 1px solid var(--line);">
+              <dt class="row-title">AI &amp; servers</dt>
+              <dd style="margin-top: 0.2rem; font-size: 0.925rem; color: var(--muted);">Gemini, Claude, OpenAI, AI agents, RabbitMQ, Docker, Kubernetes, Caddy</dd>
+            </div>
           </dl>
         </div>
       </div>
     </section>
 
-    <!-- Call to action -->
-    <section class="wrap mt-24 sm:mt-32" aria-labelledby="cta-title">
-      <div class="cta-band grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-        <div class="measure">
-          <p class="kicker">Have something in mind?</p>
-          <h2 id="cta-title" class="h2 mt-3">Tell me what you’re building. I’ll tell you honestly how I’d approach it.</h2>
-          <p class="mt-4 text-muted">I read every message myself, and if WhatsApp is easier for you, that works too.</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="/contact" class="btn btn-primary">Start a project <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a data-link="whatsapp" href="https://wa.me/2348113209561" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp ↗</a>
+    <section class="section-band" aria-labelledby="closing-title">
+      <div class="pad">
+        <div class="closing-grid">
+          <div>
+            <h2 id="closing-title" class="closing-h2">Tell me what you are building.</h2>
+            <p class="closing-copy">I read every message myself, and if WhatsApp is easier for you, that works too.</p>
+            <div class="closing-secondary">
+              <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="cv-link">CV (PDF)</a>
+              <a href="/cv" class="cv-roles-link">For a specific role</a>
+              <a data-link="whatsapp" href="https://wa.me/2349032944913" target="_blank" rel="noopener" class="quiet-link">WhatsApp &nearr;</a>
+            </div>
+          </div>
+          <div class="closing-actions">
+            <a href="/contact" class="main-btn">Start a project</a>
+          </div>
         </div>
       </div>
     </section>
@@ -385,11 +494,6 @@
     <div class="pad footer-row">
       <p>&copy; 2026 Elijah Ogunbiyi &middot; Lagos &middot; <time data-clock>--:--</time> WAT</p>
       <div class="footer-links">
-        <a data-link="cv" href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download class="cv-link">CV (PDF)</a>
-        <a data-link="email" href="mailto:ogunbiye@gmail.com">Email</a>
-        <a data-link="whatsapp" href="https://wa.me/2349032944913" target="_blank" rel="noopener">WhatsApp</a>
-        <a data-link="github" href="https://github.com/Akins20" target="_blank" rel="noopener">GitHub</a>
-        <a data-link="linkedin" href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener">LinkedIn</a>
         <a href="#top">Top &uarr;</a>
       </div>
     </div>
