@@ -86,12 +86,27 @@ def load_rewrite(p):
     if not f.exists():
         return
     text = f.read_text().strip()
-    if text.startswith("Hook:"):
-        first, _, text = text.partition("\n")
-        p["hook"] = first[len("Hook:"):].strip()
+    while True:
+        if text.startswith("Title:"):
+            first, _, text = text.partition("\n")
+            p["title"] = first[len("Title:"):].strip()
+            p["custom_title"] = True
+            text = text.lstrip("\n")
+        elif text.startswith("Hook:"):
+            first, _, text = text.partition("\n")
+            p["hook"] = first[len("Hook:"):].strip()
+            text = text.lstrip("\n")
+        else:
+            break
     blocks = []
     for raw in re.split(r"\n\s*\n", text.strip()):
-        b = " ".join(line.strip() for line in raw.strip().splitlines())
+        lines = [line.strip() for line in raw.strip().splitlines() if line.strip()]
+        if not lines:
+            continue
+        if all(line.startswith("- ") for line in lines):
+            blocks.append(("ul", [line[2:].strip() for line in lines]))
+            continue
+        b = " ".join(lines)
         if b.startswith("## "):
             blocks.append(("h2", b[3:]))
         elif b.startswith("> "):
@@ -101,12 +116,19 @@ def load_rewrite(p):
         else:
             blocks.append(("p", b))
     p["blocks"] = blocks
-    p["paras"] = [t for kind, t in blocks if kind in ("p", "quote")]
+    p["paras"] = [
+        (" ".join(t) if kind == "ul" else t)
+        for kind, t in blocks
+        if kind in ("p", "quote", "ul")
+    ]
 
+
+SLUGS_FILE = HERE / "slugs.json"
+SLUGS = json.load(open(SLUGS_FILE)) if SLUGS_FILE.exists() else {}
 
 for p in POSTS:
     load_rewrite(p)
-    p["slug"] = slugify(p["title"])
+    p["slug"] = SLUGS.get(str(p["num"])) or slugify(p["title"])
     p["path"] = f"{SERIES}{p['slug']}"
     p["mins"] = max(2, round((words(p) + 60) / 220))
 assert len({p["slug"] for p in POSTS}) == len(POSTS), "duplicate slugs"
@@ -269,6 +291,9 @@ def post_page(i, p):
                 body.append(f"<h2>{inline(text)}</h2>")
             elif kind == "quote":
                 body.append(f"<blockquote>{inline(text)}</blockquote>")
+            elif kind == "ul":
+                items = "".join(f"<li>{inline(it)}</li>" for it in text)
+                body.append(f"<ul>{items}</ul>")
             elif kind == "diagram" and diag:
                 body.append(diag[1]())
             elif kind == "screenshot" and screenshot_for(p):
@@ -419,6 +444,19 @@ print(f"wrote hub + {len(POSTS)} posts to {OUT}")
 
 schedule = {p["path"]: p["release"] for p in sorted(POSTS, key=lambda q: q["release"])}
 (ROOT / "worker" / "rooster-schedule.json").write_text(json.dumps(schedule, indent=1) + "\n")
+
+seo_pages_path = ROOT / "src" / "seo" / "pages.json"
+if seo_pages_path.exists():
+    seo_pages = json.loads(seo_pages_path.read_text())
+    seo_changed = False
+    for p in POSTS:
+        if p.get("custom_title"):
+            entry = {"title": plain(p["title"]), "description": plain(p["hook"])}
+            if seo_pages.get(p["path"]) != entry:
+                seo_pages[p["path"]] = entry
+                seo_changed = True
+    if seo_changed:
+        seo_pages_path.write_text(json.dumps(seo_pages, indent=1, ensure_ascii=False) + "\n")
 
 band_posts = [BY_NUM[n] for n in ORDER[:6]]
 cards = "".join(f'''
