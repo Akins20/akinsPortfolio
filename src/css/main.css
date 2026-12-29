@@ -28,6 +28,43 @@
   font-style: normal;
   font-display: swap;
 }
+/* Stand-ins with the same width and line height as Plex, so nothing moves when the font arrives */
+@font-face {
+  font-family: "Plex Stand-in A";
+  src: local("Arial"), local("Liberation Sans");
+  font-weight: 100 500;
+  size-adjust: 101.1%;
+  ascent-override: 101.4%;
+  descent-override: 27.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Stand-in A";
+  src: local("Arial Bold"), local("Liberation Sans Bold");
+  font-weight: 600 700;
+  size-adjust: 97%;
+  ascent-override: 105.7%;
+  descent-override: 28.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Stand-in R";
+  src: local("Roboto");
+  font-weight: 100 500;
+  size-adjust: 101.3%;
+  ascent-override: 101.2%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Stand-in R";
+  src: local("Roboto Bold"), local("Roboto");
+  font-weight: 600 700;
+  size-adjust: 101.8%;
+  ascent-override: 100.7%;
+  descent-override: 27.0%;
+  line-gap-override: 0%;
+}
 @font-face {
   font-family: "IBM Plex Sans";
   src: url("/assets/fonts/plex-sans-var-italic.woff2") format("woff2");
@@ -126,8 +163,8 @@
   --color-white: #fff;
   --color-black: #000;
 
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", "Plex Stand-in A", "Plex Stand-in R", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "IBM Plex Sans", "Plex Stand-in A", "Plex Stand-in R", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --breakpoint-xs: 30rem;
@@ -1073,6 +1110,7 @@ a.line-row:hover .row-title { color: var(--accent); }
 }
 
 /* Quiet Text Filter (NO chips/pills) */
+html:not(.js) [data-filter-bar] { display: none; }
 .text-filter {
   display: flex;
   flex-wrap: wrap;

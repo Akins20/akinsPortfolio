@@ -5,7 +5,6 @@ export function initFilter() {
   if (!bar) return;
   const items = [...document.querySelectorAll('[data-tags]')];
   const count = document.querySelector('[data-filter-count]');
-  bar.hidden = false;
 
   const apply = (tag) => {
     let shown = 0;
