@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Shipping a social backend alone, one attack at a time</title>
-  <meta name="description" content="With nobody to review my code, I made a hostile review the gate for every phase. It kept finding ways someone could knock the server over.">
+  <title>Security reviews for a social backend, phase by phase</title>
+  <meta name="description" content="I built the server for Rooster’s social side in nine phases and reviewed each before the next. Most faults found were ways to overload it.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/shipping-a-social-backend-phase-by-phase-with-an-adversarial">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Shipping a social backend alone, one attack at a time">
-  <meta property="og:description" content="With nobody to review my code, I made a hostile review the gate for every phase. It kept finding ways someone could knock the server over.">
+  <meta property="og:title" content="Security reviews for a social backend, phase by phase">
+  <meta property="og:description" content="I built the server for Rooster’s social side in nine phases and reviewed each before the next. Most faults found were ways to overload it.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/shipping-a-social-backend-phase-by-phase-with-an-adversarial">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/shipping-a-social-backend-phase-by-phase-with-an-adversarial.jpg">
-  <meta property="og:image:alt" content="Shipping a social backend phase by phase, with an adversarial self-review that kept finding real DoS holes, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="Security reviews for a social backend, phase by phase, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-04-07">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shipping a social backend alone, one attack at a time">
-  <meta name="twitter:description" content="With nobody to review my code, I made a hostile review the gate for every phase. It kept finding ways someone could knock the server over.">
+  <meta name="twitter:title" content="Security reviews for a social backend, phase by phase">
+  <meta name="twitter:description" content="I built the server for Rooster’s social side in nine phases and reviewed each before the next. Most faults found were ways to overload it.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/shipping-a-social-backend-phase-by-phase-with-an-adversarial.jpg">
-  <meta name="twitter:image:alt" content="Shipping a social backend phase by phase, with an adversarial self-review that kept finding real DoS holes, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="Security reviews for a social backend, phase by phase, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/shipping-a-social-backend-phase-by-phase-with-an-adversarial#post",
-        "headline": "Shipping a social backend phase by phase, with an adversarial self-review that kept finding real DoS holes",
-        "description": "When you build a whole social network’s server alone, nobody is looking over your shoulder when you write a hole someone could knock it over with. So I made the review the gate, and no new phase could start until the last one had survived an attack.",
+        "headline": "Security reviews for a social backend, phase by phase",
+        "description": "I built the server for Rooster’s social side in nine phases and reviewed each before the next. Most faults found were ways to overload it.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/shipping-a-social-backend-phase-by-phase-with-an-adversarial",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/shipping-a-social-backend-phase-by-phase-with-an-adversarial",
         "datePublished": "2027-04-07",
         "dateModified": "2027-04-07",
         "inLanguage": "en",
         "keywords": "backend, security, dos, go",
-        "wordCount": 1315,
+        "wordCount": 655,
         "articleSection": "The public side: Social, Workspace, Status, Space",
         "image": "https://elijahogunbiyi.com/blog/og/shipping-a-social-backend-phase-by-phase-with-an-adversarial.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Shipping a social backend phase by phase, with an adversarial self-review that kept finding real DoS holes",
+            "name": "Security reviews for a social backend, phase by phase",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/shipping-a-social-backend-phase-by-phase-with-an-adversarial"
           }
         ]
@@ -325,32 +325,36 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 5: Social &amp; workspace</p>
-        <h1 class="page-h1">Shipping a social backend phase by phase, with an adversarial self-review that kept finding real DoS holes</h1>
-        <blockquote class="pull mt-6 max-w-[38rem]">When you build a whole social network’s server alone, nobody is looking over your shoulder when you write a hole someone could knock it over with. So I made the review the gate, and no new phase could start until the last one had survived an attack.</blockquote>
-        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-04-07">7 April 2027</time> · 6 min read · Post 48 of 85</p>
+        <h1 class="page-h1">Security reviews for a social backend, phase by phase</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">I built the server for Rooster’s social side in nine phases and reviewed each before the next. Most faults found were ways to overload it.</blockquote>
+        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-04-07">7 April 2027</time> · 3 min read · Post 48 of 85</p>
       </header>
       <div class="pad mt-2"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><line x1="200" y1="120" x2="420" y2="220"/><line x1="420" y1="220" x2="640" y2="110"/><line x1="640" y1="110" x2="860" y2="240"/><line x1="420" y1="220" x2="560" y2="330"/><line x1="860" y1="240" x2="1040" y2="150"/><line x1="560" y1="330" x2="860" y2="240"/><line x1="200" y1="120" x2="300" y2="320"/></g><g class="cv-f"><circle cx="200" cy="120" r="18"/><circle cx="420" cy="220" r="26"/><circle cx="640" cy="110" r="16"/><circle cx="860" cy="240" r="30"/><circle cx="560" cy="330" r="14"/><circle cx="1040" cy="150" r="20"/><circle cx="300" cy="320" r="12"/></g></svg></div></div>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>In the space of about a day, from lunchtime on 13 August to the following morning, I built the entire server behind the app’s social side. That meant profiles, following, photos and video, posts, likes and comments, feeds, search, notifications and the tools for reporting and taking things down. I did it in nine phases, numbered 0 to 8, and the rule I set myself was simple. Each phase ended with a review set up to attack it, and the next phase didn’t begin until every confirmed problem was fixed and checked again on the live server.</p>
-<p>The review worked in two steps. First it looked at the new code through several lenses, such as who’s allowed to see what, how someone could overload it and whether the numbers could be faked, and listed everything that might be wrong. Then each finding was attacked in turn, to prove it was real, and plenty weren’t. In one phase, four of five findings collapsed into a single real problem and two concerns were thrown out entirely, which mattered, because a review that cries wolf soon stops being listened to.</p>
-<h2>The kind of hole a review finds</h2>
-<p>The holes it found were rarely about someone breaking in. Most were what’s called denial of service, where someone doesn’t steal anything but floods the server with cheap requests until it can’t serve anyone else, like a prankster calling a restaurant all night so real customers can’t get through.</p>
-<p>The first phase, which handled profiles and following, had one write the review spotted straight away. Muting someone was the only action with no speed limit at all, so a script could have filled the database with mutes as fast as it could send them. That shaped a rule for everything after it, which was that every write gets a rate limit, a check that the person’s id is even the right shape, and a database link to a real profile, so it can’t point at someone who doesn’t exist.</p>
-<p>The posts phase had a subtler one. When a post scrolls past on your screen, the app tells the server you’ve seen it, and the server keeps a small marker in Redis, a fast store held in memory, so it doesn’t count the same view twice. The server was creating that marker for any id that merely looked valid, before checking the post existed, so a client sending batches of random ids could have written around 30,000 junk markers an hour. Now the server first looks up the real posts in one go, checking they exist, haven’t been deleted and weren’t written by the person viewing them, and only then writes any markers. Fifty random ids now write none.</p>
-<p>Video uploads had the most expensive hole. Uploads arrive in chunks, and starting one only checked whether you had storage allowance left, without reserving any of it. So someone could start upload after upload, abandon each halfway and fill the shared disk entirely outside their 2 GB allowance, at a rate the review put at about 60 GB a day for each account. Now the space is set aside the moment an upload starts, handed back on every path where it fails, and a background sweeper refunds anything left behind by abandoned uploads.</p>
-<p>The video converter needed a hard ceiling too. Videos were limited to 90 seconds, but that limit trusted the video file’s own description of how long it was, and a file that claimed to be zero seconds long slipped straight through and could keep the server’s only processor busy for fifteen minutes. Now the converter stops after 91 seconds of output whatever the file claims, uses one processor thread, and refuses any file that won’t say how long it is.</p>
-<h2>Locks that stay shut</h2>
-<p>Behind those fixes sat a few deliberate choices. Redis is set so it never throws data away when it fills up, because the speed limits live there too, and if Redis quietly dropped a speed-limit record to make room, that limit would simply stop working. For the same reason, if the limiter can’t reach Redis, it says no rather than yes. That’s called failing closed, the way a good fire door stays shut when the power goes.</p>
-<p>The social server is its own program, separate from the chat server, but you sign in once and use both. When your phone sends its sign-in token, the social server asks the chat server who you are over a private connection on the same machine, then remembers the answer for 60 seconds. It files that answer under a scrambled fingerprint of the token, made with a one-way function called SHA-256, rather than the token itself, so a raw token is never stored, and if you sign out everywhere, the social server finds out within a minute. Blocks are checked fresh whenever you do something to another person and only remembered for reading, because one review found that a stale memory of who’d blocked whom could let a follow slip through in that minute.</p>
-<p>Notifications needed the chat server to send pushes, which meant one server telling the other to buzz a phone. Every copy of the app carries the ordinary app key, so that key couldn’t be enough, and the push route uses its own secret that only the two servers know. It’s also blocked from the outside by the reverse proxy, the program that stands at the front door and passes requests inward, and it only listens on the machine itself. That’s three locks, and any one of them is enough on its own.</p>
-<h2>What the phase reviews couldn’t see</h2>
-<p>By mid-morning on the 14th all nine phases were done, built, deployed and tested end to end, and every phase review had come back clean. Even so, I ran one more review over the whole server at once, through six lenses this time, because a review that only sees one phase can’t see the mistakes that sit between phases. It found around thirteen more problems.</p>
-<p>Two of those still bother me. Deleting a post cleans up its photos afterwards, and that clean-up was tied to the request itself, so if your phone disconnected halfway through deleting a post of ten photos, the clean-up stopped, the leftovers were orphaned and your storage allowance stayed used up forever. I fixed it by letting that work finish even after the phone has gone. The other was quieter. Lists such as followers or comments are loaded a page at a time, and the code never checked whether the database had stopped partway through. A failure mid-page could therefore look like a short page, and the app would decide it had reached the end of the list when it hadn’t.</p>
-<h2>A small box and one big rule</h2>
-<p>All of this runs on Postgres 18 and Redis 8 on a single machine with 1.6 GB of memory and one processor, which is part of why denial of service worried me so much. On a box that small, one cheap trick could take everything down.</p>
-<p>Looking back, the reviews produced about twenty rules I still follow, and one came up so often that it became the main one. Every public number, whether views, likes or shares, can be pumped up by someone trying to game it, so duplicates and people counting their own posts have to be filtered out at the moment the number is written, before any feed ever ranks on it. The share counter was the clearest case, because before its review one account could have shared its own post about 2,880 times a day. By that afternoon it counted each person once a day and never the author, and the app went out with the social side switched on.</p>
+<p>Building the server for Rooster’s social side took about a day, from lunchtime on 13 August to the next morning. It covers profiles, following, photos, video, posts, likes, comments, feeds, search, notifications and moderation tools. I split it into nine phases, numbered 0 to 8. Each phase started only when every confirmed fault in the previous one was fixed and checked on the live server.</p>
+<p>Each review had two steps. The first listed possible faults: access to private data, overload, faked numbers. The second tried to prove each one. In one phase, four of five findings were the same fault and two other concerns were dropped.</p>
+<p>Most real faults were denial of service, where cheap requests keep the server too busy for everyone else.</p>
+<h2>Mutes without a limit</h2>
+<p>In the first phase, muting someone was the only action without a rate limit. A script could have filled the database with mutes. Since then every write has a rate limit, a check of the id’s format, and a database link to an existing profile.</p>
+<h2>View markers for posts that do not exist</h2>
+<p>The app reports which posts you have seen, and the server stores a marker in Redis, an in-memory store, so a view counts once. It created the marker for any id that looked valid. Random ids could have added about 30,000 useless markers an hour.</p>
+<p>The server now looks up the posts first. They must exist, must not be deleted, and must not be your own. Fifty random ids write nothing.</p>
+<h2>Uploads that were never finished</h2>
+<p>Starting a video upload checked your 2 GB allowance but did not reserve space. By starting uploads and leaving them, one account could have written about 60 GB a day. Space is now reserved at the start, returned on failure, and a background job cleans up abandoned uploads.</p>
+<h2>Videos that lie about their length</h2>
+<p>Videos may be 90 seconds long. The converter believed the length stated in the file, so a file that claimed zero seconds could keep the only processor busy for fifteen minutes. It now stops after 91 seconds of output, uses one thread, and refuses files without a length.</p>
+<h2>Sign-in and private routes</h2>
+<p>Redis is set to never delete data when it is full, because the rate limits are stored there. If the limiter cannot reach Redis, the request is refused.</p>
+<p>The social server is a separate program. It asks the chat server who you are, over a private connection on the same machine, and keeps the answer for 60 seconds under a SHA-256 hash of your sign-in token. The token itself is not stored. Blocks are checked fresh before every action, since a review showed that a cached answer could let a follow through within that minute.</p>
+<p>The route that sends push notifications has its own secret, known only to the two servers. The reverse proxy blocks it from outside, and the route listens on the local machine only.</p>
+<h2>One review of everything</h2>
+<p>All nine phases were live by mid-morning on the 14th. A final review covered the full server and found around thirteen more faults.</p>
+<p>Deleting a post removes its photos afterwards. If the phone disconnected during this, the clean-up stopped and the storage allowance stayed used. The work now continues without the phone.</p>
+<p>Lists are loaded a page at a time, and the code did not check whether the database had stopped partway. A failed page looked like the end of the list.</p>
+<p>Shares could be faked as well: one account could have shared its own post about 2,880 times a day. A share now counts once per person per day and never for the author.</p>
+<p>The social server runs on Postgres 18 and Redis 8, on a machine with 1.6 GB of memory and one processor. I wrote down about twenty rules from these reviews. The one I use most is to filter duplicates and self-made counts when a number is written, before any ranking reads it.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>backend</li><li>security</li><li>dos</li><li>go</li></ul>
       </div>
@@ -372,18 +376,18 @@
       <ol class="series-list">
           <li data-release="2027-04-05T06:00:00Z"><a href="/blog/building-rooster/a-30-second-storage-restart-that-silently-destroyed-every-queued" class="series-item" style="--part: #16a34a">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 47 &middot; Social &amp; workspace</span>
-            <span class="series-item-title">A 30-second storage restart that silently destroyed every queued upload</span>
-            <span class="series-item-meta">6 min read</span>
+            <span class="series-item-title">Moving uploads to object storage without losing videos</span>
+            <span class="series-item-meta">3 min read</span>
           </a></li>
           <li data-release="2026-12-30T06:00:00Z"><a href="/blog/building-rooster/a-deterministic-for-you-feed-and-the-14-bugs-an-adversarial" class="series-item" style="--part: #16a34a">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 46 &middot; Social &amp; workspace</span>
-            <span class="series-item-title">A deterministic “For You” feed, and the 14 bugs an adversarial review caught before it shipped</span>
-            <span class="series-item-meta">7 min read</span>
+            <span class="series-item-title">How the For You feed in Rooster ranks posts</span>
+            <span class="series-item-meta">4 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/a-30-second-storage-restart-that-silently-destroyed-every-queued" data-release="2027-04-05T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 47</span><span class="blog-post-nav-title">A 30-second storage restart that silently destroyed every queued upload</span></a><a href="/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out" data-release="2027-04-09T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 49</span><span class="blog-post-nav-title">A moderation gate that fails open because the AI credits ran out</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/a-30-second-storage-restart-that-silently-destroyed-every-queued" data-release="2027-04-05T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 47</span><span class="blog-post-nav-title">Moving uploads to object storage without losing videos</span></a><a href="/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out" data-release="2027-04-09T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 49</span><span class="blog-post-nav-title">Content checks for public statuses when the AI is down</span></a></div>
     </nav>
   </main>
 

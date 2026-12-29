@@ -1,31 +1,36 @@
-Hook: I moved the app's photos and videos onto proper storage so the server could one day grow past a single machine. The next morning, a review found that a 30-second storage restart would quietly destroy every video waiting in line.
+Title: Moving uploads to object storage without losing videos
+Hook: A 30-second storage restart would have deleted every queued video. The worker now separates a missing file from storage it cannot reach.
 
-On 13 August, the social side of the app learned to handle media. Photos arrived in one request and were redrawn into three sizes, while videos arrived in small resumable chunks, so a dropped connection didn't mean starting again, and then waited in a queue for a single worker to transcode them. Transcoding simply means converting a video into a standard format and size that every phone can play smoothly, and I used ffmpeg, the free tool nearly everyone uses for this. Everything was saved onto the server's own disk, in a folder for each person, and that afternoon it all worked.
+On 13 August I added photo and video uploads to Rooster's social features. Photos are resized to three sizes. Videos arrive in chunks so an upload can resume after a lost connection. A worker then converts them with ffmpeg, a command-line video tool. All files were on the server's own disk.
 
-The trouble was that the disk was a dead end. An hour later I was preparing the social server to run on more than one machine, so that the part answering requests and the part doing the heavy video work could live apart, and every piece of that plan was easy except one. Uploads, serving and transcoding all assumed they shared one disk, and a file sitting on one machine's disk simply can't be reached by another machine. I wrote in the commit that this was the one remaining blocker, and the next step was obvious.
+An hour later I wanted to be able to run the video worker on a second machine. That was not possible while uploads, delivery and conversion shared one disk.
 
-## Putting a door in front of the disk
+## A storage interface
 
-So I put a door in front of the storage. In code, that door is an interface, which is a short list of things any storage must be able to do. Mine had five, which were saving something from memory, saving a file, fetching an object into a file, sending an object to a phone and deleting one. Every object got a name made from its owner, its id and which size it was, and from then on the rest of the code only ever asked the door for things by name, without knowing or caring where they actually lived.
+I put an interface between the code and the disk with five operations: save from memory, save a file, fetch an object into a file, send an object to a phone, and delete one. Each object has a name made of its owner, its id and its size.
 
-Behind the door I put two kinds of storage. One is the plain disk I already had, which needs no setup at all, so a fresh install still works with nothing new. The other speaks S3, a way of talking to storage that began with one cloud service and has become a common language that many storage products understand. This kind of storage is called object storage, and it's best thought of as a giant cloakroom, where you hand over a coat, get a ticket and come back later with the ticket, without ever needing to know which rail your coat hangs on.
+Behind it, one version uses the local disk and needs no setup, and the other uses S3, the protocol most object storage understands.
 
-I didn't want to pay for a managed storage service, and it took me a moment to realise I didn't have to. Object storage is software rather than special hardware, so I ran MinIO, a free S3-compatible server, on disk I was already renting. It listens only to the machine it runs on, so nothing outside can reach it directly, and it uses its own account that can touch only the app's own storage area. Phones never talk to it either. They're given signed links, which carry a tamper-proof stamp made with a secret only the server knows, and those links expire, so a link can't be guessed or reused forever. I copied the existing media across, switched the server over and checked that no permanent file was left on the local disk, and by mid-afternoon on the 13th the whole social side was running on object storage.
+I run MinIO, a free S3-compatible server, on disk space I already rent. It accepts connections only from its own machine, and the app's account can reach only the app's storage area. Phones get signed links that expire. By mid-afternoon the existing files were copied and nothing permanent was left on the local disk.
 
-## The morning after
+## The fault in the video worker
 
-By the next morning I'd run a review over the new storage layer, set up to hunt for faults and then confirm each one was real, and it found the worst bug of the lot. The fault wasn't in the storage itself. It was in the video worker, which treated every error from storage as final. If MinIO went away for the half minute a restart takes while videos were waiting, the worker would decide each one was hopeless, mark the job as failed forever, delete its files and hand back the person's storage allowance. In other words, a routine restart would have silently wiped out every queued upload.
+A review the next morning found that the worker treated every storage error as final. If MinIO restarted, which takes about 30 seconds, while videos were waiting, the worker would mark each job as failed, delete its files and give back the storage allowance. All queued uploads would have been lost.
 
-The cause was that the worker couldn't tell "this file doesn't exist" apart from "I can't reach the storage right now", and those mean completely different things. So I taught the storage door to give back one special error that means only "the object is definitely missing", and the worker now behaves differently depending on which it gets. If the original video really is gone, the job fails, because there's nothing left to work with. Any other error, including storage being unreachable, puts the job back in the queue untouched. The attempt it just used isn't counted against it, and it waits a minute before trying again, using the job's "last updated" time as a "not before" time, so an outage leads to gentle retries rather than burning through the job's limited number of attempts.
+The storage code now returns a special error that means the object does not exist. Only then does the job fail. After any other error the job goes back into the queue and waits a minute. The attempt is not counted.
 
-There was a second, sneakier problem in the same place. If a worker took too long, another could reclaim its job, and a stale reclaim could end up deleting a video that had already been published. Now a reclaimed job checks first, and if its video has already moved on, it marks itself done and leaves it alone. To prove all of it, I stopped MinIO right after an upload finished, watched the log say the job had been put back, and started MinIO again, and the video went on to be published with no help from me.
+A second fault was in the same place. When a job took too long, another worker could take it over and delete a video that was already published. A worker that takes over a job now checks the video first and leaves a published one alone.
 
-## A blip that looked like a deletion
+To test it, I stopped MinIO right after an upload and watched the job go back to the queue in the log. After I started MinIO again, the video was published.
 
-Serving had the same blind spot. When a phone asked for a photo and storage didn't answer, the server could reply with a 404, the web's way of saying "this doesn't exist", when the honest answer was a 503, which means "try again shortly". Worse, the reply still carried cache headers I'd set early on, which are notes telling phones and anything in between that they can keep a copy of the answer for a day. A brief storage blip could therefore be remembered for a whole day as if the photo had been deleted. Now only a genuinely missing object becomes a 404, everything else becomes a 503, and on both kinds of storage every error reply has those caching notes stripped off. I checked that too by stopping MinIO mid-test and watching a working photo turn into a 503 with no caching notes, then come back when MinIO did. Video seeking still works, because the server can hand over just the slice of a video you jumped to.
+## Wrong 404s kept for a day
 
-## A slow disk underneath
+When a phone asked for a photo and storage did not answer, the server could reply 404, "does not exist". The reply also carried cache headers that allowed phones to keep it for a day. A short outage could make a photo look deleted until the next day.
 
-That said, one honest limit sat under all of this. The disk in that machine is the slow, spinning kind. It's fine at reading a long file from start to finish, at around 160 MB a second, but jumping around to read small scattered pieces takes about 3.4 milliseconds each time, like a record player having to lift and drop its needle for every word. That scattered reading is exactly what both the database and MinIO do all day, so I noted that if they ever get split onto separate machines, the data has to move to NVMe, the much faster solid-state storage that has no needle to move.
+Only a missing object returns 404 now. Other errors return 503, "try again later", and error replies have no cache headers. I stopped MinIO during a test and saw a working photo return 503 and recover once storage was back.
 
-Two rules went into my notes from those two days. Storage errors need sorting into kinds, because missing isn't the same as unreachable and only missing is allowed to destroy anything. And an error reply must never go out with a note telling the world it's safe to keep for a day.
+Seeking to a point in a video still works too, because the server can send part of a file.
+
+## The disk
+
+The machine has a spinning disk. It reads long files at around 160 MB a second, but each seek to another part of the disk takes about 3.4 milliseconds. The database and MinIO both read in small pieces all day. If I split them onto separate machines, the data should move to NVMe solid-state drives.

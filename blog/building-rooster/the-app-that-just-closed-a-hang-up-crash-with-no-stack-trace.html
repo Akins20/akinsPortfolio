@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>A WebRTC hang-up crash with no stack trace</title>
-  <meta name="description" content="Two real phones, great sound, and then the whole app vanished when someone hung up. Finding a native crash that left no explanation.">
+  <title>Why hanging up a call closed the app</title>
+  <meta name="description" content="Ending a call made my own code call itself until Android stopped the app. Answering a video call failed because of a missing camera permission.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="A WebRTC hang-up crash with no stack trace">
-  <meta property="og:description" content="Two real phones, great sound, and then the whole app vanished when someone hung up. Finding a native crash that left no explanation.">
+  <meta property="og:title" content="Why hanging up a call closed the app">
+  <meta property="og:description" content="Ending a call made my own code call itself until Android stopped the app. Answering a video call failed because of a missing camera permission.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace.jpg">
-  <meta property="og:image:alt" content="The app that “just closed”: a hang-up crash with no stack trace, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="Why hanging up a call closed the app, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-02-01">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="A WebRTC hang-up crash with no stack trace">
-  <meta name="twitter:description" content="Two real phones, great sound, and then the whole app vanished when someone hung up. Finding a native crash that left no explanation.">
+  <meta name="twitter:title" content="Why hanging up a call closed the app">
+  <meta name="twitter:description" content="Ending a call made my own code call itself until Android stopped the app. Answering a video call failed because of a missing camera permission.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace.jpg">
-  <meta name="twitter:image:alt" content="The app that “just closed”: a hang-up crash with no stack trace, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="Why hanging up a call closed the app, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace#post",
-        "headline": "The app that “just closed”: a hang-up crash with no stack trace",
-        "description": "My first calls between two real phones sounded great, right up until someone hung up and the whole app vanished without a word of explanation. Video was worse, because the caller’s app died the instant the call connected.",
+        "headline": "Why hanging up a call closed the app",
+        "description": "Ending a call made my own code call itself until Android stopped the app. Answering a video call failed because of a missing camera permission.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace",
         "datePublished": "2027-02-01",
         "dateModified": "2027-02-01",
         "inLanguage": "en",
         "keywords": "webrtc, android, debugging, crash",
-        "wordCount": 1233,
+        "wordCount": 641,
         "articleSection": "Calls and in-call AI",
         "image": "https://elijahogunbiyi.com/blog/og/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "The app that “just closed”: a hang-up crash with no stack trace",
+            "name": "Why hanging up a call closed the app",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace"
           }
         ]
@@ -325,33 +325,28 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 2: Calls</p>
-        <h1 class="page-h1">The app that “just closed”: a hang-up crash with no stack trace</h1>
-        <p class="page-lede">My first calls between two real phones sounded great, right up until someone hung up and the whole app vanished without a word of explanation. Video was worse, because the caller’s app died the instant the call connected.</p>
-        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-02-01">1 February 2027</time> · 6 min read · Post 17 of 85</p>
+        <h1 class="page-h1">Why hanging up a call closed the app</h1>
+        <p class="page-lede">Ending a call made my own code call itself until Android stopped the app. Answering a video call failed because of a missing camera permission.</p>
+        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-02-01">1 February 2027</time> · 3 min read · Post 17 of 85</p>
         <div class="part-cover part-cover-band mt-8"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-f"><rect x="80" y="185.0" width="16" height="30" rx="8"/><rect x="114" y="165.0" width="16" height="70" rx="8"/><rect x="148" y="140.0" width="16" height="120" rx="8"/><rect x="182" y="100.0" width="16" height="200" rx="8"/><rect x="216" y="125.0" width="16" height="150" rx="8"/><rect x="250" y="155.0" width="16" height="90" rx="8"/><rect x="284" y="80.0" width="16" height="240" rx="8"/><rect x="318" y="110.0" width="16" height="180" rx="8"/><rect x="352" y="145.0" width="16" height="110" rx="8"/><rect x="386" y="170.0" width="16" height="60" rx="8"/><rect x="420" y="130.0" width="16" height="140" rx="8"/><rect x="454" y="90.0" width="16" height="220" rx="8"/><rect x="488" y="120.0" width="16" height="160" rx="8"/><rect x="522" y="160.0" width="16" height="80" rx="8"/><rect x="556" y="180.0" width="16" height="40" rx="8"/><rect x="590" y="150.0" width="16" height="100" rx="8"/><rect x="624" y="105.0" width="16" height="190" rx="8"/><rect x="658" y="135.0" width="16" height="130" rx="8"/><rect x="692" y="165.0" width="16" height="70" rx="8"/><rect x="726" y="185.0" width="16" height="30" rx="8"/><rect x="760" y="170.0" width="16" height="60" rx="8"/><rect x="794" y="145.0" width="16" height="110" rx="8"/><rect x="828" y="115.0" width="16" height="170" rx="8"/><rect x="862" y="155.0" width="16" height="90" rx="8"/><rect x="896" y="175.0" width="16" height="50" rx="8"/><rect x="930" y="190.0" width="16" height="20" rx="8"/><rect x="964" y="180.0" width="16" height="40" rx="8"/><rect x="998" y="160.0" width="16" height="80" rx="8"/><rect x="1032" y="140.0" width="16" height="120" rx="8"/><rect x="1066" y="170.0" width="16" height="60" rx="8"/><rect x="1100" y="185.0" width="16" height="30" rx="8"/><rect x="1134" y="190.0" width="16" height="20" rx="8"/><rect x="1168" y="180.0" width="16" height="40" rx="8"/></g></svg></div>
       </header>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>On 16 July I finished the first version of calling, and the only thing I could actually prove that day was the outgoing half. The app could start a call, show the “Calling” screen and hang up again, but a fully connected call needed a second phone, and I didn’t have one on my desk. Under the hood it used WebRTC, which is the technology most apps rely on to send live voice and video straight from one phone to another, in a ready-made Android build called stream-webrtc-android, version 1.3.8.</p>
-<h2>The day it met a second phone</h2>
-<p>The next day I tested it on real phones with a friend, and the audio calls were already smooth, which made the rest more confusing. Hanging up killed the entire app, and a video call killed it the moment it connected. There was no crash dialog and no stack trace, which is the list of function calls an app normally prints when its own code falls over, so all I had was an app that had “just closed” and left nothing behind.</p>
-<p>So I pointed a six-part adversarial review at the build I had shipped, with each part hunting for a different kind of fault, and added logging to the call engine, the code that sets up and tears down calls. Then I watched the phone’s running log while I hung up. It printed <code>REENTRANT end() enter depth=2</code>, then 3, then 4, then 5, then 6, and it kept climbing. That meant my function for ending a call was calling itself over and over. Every call was stacking on top of the last, like plates on a pile, until the memory the underlying C++ code uses to keep track of those calls ran out and Android killed the process outright.</p>
-<h2>One rule, learned the hard way</h2>
-<p>The cause was a single assumption I’d baked in. A call is held together by an object called a PeerConnection, which represents the link to the other phone, and when you close it, the library immediately reports that the connection is now CLOSED. It does that on its own signalling thread, a separate lane of work inside the library, and it does it before <code>close()</code> has even returned. My code treated CLOSED as a sign that the call was over and should be ended, and since I only marked the call as idle at the very last step, ending the call called <code>close()</code>, which reported CLOSED, which ended the call again, forever.</p>
-<p>On top of that, <code>close()</code> and the function that stops the camera both wait on the library’s own threads, which are the same threads that call back into my code. Calling them from inside one of those callbacks was a trap of its own, even without the loop.</p>
-<p>That explained the hang-up, but it didn’t explain why the caller, who had already granted the camera, died the moment a video call connected. The answer was on the other phone. When you answered a call, the app asked for no permissions at all, meaning the prompts Android shows before an app may use the microphone or camera. It then started a foreground service, which is a part of the app that Android lets keep running with a visible notification, and which is how a call holds the microphone and camera when you switch apps. That service announced it would use the camera without ever having been allowed to, and on Android 14 and later, for an app built for Android 16 as mine is, an error at that moment ends the whole process without appeal.</p>
-<p>So the person answering crashed, the server noticed they were gone and told the caller the call had ended, and the caller then ran straight into the same endless loop. Two separate bugs were taking turns to finish each other’s work.</p>
-<p>The review turned up smaller faults hiding behind those two. When someone dismissed the permission dialog, Android handed back an empty list of answers, and my check that “every permission was granted” was quietly true for an empty list, so a dismissed dialog read as a yes. The phones were also throwing away some of the addresses they exchange while finding a route to each other, the small messages WebRTC calls ICE candidates, whenever one arrived before the other phone’s description of the call. Meanwhile the state of the call was being copied from three threads at once and losing updates, so a late “connected” could bring a dead call screen back to life.</p>
-<h2>Five rules for the hottest code in the app</h2>
-<p>By the time I committed the fix, less than a day after the first calling client, I had written five rules into the engine. Claim the call under a lock and mark it idle before touching anything in the native library. Never end a call on CLOSED, because that is only my own teardown echoing back, while FAILED is the real signal that something went wrong. Throw everything away on a background worker in a fixed order, the camera first, then the connection, then the pieces feeding it.</p>
-<p>The last two were about leftovers. Every video view is detached from its stream before that stream is destroyed, and a counter numbers each call, so that slow setup work for a call that has already ended notices it’s out of date and cleans up after itself. Answering now asks for permissions first, and the service only declares the kinds of access it actually holds, refusing to start rather than taking the app down with it.</p>
-<p>Twenty minutes after that commit I found two more problems while I was still digging. The server fetched the credentials for TURN, a relay server that carries the call when two phones can’t reach each other directly, only after telling the other side to go ahead. That meant an offer could reach a phone that wasn’t ready for it. The messages that move a call forward were also being sent on a best-effort path that drops them when a queue is full, which doesn’t degrade a call so much as strand it.</p>
+<p>On 16 July I finished Rooster’s first WebRTC calling client on <code>stream-webrtc-android</code> version 1.3.8. With only one phone on my desk, I could only test the outgoing “Calling” screen. On 17 July I placed real calls with a friend. Audio worked smoothly until someone hung up, when the app vanished with no crash dialog and no stack trace. Video calls killed the caller’s app the instant the call connected.</p>
+<h2>Finding the cause</h2>
+<p>I ran a six-part adversarial review on the build and added logging to the call engine. Watching Android logs while hanging up printed <code>REENTRANT end() enter depth=2</code>, then 3, 4, 5 and 6 until the memory for nested calls ran out and Android killed the process.</p>
+<p>Closing WebRTC’s <code>PeerConnection</code>, the object holding the link to the other phone, fires a <code>CLOSED</code> callback right away on WebRTC’s signalling thread before <code>close()</code> even returns. My engine treated <code>CLOSED</code> as a sign that the call had ended and only marked the call idle at the very last step. Ending a call called <code>close()</code>, which fired <code>CLOSED</code>, which called <code>end()</code> again forever. Calling <code>close()</code> or stopping the camera inside WebRTC callbacks also risked deadlocks because both wait on WebRTC’s own threads.</p>
+<p>The video-connect crash started on the answering phone. Answering asked for no microphone or camera permissions before starting a foreground service, the persistent-notification component that keeps audio and camera alive when you switch apps. On Android 14 and later, for an app built for Android 16 as mine is, declaring camera access on a foreground service without permission ends the process at once. The answering phone crashed, the server told the caller the call had ended, and the caller fell straight into the hang-up teardown loop.</p>
+<p>The review found three more bugs underneath. Dismissing a permission dialog returned an empty list where my “every permission granted” check returned true. ICE candidates, the network route addresses WebRTC exchanges, were dropped if they arrived before the other phone’s call description. Call state was also copied from three threads at once and lost updates, so a late “connected” event could bring back a dead call screen.</p>
+<h2>Five teardown rules</h2>
+<p>Less than a day after the first client, I committed five rules into the call engine. First, acquire a lock and mark the call idle before touching any native WebRTC object. Second, ignore <code>CLOSED</code> callbacks, because they only echo local teardown, and act on <code>FAILED</code> for real link errors. Third, tear everything down on a background worker in one fixed order: camera first, then the connection, then media sources.</p>
+<p>Fourth, detach every video view before destroying its stream. Fifth, tag each call with a counter so slow setup work for an ended call notices it is out of date and cleans up. Answering now asks for permissions first. The foreground service declares only permissions it holds and refuses to start instead of crashing.</p>
+<p>Twenty minutes later I fixed two server bugs. The server had fetched TURN relay credentials, used when phones cannot connect directly, only after telling the other phone to go ahead. Call signalling messages also ran over a best-effort path that dropped them whenever a queue filled up.</p>
 <figure class="phone-shot"><picture><source type="image/webp" srcset="/assets/shots/rooster-call.webp"><img src="/assets/shots/rooster-call.jpg" alt="A voice call in Rooster" width="540" height="960" loading="lazy" decoding="async"></picture><figcaption class="meta mt-3">From Rooster’s Google Play listing</figcaption></figure>
-<p>That same afternoon, with 1:1 video finally confirmed working, I started on group calls, and a review of that work caught a lock held across a call into the library that was waiting on the same lock. It was a deadlock from the same family as the hang-up crash, and I caught it only because I’d spent the morning learning how that family behaves.</p>
-<h2>What it cost, and what lasted</h2>
-<p>To be fair to the bug, it cost me a whole working session to learn one rule, and it left locking and ordered teardown on the busiest path in the app. I wrote the rules up as a post-mortem that has to be read before anyone touches the call engine again, and that someone is usually me.</p>
-<p>The rules have since been tested by change. In November I taught calls to recover from a dropped connection, so FAILED no longer ends a call straight away and is retried until recovery gives up. In December I rewrote the engine as shared code, so that the iPhone app could use the same one, and the comment above the CLOSED case still says, in so many words, that it is only this phone’s own teardown reporting back.</p>
+<p>That afternoon, once 1:1 video calls stayed up, I started group calls. A review caught a related deadlock where a lock stayed held while calling into WebRTC on a path waiting for the same lock.</p>
+<h2>How the rules held up</h2>
+<p>I wrote the five rules into a post-mortem required before anyone touches the call engine. That left extra locking and ordered teardown on the hottest path in the app. In November I added dropped-connection recovery so <code>FAILED</code> retries before ending a call. In December I rewrote the engine in shared code for the iPhone port and kept the guard that ignores <code>CLOSED</code>.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>webrtc</li><li>android</li><li>debugging</li><li>crash</li></ul>
       </div>
@@ -373,18 +368,18 @@
       <ol class="series-list">
           <li data-release="2027-02-03T06:00:00Z"><a href="/blog/building-rooster/costing-an-ai-that-bills-you-for-the-whole-conversation-on-every" class="series-item" style="--part: #be123c">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 18 &middot; Calls</span>
-            <span class="series-item-title">Costing an AI that bills you for the whole conversation on every turn</span>
-            <span class="series-item-meta">6 min read</span>
+            <span class="series-item-title">What a voice call with Gemini Live costs per minute</span>
+            <span class="series-item-meta">3 min read</span>
           </a></li>
           <li data-release="2027-02-05T06:00:00Z"><a href="/blog/building-rooster/the-setter-that-did-nothing-decompiling-the-webrtc-jar-to-find" class="series-item" style="--part: #be123c">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 19 &middot; Calls</span>
-            <span class="series-item-title">The setter that did nothing: decompiling the WebRTC jar to find the AI’s missing voice</span>
-            <span class="series-item-meta">5 min read</span>
+            <span class="series-item-title">Working around a dead audio hook in Android WebRTC</span>
+            <span class="series-item-meta">3 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library" data-release="2027-01-29T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 16</span><span class="blog-post-nav-title">The AGPL problem hiding in the encryption library</span></a><a href="/blog/building-rooster/costing-an-ai-that-bills-you-for-the-whole-conversation-on-every" data-release="2027-02-03T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 18</span><span class="blog-post-nav-title">Costing an AI that bills you for the whole conversation on every turn</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library" data-release="2027-01-29T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 16</span><span class="blog-post-nav-title">Replacing libsignal because of its licence</span></a><a href="/blog/building-rooster/costing-an-ai-that-bills-you-for-the-whole-conversation-on-every" data-release="2027-02-03T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 18</span><span class="blog-post-nav-title">What a voice call with Gemini Live costs per minute</span></a></div>
     </nav>
   </main>
 

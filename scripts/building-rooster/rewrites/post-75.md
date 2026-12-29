@@ -1,33 +1,30 @@
-Hook: I had a working app and a small group of real users, so I built a pitch deck. The things I was proudest of as an engineer turned out to be exactly what an investor doesn't want to see.
+Title: What I changed in my pitch deck after feedback
+Hook: The first version listed code, tests and frameworks. The new one starts with users, daily use and AI cost, and marks every target as a target.
 
-On 23 November I sat down to build a pitch deck, the short set of slides a founder uses to explain to an investor what they've made, where it's going and why it deserves backing. It came to 16 slides in widescreen, and I put into it everything I thought showed how serious the project was. Most of that, as I found out, was the wrong kind of serious.
+On 23 November I built a pitch deck for Rooster with 16 slides.
 
-## What I put in first
+## The first version
 
-The part I got right was the traction, which is the evidence that real people are using the thing, and I cited it carefully. The app had more than 50 users, and at least 15 of them were daily active users, meaning people who opened it on any given day, which is roughly one in three. It had been public on the Play Store since 29 October across seven countries, and in its first three weeks there it had shipped 9 updates, from version 1.88.0 to 1.93.0. Every one of those could be checked against the release history, and that was the point of choosing them. For a chat app the ratio matters more than the total, since one in three opening it daily says people are actually talking there, while fifty sign-ups on their own only say that fifty people were curious once.
+The first deck included usage figures: more than 50 users, with at least 15 opening the app every day, about one in three. The app had been public on the Play Store since 29 October in seven countries. In its first three weeks there it had 9 updates, from 1.88.0 to 1.93.0. All of this can be checked in the release history.
 
-The cost figures were the ones I trusted most. A month earlier I'd built a meter that records what every call to the AI model costs at the moment it's made, so the cost of running the AI features per person wasn't an estimate. It was a sum of real charges, and I could trace each one back to the request that caused it.
+It also showed the AI cost per person, calculated from my meter, which records what each model call costs.
 
-The rest of the deck, though, was me showing my work. I'd been building alone since July, and I was proud of how much there was, so I listed it. How big the codebase had grown, how many tests protected it, how many changes had gone in, which frameworks and libraries it stood on. To me those numbers said that one person had built something large and careful, and I expected them to impress.
+The other slides were about the work: the size of the code, the tests, the changes and the frameworks. I had worked on it alone since July and wanted to show how much there was.
 
-## The feedback that reshaped it
+## The feedback
 
-They didn't. The feedback I got was blunt, and it rearranged the whole deck. Investors don't care about lines of code, test files, commits or frameworks, and when those are listed proudly they read as warning signs rather than strengths. A founder who leads with how much was built is telling the investor that effort is what they measure, when the investor is trying to find out whether anyone wants the product and whether that's growing.
+I was told that investors do not look at lines of code, test files, commits or frameworks, because those only show effort. They ask if people want the product and if the number of users is growing.
 
-The second rule was about honesty in numbers. Every figure on a slide has to be real, and if it's a target rather than something that's already happened, it has to be labelled as a target. A plan like the iPhone app, which I was aiming at February 2027, can sit on a slide looking exactly like a fact unless you mark it clearly. The same goes for any growth figure about the future, since a number of users you hope to reach is a target however confident you feel about it, and it has to wear that label.
+Every number has to be real, and targets have to be labelled. The iPhone app, which I expect in February 2027, must be marked as a plan on its slide.
 
-The third rule was about order. A deck should lead with where the product is now and where it's going, and only then, if at all, with how it was built. That's close to the opposite of how an engineer naturally tells the story, which is from the foundations up, because that's the order you lived it in.
+The order matters too. A deck starts with the product as it is now and where it is going. How it was built comes last, if it is in there at all.
 
-## Rewriting it for the person reading it
+## The new version
 
-So I rewrote it. It now opens with traction, the users and how many come back each day, followed by the cost figures with their sources, and every forward-looking number is marked plainly as a target. The milestones are dated, and anything that hasn't happened yet says so.
+The revised deck opens with total users and how many of them come back each day. The cost figures follow with their source, targets are marked, and milestones have dates.
 
-The hard part was cutting the engineering detail. For a solo technical founder, that detail is the proof of months of work, and it's exactly the thing you most want on the wall. For an investor it's noise, and worse than noise, because it suggests the founder is watching the wrong numbers.
+I removed the engineering slides. That was the hardest part, because they showed months of work.
 
-Looking back, it's the same lesson I'd been learning about the app from the other direction. In early November my own data had told me to stop worrying about reach and fix the moment a new person finds someone to talk to, because that's what decides whether they stay. Retention, how many people keep coming back after their first visit, is what an investor looks for in a deck, and it's also what I should have been looking at in my own dashboards all along. Neither of them cares how hard the thing was to build.
+In a chat app, investors look at retention, meaning how many people come back. That had been the main problem in my own numbers in early November.
 
-## What stays out of this post
-
-The deck is finished, and some of what's in it stays out of this write-up on purpose. That includes the terms of any raise, how the money would be spent, the size of the market, the competitors I named and anyone's personal details. None of that is what I learned about pitching, which is the part worth passing on.
-
-What I did learn is that a deck is written for its reader, not its author. An engineer counts commits, and an investor counts people who use the product and whether there are more of them each month. The build numbers I was proudest of didn't make the final version, and the slide that replaced them opens with fifteen people who come back every day.
+I have left the terms, use of funds, market size and named competitors out of this post.

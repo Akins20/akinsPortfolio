@@ -1,37 +1,36 @@
-Hook: Turning one-to-one calls into group calls meant rewriting the most dangerous file in the app, on the same day it had stopped crashing. So before shipping I set an adversarial review loose on my own changes, and it found fifteen defects.
+Title: What a review found in my group-call code
+Hook: Group calls could leave your microphone on after everyone had left, and two people calling at once could stop the server. Both were fixed before release.
 
-The worst thing the review found wasn't even in the code I'd just written. It was in the server, in code from the day before, and it meant that two people pressing the call button in the same group chat at the same moment could take down every call on the server at once. I only found it because I'd gone looking for trouble somewhere else.
-
-That somewhere else was group calling. On the morning of 17 July I'd finally got one-to-one video calls working on real phones, after a crash on hang-up that I've written about separately, and that afternoon I started extending them to groups. The approach was a full mesh, which means every phone holds a separate connection to every other phone on the call and sends its own sound and video down each one. A one-to-one call becomes simply the case with a single connection, or leg.
+On the morning of 17 July I got one-to-one video calls working on real phones after fixing a hang-up crash. That afternoon I began extending calls to groups. I used a full mesh, where every phone holds a separate connection, or leg, to every other phone on the call and sends its audio and video down each one. A one-to-one call became a group call with one leg.
 
 ## Fifteen findings from six reviewers
 
-Because the change touched the call engine, the code that sets up and tears down calls and the place where one mistake can crash the whole app, I didn't trust my own reading of it. I ran what I call an adversarial review against the diff, which is the set of changes between the old code and the new. It used four reviewers, each looking through a different lens, plus two sceptics whose job was to argue with whatever the others found, and together they surfaced 15 defects, around 11 of which were real.
+Because this rewrite touched the call engine, I did not trust my own reading of the diff. I ran an adversarial review with four reviewers looking from different angles and two sceptics whose job was to challenge each finding. Together they surfaced 15 defects, around 11 of which were real.
 
-The one that frightened me most on the phone side was about how a group call ends. When a leg failed, the code that handled it checked a "group" flag before deciding whether to end the call, and the check was written so that it could never end a group call at all. That meant if the last other person dropped off, you'd be left on a screen that said "Connected" with your microphone still live and nobody on the other end, which is about the worst thing a calling app can do quietly.
+The worst phone bug was about how a group call ends. When a leg failed, the code checked a "group" flag before ending the call. That check was written so it could never end a group call. If the last other person dropped off, your screen stayed on "Connected" with your microphone live and nobody on the other end.
 
-So I changed the rule to decide on what survives the drop, ending the call when no legs are left, and never on whether it's a group. That made one-to-one calls the same rule rather than a special case, which is usually a sign the logic is finally the right shape.
+I changed the rule to look at what survives the drop. The call ends when zero legs remain, never based on whether it is a group. One-to-one calls now use the same rule.
 
-## The defects that were waiting to crash
+## Crashes inside the rewrite
 
-Several of the other findings were crashes in waiting. When someone left, the code destroyed their connection without first unhooking the video views that were still drawing their picture, which is a use-after-free, the kind of bug where code keeps using memory after it's been handed back. On a phone that ends with a segmentation fault, a crash so abrupt that the operating system simply ends the app.
+Several other findings were crashes waiting for real use. When someone left, the code destroyed their connection before unhooking the video views drawing their picture. That use-after-free bug triggers a segmentation fault and kills the app.
 
-The rewrite had also lost every one of the liveness checks the one-to-one code made before touching a connection. Background work could hold on to a leg, wait its turn, and then reach for a connection that had already been destroyed, so I put the check back, keyed to that exact leg's identity.
+The rewrite had also dropped the liveness checks the one-to-one code ran before touching a connection. Background work could hold onto a leg, wait its turn and then touch a destroyed connection. I restored the check, keyed to that leg's identity.
 
-The addresses the phones swap while finding a route to each other, which WebRTC calls ICE candidates, were being dropped whenever they arrived before the leg they belonged to existed. That wasn't a rare accident, since the phone making the offer starts sending candidates before the other phone has built its side, so the queue for them had to move outside the leg and be filed under each person's ID. There was also a lock held across a call into the library that could itself be waiting on that same lock, which is a deadlock, two pieces of code each politely waiting for the other forever. I caught that one myself, partly because it belonged to the same family as the morning's hang-up crash.
+ICE candidates, the network route addresses phones swap to find each other, were dropped whenever they arrived before the leg existed. That happens often because the offering phone sends candidates before the other phone builds its side. I moved the candidate queue outside the leg and keyed it by person ID. I also caught a deadlock myself where a lock stayed held across a WebRTC call that waited for the same lock.
 
-The rest were smaller but visible. The video grid worked out its columns from one list and drew another, so a four-person call came out as three ragged rows. A refusal from the server because a call was full was silently swallowed, so the call screen just vanished without saying why.
+Two smaller UI bugs turned up as well. The video grid worked out its columns from one list and drew another, so a four-person call drew three ragged rows. A server refusal saying a call was full was also swallowed, so the call screen closed with no reason.
 
-## The landmine on the server
+## The Go map crash on the server
 
-The server's problem was the one that could hurt everyone. It's written in Go, and when someone joined a call that was already running, one branch of the code let go of its lock and then walked through the table of people on the call. In Go, reading a table while another part of the program writes to it isn't an error you can log and recover from; it's a fatal error that stops the whole program.
+The biggest risk was not in my new phone code. It sat in the Go signalling server from the day before. When someone joined an active call, one branch let go of its lock and walked through the map of people on the call. In Go, reading a map while another routine writes to it is a fatal crash that stops the whole program.
 
-So two people dialling the same conversation at the same moment could bring down the entire signalling server, the part that helps phones find each other and set up calls, and with it every call in progress for everyone. A bug in the phone would crash one person's call, while this one would have crashed all of them at once. The fix was to hold the lock for the whole walk and only send the messages after letting go. While I was in there, the same review turned up a call joined this way that was recorded in the chat as "Missed call" even though it had plainly connected, and after the fix it read "Call ended (0:04)".
+Two people pressing call in the same group at the same moment could bring down the signalling server and every active call on it. I fixed it by holding the lock for the whole walk and sending messages only after releasing it. The same review caught a call joined that way showing in chat as "Missed call" even though it connected. After the fix it showed "Call ended (0:04)".
 
-## Who offers to whom
+## Avoiding glare and setting limits
 
-What came out of all this was a simple rule for setting up legs without glare, which is when both phones try to start the same connection at once, like two people stepping aside for each other in a doorway. Whoever is already in the call offers to the newcomer, and the newcomer only ever answers. The server handles joins one at a time under a lock, so whatever order people arrive in, exactly one side of every pair makes the offer.
+To avoid glare, where both phones send offers at once, I added one rule. Whoever is already in the call offers to the newcomer, and the newcomer only answers. The server handles joins one at a time under a lock, so one side of every pair makes the offer.
 
-Because every phone has to encode a separate stream for each other person, I capped calls on the server at 4 people on video or 8 on audio. I fixed all the defects before release and made the adversarial review a standing rule for anything that touches the call engine. It's expensive to run, but cheap next to a microphone left open on someone or a fatal that takes the server down.
+Because every phone encodes a separate stream for each peer, I capped calls on the server at 4 people on video or 8 on audio. I fixed every defect before release and made adversarial reviews a standing rule for call-engine changes.
 
-One honest gap remained. A true three-way call stayed unverified that day, because my setup couldn't provide three real WebRTC endpoints at once, and a month later, on 19 August, another review found a group fault I'd missed. One invitee declining a group call collapsed the whole call for the people already connected, and a person who never answered could find their phone ringing forever.
+A true three-way call stayed untested that day because my desk setup could not run three real WebRTC endpoints at once. On 19 August another review found a group bug I had missed. One invitee declining a group call collapsed the call for everyone already connected, and someone who never answered could have their phone ring forever.

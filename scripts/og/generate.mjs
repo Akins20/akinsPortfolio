@@ -271,7 +271,7 @@ function siteCards(baseUrl) {
             <div>
               <p class="eyebrow" style="color:#6d1020">About</p>
               <h1>Full-stack &amp; AI engineer in Lagos.</h1>
-              <p class="sub">You deal with one person, from the first call to long after launch.</p>
+              <p class="sub">Websites, apps and the servers behind them.</p>
               <div class="stats">
                 <div class="stat"><strong>4+</strong><span>Years building</span></div>
                 <div class="stat"><strong>4</strong><span>Live products</span></div>
@@ -305,7 +305,7 @@ function siteCards(baseUrl) {
           <div>
             <p class="eyebrow" style="color:#fda4af">Journey · Eight steps</p>
             <h1>From building screens to designing systems.</h1>
-            <p class="sub">How each project pushed the work one layer deeper, from first HTML page to production Android and AI systems.</p>
+            <p class="sub">From mobile screens to backends, whole products and AI agents.</p>
           </div>
           <div class="steps">
             <div><div class="step-n">01</div><div class="step-l">First HTML</div></div>
@@ -484,13 +484,13 @@ function siteCards(baseUrl) {
           </div>
           <div>
             <p class="eyebrow" style="color:#6d1020">Writing</p>
-            <h1>Notes on building things that run themselves.</h1>
-            <p class="sub">Architecture, AI systems, encryption, and the decisions behind live products.</p>
+            <h1>Notes on products I build and run.</h1>
+            <p class="sub">How they work, what broke and what I changed.</p>
           </div>
           <div class="rows">
             <div class="row">Building Rooster: 85 posts in nine parts <span>Series</span></div>
-            <div class="row">An AI newsroom that knows when to ask a human <span>LettsTV</span></div>
-            <div class="row">Selling clothes that don’t exist yet <span>Ogascounty</span></div>
+            <div class="row">How the AI newsroom I built for LettsTV works <span>LettsTV</span></div>
+            <div class="row">How Ogascounty’s print-on-demand store works <span>Ogascounty</span></div>
           </div>
         </div>`
       ),
@@ -518,7 +518,7 @@ function siteCards(baseUrl) {
             <div>
               <p class="eyebrow" style="color:#fda4af">85 posts · Nine parts</p>
               <h1>Building Rooster.</h1>
-              <p class="sub">How a small Android chatbot became a full encrypted messaging app on Google Play in five months, built solo.</p>
+              <p class="sub">How a small Android chatbot became a messaging app on Google Play.</p>
             </div>
             <div class="phones">
               <div class="phone-frame p"><img src="${baseUrl}/assets/shots/v2/chats-md.webp" alt=""></div>
@@ -653,9 +653,9 @@ function standalonePostCards(baseUrl) {
           </div>
           <div class="grid">
             <div>
-              <p class="eyebrow" style="color:#fda4af"><span class="dot" style="background:#f43f5e"></span>Case note · 6 min read</p>
-              <h1>An AI newsroom that knows when to ask a human</h1>
-              <p class="meta">Small AI roles, cheap checks first, and human editors where mistakes hurt most.</p>
+              <p class="eyebrow" style="color:#fda4af"><span class="dot" style="background:#f43f5e"></span>Case note · 4 min read</p>
+              <h1>How the AI newsroom I built for LettsTV works</h1>
+              <p class="meta">AI roles find, draft and check stories. Editors approve the risky ones.</p>
             </div>
             <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/lettstv-technology-960.webp" alt=""></div>
           </div>
@@ -680,9 +680,9 @@ function standalonePostCards(baseUrl) {
           </div>
           <div class="grid">
             <div>
-              <p class="eyebrow" style="color:#93c5fd"><span class="dot" style="background:#3b82f6"></span>Case note · 4 min read</p>
-              <h1>Selling clothes that don’t exist yet</h1>
-              <p class="meta">A switchboard between the shopper, Stripe webhooks, and the printer.</p>
+              <p class="eyebrow" style="color:#93c5fd"><span class="dot" style="background:#3b82f6"></span>Case note · 2 min read</p>
+              <h1>How Ogascounty’s print-on-demand store works</h1>
+              <p class="meta">How the shopper, Stripe and the printer are connected.</p>
             </div>
             <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/ogascounty-shop-960.webp" alt=""></div>
           </div>
@@ -709,9 +709,9 @@ function standalonePostCards(baseUrl) {
             <span class="domain">Infrastructure · Hosting</span>
           </div>
           <div>
-            <p class="eyebrow" style="color:#93c5fd"><span class="dot" style="background:#60a5fa"></span>Infrastructure · 5 min read</p>
-            <h1>When the free plan runs out</h1>
-            <p class="meta">Finding what really ate the hosting quota, fixing caching inside the site, and moving cleanly.</p>
+            <p class="eyebrow" style="color:#93c5fd"><span class="dot" style="background:#60a5fa"></span>Infrastructure · 3 min read</p>
+            <h1>Cutting hosting usage before moving three sites off Vercel</h1>
+            <p class="meta">What used up the free plan, and where each site runs now.</p>
           </div>
           <div class="flow">
             <div class="box"><strong>Quota frozen</strong><span>Uncached SSR &amp; image proxy</span></div>

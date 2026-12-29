@@ -1,31 +1,42 @@
-Hook: I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.
+Title: Booting an Android emulator reliably on a small PC
+Hook: Power cuts, Vulkan and old snapshots kept breaking my only emulator. These are the boot options I use now and the fault behind each one.
 
-An emulator is a pretend phone that runs as a program on your computer, and for a solo developer it's the cheapest way to see an app actually working. Mine was the only test phone I could run, because the machine I did all my device checks on couldn't cope with two at once. So when it broke, everything stopped, and over a few months it broke in more ways than I knew were possible.
+My Windows computer could run one Android emulator at a time, and it was the only test phone I had there. Over a few months it failed in many ways, and several looked like bugs in Rooster.
 
-## A power cut and a wiped account
+## Power cuts
 
-The worst failure came on 23 October, after a power cut. When the emulator next started, Android's core system process, the part that keeps the phone running, crashed in a loop while reading its saved permission settings. Each time it failed with "read failed: EIO", which is the operating system admitting it couldn't read the disk. The cut had corrupted the emulator's data partition, the slice of its virtual disk where apps and settings live.
+On 23 October the emulator would not start after a power cut. Android's system process crashed in a loop while reading its permission settings, with "read failed: EIO". The data partition was damaged.
 
-On an emulator image without Google's apps, I could have reached in with root access, the all-powerful administrator mode, and repaired the damaged file. But I was using a Play Store image, the kind that comes with Google's apps so I can test things like notifications properly, and those images don't allow root. The only repair was `-wipe-data`, which resets the emulator to factory state, and that signs the test account out and throws away its encryption keys and history. On an encrypted messenger, losing the keys means going through the whole business of reclaiming them, and I lost several test-account sign-ins and key reclaims to power cuts along the way.
+I used an image with the Play Store, because I test notifications. Play Store images do not allow root access, so I could not repair the file. The only option was `-wipe-data`, which resets the phone. It signs out the test account and deletes its encryption keys and history. Power cuts cost me several test accounts' keys.
 
-The emulator had a way of haunting me even after I'd stopped using one. On 17 November I deleted and reinstalled the app, and it still demanded my recovery phrase instead of letting me in with my password. That was because my account still listed an emulator as an approved device, one that hadn't run for weeks and could never approve anything again, so the app thought another phone was in use. I fixed it that afternoon so that only a phone heard from in the last week counts as one that can approve.
+A wiped emulator also stays on the account's device list. On 17 November I reinstalled the app on a phone, and it asked for my recovery phrase instead of my password, because an emulator that had not run for weeks was still listed as a device that could approve me. Since that afternoon only a device seen in the last week counts.
 
-## Crashes that weren't mine
+## Crash on boot, exit code 139
 
-That same day I finally traced a different problem, which was the emulator crashing on boot with exit code 139, the code a program leaves behind when it dies from touching memory it shouldn't. Buried in the emulator's own log was the line "Failed to unbox VkDevice", printed just after a Google component called the Rive Android Runtime had started up. Rive draws animations, and it had arrived quietly through a Play Store update, the kind Google's apps install on their own. When it started, it reached for Vulkan, a modern graphics system, and SwiftShader, the software stand-in the emulator uses for graphics, couldn't handle what it asked for and took the whole emulator down with it. The fix was to boot with `-feature -Vulkan`, which simply switches Vulkan off.
+The emulator's log had the line "Failed to unbox VkDevice" right after Google's Rive Android Runtime started. Rive draws animations and had come with a Play Store update. It uses Vulkan, a graphics API, and SwiftShader, the emulator's software renderer, could not handle the request. The option `-feature -Vulkan` turns Vulkan off.
 
-Graphics caused another oddity, too. For a while every screenshot came back solid black, even of the home screen, and that came from the emulator trying to use my computer's graphics card through its driver. Switching to `-gpu swiftshader_indirect`, which draws everything in software instead, cleared it up. Meanwhile the emulator's default DNS, the service that turns web addresses into the numbers computers actually connect to, kept timing out from inside, so I had to hand it a pair of public DNS servers with `-dns-server`.
+## Black screenshots
 
-## The snapshot that turned back time
+Screenshots were completely black because the emulator used the computer's graphics driver. `-gpu swiftshader_indirect` draws in software and fixed it. `-gpu host` and `-memory 6144` both crashed on that machine with code 139.
 
-Then there were the quiet failures, which were worse because they didn't look like failures at all. Emulators save a snapshot when they close so the next start can resume instantly, like waking a laptop from sleep. One day a stale snapshot loaded and silently put the whole disk back to an earlier day, including an older version of the app, an older sign-in and older keys. I'd assumed `-no-snapshot-save` would stop all that, but it only stops saving, not loading, so now every boot passes `-no-snapshot-load` as well.
+## DNS timeouts
 
-Storage ran out too. The emulator refused to install the app at about 250 MB free, and the cure was a command, `pm uninstall-system-updates`, run against the bundled Google apps, which threw away their accumulated updates and freed about 700 MB. I also learned what not to try on that machine, since both `-gpu host` and asking for 6 GB of memory with `-memory 6144` crashed with the same exit code 139.
+The emulator's own DNS often timed out, so I pass two public DNS servers with `-dns-server`.
 
-## Waiting out the thrash
+## Old snapshots
 
-By then I'd noticed a pattern in the bug reports I was filing against my own app. A freshly booted emulator thrashes for three to five minutes, meaning it spends nearly all its time shuffling memory to and from disk rather than doing real work. The load average, a rough count of how many things are waiting for the processor, goes over 100, and kswapd, the part of the system that does the shuffling, never stops. If the app froze in that window and Android called it an ANR, short for "application not responding", the tell was 0 percent of time spent in the app's own code. Alongside that came thousands of major page faults, which are moments when memory has to be fetched back from disk. That's the environment struggling, not the app.
+The emulator saves a snapshot when it closes and loads it on the next boot. Once it loaded an old one, which brought back an earlier app version, sign-in and keys. `-no-snapshot-save` only stops it from saving a new snapshot, so every boot also needs `-no-snapshot-load`.
 
-So I standardised a boot recipe, and it's really a list of scars. Every emulator starts with `-no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -feature -Vulkan`, plus the DNS servers, and I always capture its output to a log file so that when it dies the real cause is sitting there in writing. Then I wait out the thrash before trusting anything I see.
+## Full storage
 
-That made device checks reliable enough to keep shipping, and a whole class of phantom ANR reports disappeared once I recognised boot-time thrash and graphics failures for what they were. It isn't free, though. Software drawing is slower than using the graphics card, and with only one emulator at a time there's no testing on several devices in parallel. Every check happens in sequence, on one pretend phone, and that phone now starts the same careful way every single time.
+The app could not be installed with about 250 MB free. `pm uninstall-system-updates` on the Google apps freed about 700 MB.
+
+## The first minutes after boot
+
+For three to five minutes after a start the emulator is overloaded. The load average is above 100 and kswapd, the kernel's swap process, moves memory to disk all the time. If the app stops responding in that period, Android reports an ANR, an Application Not Responding error. You can recognise this case: 0 percent of the time was spent in the app's own code, and there are thousands of major page faults. I had reported several of these as app bugs.
+
+## The command line
+
+I start every emulator with `-no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -feature -Vulkan` and the DNS servers, write its output to a log file, and wait a few minutes.
+
+Software rendering is slower, and with one emulator I cannot test two devices at the same time. The false ANR reports have stopped.

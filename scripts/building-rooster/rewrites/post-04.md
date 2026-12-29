@@ -1,31 +1,32 @@
-Hook: Two of my earliest apps were a research agent that came back with sources and a set of routines that ran on their own. Neither exists any more, and nearly everything the messenger relies on was tested inside them first.
+Title: The two retired apps behind Rooster's sync and scheduler
+Hook: I retired Scout and folded Cadence into Tasks on 20 October. Their sync layer, server scheduler and browser tools still power Rooster.
 
-On 20 October I retired an app called Scout and folded another, Cadence, into Tasks as a tab called Routines. The note I wrote that day was plain about the reasons. Scout duplicated what the assistant now did in chat, which was deep research with cited sources, while a separate Cadence app had split "things I need to do" from "things that run for me" across two apps nobody could tell apart. It was the right call, and yet those two small apps had done more for the product than almost anything else I'd built.
+Scout duplicated the deep cited research that Rooster's main assistant could already run inside chat. Keeping "things I need to do" and "things that run for me" in two separate apps, Tasks and Cadence, also confused people. Neither standalone app exists now, yet most of the backend machinery the messenger depends on was built and tested inside them first.
 
-## A research agent that left something behind
+## Scout and the sync layer
 
-Both of them came before the messaging side, built on the mini-app platform, which was my name for the set of small, focused apps living inside the main one and sharing a single AI loop. Their real job, as it turned out, was to shake out the pieces everything else would later reuse.
+Both Scout and Cadence came before the messenger on Rooster's mini-app platform. You gave Scout a decision question, and it opened real web pages in the in-app WebView browser. It read them and saved a Brief with a recommendation, a comparison table, key findings, page citations and a task checklist you could add in one tap.
 
-Scout was a research-and-plan agent. You'd ask it a question shaped like a decision, such as which of several options to pick, and it would open several real web pages in the app's built-in browser, read them and save what I called a Brief. A Brief held a recommendation, a comparison table, the key findings and the actual pages it had used as citations, along with a checklist of tasks you could add with one tap. What made it different from a chatbot was that it acted, since it drove a real browser. It also left behind a lasting record with its sources attached and tied to your own task list, rather than a chat reply that scrolls away.
+To make Briefs follow you to a new phone, I built account sync between the phone and the server. When the same Brief changed in two places, last-write-wins kept the newer update. Deletions used tombstones, small markers saying an item was deleted so it would not come back on the next sync.
 
-Then it needed accounts and sync, so that your Briefs would follow you to a new phone. Sync just means keeping the same data on your phone and on the server, and I used a rule called last-write-wins, where if the same Brief had been changed in two places, the newer change simply replaced the older one. Deletions were handled with tombstones, which are small markers saying "this was deleted", so that a Brief you'd removed on one phone didn't come back from the server on the next sync. When I put that sync through an adversarial review, meaning one designed to attack the code rather than admire it, the review found eleven real issues. One of them was a leak between accounts on logout, and fixing all eleven left me with a sync layer I actually trusted.
+I put that sync layer through an adversarial code review set up to hunt for state and security bugs. It found 11 real issues, including an account leak on logout. Fixing all 11 gave me a sync layer I could reuse for digests, settings and social data.
 
-## The axis of time
+## Cadence and the 60-second scheduler
 
-Cadence added the thing the platform had been missing, which was time. Until then the AI only ever did something when you asked, but with Cadence the same loop ran on its own, on a schedule, through what I called routines. A digest routine produced a summary on a set schedule, with sources, while a watch routine kept an eye on something and only raised an alert when the change was material. On the server a scheduler woke up every sixty seconds, found any routines that were due and ran them, and each alert carried two short notes, one saying what had changed and one saying why it mattered.
+Cadence added scheduled work to the same AI loop. Digest routines produced cited summaries on a set schedule. Watch routines monitored a topic and raised an alert only when something material changed.
 
-The results landed in an inbox in the app through the same sync Scout had proven. The first complete run still stands out for me. I created a daily-brief routine on the phone, it synced to the server, and within about a minute the scheduler had run it without being asked and pulled a digest with seven citations into the inbox.
+On the server, a scheduler woke up every 60 seconds, found any routines that were due and ran them. Each watch alert carried two short notes: what had changed and why it mattered. The results landed in an in-app inbox over the sync layer Scout had proven.
 
-## The same leak, a floor up
+In the first full run, I created a daily-brief routine on a phone and let it sync to the server. Within about a minute the scheduler ran it automatically and delivered a digest with 7 citations to the phone's inbox.
 
-To be fair, proving a piece once didn't make it bulletproof everywhere it went. On 30 July, by which point the messenger was the heart of the app, I found that signing out cleared the assistant's tables but left every conversation, message, channel, workspace and cached photo on the phone. So the next person to sign in on that phone could read the previous account's messages until the first sync overwrote them. As the commit put it, that isn't stale data, because it's someone else's inbox.
+## The 30 July logout leak
 
-It was the same kind of leak the Scout review had caught, only this time in a much bigger and more private part of the app. The fix was the same idea too, which was that signing out has to empty everything that belongs to the account. When I tested it on a phone, the six conversations, 178 messages, three workspaces and twelve channels all went to zero, along with the photo cache, while the theme colour stayed, since that belongs to the phone and not the account.
+Proving sync in Scout did not automatically cover new tables added later. On 30 July, after the messenger had become the centre of the app, I found a similar leak. Signing out cleared the assistant's tables and left every conversation, message, channel, workspace and cached photo on the phone. The next person to sign in on that device could read the previous user's messages until the first sync overwrote them.
 
-## Shipping something nobody could open
+I changed sign-out to clear every table and cache that belongs to the account. When I checked on a phone, 6 conversations, 178 messages, 3 workspaces, 12 channels and the photo cache all went to zero. The theme colour stayed because it belongs to the phone.
 
-Meanwhile Scout had a quieter problem that I only found on 24 August, during an audit of the mini-apps. It had no tile in the Apps grid at all. Its screens existed, and the assistant was telling people to "open it in the Scout app", but there was no way to actually get there, so a whole feature, cited research that turned into tasks, had been shipping invisible. I added the tile and checked on a phone that it opened, and less than two months later I retired it anyway.
+## The missing Scout tile
 
-Looking back, the short life matters less than what was left behind. Neither Scout nor Cadence is what people open the app for today, but the orchestrator, the browser, the on-screen layouts, the account sync and the scheduler on the server all came from them. When the messenger needed an assistant, sync across devices and scheduled work on the server, I was reusing parts I'd already proven rather than inventing them under pressure, and I'd build hard infrastructure behind a smaller product first again.
+On 24 August, during a mini-app audit, I found that Scout had no tile in the Apps grid. Its screens existed in the build and the assistant told people to "open it in the Scout app", yet nothing opened it. I added the tile and checked on a phone that it worked. Less than two months later, on 20 October, I retired Scout and folded Cadence into Tasks as the Routines tab.
 
-Even the retirement left pieces in place. The sign-in store and the table of Briefs stayed so that nobody would be signed out and no data needed moving, the assistant's tools kept their old names, and an old Cadence link still lands on the Routines tab in Tasks.
+The retirement kept old pieces working. The sign-in store and the Briefs table stayed so nobody was signed out and no data had to move. The assistant's tools kept their old names, and an old Cadence link still opens the Routines tab in Tasks.

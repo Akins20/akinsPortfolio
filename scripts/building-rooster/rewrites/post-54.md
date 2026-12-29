@@ -1,33 +1,36 @@
-Hook: Three bugs in the app compiled cleanly and got through review, and each one only showed itself on a real running phone. One of them I then wrote a second time, six days later, in a completely different screen.
+Title: Three Android bugs that only appeared on a device
+Hook: A null check broke every photo post, a duplicate key crashed the comments, and a closing sheet cancelled its own follow-up dialog.
 
-On the morning of 14 August I finished the screen for composing a post, and on paper it was done. The code compiled, which only means the computer accepted it as valid instructions, and it had been reviewed. Then I tried it on a phone and every single post failed with the same message, "Couldn't read one of the images", whichever photo I picked.
+These three bugs in Rooster compiled and passed review, and I found them only by running the app.
 
-## A null that was meant to be there
+## Every photo post failed
 
-To understand that one, you need to know how the app prepares a photo before uploading it. Phone photos are huge, so before shrinking one the app first asks Android how big the image is without actually loading it, because loading the whole thing just to measure it would waste memory. Android's tool for this, BitmapFactory, has a special bounds-only mode for exactly that job, where it reads the picture's width and height and hands back nothing at all, which in code is called null. Null there is the whole point, since the measurements arrive by a side door and the empty answer simply means "I didn't load the picture, as you asked".
+On the morning of 14 August the screen for writing a post was finished. On the phone, each post failed with "Couldn't read one of the images".
 
-My code had a safety check right after that call, a short Kotlin shorthand that says "if this came back null, give up". I'd meant it to catch a missing file, but what it caught was the empty answer the measuring step always gives, so the function gave up on every photo, every time. Removing the check fixed it, and I wrote a rule into my notes, which was that a bounds-only decode returns null by design and must never be guarded that way.
+Before uploading, the app shrinks the photo. To find its size without loading it, Android's `BitmapFactory` has a bounds-only mode. It fills in width and height and returns null on purpose. My code treated that null as a missing file and stopped. I removed the check and wrote it down in my notes.
 
-Six days later I made the same mistake again anyway, in the app's Cloud viewer, the screen for opening your own stored photos in full quality. Every full-quality decode quietly bailed out and the viewer fell back to a blurry 512-pixel preview. Those files are encrypted, so my first suspicion was the encryption, but the emulator, a pretend phone running on my computer, showed that the downloaded and decrypted file was identical to the original, byte for byte. That pointed away from the encryption and straight at the decoder, where the same little guard was swallowing the same expected null.
+Six days later I wrote the same check in the Cloud viewer, which opens stored photos in full quality. It always fell back to a blurry 512-pixel preview. The files are encrypted, so I suspected the encryption until the emulator showed that the decrypted file was identical to the original, byte for byte. The fault was the check in the decoder again.
 
-## The comment that crashed the screen
+## Comments crashed the screen
 
-Back on 14 August, the compose bug wasn't alone, because I'd also run a review over the whole social side of the app, set up to attack the code rather than admire it. It came back with 18 findings, and 17 of them were confirmed as real.
+On 14 August I also ran a review of the social side. It reported 18 faults, and 17 were confirmed.
 
-The worst one crashed the screen that shows a single post. Comments load a page at a time, and when you post a comment the app adds it to the list straight away, so you don't have to wait for the server. The trouble came when the next page arrived from the server, because it included your new comment again, and the app appended it a second time. The list on that screen is a LazyColumn, Android's scrolling list that only draws the rows you can see, and it insists that every row has a unique key so it can tell rows apart. Two rows with the same key is a crash, so I fixed it by keeping a set of comment ids already on screen and skipping any that arrive twice.
+The most serious one crashed the screen for a single post. When you comment, the app adds your comment to the list at once. The next page from the server contained it again, and the app added it a second time. The list is a `LazyColumn`, which needs a unique key per row and crashes on a duplicate. The app now remembers which comments are on screen and skips repeats.
 
-The same review caught a run of smaller things. Going back to an earlier screen could leave the slots that hold a post, a profile or a grid showing stale content, so now they're reconciled on the way back. If a post failed to open, the comment box below it was left half-working, and now it waits behind a proper "not found" state. An expired sign-in sends you to sign in again, raw server error codes became sentences a person can read, signing out clears everything social, and replies that arrive late after you've already moved on are thrown away.
+Among the smaller faults, going back could show an old post or profile, and the comment box stayed active under a post that failed to open. Raw server error codes were visible. Signing out did not clear everything, late replies appeared after you had moved on, and an expired sign-in did not send you back to sign in.
 
-A separate dead end turned up during the same testing. An account with no social profile yet got a "not found" error, and there was no way out of it, because the button for creating a profile only appeared once a profile had loaded successfully. That's a door that only opens from the inside, so I added a "Create profile" button to the empty state. All of it was fixed two hours after the compose screen first went in, and that afternoon the app's social side shipped with posts that actually posted.
+In the same tests, an account without a social profile got a "not found" error with no way forward. The button to create a profile appeared only after a profile had loaded. The empty screen now has a "Create profile" button.
 
-## A sheet that closed too soon
+All of this was fixed within two hours of the compose screen's first version, and the social side shipped that afternoon.
 
-The third bug came much later, on 29 October, in the admin screens for organisations. The app uses one shared action sheet, the panel that slides up from the bottom with a list of choices, and it closes itself before it runs the choice you tapped. Closing usually removes whatever screen element opened the sheet in the first place.
+## Actions that did nothing
 
-On the People screen, the sheet kept its follow-up question inside itself. So when you chose to set someone's title, the sheet closed, took its own follow-up with it and nothing appeared, and the same thing happened to setting a manager, handing over, pausing, removing and holding someone. Every one of those actions silently did nothing. In the team drive, "Upload a new version" was reading which file to update from a sheet that had already disappeared. The fix was the same for both, which was that anything that has to happen after the sheet closes, such as a confirmation or a text box, must live with the screen that opened the sheet rather than inside the sheet. Then I checked every other place that uses the sheet and found the rest were fine.
+On 29 October I found the third bug in the admin screens for organisations. Rooster has one shared action sheet, a panel that slides up with choices. It closes before it runs the choice you tapped, and everything inside it is removed.
 
-## What the emulator costs and saves
+On the People screen the follow-up dialogs were inside the sheet. Setting a title or a manager, handing over, pausing, removing and holding a person did nothing. In the team drive, "Upload a new version" read its file from the closed sheet.
 
-That said, none of these were exotic. Every one of them would have shown up the first time someone tapped the button on a real device, and the reason they reached that point is a habit of mine. I keep the emulator switched off during long builds, because it makes each build faster and stops the two fighting over the same computer, and the price is that the device checks happen later, in batches, after the code has already been written and reviewed.
+The follow-up now belongs to the screen that opened the sheet. I checked all other places that use the sheet, and they were correct.
 
-Once the compose fix was in, I checked the whole path on the emulator, from encoding the photo to uploading it, creating the post and seeing it appear at the top of the feed. The rule about bounds-only decodes is still in my notes, written down after the first time, which didn't stop me the second.
+## Why they were found late
+
+I keep the emulator off during long builds, because both compete for the same computer. Device checks come later in batches. Tapping each button once would have caught all three bugs.

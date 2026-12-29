@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>The AGPL problem hiding in my encryption library</title>
-  <meta name="description" content="Signal’s library is free on one condition that my closed-source app had never met. I found out while writing a page of credits.">
+  <title>Replacing libsignal because of its licence</title>
+  <meta name="description" content="Rooster is closed source and libsignal is under the AGPL. I replaced it with vodozemac, and version 1.98.0 went out the next day.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="The AGPL problem hiding in my encryption library">
-  <meta property="og:description" content="Signal’s library is free on one condition that my closed-source app had never met. I found out while writing a page of credits.">
+  <meta property="og:title" content="Replacing libsignal because of its licence">
+  <meta property="og:description" content="Rooster is closed source and libsignal is under the AGPL. I replaced it with vodozemac, and version 1.98.0 went out the next day.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/the-agpl-problem-hiding-in-the-encryption-library.jpg">
-  <meta property="og:image:alt" content="The AGPL problem hiding in the encryption library, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="Replacing libsignal because of its licence, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-01-29">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The AGPL problem hiding in my encryption library">
-  <meta name="twitter:description" content="Signal’s library is free on one condition that my closed-source app had never met. I found out while writing a page of credits.">
+  <meta name="twitter:title" content="Replacing libsignal because of its licence">
+  <meta name="twitter:description" content="Rooster is closed source and libsignal is under the AGPL. I replaced it with vodozemac, and version 1.98.0 went out the next day.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/the-agpl-problem-hiding-in-the-encryption-library.jpg">
-  <meta name="twitter:image:alt" content="The AGPL problem hiding in the encryption library, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="Replacing libsignal because of its licence, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library#post",
-        "headline": "The AGPL problem hiding in the encryption library",
-        "description": "My one-to-one encryption ran on Signal’s own library, which is free to use on one condition my closed-source app had never met. I found out while writing a page of credits, and every release on Google Play since the library went in had been out of line with that licence.",
+        "headline": "Replacing libsignal because of its licence",
+        "description": "Rooster is closed source and libsignal is under the AGPL. I replaced it with vodozemac, and version 1.98.0 went out the next day.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library",
         "datePublished": "2027-01-29",
         "dateModified": "2027-01-29",
         "inLanguage": "en",
         "keywords": "licensing, agpl, vodozemac, dependencies",
-        "wordCount": 1181,
+        "wordCount": 622,
         "articleSection": "End-to-end encryption and storage",
         "image": "https://elijahogunbiyi.com/blog/og/the-agpl-problem-hiding-in-the-encryption-library.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "The AGPL problem hiding in the encryption library",
+            "name": "Replacing libsignal because of its licence",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library"
           }
         ]
@@ -327,33 +327,31 @@
         <div class="mt-5 grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
             <p class="part-kicker">Building Rooster · Part 1: Encryption</p>
-            <h1 class="page-h1">The AGPL problem hiding in the encryption library</h1>
-            <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-29">29 January 2027</time> · 6 min read · Post 16 of 85</p>
+            <h1 class="page-h1">Replacing libsignal because of its licence</h1>
+            <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-29">29 January 2027</time> · 3 min read · Post 16 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div>
         </div>
-        <aside class="short-version mt-8 max-w-[42rem]"><p class="part-kicker">The short version</p><p class="mt-2">My one-to-one encryption ran on Signal’s own library, which is free to use on one condition my closed-source app had never met. I found out while writing a page of credits, and every release on Google Play since the library went in had been out of line with that licence.</p></aside>
+        <aside class="short-version mt-8 max-w-[42rem]"><p class="part-kicker">The short version</p><p class="mt-2">Rooster is closed source and libsignal is under the AGPL. I replaced it with vodozemac, and version 1.98.0 went out the next day.</p></aside>
       </header>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>On 7 December I was adding a small page to the app’s settings listing the open-source software it uses, the kind of credits screen most apps bury somewhere, when I stopped at one entry. The app’s one-to-one encryption ran on libsignal, the library Signal itself is built on, version 0.99.2, and libsignal is licensed under the GNU AGPL version 3. The app is proprietary and closed-source, and those two facts don’t sit together.</p>
-<h2>What the AGPL actually asks</h2>
-<p>An open-source licence is the set of conditions under which you’re allowed to use someone else’s code for free, and they range from very relaxed to very demanding. The AGPL is at the demanding end, because it’s a share-alike licence. You may build libsignal into your app, but only if you offer the source code of that whole app to its users under the same licence, rather like a recipe you can use freely so long as you publish every recipe you put it in. I hadn’t done that, which meant every Android release on Google Play since libsignal went into the app had been shipping out of line with its licence. The iPhone app hadn’t been released yet, so it wasn’t affected.</p>
-<p>The one piece of good news was how well the library had been fenced off. Everything libsignal did sat behind two internal seams, one that generates the keys a phone enrols with and one that runs the encrypted sessions between phones. A seam is simply a doorway the rest of the code has to go through, and here that meant about four files on each platform touched libsignal directly while the rest of the app never saw it. Groups used my own content-key scheme on top of those sessions, the sixty-digit security codes came from the account key rather than from libsignal, and stored history was already decrypted into the phone’s own encrypted database. Swapping the library would mean replacing what sat behind two doors, not rebuilding the house.</p>
-<h2>Five ways out</h2>
-<p>I wrote the options up that morning and weighed five of them. The first was to comply rather than replace, by publishing the app’s source under the AGPL. It was the cheapest and quickest, and the only option that could also tidy up the releases already out, since I could offer source for those too, but it would make all the client code of both apps public. The second was to ask Signal for a separate licence, which costs nothing to try but has no known outcome or timeline, because Signal publishes no commercial terms.</p>
-<p>The third was vodozemac, the Rust implementation of Olm that Matrix and Element run on, under the relaxed Apache 2.0 licence. Rust is a programming language favoured for security code because it rules out whole classes of memory bugs. Vodozemac was audited by the security firm Least Authority in 2022. In February 2026 a researcher reported some issues with it, and while Matrix disputed how serious they were, it fixed the main one in version 0.10.0, so I’d pin to that or later. Its Olm protocol maps almost one to one onto my session seam. The catch is that it would drop the post-quantum handshake, PQXDH, which is designed to resist future quantum computers, back to the classical X25519 handshake until Matrix adds a post-quantum step of its own.</p>
-<p>The fourth option was MLS, a newer standard that’s excellent for large groups but would mean rebuilding both the one-to-one and group layers, so I noted it as worth revisiting for large groups later. The fifth was to write the protocol myself on top of audited building blocks, which keeps the post-quantum protection, but brand new crypto code that nobody else runs must not ship without a paid audit, and those cost tens of thousands of dollars and up.</p>
-<p>My own plan said to settle the first question before anything else, which was whether publishing the source was acceptable, since if it was, complying would be the cheaper and more honest fix. It wasn’t, so I went with vodozemac, and I emailed Signal in parallel to ask about a separate licence.</p>
-<h2>Moving both phones in one cutover</h2>
-<p>Since the user base was small and the server can require a minimum app version, a clean cutover made more sense than running both libraries side by side, which would have meant shipping libsignal for even longer. Both phones now talk to a thin Rust crate of my own, a small package of Rust code that wraps vodozemac, exposed through UniFFI, a tool that turns one piece of Rust into code that both Android and the iPhone can call. The switch was committed on 7 December and shipped in version 1.98.0 the following day, and libsignal is no longer part of the app at all.</p>
-<p>On its next start, each existing phone creates a new Olm device under the same account and publishes fresh keys, and the server hides devices still on libsignal from everyone else until they update. Peers’ old sessions are dropped, and the first message to anyone opens a new one. My plan had called for moving every signature over to a new format and re-signing everything, but what I actually shipped kept the account key in libsignal’s exact signature format, checked against libsignal’s own signatures in both directions. That’s why the security codes people had compared, the signatures vouching for each phone and the escrowed keys all carried straight over, while history survived because it had never depended on the old sessions in the first place.</p>
-<p>The credits page that started all this went in the same morning, listing vodozemac and the cryptography libraries underneath it. Moving a code generator out of the phone builds while I was at it also took the iPhone’s encryption library from 19 MB down to 5 MB.</p>
-<blockquote>Replacing the library stops the problem going forward, but it doesn’t undo the releases already out.</blockquote>
-<h2>What stayed open</h2>
-<p>I accepted the temporary loss of post-quantum protection, falling back to classical X25519 until Matrix ships its post-quantum step, and I said nothing about it in the app or on the site, in keeping with my rule of never selling encryption as a feature. My plan had sized the whole move at about two to three weeks of focused work.</p>
-<p>The rest isn’t an engineering question. Replacing the library fixes things from 1.98.0 onwards, but the releases before it still went out with libsignal inside under the AGPL, and those need a lawyer’s review before any investor conversation or an App Store launch. A week later, on 14 December, a recheck of my open work flagged the libsignal plan as unfinished, because its first line still read that nothing in it had been built. I rewrote that line to say what had shipped, and left one item open underneath it, the legal point, which is mine to settle.</p>
+<p>On 7 December I was adding an open-source credits screen to Rooster’s settings when I stopped at one entry. One-to-one encryption ran on <code>libsignal</code> version 0.99.2 under GNU AGPL version 3. AGPL is a share-alike licence: embedding the library means offering your whole app’s source code to users under the same licence. Rooster is closed-source, so every Android release on Google Play since adding <code>libsignal</code> was out of line with that licence. The unreleased iPhone app was not affected.</p>
+<h2>Two clean seams</h2>
+<p>Everything using <code>libsignal</code> sat behind two internal seams. One generated a phone’s enrolment keys and the other ran encrypted sessions between phones. About four files on each platform touched <code>libsignal</code> directly. Groups used my content-key scheme on top, 60-digit security codes came from the account key, and stored history lived decrypted inside the phone’s SQLCipher database.</p>
+<h2>Five options weighed</h2>
+<p>That morning I compared five ways out. Complying by publishing full client source under AGPL was fastest and also covered past releases, at the cost of making both clients open-source. Asking Signal for a separate licence cost nothing to try, though Signal publishes no commercial terms or timeline; I emailed them in parallel anyway.</p>
+<p>The third option was <code>vodozemac</code>, the Rust implementation of Olm used by Matrix and Element under the Apache 2.0 licence. Least Authority audited <code>vodozemac</code> in 2022. A researcher reported issues in February 2026, Matrix disputed how serious they were and fixed the main one in version 0.10.0, so I pinned to 0.10.0 or later. Olm mapped cleanly onto my session seam. The downside was dropping Signal’s post-quantum PQXDH handshake back to classical X25519 until Matrix adds post-quantum support.</p>
+<p>The fourth option was MLS, a strong standard for large groups that would have meant rewriting both one-to-one and group layers, so I left it for later. The fifth was writing the protocol myself over audited building blocks to keep post-quantum security, which needs a paid audit costing tens of thousands of dollars before shipping.</p>
+<p>Publishing closed-source clients was out, so I picked <code>vodozemac</code> and kept the Signal email open.</p>
+<h2>One cutover for both phones</h2>
+<p>With a small user base and server-enforced minimum versions, a single cutover stopped shipping <code>libsignal</code> right away. Both Android and iPhone now call a thin Rust crate wrapping <code>vodozemac</code> through UniFFI, a tool that turns Rust into Kotlin and Swift bindings. The cutover was committed on 7 December and shipped in version 1.98.0 on 8 December with <code>libsignal</code> removed.</p>
+<p>On first launch after updating, each phone registers a new Olm device under the same account and drops old peer sessions so the next message starts fresh. The server hides remaining <code>libsignal</code> devices until they update. My initial plan proposed re-signing everything in a new format, yet what shipped kept the account key in <code>libsignal</code>‘s exact signature format, verified both ways. Existing 60-digit security codes, device-approval signatures, escrowed keys and local history all carried straight over.</p>
+<p>The credits screen went in that morning listing <code>vodozemac</code> and its underlying crypto libraries. Removing a code generator from the phone builds also shrank the iPhone encryption library from 19 MB to 5 MB.</p>
+<h2>What remains open</h2>
+<p>I accepted the temporary fallback from PQXDH to classical X25519 without advertising encryption changes in the app or on the site. My written plan had estimated two to three weeks of work.</p>
+<p>Replacing the library fixes version 1.98.0 onward, while earlier Play Store releases still need a lawyer’s review before any investor conversation or App Store submission. On 14 December a check of open plans flagged the <code>libsignal</code> plan because its first line still said nothing had been built. I updated it to record the cutover and left only the legal review open.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>licensing</li><li>agpl</li><li>vodozemac</li><li>dependencies</li></ul>
       </div>
@@ -375,18 +373,18 @@
       <ol class="series-list">
           <li data-release="2027-01-27T06:00:00Z"><a href="/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused" class="series-item" style="--part: #0d9488">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 15 &middot; Encryption</span>
-            <span class="series-item-title">Six characters, Argon2, and the security questions I refused</span>
-            <span class="series-item-meta">5 min read</span>
+            <span class="series-item-title">How account recovery works without a server key</span>
+            <span class="series-item-meta">3 min read</span>
           </a></li>
           <li data-release="2026-12-23T06:00:00Z"><a href="/blog/building-rooster/never-let-the-server-fix-a-key" class="series-item" style="--part: #0d9488">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 14 &middot; Encryption</span>
-            <span class="series-item-title">Never let the server “fix” a key</span>
-            <span class="series-item-meta">5 min read</span>
+            <span class="series-item-title">What Rooster does when a contact’s key changes</span>
+            <span class="series-item-meta">3 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused" data-release="2027-01-27T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 15</span><span class="blog-post-nav-title">Six characters, Argon2, and the security questions I refused</span></a><a href="/blog/building-rooster/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace" data-release="2027-02-01T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 17</span><span class="blog-post-nav-title">The app that “just closed”: a hang-up crash with no stack trace</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused" data-release="2027-01-27T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 15</span><span class="blog-post-nav-title">How account recovery works without a server key</span></a><a href="/blog/building-rooster/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace" data-release="2027-02-01T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 17</span><span class="blog-post-nav-title">Why hanging up a call closed the app</span></a></div>
     </nav>
   </main>
 

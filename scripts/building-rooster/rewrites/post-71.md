@@ -1,29 +1,34 @@
-Hook: I wanted to offer the app in several countries without being fined or sued over something that hadn't earned a dollar. Picking the countries was easy, but one sentence in an AI provider's terms set the minimum age at 18 everywhere.
+Title: Launching in seven countries and why Rooster is 18+
+Hook: Google's Gemini terms bar apps likely to be used by people under 18. That set the minimum age for the app in every market.
 
-On 2 November I chose the countries where the app would be offered on the Play Store: Nigeria, Ghana, Kenya, South Africa, Canada and the UK. The United States joined the list the next day, which made seven. The more interesting decision was the one I left out, because I deliberately excluded the European Economic Area and Ireland. Offering the app there would have brought a set of duties that only apply in the EU. Those include appointing a legal representative inside the EU under Article 27 of its data protection law, along with the EU AI Act and the Digital Services Act, and leaving the EU out kept all of that out of scope.
+On 2 November I chose the countries for Rooster on the Play Store: Nigeria, Ghana, Kenya, South Africa, Canada and the UK. The United States followed the next day. I left out the European Economic Area, which includes Ireland. The EU would have required a legal representative under Article 27 of its data protection law, and work for the AI Act and the Digital Services Act.
 
-## One clause, the whole app
+## Why 18
 
-The decision that spread through everything else was setting a minimum age of 18 in every one of those markets. It didn't come from any one country's law. It came from the Gemini API Additional Terms, the extra conditions Google attaches to its AI model, which took effect on 23 March 2026 and bar its use in any application likely to be used by people under 18.
+The Gemini API Additional Terms, in effect since 23 March 2026, do not allow the API in an application likely to be used by people under 18. The word is application. Switching the AI off for teenagers would not be enough, because they would still be using the same app.
 
-The important detail is the word application. The obvious workaround would be to switch the AI features off for teenage accounts and leave everything else open to them. But that doesn't cure it, because the clause covers the whole app, not one feature inside it, so an app with an AI assistant anywhere in it is an app likely to be used by teenagers if teenagers can sign up at all. In the four African markets, people under 18 also count as children whose data needs a parent's consent, which pointed the same way.
+In the four African countries, people under 18 also count as children whose data needs a parent's consent.
 
-## A gate the server keeps
+## The age check
 
-That meant building an age gate, which is simply a check at the door that asks how old you are and decides whether you can come in. It went live in version 1.90.0 on 3 November. Sign-up now asks for your birth month and year, and the server, not the phone, decides whether you're old enough, so the form doesn't even say where the line is. Anyone under 18 is refused before anything about them is stored, and I tested it against the live server, which answered with a refusal marked `too_young` and kept nothing.
+It went live on 3 November in version 1.90.0. Sign-up asks for birth month and year, and the server decides. The form does not say what the minimum age is, and anyone under 18 is refused before anything is stored. I tested it on the live server, which answered `too_young` and kept nothing.
 
-Existing accounts were asked once, and an account that answered under 18 keeps only the time it said so, refuses every later answer and is deleted after 30 days if its holder hasn't deleted it first. I also wired in Google Play's Age Signals API, version 0.0.4, a service through which the Play Store tells an app what it knows about a user's age where local law requires it. Texas already required apps to use the age the store holds, with other US states following in 2027. That version has no field saying whether a user's age has been verified, so I made the app treat any age range that tops out under 18 as a minor and refuse it.
+An 18+ rule shrinks the audience and adds a step to sign-up. Existing accounts were asked once, which also locked some people out that same morning. If the answer is under 18, the server keeps only the time of the answer, refuses later answers, and deletes the account after 30 days.
 
-## When the legal review found the code was lying
+The app also uses Google Play's Age Signals API, version 0.0.4, where local law requires it. Texas did at that time, and other US states follow in 2027. That version does not say if an age was verified, so I treat every age range that ends below 18 as a minor.
 
-The policy work had to be real rather than a template, so I rewrote the privacy policy for each country against its actual regulator and its actual deadlines. Kenya's deadlines come in windows of 7, 14 and 30 days, for example, while Ghana's are 40 and 21. I added new pages on the website for deleting an account and for child safety, and I made diagnostics, the anonymous usage reports the app sends back, opt-in for everyone in every market. Nigeria's regulator expects analytics to be opt-in, Quebec requires privacy by default, and one rule everywhere was safer than trying to guess which country someone was in.
+## The privacy policy and the code
 
-As it turned out, writing a true policy meant first making the code true. When I read the new policy line by line against what the server actually did, I found several promises it wasn't keeping. Deleting an account blanked a person's messages but left behind their edit history, scheduled messages, poll votes and every encryption key they had ever published, which isn't a deletion in any honest sense, and Kenya expects erasure within 14 days. Reports on posts and the moderation log were kept forever, so the policy couldn't truthfully say how long either was held. An old path for the assistant was still writing some users' IP addresses into the server log once an hour.
+I wrote the privacy policy for each country with its own regulator and deadlines. Kenya sets deadlines of 7, 14 and 30 days, and Ghana sets 40 and 21. The website got pages for account deletion and child safety. Diagnostics became opt-in everywhere, because Nigeria's regulator expects that and Quebec requires privacy by default.
 
-There was a bigger one too. A free Gemini key had been added on 23 October as a fallback for when the paid one ran out, but Google's terms forbid unpaid keys in an app offered to people in the UK. On a free key Google may also use what's sent, people's messages included, to improve its products. So on 2 November I took the free key out completely, and now when the paid key runs out the AI simply stops rather than sending people's words somewhere the policy couldn't stand behind. Each of the other gaps was closed the same morning the policy went live, and the server and the website's copies of the terms were merged into one, since the two had drifted apart.
+Then I compared the policy with the server and found places where the code did less than the text promised.
 
-## What it costs, and what's still open
+Deleting an account cleared the person's messages, but left behind the edit history, scheduled messages, poll votes and published encryption keys. Reports and the moderation log had no time limit. An old part of the assistant wrote some users' IP addresses to the server log once an hour.
 
-To be fair to the decision, it isn't free. Going 18+ everywhere narrows the audience, and it adds a date-of-birth step that the server enforces, plus a one-time question for every existing account. That question is exactly what caused a lockout bug the same morning, which I wrote about separately. I treated 18 as a single global gate rather than a setting that changed by country or by feature, and every consent default, age line and policy change was checked against all six countries at once, and then all seven.
+A free Gemini key had been in use as a backup since 23 October. Google does not allow free keys in apps offered to people in the UK, and it may use what is sent on them to improve its products. I removed the key on 2 November. When the paid key has no credit left, the AI stops.
 
-A long list of legal tasks also stays with me, including registrations with regulators, a representative in the UK, a postal address and data processing agreements with the services the app relies on. The compliance code and the website went live on 3 November, with the app bundle ready to upload, and I keep those filings on a list marked outstanding rather than letting myself assume they've been done.
+The other gaps were closed on the morning the policy went live. The server and the website had different copies of the terms, and there is now one.
+
+## Open legal work
+
+Some legal work is still open: registrations with regulators, a representative in the UK, a postal address, and data processing agreements with the services Rooster uses.

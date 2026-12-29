@@ -19,6 +19,7 @@ ROOT = Path(sys.argv[1])
 OUT = ROOT / "blog" / "building-rooster"
 BASE = "https://elijahogunbiyi.com"
 SERIES = "/blog/building-rooster/"
+MODIFIED = "2026-12-29"  # when the texts were last rewritten
 DATE, DATE_H = "2026-12-14", "14 December 2026"
 POSTS = json.load(open(HERE / "posts.json"))
 START_HERE = [1, 2, 7, 8, 14, 27, 36, 46, 72, 82]
@@ -368,7 +369,7 @@ def post_page(i, p):
 '''
     desc = plain(p["hook"])
     graph = [{"@type": "BlogPosting", "@id": f"{BASE}{p['path']}#post", "headline": plain(p["title"]), "description": desc,
-              "url": BASE + p["path"], "mainEntityOfPage": BASE + p["path"], "datePublished": p["date"], "dateModified": p["date"],
+              "url": BASE + p["path"], "mainEntityOfPage": BASE + p["path"], "datePublished": p["date"], "dateModified": max(p["date"], MODIFIED),
               "inLanguage": "en", "keywords": ", ".join(p["tags"]), "wordCount": words(p), "articleSection": p["part_title"],
               "image": f"{BASE}/assets/shots/rooster-{(shot or ('chats',))[0]}.jpg",
               "author": {"@id": f"{BASE}/#person"}, "publisher": {"@id": f"{BASE}/#person"},
@@ -411,13 +412,13 @@ def hub_page():
       <a href="/blog/" class="quiet-link">&larr; All posts</a>
       <p class="page-eyebrow mt-5">A series in nine parts</p>
       <h1 class="page-h1">Building Rooster</h1>
-      <p class="page-lede">In July 2026 I started building a small Android chatbot, and by December it had grown into a messaging app with calls, a social feed and spaces for teams, available on Google Play. I built it on my own, with an AI coding assistant as my only help, and these posts tell how it actually went, including the wrong turns, the bugs that fooled me and the decisions I’d make differently. You don’t need to be a developer to follow along, because every technical idea is explained as it comes up, and a new post arrives every Monday, Wednesday and Friday.</p>
+      <p class="page-lede">Rooster is a messaging app with calls, a social feed and workspaces for teams. I started it in July 2026 as a small Android chatbot and built it alone, with an AI coding assistant. Each post covers one part: how it works, what failed and how I fixed it. New posts come out every Monday, Wednesday and Friday.</p>
       <nav class="series-toc mt-8" aria-label="Parts">{toc}</nav>
     </header>
 
     <section class="pad mt-4" aria-labelledby="start-title">
       <h2 id="start-title" class="section-h2">Start here</h2>
-      <p class="mt-2 text-muted">Ten posts that read well with no context.</p>
+      <p class="mt-2 text-muted">Ten posts to begin with. They can be read in any order.</p>
       <ol class="series-list mt-6">{start}
       </ol>
     </section>
@@ -430,7 +431,7 @@ def hub_page():
               "author": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": f"{BASE}/blog/#blog"}},
              crumbs([("Home", "/"), ("Blog", "/blog/"), ("Building Rooster", SERIES)])]
     return page("Building Rooster: an 85-post engineering series | Elijah Ogunbiyi",
-                "How Rooster, an Android chat, calls and social app, was built solo in five months: encryption, calls, AI cost, backend, design and shipping, in 85 short posts.",
+                "How Rooster, an Android chat, calls and social app, was built by one person: encryption, calls, AI cost, backend, design and shipping, in 85 short posts.",
                 SERIES, graph, main, "website")
 
 
@@ -472,7 +473,7 @@ band = f'''<!-- rooster-band -->
           <div>
             <p class="page-eyebrow">Series &middot; new posts Monday, Wednesday and Friday</p>
             <h2 id="series-title" class="section-h2 mt-2">Building Rooster</h2>
-            <p class="page-lede mt-3">How a small Android chatbot grew into a full messaging app on Google Play in five months, built by one person and told with the wrong turns left in, so you can follow it without being a developer.</p>
+            <p class="page-lede mt-3">Rooster began as a small Android chatbot in July 2026 and was a messaging app on Google Play by October. Each post covers one part of it: what I built, what failed and how I fixed it.</p>
           </div>
           <a href="{SERIES}" class="btn-primary">Read the series</a>
         </div>

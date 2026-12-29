@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Build the whole backend first | Building Rooster</title>
-  <meta name="description" content="I once built the screens before the backend was finished, and it went badly. Why nobody gets a screen now until the data flows from end to end.">
+  <title>Building and testing the backend before any UI</title>
+  <meta name="description" content="After an earlier project broke on half-built server code, I built and tested Rooster’s social and organisation backends end to end before any UI.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/build-the-whole-backend-first">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Build the whole backend first | Building Rooster">
-  <meta property="og:description" content="I once built the screens before the backend was finished, and it went badly. Why nobody gets a screen now until the data flows from end to end.">
+  <meta property="og:title" content="Building and testing the backend before any UI">
+  <meta property="og:description" content="After an earlier project broke on half-built server code, I built and tested Rooster’s social and organisation backends end to end before any UI.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/build-the-whole-backend-first">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/build-the-whole-backend-first.jpg">
-  <meta property="og:image:alt" content="Build the whole backend first, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="Building and testing the backend before any UI, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-01-13">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Build the whole backend first | Building Rooster">
-  <meta name="twitter:description" content="I once built the screens before the backend was finished, and it went badly. Why nobody gets a screen now until the data flows from end to end.">
+  <meta name="twitter:title" content="Building and testing the backend before any UI">
+  <meta name="twitter:description" content="After an earlier project broke on half-built server code, I built and tested Rooster’s social and organisation backends end to end before any UI.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/build-the-whole-backend-first.jpg">
-  <meta name="twitter:image:alt" content="Build the whole backend first, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="Building and testing the backend before any UI, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/build-the-whole-backend-first#post",
-        "headline": "Build the whole backend first",
-        "description": "I once built the screens before the backend was finished, and it went wrong in a way I never forgot. Since then I have kept one rule, which is that nobody gets a screen until the data flows end to end.",
+        "headline": "Building and testing the backend before any UI",
+        "description": "After an earlier project broke on half-built server code, I built and tested Rooster’s social and organisation backends end to end before any UI.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/build-the-whole-backend-first",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/build-the-whole-backend-first",
         "datePublished": "2027-01-13",
         "dateModified": "2027-01-13",
         "inLanguage": "en",
         "keywords": "backend, process, solo-dev",
-        "wordCount": 1088,
+        "wordCount": 611,
         "articleSection": "Origin and architecture",
         "image": "https://elijahogunbiyi.com/blog/og/build-the-whole-backend-first.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Build the whole backend first",
+            "name": "Building and testing the backend before any UI",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/build-the-whole-backend-first"
           }
         ]
@@ -325,30 +325,29 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 0: Origin</p>
-        <h1 class="page-h1">Build the whole backend first</h1>
-        <blockquote class="pull mt-6 max-w-[38rem]">I once built the screens before the backend was finished, and it went wrong in a way I never forgot. Since then I have kept one rule, which is that nobody gets a screen until the data flows end to end.</blockquote>
-        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-01-13">13 January 2027</time> · 5 min read · Post 6 of 85</p>
+        <h1 class="page-h1">Building and testing the backend before any UI</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">After an earlier project broke on half-built server code, I built and tested Rooster’s social and organisation backends end to end before any UI.</blockquote>
+        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-01-13">13 January 2027</time> · 3 min read · Post 6 of 85</p>
       </header>
       <div class="pad mt-2"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="120" cy="250" r="14"/><circle cx="280" cy="180" r="17"/><circle cx="440" cy="250" r="20"/><circle cx="600" cy="180" r="23"/><circle cx="760" cy="250" r="26"/><circle cx="920" cy="180" r="29"/><circle cx="1080" cy="250" r="32"/><polyline points="120,250 280,180 440,250 600,180 760,250 920,180 1080,250"/></g></svg></div></div>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>This rule came from a mistake. On an earlier project I built the screens of a web portal while the backend, the part that runs on the server and actually stores and moves the data, was still half-built. It went badly enough that I’ve treated the lesson as law ever since. The rule is simple to say. The full backend comes first, and it has to be proven before any web or phone screen gets built on top of it.</p>
-<p>Proven, for me, means four things. Every test suite has to pass, and then the real seed, which is the starting set of sample data, has to be loaded through the real services rather than pasted straight into the database. After that the data has to flow end to end through the running server and its background worker, the separate process that handles slower jobs such as processing a video, and I have to watch it arrive. Only then do I build the screen that sits on top.</p>
-<h2>Why a screen can lie to you</h2>
-<p>The reasoning is easy to see once you’ve been burned by it. A screen built over an unfinished backend gives you false confidence, because it looks like progress and it demos well, while it quietly hides every hard problem until much later, when each one costs far more to fix. Those hard problems live in the data model, in the transactions that have to succeed or fail as one, in the realtime path that pushes updates to people as they happen, and in the background jobs. Worse, clicking through the screen in a browser starts to feel like proof that the backend works, when all it really proves is that one happy path draws correctly.</p>
-<p>So the discipline is to finish every slice of the backend and check it on its own terms. That means running the tests, loading the real seed through the real services and pushing data through the actual web addresses the app will call, the background jobs and the live connections, and watching it land.</p>
-<h2>Nine phases before the first screen</h2>
-<p>The public social side, with its profiles, posts, feeds and likes, was built exactly this way. It started on 13 August with what I called Phase 0, the foundations. That was a separate service with its own database, a health check that confirmed both of its data stores were answering, and a single protected test address whose only job was to prove the whole chain worked. I checked it over a secure connection from outside, and a request without an account was refused while a request from a real account got through.</p>
-<p>After that came eight more phases, covering identity and following, media, posts, engagement, feeds, search, activity and notifications, and finally safety and admin tools. Each of those ended with an adversarial review before I moved on, which is a review set up to attack the code rather than admire it. Several AI reviewers each came at it from a different angle, and every finding had to be checked again before I accepted it as real.</p>
-<p>Those reviews repeatedly caught real defects in code that had already passed its tests. In the identity phase, someone could follow a person who had just blocked them, by slipping through a sixty-second window in which the block hadn’t yet reached a cache, and display names accepted invisible characters that could be used to impersonate someone. The media phase had two serious holes that would have let one person take the service down. An abandoned video upload never reserved its space, so it could fill the shared disk far beyond the 2 GB each person was allowed. A video that lied about its own length could tie up the server’s only processor for fifteen minutes. In the engagement phase, the share counter could be pumped by one person to around 2,880 shares a day on their own post, on a public number the feed would later use for ranking.</p>
-<p>Each of those phases was finished, reviewed, fixed and checked live before the next one began. On the morning of 14 August I ran one last review across the whole backend, and the first screen, the home feed, appeared about half an hour after that.</p>
-<h2>What the screens still found</h2>
-<p>To be fair, building the backend first doesn’t make the screens bug-free, and the next few days proved it. On 18 August I found that no video clip had ever been posted successfully. A name inside the app’s own code had been reused by mistake, so after a clip had finished uploading and processing, the app asked the server to publish a post with a status of “ready”, which isn’t a real status. The server refused it, exactly as it was built to, and the app threw away the clip it had just uploaded. The next day I fixed eight more problems with how the screens handled taps, such as like buttons on video clips that never updated, so unliking was impossible and each tap nudged the main feed’s count a little higher.</p>
-<p>Even so, most of those were in the screens rather than in the data beneath them. When the screen asked for something wrong, the backend said no, which is a lot easier to trace than a backend that quietly says yes to everything.</p>
-<h2>The same rule in October</h2>
-<p>That’s why I reached for the same rule when the workspace grew into a full organisation layer, with teams, managers, announcements and an audit log. The plan I wrote on 26 October said it plainly, backend first. The next day I added a test that starts the real server on a seeded set of accounts and a fresh database, then drives it over the web and the live connection the way the app eventually would. It creates teams and channels, sends announcements and collects confirmations, lets a guest into one channel, makes an export through a background job and removes someone at the end.</p>
-<p>It’s slower at the start, and it feels less satisfying, because for a while there’s nothing to look at. But the screen you eventually build sits on something you’ve already proven, so the demo is telling the truth. Before the organisation server went live, I ran a dry run on a copy of the real data, and it counted seven workspaces with no owner and nobody left in them.</p>
+<p>On an earlier web portal project, I built screens over a half-finished backend. The interfaces looked done while data-model, transaction, realtime and background-job bugs stayed hidden. Fixing them later cost far more. Since then I finish and prove the full backend before building any screen on top of it.</p>
+<p>I call a backend finished when its test suites pass and the seed data can be loaded through the real services, without direct database inserts. I also run data through the live server and its background worker, which handles slow jobs like video processing. Then I check the results on the same web addresses and live connections the app will use.</p>
+<h2>Why screens hide backend bugs</h2>
+<p>When I click through a screen, I test one path with one user. Transactions, caches, realtime updates and background jobs are not part of that, so a flow can look finished while the server behind it is not.</p>
+<h2>Nine phases for the social backend</h2>
+<p>I built the public social side in nine phases before touching any UI. It covers profiles, posts, feeds and likes. Phase 0 started on 13 August with a separate service, its own database and a health check covering both data stores. I added one protected test route and checked it over HTTPS from outside. Unauthenticated calls were refused, and a real account got through.</p>
+<p>Eight more phases followed: identity and following, media, posts, engagement, feeds, search, activity and notifications, and safety and admin tools. Each phase ended with multi-angle AI adversarial reviews. I checked every finding against the code before fixing it.</p>
+<p>Those reviews caught bugs in code whose tests had already passed. In the identity phase, a 60-second cache window let a blocked person follow the user who had just blocked them. Display names also accepted invisible characters that allowed impersonation. In the media phase, abandoned video uploads never reserved quota and could fill shared disk past the 2 GB per-user limit. A video lying about its length could also tie up the server’s single CPU for 15 minutes. In the engagement phase, one user could push the public share count on their own post to about 2,880 shares a day, which would skew feed ranking.</p>
+<p>On the morning of 14 August I ran one final review across the whole social backend. The first screen, the home feed, went in about 30 minutes later.</p>
+<h2>What the screens still broke</h2>
+<p>The screens still had bugs, but the server checks its input, so they were easy to trace. On 18 August I found that no video clip had ever posted. A reused name in the Android code sent a post status of “ready” after upload and processing finished. That is not a valid server status, so the server refused it and the app threw away the uploaded clip.</p>
+<p>On 19 August I fixed eight more tap-handling bugs on the screens. On video clips, like buttons never updated their state. Unliking was impossible, and each tap bumped the main feed’s count higher.</p>
+<h2>The same rule for organisations</h2>
+<p>When workspaces grew into an organisation layer with teams, managers, announcements and an audit log, the 26 October plan kept the same order. On 27 October I added a test that starts the real server on seeded accounts and a fresh database. It drives HTTP and WebSocket calls like the app will. It creates teams and channels, sends announcements and collects confirmations, admits a guest to one channel, runs a background export job and removes a member.</p>
+<p>Before the organisation server went live, the dry run on a copy of the real data counted seven workspaces with no owner and nobody left in them.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>backend</li><li>process</li><li>solo-dev</li></ul>
       </div>
@@ -371,17 +370,17 @@
           <li data-release="2027-01-11T06:00:00Z"><a href="/blog/building-rooster/picking-a-stack-i-could-run-alone" class="series-item" style="--part: #7c3aed">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 5 &middot; Origin</span>
             <span class="series-item-title">Picking a stack I could run alone</span>
-            <span class="series-item-meta">6 min read</span>
+            <span class="series-item-meta">3 min read</span>
           </a></li>
           <li data-release="2027-01-08T06:00:00Z"><a href="/blog/building-rooster/scout-and-cadence-a-cited-research-agent-and-the-axis-of-time" class="series-item" style="--part: #7c3aed">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 4 &middot; Origin</span>
-            <span class="series-item-title">Scout and Cadence, a cited research agent and the axis of time</span>
-            <span class="series-item-meta">5 min read</span>
+            <span class="series-item-title">The two retired apps behind Rooster’s sync and scheduler</span>
+            <span class="series-item-meta">3 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/picking-a-stack-i-could-run-alone" data-release="2027-01-11T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 5</span><span class="blog-post-nav-title">Picking a stack I could run alone</span></a><a href="/blog/building-rooster/the-crash-my-telemetry-couldnt-see" data-release="2026-12-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 7</span><span class="blog-post-nav-title">The crash my telemetry couldn’t see</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/picking-a-stack-i-could-run-alone" data-release="2027-01-11T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 5</span><span class="blog-post-nav-title">Picking a stack I could run alone</span></a><a href="/blog/building-rooster/the-crash-my-telemetry-couldnt-see" data-release="2026-12-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 7</span><span class="blog-post-nav-title">Fixing a SQLCipher crash hidden from crash reports</span></a></div>
     </nav>
   </main>
 

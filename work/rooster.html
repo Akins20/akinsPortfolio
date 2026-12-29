@@ -328,15 +328,15 @@
 
             <h2>Finding friends without giving up your contacts</h2>
             <p>
-              Most messaging apps upload your whole address book to work out who you know. Rooster does not. Each number is scrambled into a fingerprint on your phone, and only those fingerprints are compared on the server. It can tell you who is on Rooster without ever seeing your contacts.
+              Most messaging apps upload your whole address book to work out who you know. Rooster does not. Each number is scrambled into a fingerprint on your phone, and only those fingerprints are compared on the server. The server can say who is on Rooster without seeing your contacts.
             </p>
 
             <h2>Version 2.0</h2>
             <p>
-              Rooster 2.0 came out on Google Play in December 2026, with a fresh look and a new logo. It is also much quicker: messages, photos and videos send and open faster, and calls hold steadier.
+              Rooster 2.0 came out on Google Play in December 2026, with a new design and logo. Messages, photos and videos send and open faster, and calls are more stable.
             </p>
             <p>
-              Most of the wait turned out to be on the phone itself, where the app was reading through its whole message store to find one chat. Now it goes straight to the right place. The server moved to a bigger machine as well, and three copies of it share the work behind a load balancer, so one can be updated while the others keep going.
+              Most of the waiting was on the phone, where the app read its whole message store to find one chat. An index in that database fixed it. The server moved to a bigger machine as well, and three copies of it share the work behind a load balancer, so one can be updated while the others keep going.
             </p>
           </div>
         </div>
@@ -345,7 +345,7 @@
       <section class="section-band how-band" aria-labelledby="how-title">
         <div class="pad">
           <h2 id="how-title" class="section-h2">How a message travels</h2>
-          <p class="how-intro">A message should arrive quickly, arrive once, and still be there if your friend's phone was off.</p>
+          <p class="how-intro">How a message gets to a phone that may be asleep or offline.</p>
           <ol class="how-flow" aria-label="Message path">
             <li class="how-flow-node">Your phone</li>
             <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
@@ -368,7 +368,7 @@
             </li>
             <li class="how-step">
               <p class="how-step-plain">It is saved first, and then your friend is told.</p>
-              <p class="how-step-tech">The database is the only truth. Redis carries events between the copies and holds nothing that has to survive a restart.</p>
+              <p class="how-step-tech">Messages are kept in the database. Redis only passes events between the copies and can be emptied at any time.</p>
             </li>
             <li class="how-step">
               <p class="how-step-plain">If your friend's phone is asleep, a push wakes it and it picks up what it missed.</p>
@@ -381,7 +381,7 @@
           </ol>
           <div class="how-choice">
             <h3 class="how-choice-title">Why three copies</h3>
-            <p class="how-choice-text">I can update one while the other two keep going, so a release goes out while people keep chatting. The price is that the copies have to agree on who holds which call, and that is what Redis is for.</p>
+            <p class="how-choice-text">I can update one while the other two keep going, so a release goes out while people keep chatting. The copies use Redis to agree on who holds which call.</p>
           </div>
         </div>
       </section>
