@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Direction 2: Sidebar Dossier | Elijah Ogunbiyi</title>
+  <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/directions/directions.css">
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #efede8;
+      --fg: #141412;
+      --muted: #504d46;
+      --subtle: #6b675e;
+      --line: #e2dfd7;
+      --line-strong: #c7c2b6;
+      --accent: #14533c;
+      --btn-bg: #14533c;
+      --btn-hover: #0e3d2c;
+      --btn-fg: #ffffff;
+      --btn-radius: 6px;
+      --link: #141412;
+      --ok: #14533c;
+      --ok-dot: #1d805b;
+      --rooster-bg: #740d20;
+      --ogas-bg: #181426;
+      --bold-bg: #ede5dc;
+      --letts-bg: #12161f;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0c0c0e;
+        --surface: #141417;
+        --fg: #f4f3ef;
+        --muted: #b0ada5;
+        --subtle: #8b877f;
+        --line: #232328;
+        --line-strong: #393942;
+        --accent: #4ec999;
+        --btn-bg: #1f6f51;
+        --btn-hover: #288864;
+        --btn-fg: #ffffff;
+        --link: #f4f3ef;
+        --ok: #6be0b2;
+        --ok-dot: #38c98f;
+        --rooster-bg: #580917;
+        --ogas-bg: #141120;
+        --bold-bg: #1c1714;
+        --letts-bg: #10141c;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c0c0e;
+      --surface: #141417;
+      --fg: #f4f3ef;
+      --muted: #b0ada5;
+      --subtle: #8b877f;
+      --line: #232328;
+      --line-strong: #393942;
+      --accent: #4ec999;
+      --btn-bg: #1f6f51;
+      --btn-hover: #288864;
+      --btn-fg: #ffffff;
+      --link: #f4f3ef;
+      --ok: #6be0b2;
+      --ok-dot: #38c98f;
+      --rooster-bg: #580917;
+      --ogas-bg: #141120;
+      --bold-bg: #1c1714;
+      --letts-bg: #10141c;
+    }
+
+    /* Two-column indie craftsperson layout: sticky identity rail + scrolling work canvas */
+    .dossier {
+      width: min(100%, 88rem);
+      margin-inline: auto;
+      display: grid;
+    }
+
+    /* Left Personal Rail */
+    .rail {
+      padding: 1.5rem clamp(1.125rem, 4vw, 2.5rem) 2.25rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .rail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .rail-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .theme-btn {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .theme-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+
+    .rail-bio {
+      margin-top: 1.15rem;
+    }
+    .rail-portrait-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .rail-photo {
+      width: 74px;
+      height: 92px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: center 14%;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+    .rail-name {
+      font-size: 1.35rem;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .rail-role {
+      margin-top: 0.2rem;
+      font-size: 0.925rem;
+      color: var(--muted);
+    }
+    .avail {
+      margin-top: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ok);
+    }
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ok-dot);
+    }
+    .rail-text {
+      margin-top: 1.25rem;
+      font-size: 0.975rem;
+      line-height: 1.64;
+      color: var(--muted);
+      max-width: 38ch;
+    }
+    .rail-text strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .rail-nav {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.25rem;
+      font-size: 0.925rem;
+    }
+    .rail-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 36px;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .rail-nav a:hover {
+      color: var(--fg);
+    }
+    .rail-nav .idx {
+      font-size: 0.775rem;
+      color: var(--subtle);
+    }
+
+    .rail-foot {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 0.85rem;
+      font-size: 0.875rem;
+    }
+    .rail-ext {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.15rem;
+    }
+    .rail-ext a {
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 500;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .rail-ext a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+    }
+    .rail-clock {
+      color: var(--subtle);
+      font-size: 0.825rem;
+    }
+
+    /* Right Scrolling Exhibition Canvas */
+    .canvas {
+      padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.125rem, 4vw, 3.5rem) 3.5rem;
+      display: grid;
+      gap: clamp(3rem, 6vw, 4.75rem);
+      min-width: 0;
+    }
+    .sec-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+    }
+    .sec-label h2 {
+      font-size: 0.925rem;
+      font-weight: 600;
+    }
+    .sec-label a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .sec-label a:hover {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+    }
+
+    /* Featured Work Exhibits */
+    .exhibit-stack {
+      display: grid;
+      gap: clamp(2.5rem, 5vw, 3.75rem);
+    }
+    .exhibit-media {
+      border-radius: 16px;
+      padding: clamp(1.25rem, 3vw, 2.5rem);
+      overflow: hidden;
+    }
+    .exhibit-media.rooster { background: var(--rooster-bg); }
+    .exhibit-media.ogas { background: var(--ogas-bg); }
+    .exhibit-media.bold { background: var(--bold-bg); }
+    .exhibit-media.letts { background: var(--letts-bg); }
+
+    .exhibit-phones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(0.75rem, 2vw, 1.5rem);
+      max-width: 31rem;
+      margin-inline: auto;
+      align-items: end;
+    }
+    .exhibit-phones .phone-frame {
+      border-radius: 20px;
+      border-width: 4px;
+    }
+    .exhibit-phones .phone-frame img {
+      border-radius: 16px;
+    }
+    .exhibit-phones .third-phone {
+      display: none;
+    }
+
+    .exhibit-shot {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.45);
+      transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .exhibit-link {
+      display: block;
+      text-decoration: none;
+    }
+    .exhibit-link:hover .exhibit-shot {
+      transform: translateY(-3px);
+    }
+    .exhibit-link:hover .exhibit-title {
+      color: var(--accent);
+    }
+    .exhibit-head {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1.25rem;
+    }
+    .exhibit-title {
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      transition: color 140ms ease;
+    }
+    .exhibit-meta {
+      font-size: 0.825rem;
+      color: var(--subtle);
+    }
+    .exhibit-desc {
+      margin-top: 0.55rem;
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    /* Compact Secondary Builds */
+    .small-builds {
+      border-top: 1px solid var(--line);
+      margin-top: 2.25rem;
+    }
+    .small-row {
+      display: grid;
+      gap: 0.35rem 1.5rem;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      align-items: center;
+    }
+    .small-row:hover strong {
+      color: var(--accent);
+    }
+    .small-row strong {
+      font-weight: 600;
+      transition: color 140ms ease;
+    }
+    .small-row p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .freya-pair {
+      display: flex;
+      gap: 6px;
+    }
+    .freya-pair img {
+      width: 54px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+    }
+
+    /* Writing & Experience Lists */
+    .clean-list {
+      border-top: 1px solid var(--line);
+    }
+    .clean-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.3rem 1.5rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+    }
+    a.clean-row:hover .row-main {
+      color: var(--accent);
+    }
+    .row-main {
+      font-weight: 500;
+      transition: color 140ms ease;
+    }
+    .row-sub {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .row-meta {
+      font-size: 0.825rem;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    /* Personal Contact Block */
+    .contact-note {
+      padding-top: 2.25rem;
+      border-top: 1px solid var(--line);
+    }
+    .contact-note h2 {
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+    .contact-note p {
+      margin-top: 0.7rem;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+    .contact-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+    }
+    .colophon {
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--subtle);
+    }
+
+    @media (min-width: 640px) {
+      .exhibit-phones {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 44rem;
+      }
+      .exhibit-phones .third-phone {
+        display: block;
+      }
+      .exhibit-phones .phone-frame {
+        border-radius: 24px;
+        border-width: 5px;
+      }
+      .exhibit-phones .phone-frame img {
+        border-radius: 19px;
+      }
+      .small-row {
+        grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .dossier {
+        grid-template-columns: 23.5rem minmax(0, 1fr);
+        align-items: start;
+      }
+      .rail {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+        padding: 1.75rem 2rem 1.5rem;
+        gap: 1.25rem;
+      }
+      .rail-portrait-row {
+        display: block;
+      }
+      .rail-photo {
+        width: 104px;
+        height: 126px;
+        margin-bottom: 0.9rem;
+      }
+      .rail-nav {
+        display: grid;
+        gap: 0.05rem;
+        margin-top: 1.15rem;
+      }
+      .canvas {
+        padding: 2.5rem clamp(2rem, 4.5vw, 4.5rem) 4rem;
+      }
+    }
+  </style>
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+</head>
+<body id="top">
+  <a href="#main" class="sr-only">Skip to content</a>
+
+  <div class="dossier">
+    <!-- Left Persistent Identity Rail -->
+    <aside class="rail anim-1" aria-label="About Elijah Ogunbiyi">
+      <div>
+        <div class="rail-top">
+          <a href="/" class="rail-brand">Elijah Ogunbiyi</a>
+          <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch colour theme">
+            <svg class="show-light" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            <svg class="show-dark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </div>
+
+        <div class="rail-bio">
+          <div class="rail-portrait-row">
+            <picture>
+              <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="130px">
+              <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high" class="rail-photo">
+            </picture>
+            <div>
+              <h1 class="rail-name">Full-stack &amp; AI engineer</h1>
+              <p class="rail-role">Lagos, Nigeria</p>
+              <p class="avail"><span class="avail-dot" aria-hidden="true"></span>Available for freelance work</p>
+            </div>
+          </div>
+
+          <p class="rail-text">
+            4+ years building web platforms, stores, mobile apps and AI tools. I built <strong>Rooster</strong>, <strong>Ogascounty</strong>, <strong>Bold Petals</strong> and <strong>LettsTV</strong>, and I still look after all four. You deal with one person, from the first call to long after launch.
+          </p>
+
+          <nav class="rail-nav" aria-label="Sections">
+            <a href="#work"><span class="mono idx">01</span> Work</a>
+            <a href="#writing"><span class="mono idx">02</span> Writing</a>
+            <a href="#experience"><span class="mono idx">03</span> Experience</a>
+            <a href="/services"><span class="mono idx">04</span> Services</a>
+            <a href="/about"><span class="mono idx">05</span> About</a>
+            <a href="/contact"><span class="mono idx">06</span> Contact</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="rail-foot">
+        <div class="rail-ext">
+          <a href="mailto:ogunbiye@gmail.com">Email</a>
+          <a href="https://wa.me/2348113209561" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://github.com/Akins20" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download>CV (PDF)</a>
+        </div>
+        <p class="mono rail-clock">Lagos &middot; <time data-clock>--:--</time> WAT</p>
+      </div>
+    </aside>
+
+    <!-- Right Scrolling Exhibition Canvas -->
+    <main id="main" class="canvas">
+      <!-- 01 Work: Rooster 2.0 leads immediately at the top -->
+      <section id="work" aria-labelledby="work-heading">
+        <div class="sec-label">
+          <h2 id="work-heading">Selected work</h2>
+          <a href="/work/">All 7 projects &rarr;</a>
+        </div>
+
+        <div class="exhibit-stack">
+          <!-- Rooster -->
+          <article class="anim-2">
+            <a href="/work/rooster" class="exhibit-link">
+              <div class="exhibit-media rooster">
+                <div class="exhibit-phones">
+                  <figure class="phone-frame">
+                    <img class="show-light" src="/assets/shots/v2/chats-sm.webp" srcset="/assets/shots/v2/chats-sm.webp 360w, /assets/shots/v2/chats-md.webp 520w" sizes="(min-width: 640px) 220px, 42vw" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Android app chats list in light mode">
+                    <img class="show-dark" src="/assets/shots/v2/chats-dark-sm.webp" srcset="/assets/shots/v2/chats-dark-sm.webp 360w, /assets/shots/v2/chats-dark-md.webp 520w" sizes="(min-width: 640px) 220px, 42vw" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Android app chats list in dark mode">
+                  </figure>
+                  <figure class="phone-frame">
+                    <img class="show-light" src="/assets/shots/v2/group-sm.webp" srcset="/assets/shots/v2/group-sm.webp 360w, /assets/shots/v2/group-md.webp 520w" sizes="(min-width: 640px) 220px, 42vw" width="360" height="800" loading="lazy" decoding="async" alt="Rooster group chat in light mode">
+                    <img class="show-dark" src="/assets/shots/v2/group-dark-sm.webp" srcset="/assets/shots/v2/group-dark-sm.webp 360w, /assets/shots/v2/group-dark-md.webp 520w" sizes="(min-width: 640px) 220px, 42vw" width="360" height="800" loading="lazy" decoding="async" alt="Rooster group chat in dark mode">
+                  </figure>
+                  <figure class="phone-frame third-phone">
+                    <img class="show-light" src="/assets/shots/v2/workspace-sm.webp" srcset="/assets/shots/v2/workspace-sm.webp 360w, /assets/shots/v2/workspace-md.webp 520w" sizes="220px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Workspace in light mode">
+                    <img class="show-dark" src="/assets/shots/v2/workspace-dark-sm.webp" srcset="/assets/shots/v2/workspace-dark-sm.webp 360w, /assets/shots/v2/workspace-dark-md.webp 520w" sizes="220px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Workspace in dark mode">
+                  </figure>
+                </div>
+              </div>
+              <div class="exhibit-head">
+                <h3 class="exhibit-title">Rooster</h3>
+                <span class="mono exhibit-meta">Live on Google Play &middot; Kotlin &middot; Go</span>
+              </div>
+              <p class="exhibit-desc">
+                Messaging, calling and Workspace app for Android 8.0 and newer, built solo end to end. Contacts are scrambled on your phone first, voice calls support up to 8 people (4 on video), and Status stays up from 1 day to 2 weeks.
+              </p>
+            </a>
+          </article>
+
+          <!-- Ogascounty -->
+          <article>
+            <a href="/work/ogascounty" class="exhibit-link">
+              <div class="exhibit-media ogas">
+                <img class="exhibit-shot" src="/assets/shots/ogascounty-960.webp" srcset="/assets/shots/ogascounty-960.webp 960w, /assets/shots/ogascounty-1600.webp 1600w" sizes="(min-width: 960px) 760px, 310px" width="960" height="600" loading="lazy" decoding="async" alt="Ogascounty storefront">
+              </div>
+              <div class="exhibit-head">
+                <h3 class="exhibit-title">Ogascounty</h3>
+                <span class="mono exhibit-meta">Live &middot; Next.js &middot; Stripe &middot; Printify</span>
+              </div>
+              <p class="exhibit-desc">
+                Worldwide faith-inspired clothing store. Products stay synced with Printify, and an order is sent to the printer only after Stripe confirms payment.
+              </p>
+            </a>
+          </article>
+
+          <!-- Bold Petals -->
+          <article>
+            <a href="/work/boldpetals" class="exhibit-link">
+              <div class="exhibit-media bold">
+                <img class="exhibit-shot" src="/assets/shots/boldpetals-960.webp" srcset="/assets/shots/boldpetals-960.webp 960w, /assets/shots/boldpetals-1600.webp 1600w" sizes="(min-width: 960px) 760px, 310px" width="960" height="600" loading="lazy" decoding="async" alt="Bold Petals booking marketplace">
+              </div>
+              <div class="exhibit-head">
+                <h3 class="exhibit-title">Bold Petals</h3>
+                <span class="mono exhibit-meta">Live &middot; Next.js &middot; Firebase &middot; Paystack</span>
+              </div>
+              <p class="exhibit-desc">
+                Beauty and wellness booking marketplace in Nigeria. Customers book verified stylists and pay through Paystack to confirm while vendors run bookings from their own dashboard.
+              </p>
+            </a>
+          </article>
+
+          <!-- LettsTV -->
+          <article>
+            <a href="/work/lettstv" class="exhibit-link">
+              <div class="exhibit-media letts">
+                <img class="exhibit-shot" src="/assets/shots/lettstv-960.webp" srcset="/assets/shots/lettstv-960.webp 960w, /assets/shots/lettstv-1600.webp 1600w" sizes="(min-width: 960px) 760px, 310px" width="960" height="600" loading="lazy" decoding="async" alt="LettsTV news platform">
+              </div>
+              <div class="exhibit-head">
+                <h3 class="exhibit-title">LettsTV</h3>
+                <span class="mono exhibit-meta">Live &middot; Next.js &middot; React &middot; Node.js</span>
+              </div>
+              <p class="exhibit-desc">
+                Nigerian news platform with an AI newsroom: stories are drafted and checked by a panel of AI editors, and sensitive ones pause for a human editor before publication.
+              </p>
+            </a>
+          </article>
+        </div>
+
+        <!-- Also built -->
+        <div class="small-builds">
+          <a href="/work/freya" class="small-row">
+            <strong>FREYA</strong>
+            <p>Desktop AI assistant in Go that writes a website, checks every link and image, fixes broken markup and opens it on screen.</p>
+            <span class="freya-pair" aria-hidden="true">
+              <img src="/assets/shots/freya-built-plant-nursery.webp" width="54" height="34" loading="lazy" decoding="async" alt="">
+              <img src="/assets/shots/freya-built-record-shop.webp" width="54" height="34" loading="lazy" decoding="async" alt="">
+            </span>
+          </a>
+          <a href="/work/otesc-store" class="small-row">
+            <strong>OTESC Store</strong>
+            <p>Marketplace with separate apps for shoppers, sellers, delivery riders and admins. Seven apps running on one Go backend.</p>
+            <span class="mono exhibit-meta">In development</span>
+          </a>
+          <a href="/work/postal" class="small-row">
+            <strong>Postal</strong>
+            <p>Free Buffer alternative in Go, PostgreSQL and Redis that schedules once and publishes everywhere without posting twice.</p>
+            <span class="mono exhibit-meta">In development</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 02 Writing -->
+      <section id="writing" aria-labelledby="writing-heading">
+        <div class="sec-label">
+          <h2 id="writing-heading">Selected writing</h2>
+          <a href="/blog/">All posts &rarr;</a>
+        </div>
+        <ul class="clean-list">
+          <li>
+            <a href="/blog/building-rooster/from-a-gemini-chatbot-to-a-shipped-app-in-five-months" class="clean-row">
+              <span class="row-main">From a Gemini chatbot to a shipped app, in five months</span>
+              <span class="mono row-meta">Building Rooster</span>
+            </a>
+          </li>
+          <li>
+            <a href="/blog/ai-newsroom-that-knows-when-to-ask-a-human" class="clean-row">
+              <span class="row-main">An AI newsroom that knows when to ask a human</span>
+              <span class="mono row-meta">LettsTV &middot; 6 min</span>
+            </a>
+          </li>
+          <li>
+            <a href="/blog/selling-clothes-that-dont-exist-yet" class="clean-row">
+              <span class="row-main">Selling clothes that don&rsquo;t exist yet</span>
+              <span class="mono row-meta">Ogascounty &middot; 4 min</span>
+            </a>
+          </li>
+          <li>
+            <a href="/blog/when-the-free-plan-runs-out" class="clean-row">
+              <span class="row-main">When the free plan runs out (78% off the hosting bill)</span>
+              <span class="mono row-meta">Infra &middot; 5 min</span>
+            </a>
+          </li>
+          <li>
+            <a href="/journey" class="clean-row">
+              <span class="row-main">From building screens to designing systems</span>
+              <span class="mono row-meta">Long read</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 03 Experience -->
+      <section id="experience" aria-labelledby="exp-heading">
+        <div class="sec-label">
+          <h2 id="exp-heading">Experience</h2>
+          <a href="/about">More about me &rarr;</a>
+        </div>
+        <ol class="clean-list">
+          <li class="clean-row">
+            <span class="row-main">AI Engineer <span class="row-sub">at an AI company in Lagos</span></span>
+            <span class="mono row-meta">Jul 2025 to now</span>
+          </li>
+          <li class="clean-row">
+            <span class="row-main">Full-Stack Engineer <span class="row-sub">at OTESC</span></span>
+            <span class="mono row-meta">2023 to now</span>
+          </li>
+          <li class="clean-row">
+            <span class="row-main">Backend Engineer <span class="row-sub">at Food Surplus Limited</span></span>
+            <span class="mono row-meta">2025 &middot; contract</span>
+          </li>
+          <li class="clean-row">
+            <span class="row-main">Mobile App Developer, Intern <span class="row-sub">at Bincom Dev Center</span></span>
+            <span class="mono row-meta">2022 to 2023</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Direct Personal Contact -->
+      <section class="contact-note" aria-labelledby="say-hi">
+        <h2 id="say-hi">Working on something?</h2>
+        <p>
+          Send a note about what you are building and I will tell you honestly how I would approach it. I read every email myself, and WhatsApp works just as well.
+        </p>
+        <div class="contact-actions">
+          <a href="/contact" class="cta-btn">Send a message</a>
+          <a href="https://wa.me/2348113209561" target="_blank" rel="noopener" class="text-link">WhatsApp &nearr;</a>
+          <a href="/services" class="text-link">What I build &rarr;</a>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <span>&copy; 2026 Elijah Ogunbiyi &middot; Plain HTML, Tailwind CSS and a little JavaScript</span>
+        <a href="#top" style="text-decoration: none; color: var(--muted);">Back to top &uarr;</a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/directions/preview.js" defer></script>
+</body>
+</html>
