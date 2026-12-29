@@ -13,6 +13,7 @@ const ENTRIES = [
   'journey.html',
   'services.html',
   'contact.html',
+  'cv.html',
   'work',
   'blog',
   'assets',

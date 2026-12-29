@@ -11,6 +11,7 @@
     "build:seo": "node scripts/seo.mjs",
     "build:dist": "node scripts/dist.mjs",
     "build": "npm run build:partials && npm run build:css && npm run build:seo && npm run build:dist",
+    "test": "node --test test/*.test.js",
     "deploy:cloudflare": "wrangler deploy"
   },
   "devDependencies": {

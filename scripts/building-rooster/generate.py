@@ -316,7 +316,7 @@ def post_page(i, p):
     desc = plain(p["hook"])
     graph = [{"@type": "BlogPosting", "@id": f"{BASE}{p['path']}#post", "headline": plain(p["title"]), "description": desc,
               "url": BASE + p["path"], "mainEntityOfPage": BASE + p["path"], "datePublished": p["date"], "dateModified": p["date"],
-              "inLanguage": "en", "keywords": ", ".join(p["tags"]), "wordCount": words(p),
+              "inLanguage": "en", "keywords": ", ".join(p["tags"]), "wordCount": words(p), "articleSection": p["part_title"],
               "image": f"{BASE}/assets/shots/rooster-{(shot or ('chats',))[0]}.jpg",
               "author": {"@id": f"{BASE}/#person"}, "publisher": {"@id": f"{BASE}/#person"},
               "isPartOf": [{"@id": f"{BASE}/blog/#blog"}, {"@id": f"{BASE}{SERIES}#series"}],
@@ -372,8 +372,7 @@ def hub_page():
 '''
     graph = [{"@type": "CreativeWorkSeries", "@id": f"{BASE}{SERIES}#series", "name": "Building Rooster", "url": BASE + SERIES,
               "description": "How Rooster, an Android chat, calls and social app, was built solo in five months, in 85 posts.",
-              "author": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": f"{BASE}/blog/#blog"},
-              "hasPart": [{"@id": f"{BASE}{p['path']}#post"} for p in POSTS]},
+              "author": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": f"{BASE}/blog/#blog"}},
              crumbs([("Home", "/"), ("Blog", "/blog/"), ("Building Rooster", SERIES)])]
     return page("Building Rooster: an 85-post engineering series | Elijah Ogunbiyi",
                 "How Rooster, an Android chat, calls and social app, was built solo in five months: encryption, calls, AI cost, backend, design and shipping, in 85 short posts.",

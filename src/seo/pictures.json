@@ -1,0 +1,14 @@
+{
+ "alt": {
+  "/assets/img/og.png": "Elijah Ogunbiyi beside the chats screen of Rooster, with the words: I build web, mobile and AI products.",
+  "/assets/img/og/og-rooster.jpg": "Two phones with Rooster: the list of chats, and a status photo of two friends.",
+  "/assets/img/og/og-ogascounty.jpg": "The Ogascounty clothing store on a computer and a hoodie page on a phone.",
+  "/assets/img/og/og-boldpetals.jpg": "The Bold Petals beauty booking site on a computer and on a phone.",
+  "/assets/img/og/og-lettstv.jpg": "The LettsTV technology page on a computer and its sports page on a phone.",
+  "/assets/img/og/og-freya.jpg": "Four websites that FREYA built, side by side."
+ },
+ "borrow": {
+  "/blog/selling-clothes-that-dont-exist-yet": "/assets/img/og/og-ogascounty.jpg",
+  "/blog/ai-newsroom-that-knows-when-to-ask-a-human": "/assets/img/og/og-lettstv.jpg"
+ }
+}
