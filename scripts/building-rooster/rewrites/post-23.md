@@ -13,7 +13,7 @@ Rooster now posts an incoming-call notification with Android's `CallStyle`. It s
 
 Answering a call requires starting the microphone, and the camera for video, inside a foreground service with a visible notification. Android throws a `SecurityException` if an app starts a media foreground service from the background. A ringing notification lives in the background.
 
-Because of that rule, tapping Answer does not answer in place. It opens the app to the front, which Android logs as the `TOP` process state. Only then does the app check permissions, accept the call and start the microphone. That adds one extra screen step when picking up, yet avoids crashing right as someone answers. Phone logs confirmed the service started once the app reached `TOP`, and answering from the notification still runs the permission check.
+Because of that rule, tapping Answer does not answer in place. It opens the app to the front, which Android logs as the `TOP` process state. The app then checks permissions, accepts the call and starts the microphone. Picking up takes one more step this way, and the app no longer crashes when someone answers. Phone logs confirmed the service started once the app reached `TOP`, and answering from the notification still runs the permission check.
 
 Decline takes the opposite path and never touches the microphone or camera. A pre-registered receiver tells the server you declined, clears the notification and exits without opening the app.
 

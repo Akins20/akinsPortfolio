@@ -15,15 +15,15 @@ Spend climbed steeply. Five minutes cost about $0.39, ten minutes cost about $1.
 
 Gemini Live bills by tokens, short slices of sound or pieces of words. Both the person's voice and the AI's voice input ran at about 20 tokens per second. AI audio output added about 26 tokens per second, plus about 24 text tokens per turn.
 
-Every time the model answers, it re-reads the entire conversation so far and bills all of it again. Turn one pays only for turn one. Turn sixty pays for turn sixty plus the fifty-nine turns before it.
+Every time the model answers, it re-reads the entire conversation so far and bills all of it again. The sixtieth answer is therefore billed for the fifty-nine turns before it as well.
 
 {{diagram}}
 
-A sliding window tells Google to forget the oldest history once a threshold hits. I set it to trigger at 6,000 tokens and trim back to 3,000, roughly two to four minutes of talk, turning the climb into a sawtooth. Google's reported prompt size ran at about 1.6 times my trigger, so trims bit around 9,650 reported tokens and dropped to about 4,600.
+A sliding window tells Google to forget the oldest history once a threshold hits. I set it to trigger at 6,000 tokens and trim back to 3,000, roughly two to four minutes of talk. The cost per minute then rises and drops again at each trim. Google's reported prompt size ran at about 1.6 times my trigger, so trims bit around 9,650 reported tokens and dropped to about 4,600.
 
 ## Limits on the server
 
-Two findings kept the feature viable. Open-microphone silence was not billed, so the 20-second gaps in my test added zero cost and phones could stream continuously like a normal call. Several short calls also cost less than one long call because each starts empty. At about $1 for a 10-minute call, $5 a day covered around five such calls across all users alongside chat AI.
+Two results helped. Silence on an open microphone was not billed, so the 20-second gaps in my test added zero cost and phones could stream continuously like a normal call. Several short calls also cost less than one long call because each starts empty. At about $1 for a 10-minute call, $5 a day covered around five such calls across all users alongside chat AI.
 
 Because phone-side limits can be bypassed, the relay enforced per-user daily and weekly minute ledgers plus a spend ledger that priced Google's turn usage and ended sessions at the cap. Thirty minutes later I added a $2 daily cap per user on AI calls and wired the server kill switch to cut off active calls as well as new ones.
 

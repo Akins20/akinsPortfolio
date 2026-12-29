@@ -1,7 +1,7 @@
 Title: Gemini 4 Hydrogen compared with 3.8 Flash
 Hook: Hydrogen was a third faster and just as accurate. Fresh input cost twice as much, so the Assistant went back to Flash after 13 days.
 
-At about 08:30 on 26 November I switched Rooster's Assistant back from Gemini 4 Hydrogen to Gemini 3.8 Flash. Phones fetch their default model from my server, so a one-line server change moved everyone at once. Hydrogen had beaten Flash on speed in my own tests 13 days earlier, yet the spend ledger pushed me back.
+At about 08:30 on 26 November I switched Rooster's Assistant back from Gemini 4 Hydrogen to Gemini 3.8 Flash. Phones fetch their default model from my server, so a one-line server change moved everyone at once. Hydrogen had been faster in my own tests 13 days earlier, but it cost too much for the Assistant.
 
 ## 48 runs on 13 November
 
@@ -9,7 +9,7 @@ On 13 November I tested 3.8 Flash against Gemini 4 Hydrogen on the Assistant's r
 
 Both models got all 24 of their jobs right. Hydrogen won on speed across every job. Median total job time dropped by about a third, from 11 to 58 percent faster. First words arrived 17 percent sooner, and automatic chat titles came back 58 percent faster. I switched the Assistant to Hydrogen that day while letting older app builds that requested 3.8 Flash by name keep it.
 
-## Why the bill pushed me back
+## What it cost
 
 Hydrogen cost about 76 percent more per call on real requests. Part came from list prices and part came from behaviour. Hydrogen followed multi-step plans more strictly, which often added an extra round trip on multi-tool tasks, and it ran web searches roughly twice as often.
 
@@ -27,4 +27,4 @@ Hydrogen returned on 3 December for a different feature: AI sessions, where Roos
 
 I ran Hydrogen five times on a three-turn exchange and got answers in 5 to 8 seconds every time. Sessions had spent only $0.56 in total up to that point, with $0.34 on the busiest day. On 3 December I moved sessions alone to Hydrogen while keeping the Assistant on Flash.
 
-The split matched each feature's workload. The Assistant sends large requests all day where input price dominates, while sessions send short turns where waiting hurts most. One lever on sessions stayed untested: at low thinking, Hydrogen still writes 450 to 560 hidden thinking tokens per reply. Testing a cut waits on a paid run I have not approved yet, alongside the January 2027 price change.
+The Assistant sends large requests all day, so the price of input matters most there. A session sends a short request while someone is waiting for the answer. At low thinking, Hydrogen still writes 450 to 560 hidden thinking tokens per reply. I have not tested a lower setting, because that needs a paid run. The comparison changes again in January 2027, when Flash doubles in price.

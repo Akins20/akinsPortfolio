@@ -153,7 +153,7 @@
         "dateModified": "2027-04-28",
         "inLanguage": "en",
         "keywords": "debugging, migrations, ui, state",
-        "wordCount": 506,
+        "wordCount": 499,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -262,14 +262,14 @@
 <p>The next day it still looked dusty on every accent colour, and in dark mode.</p>
 <p>The first cause was the background of Space, Rooster’s optional home screen. Since October its picture could apply to Space, to Space and chats, or everywhere. On my test account, a gradient with a moon was set to everywhere, and it lay under every chat.</p>
 <p>The second was a store called <code>chat_looks</code>, where each chat keeps its own colour and pattern. My first migration had not touched it.</p>
-<p>A new install has neither, which is why the emulator looked fine.</p>
+<p>A new install has neither, so the emulator looked fine.</p>
 <p>On 2 December I added two migrations. <code>plain_conversations_2026_12b</code> limits the Space background to Space, and <code>washes_cleared_2026_12</code> removes colour washes and patterns from each chat while keeping any photo the person had chosen. A test covers a chat with a slate wash, a star pattern and a photo; only the photo is left.</p>
 <h2>Changing saved settings</h2>
-<p>I normally change a default and leave people’s saved settings alone. Here that would have left the dust on every existing phone. Most of the washes had come from defaults and syncing, so I reset them. Photos were clearly chosen, so they stayed. Anyone who wants a colour or pattern can set it again in Chats settings.</p>
+<p>I normally change a default and leave people’s saved settings alone. Here that would have left the dust on every existing phone. Most of the washes had come from defaults and syncing, so I reset them and kept the photos, which people had chosen themselves. Anyone who wants a colour or pattern can set it again in Chats settings.</p>
 <p>The sync feature caused one more fault. On 1 December I changed my profile photo and the app’s theme changed with it, because refreshing the profile brought back an accent and a wallpaper from October. The look no longer syncs between devices, and every accent uses the same neutral greys and whites.</p>
 <h2>The rule since then</h2>
 <p>Backgrounds, text, sheets and menus are never tinted by an accent, a picture or a sync. The chat background is plain black or white unless the person changes it.</p>
-<p>I also no longer trust a new install alone. For problems with saved settings I test on an account that has been used for months.</p>
+<p>For problems with saved settings I now also test on an account that has been used for months.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>debugging</li><li>migrations</li><li>ui</li><li>state</li></ul>
       </div>

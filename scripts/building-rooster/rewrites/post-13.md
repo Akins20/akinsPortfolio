@@ -1,7 +1,7 @@
 Title: Getting back in after a reinstall on your only phone
 Hook: After a reinstall, Rooster asked me to approve the phone from the one I had just wiped. The server now recognises the same phone and releases lost keys.
 
-When I uninstalled and reinstalled Rooster on my only phone, the app treated the handset as a stranger. It told me to approve the new device from my old phone, which was the same phone I had just wiped. My encrypted cloud drive was also unreachable because its master key had lived only on the copy I deleted.
+When I uninstalled and reinstalled Rooster on my only phone, the app did not recognise the phone. It told me to approve the new device from my old phone, which was the same phone I had just wiped. My encrypted cloud drive was also unreachable because its master key had lived only on the copy I deleted.
 
 ## Rejecting a single-device lock
 
@@ -19,7 +19,7 @@ The server refuses release if any other phone that might hold the key was seen i
 
 ## Fifteen review defects behind green tests
 
-That first version passed every test I had. Two independent reviews then found 15 real defects. The worst was a split where a phone kept using a key the account no longer pinned, or the account pinned a key no phone held. Either way the cloud drive was lost.
+That first version passed every test I had. Two independent reviews then found 15 real defects. In the worst one, a phone could keep using a key that the account had already replaced, or the account could point to a key that no phone had. Both lose the cloud drive.
 
 The fix had to run on both sides. Each phone now checks its local key against the account's pinned key at least every 10 minutes. If a key was released, the phone sets it aside instead of sealing with it. On the server, the 7-day guard checks recently seen phones, including retired ones. A check on live phones alone fails because "set up as new" retires other phones right before release, so no live phones would be left to check.
 

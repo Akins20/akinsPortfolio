@@ -13,7 +13,7 @@ My server also sends a "busy" signal to the second caller so their screen reads 
 
 Starting a call claims two phone-wide resources. One is a foreground service that keeps the microphone active. The other is Android's call audio mode for earpiece routing and echo cancellation. Ending a call stops the service and leaves call audio mode.
 
-Ending a call used to be fire-and-forget. When you switched to a waiting call, the new call started its service and entered call audio while the old call's teardown stopped the service and left call audio. Whichever finished last won. Sometimes the new call lost audio. Other times the old teardown killed the new call's foreground service and ended both calls.
+Ending a call used to be fire-and-forget. When you switched to a waiting call, the new call started its service and entered call audio while the old call's teardown stopped the service and left call audio. The result depended on which one finished last. Either the new call had no sound, or the old teardown stopped the new call's foreground service and both calls ended.
 
 ## Waiting for teardown to finish
 
@@ -21,7 +21,7 @@ I split the end-call function into two parts so the next call can wait on cleanu
 
 I then added an end-and-wait helper. The media setup code now checks for any teardown in flight and waits before starting a service or entering call audio. Accepting a waiting call clears the waiting slot, ends the current call, waits for teardown to finish and then accepts the waiting call. The same guard also covers hanging up and starting a new call right away.
 
-To keep a slow teardown from stalling a call forever, I capped the wait at 3 seconds. In the worst case, audio on the switched call starts up to 3 seconds late. That is far better than two calls fighting over one microphone.
+To keep a slow teardown from stalling a call forever, I capped the wait at 3 seconds. In the worst case, audio on the switched call starts up to 3 seconds late, which I accepted.
 
 ## Testing limits and the iPhone port
 

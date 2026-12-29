@@ -153,7 +153,7 @@
         "dateModified": "2027-02-15",
         "inLanguage": "en",
         "keywords": "android, push-notifications, foreground-services, calls",
-        "wordCount": 632,
+        "wordCount": 631,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-call.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -259,7 +259,7 @@
 <p>Rooster now posts an incoming-call notification with Android’s <code>CallStyle</code>. It shows the caller’s name with Answer and Decline buttons. It runs on its own high-importance channel with ringtone audio, vibration and a full-screen intent that takes over the screen like a phone call. That channel stays separate from the quiet channel used during an active call, and Android’s call monitoring recognises it as a real call.</p>
 <h2>Why Answer opens the app first</h2>
 <p>Answering a call requires starting the microphone, and the camera for video, inside a foreground service with a visible notification. Android throws a <code>SecurityException</code> if an app starts a media foreground service from the background. A ringing notification lives in the background.</p>
-<p>Because of that rule, tapping Answer does not answer in place. It opens the app to the front, which Android logs as the <code>TOP</code> process state. Only then does the app check permissions, accept the call and start the microphone. That adds one extra screen step when picking up, yet avoids crashing right as someone answers. Phone logs confirmed the service started once the app reached <code>TOP</code>, and answering from the notification still runs the permission check.</p>
+<p>Because of that rule, tapping Answer does not answer in place. It opens the app to the front, which Android logs as the <code>TOP</code> process state. The app then checks permissions, accepts the call and starts the microphone. Picking up takes one more step this way, and the app no longer crashes when someone answers. Phone logs confirmed the service started once the app reached <code>TOP</code>, and answering from the notification still runs the permission check.</p>
 <p>Decline takes the opposite path and never touches the microphone or camera. A pre-registered receiver tells the server you declined, clears the notification and exits without opening the app.</p>
 <h2>Cold starts and Android 14 limits</h2>
 <p>A sleeping app has no open live connection to my server when a call arrives. To handle cold starts, the push carries all call details, and the app saves them in a holding slot on wake. When the call screen starts listening, it reads that slot and rebuilds the call. That is the same trick I already used to open chats from notifications.</p>

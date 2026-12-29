@@ -257,7 +257,7 @@
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>When I uninstalled and reinstalled Rooster on my only phone, the app treated the handset as a stranger. It told me to approve the new device from my old phone, which was the same phone I had just wiped. My encrypted cloud drive was also unreachable because its master key had lived only on the copy I deleted.</p>
+<p>When I uninstalled and reinstalled Rooster on my only phone, the app did not recognise the phone. It told me to approve the new device from my old phone, which was the same phone I had just wiped. My encrypted cloud drive was also unreachable because its master key had lived only on the copy I deleted.</p>
 <h2>Rejecting a single-device lock</h2>
 <p>In my notes on 30 October, my first instinct was a single-device lock that forbade two phones on one account. I even wrote down that WhatsApp would not allow two phones either. Checking showed I was wrong on both counts. WhatsApp has allowed up to four companion devices alongside a phone since 2021. More importantly, a device lock would not save keys wiped by an uninstall, and it would break the cloud drive’s recovery path where one approved phone vouches for another.</p>
 <h2>Install hints and key release</h2>
@@ -266,7 +266,7 @@
 <p>Second, an account pinned its master key first-writer-wins with no way to replace an orphaned key. A new server route now lets an approved phone release a master key that no phone holds, or just the history root for chat backups. Normal first-writer-wins setup can then mint a fresh key. Nothing is wiped right away. The old key record, its escrowed copy and the backup pointer stay parked for 30 days, and backup files stay pinned while they wait.</p>
 <p>The server refuses release if any other phone that might hold the key was seen in the last 7 days, whether listed or retired. It ignores this phone’s own earlier copies, phones the owner removed and installs marked “replaced”. An endpoint tells the app which phone blocks release and until when. On sign-in, the app now picks one of four routes: approve from another phone, approve or use the recovery phrase, use the phrase, or set up as new.</p>
 <h2>Fifteen review defects behind green tests</h2>
-<p>That first version passed every test I had. Two independent reviews then found 15 real defects. The worst was a split where a phone kept using a key the account no longer pinned, or the account pinned a key no phone held. Either way the cloud drive was lost.</p>
+<p>That first version passed every test I had. Two independent reviews then found 15 real defects. In the worst one, a phone could keep using a key that the account had already replaced, or the account could point to a key that no phone had. Both lose the cloud drive.</p>
 <p>The fix had to run on both sides. Each phone now checks its local key against the account’s pinned key at least every 10 minutes. If a key was released, the phone sets it aside instead of sealing with it. On the server, the 7-day guard checks recently seen phones, including retired ones. A check on live phones alone fails because “set up as new” retires other phones right before release, so no live phones would be left to check.</p>
 <p>I kept cloud drive and chat backups end-to-end encrypted over a server-held key or a password-derived key. Recovery therefore works only through another phone or the recovery phrase. The reinstall flow also could not be tested on an emulator, and the server routes had to deploy before the app shipped.</p>
 <h2>A forgotten emulator</h2>

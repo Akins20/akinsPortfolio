@@ -3,11 +3,11 @@ Hook: After an earlier project broke on half-built server code, I built and test
 
 On an earlier web portal project, I built screens over a half-finished backend. The interfaces looked done while data-model, transaction, realtime and background-job bugs stayed hidden. Fixing them later cost far more. Since then I finish and prove the full backend before building any screen on top of it.
 
-Proving a backend means four things. Every test suite passes. The real seed data loads through the real services instead of straight database inserts. Data flows end to end through the running server and its background worker, which handles slow jobs like video processing. Finally, I watch the results arrive over the real web addresses and live connections the app will call.
+I call a backend finished when its test suites pass and the seed data can be loaded through the real services, without direct database inserts. I also run data through the live server and its background worker, which handles slow jobs like video processing. Then I check the results on the same web addresses and live connections the app will use.
 
 ## Why screens hide backend bugs
 
-Screens built on an unfinished backend give false confidence. Clicking through a flow proves that one happy path draws on screen. Transactions, caches, realtime updates and background jobs stay untested.
+When I click through a screen, I test one path with one user. Transactions, caches, realtime updates and background jobs are not part of that, so a flow can look finished while the server behind it is not.
 
 ## Nine phases for the social backend
 
@@ -21,7 +21,7 @@ On the morning of 14 August I ran one final review across the whole social backe
 
 ## What the screens still broke
 
-Building the backend first did not make the screens bug-free, though server validation made client errors easy to trace. On 18 August I found that no video clip had ever posted. A reused name in the Android code sent a post status of "ready" after upload and processing finished. That is not a valid server status, so the server refused it and the app threw away the uploaded clip.
+The screens still had bugs, but the server checks its input, so they were easy to trace. On 18 August I found that no video clip had ever posted. A reused name in the Android code sent a post status of "ready" after upload and processing finished. That is not a valid server status, so the server refused it and the app threw away the uploaded clip.
 
 On 19 August I fixed eight more tap-handling bugs on the screens. On video clips, like buttons never updated their state. Unliking was impossible, and each tap bumped the main feed's count higher.
 

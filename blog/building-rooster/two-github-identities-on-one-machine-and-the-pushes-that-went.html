@@ -153,7 +153,7 @@
         "dateModified": "2027-06-25",
         "inLanguage": "en",
         "keywords": "git, tooling, windows, solo-dev",
-        "wordCount": 360,
+        "wordCount": 363,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -256,15 +256,15 @@
 <p>I use two GitHub accounts on one Windows laptop, a personal one and one for my job. Pushes to my personal repositories were going out under the work account. Other pushes never ran because PowerShell rejected chained commands.</p>
 <h2>One login for all of github.com</h2>
 <p>Git can talk to GitHub over HTTPS, with a stored username and token, or over SSH, with a pair of keys.</p>
-<p>I had set up SSH with an alias for each account. An alias is a name in SSH’s settings that points to github.com and selects a key.</p>
+<p>I had set up SSH with an alias for each account. An alias is a second name for github.com in SSH’s settings, with its own key.</p>
 <p>Some of my personal repositories had HTTPS remotes, and SSH aliases do not apply to those. Git’s credential helper handled them. Mine was set to <code>store</code> for the entire machine, which keeps one login per host, and the one for github.com was my work account.</p>
 <p>Pushing to one private repository failed with “Repository not found”. It existed, and the work account had no access to it. GitHub says “not found” in that case so that it does not reveal private projects.</p>
 <h2>The change</h2>
 <p>I switched each personal repository to SSH with <code>git remote set-url origin git@&lt;personal-alias&gt;:&lt;owner&gt;/&lt;repo&gt;.git</code>. <code>ssh -T</code> with the alias shows which account GitHub recognises, and after that check the rejected commits went through under the right name.</p>
-<p>New personal repositories get an SSH remote before the first push. The work repositories stay on HTTPS.</p>
+<p>I set the SSH remote on a new personal repository before the first push, and leave the work repositories on HTTPS.</p>
 <h2>Pushes that never ran</h2>
 <p>The terminal on that laptop is Windows PowerShell 5.1, which does not support <code>&amp;&amp;</code>. I had typed lines such as <code>cd X &amp;&amp; git push</code>. PowerShell reads the entire line first, cannot parse it, and runs none of it, not even the <code>cd</code>. It prints an error, which is easy to miss, and at least one push I thought was done had never started.</p>
-<p>In that shell I use <code>;</code> or separate lines. If a command seems to have had no effect, I first check that it ran.</p>
+<p>In that shell I use <code>;</code> or separate lines, and I look for an error first when a command seems to have done nothing.</p>
 <p>GitHub’s command-line tool is signed in to one of the two accounts. For the other account I use the browser when a check has to run again.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>git</li><li>tooling</li><li>windows</li><li>solo-dev</li></ul>

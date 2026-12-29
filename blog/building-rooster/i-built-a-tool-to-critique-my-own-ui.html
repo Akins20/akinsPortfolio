@@ -153,7 +153,7 @@
         "dateModified": "2027-04-30",
         "inLanguage": "en",
         "keywords": "tooling, design, testing, automation",
-        "wordCount": 496,
+        "wordCount": 484,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-ai.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -248,7 +248,7 @@
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 6: Design</p>
             <h1 class="h1 mt-6">A command-line tool that reviews my UI with AI</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-04-30">30 April 2027</time> · 3 min read · Post 58 of 85</p>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-04-30">30 April 2027</time> · 2 min read · Post 58 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-f"><rect x="150" y="80" width="100" height="100" rx="18" opacity="0.25"/><rect x="280" y="80" width="100" height="100" rx="50" opacity="0.45"/><rect x="410" y="80" width="100" height="100" rx="18" opacity="0.65"/><rect x="540" y="80" width="100" height="100" rx="50" opacity="0.8500000000000001"/><rect x="670" y="80" width="100" height="100" rx="18" opacity="0.25"/><rect x="800" y="80" width="100" height="100" rx="50" opacity="0.45"/><rect x="930" y="80" width="100" height="100" rx="18" opacity="0.65"/><rect x="150" y="210" width="100" height="100" rx="50" opacity="0.8500000000000001"/><rect x="280" y="210" width="100" height="100" rx="18" opacity="0.25"/><rect x="410" y="210" width="100" height="100" rx="50" opacity="0.45"/><rect x="540" y="210" width="100" height="100" rx="18" opacity="0.65"/><rect x="670" y="210" width="100" height="100" rx="50" opacity="0.8500000000000001"/><rect x="800" y="210" width="100" height="100" rx="18" opacity="0.25"/><rect x="930" y="210" width="100" height="100" rx="50" opacity="0.45"/></g></svg></div>
         </div>
@@ -257,12 +257,12 @@
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>I work alone, so nobody reviews my screens. Tests and crash reports cover the code, but they do not say that a button is too small, that an icon has no label for a screen reader, or that grey text on grey is hard to read outdoors.</p>
+<p>I work alone, so nobody reviews my screens. Tests and crash reports cover the code. They do not tell me that a button is too small or that grey text is hard to read outdoors.</p>
 <p>The UI critic is a command-line program for that. It takes screenshots of the running app, sends them to a vision model and returns a ranked list of faults. After a change it takes the same screenshots and compares them.</p>
 <h2>How it works</h2>
 <p>I first used it on 6 October, the day I rebuilt Rooster’s look. It gets a brief with the product, its users, the brand colours and the priorities. The first priority is that text is readable at arm’s length on a mid-range phone. It also gets a list of areas to judge, such as spacing, typography, motion and accessibility.</p>
 <p>It controls the phone through Android’s <code>adb</code> tool and takes pictures with <code>screencap</code>. It finds buttons with <code>uiautomator</code>, by their visible text or their screen reader label. It does not tap fixed positions, because those break when the layout moves.</p>
-<p>It also measures. It lists touch targets smaller than 48dp and controls without a label, calculates contrast from the pixels, and records crashes and freezes. The model is Gemini by default, and OpenAI can be used too.</p>
+<p>The tool measures some things without the model: touch targets smaller than 48dp, controls without a label, and contrast, which it calculates from the pixels. It also records crashes and freezes. The model is Gemini by default, and OpenAI can be used too.</p>
 <h2>Wrong contrast values</h2>
 <p>On rows with a semi-transparent tint, the tool reported text at about 1:1, which means invisible. It had measured the layers before they were blended, and the blended pixels were between 8:1 and 13:1. It now blends transparent layers first and reports contrast faults only on opaque surfaces.</p>
 <h2>Reviewing the wrong screen</h2>
@@ -271,7 +271,7 @@
 <p>In October and November I used it on the voice recorder, the Assistant, the Social screens and Workspace. It kept raising points I had already decided. It now reads a file with settled decisions and another with answers to its usual questions.</p>
 <p>Some of those entries correct its measurements. It had reported chat list times at 11.5sp by measuring the wrong row; they are 13sp. It measured the plain coral as the text colour, when the text uses a darker shade. It reported a white disc over Workspace as a stuck overlay, and that was the moon in my test account’s background picture.</p>
 <h2>Publishing it</h2>
-<p>Building it and fixing its layer blending and capture checks took many hours away from Rooster, but I still run it before and after every visual change. It is on npm as an open-source package, with a skill for code editors.</p>
+<p>The tool took many hours that I could have spent on Rooster. I run it before and after every visual change. It is on npm as an open-source package, with a skill for code editors.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>tooling</li><li>design</li><li>testing</li><li>automation</li></ul>
       </div>

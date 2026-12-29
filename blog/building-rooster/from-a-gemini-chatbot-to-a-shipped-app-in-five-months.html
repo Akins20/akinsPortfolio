@@ -153,7 +153,7 @@
         "dateModified": "2026-12-29",
         "inLanguage": "en",
         "keywords": "overview, architecture, solo-dev",
-        "wordCount": 641,
+        "wordCount": 636,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -259,7 +259,7 @@
         <div class="prose-case">
 <p>Rooster is an Android messaging app for friends, family calls and group chats. I built it on my own between July and December 2026 with an AI coding assistant. Each post in this series stands on its own. This first one is the map from the early chatbot to the Play Store release.</p>
 <h2>The chatbot phase</h2>
-<p>The first build was a single-screen native Android app written with Google’s own Android tools. You typed a question, and the app sent it over an API to Gemini, Google’s AI model. An API is a web doorway one program uses to call another. Answers streamed onto the screen word by word as the model produced them. The app could search Google before answering, format its replies and remember the conversation after a restart.</p>
+<p>The first build was a single-screen native Android app written with Google’s own Android tools. You typed a question, and the app sent it over an API to Gemini, Google’s AI model. An API is the address one program uses to call another. Answers streamed onto the screen word by word as the model produced them. The app could search Google before answering, format its replies and remember the conversation after a restart.</p>
 <p>Even after the product changed shape, I kept the original root package name. Five months later, the internal folder label in the code is still <code>geminichat</code>.</p>
 <h2>What the git history starts with</h2>
 <p>Developers track code in a repository using commits, which are saved snapshots with short notes about what changed. The repository opens on 16 July with one large first commit that was already past the single-screen chatbot.</p>
@@ -270,9 +270,9 @@
 <p>The product grew in layers from that July base. It went from a chatbot to a mini-app platform, then to a research agent, a messenger, calls, a public social feed and an organisation layer for teams.</p>
 <p>On 3 August, one-to-one chats became end-to-end encrypted. A message is locked on the sender’s phone and opened only on the recipient’s phone, so my server cannot read it. Ten days later, on 13 August, I built the backend for the public social side, and the feed appeared in the app on 14 August. In mid-August I removed the app’s own updater and switched to shipping only through Google Play.</p>
 <p>By late October Rooster was live on Google Play for everyone. At the end of October the server side of the organisation layer went live behind a switch, with teams, managers and announcements. In early November the assistant joined voice calls.</p>
-<p>Most of that speed came from reusing two core systems. The orchestrator is the loop that lets the AI pick a tool, run it, read the result and decide the next step. It started on the chatbot’s tools, then drove Scout, then moved into chat and into voice calls. The sync code keeps data matching between the phone and the server. It first carried Scout’s research reports and later carried scheduled digests, settings and social data.</p>
+<p>I could build this quickly because two parts were used again and again. The orchestrator is the loop that lets the AI pick a tool, run it, read the result and decide the next step. It started on the chatbot’s tools, then drove Scout, then moved into chat and into voice calls. The sync code keeps data matching between the phone and the server. It first carried Scout’s research reports and later carried scheduled digests, settings and social data.</p>
 <h2>What was retired</h2>
-<p>Not every mini-app made it to release. On 20 October I retired Scout, because the main assistant could already run deep research with sources inside chat. On the same day I folded Cadence into Tasks as a tab called Routines, because keeping “things I need to do” and “things that run for me” in two apps confused people. The sync code, the scheduler and the browser tools built for both apps stayed in production.</p>
+<p>On 20 October I retired Scout, because the main assistant could already run deep research with sources inside chat. On the same day I folded Cadence into Tasks as a tab called Routines, because keeping “things I need to do” and “things that run for me” in two apps confused people. The sync code, the scheduler and the browser tools built for both apps stayed in production.</p>
 <p>By December I had written a privacy and incident plan for the seven launch markets and started planning an iPhone version.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>overview</li><li>architecture</li><li>solo-dev</li></ul>

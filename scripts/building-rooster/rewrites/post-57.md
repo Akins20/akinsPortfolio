@@ -19,13 +19,13 @@ The first cause was the background of Space, Rooster's optional home screen. Sin
 
 The second was a store called `chat_looks`, where each chat keeps its own colour and pattern. My first migration had not touched it.
 
-A new install has neither, which is why the emulator looked fine.
+A new install has neither, so the emulator looked fine.
 
 On 2 December I added two migrations. `plain_conversations_2026_12b` limits the Space background to Space, and `washes_cleared_2026_12` removes colour washes and patterns from each chat while keeping any photo the person had chosen. A test covers a chat with a slate wash, a star pattern and a photo; only the photo is left.
 
 ## Changing saved settings
 
-I normally change a default and leave people's saved settings alone. Here that would have left the dust on every existing phone. Most of the washes had come from defaults and syncing, so I reset them. Photos were clearly chosen, so they stayed. Anyone who wants a colour or pattern can set it again in Chats settings.
+I normally change a default and leave people's saved settings alone. Here that would have left the dust on every existing phone. Most of the washes had come from defaults and syncing, so I reset them and kept the photos, which people had chosen themselves. Anyone who wants a colour or pattern can set it again in Chats settings.
 
 The sync feature caused one more fault. On 1 December I changed my profile photo and the app's theme changed with it, because refreshing the profile brought back an accent and a wallpaper from October. The look no longer syncs between devices, and every accent uses the same neutral greys and whites.
 
@@ -33,4 +33,4 @@ The sync feature caused one more fault. On 1 December I changed my profile photo
 
 Backgrounds, text, sheets and menus are never tinted by an accent, a picture or a sync. The chat background is plain black or white unless the person changes it.
 
-I also no longer trust a new install alone. For problems with saved settings I test on an account that has been used for months.
+For problems with saved settings I now also test on an account that has been used for months.

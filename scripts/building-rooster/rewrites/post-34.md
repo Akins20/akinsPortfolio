@@ -1,11 +1,11 @@
 Title: Counting AI context limits in tokens
 Hook: My AI limits counted characters on chat history only and missed tools and prompts. Token budgets fixed the cap, then broke prompt caching.
 
-On 12 November I set one rule for Rooster's AI limits. Every budget would be counted in tokens, not characters, and would cover the full request. Models charge by tokens, chunks of about four characters, and input tokens were already most of my bill.
+On 12 November I set one rule for Rooster's AI limits. Every budget is counted in tokens and covers the full request. Models charge by tokens, chunks of about four characters, and input tokens were already most of my bill.
 
 ## What the character limits missed
 
-Before 12 November the limits looked tidy on paper. AI sessions kept the last 20 chat lines at up to 600 characters each. The Assistant kept up to 160,000 characters of history, around 40,000 tokens.
+Before 12 November the limits were counted in characters. AI sessions kept the last 20 chat lines at up to 600 characters each. The Assistant kept up to 160,000 characters of history, around 40,000 tokens.
 
 Those caps left out the biggest pieces of every request. Each call starts with the system prompt, followed by tool declarations and loaded app guides. Worse, inside one Assistant reply, the model might search, open a page, read a chat and search again. Each step added its tool result to the next request, and nothing capped that growth.
 
@@ -29,4 +29,4 @@ Sessions hit this first. Because history filled backwards from the newest line, 
 
 The Assistant had the same bug at a larger scale. By 30 November its chats made up about three quarters of my AI bill, and a long chat could send up to 90,000 tokens on every question. Once a chat filled its 128,000-token budget, its start slid forward one turn per question and re-billed the full history every time.
 
-I lowered the Assistant's opening window to at most 24,000 tokens of the newest turns, always starting on a user question. That starting point holds still while everything fits, then jumps forward with a quarter spare. A note at the start tells the model that older turns are hidden, and the recall tool used for long tool results can search those earlier turns too. The budgets stayed at 64,000 and 128,000 tokens while the request prefix finally stopped moving on every turn.
+I lowered the Assistant's opening window to at most 24,000 tokens of the newest turns, always starting on a user question. That starting point holds still while everything fits, then jumps forward with a quarter spare. A note at the start tells the model that older turns are hidden, and the recall tool used for long tool results can search those earlier turns too. The budgets are still 64,000 and 128,000 tokens.

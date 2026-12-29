@@ -17,9 +17,9 @@ The new code is in the package `app/learn/`. It consists of plain Kotlin and a f
 
 ## Rules I set first
 
-Everything the phone learns is in one encrypted file, `learned.db`, locked with SQLCipher and a key from the Android Keystore. The file is excluded from backups and sync. No report from the app contains a score or a prediction. "Forget" deletes the file.
+Everything the phone learns is in one encrypted file, `learned.db`, locked with SQLCipher and a key from the Android Keystore. The file is excluded from backups and sync. Scores and predictions are never part of a report from the app, and "Forget" deletes the file.
 
-A model can make something quieter, cheaper or safer, and it can never send, block, delete or report anything on its own.
+A model may quieten a notification or show a warning. It may not send, block, delete or report anything on its own.
 
 ## The first wave
 
@@ -35,6 +35,6 @@ On the last day a review found that six data stores treated an unreadable file a
 
 ## Limits
 
-I get no usage figures back from users. I use each phase myself for a week on test phones, and a debug page on the tester's phone shows how often the top three replies were right and how many warnings were marked "Not a scam". A cloud model would be more accurate, and features that need a full language model are not possible on these phones.
+I get no usage figures back from users. I use each phase myself for a week on test phones, and a debug page on the tester's phone shows how often the top three replies were right and how many warnings were marked "Not a scam". A cloud model would be more accurate. Features that need a full language model do not run on these phones.
 
 At the time of the plan the app targeted Android 16, supported Android 8 and later, had its message database at version 60, and the arm64 debug build was 76.7 MB.

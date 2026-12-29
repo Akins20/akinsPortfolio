@@ -9,7 +9,7 @@ That day I built a key pool for my server's gateway and background jobs. I added
 
 Each kind of refusal put a key to rest for a different time before the pool tried it again. A rate limit, too many requests in a short burst, rested a key for one minute. A daily quota cap rested it for an hour. A spending cap or a refused key rested it for 15 minutes, after which the pool tried the main key again.
 
-Reading Google's errors took care. Error 429 means too many requests, yet Google also returns 429 with a vague free-tier message asking you to check plan and billing details. The pool only treats an error as a spending cap when the message literally says "spending cap". Vaguer 429 replies take the shorter rests.
+The errors were hard to tell apart. Error 429 means too many requests, yet Google also returns 429 with a vague free-tier message asking you to check plan and billing details. The pool only treats an error as a spending cap when the message literally says "spending cap". Vaguer 429 replies take the shorter rests.
 
 ## The 402 error the pool missed
 
@@ -29,4 +29,4 @@ On 15 November my prepaid credit ran out again, and AI failed for a day and a ha
 
 While working near these caps, I looked into Google's cheaper billing options. The Batch API is half price and can take up to 24 hours to reply, which rules out anything a user waits on. Flex inference is also half price and replies in one to fifteen minutes, though Google may drop it under load. That fits server background routines and not live chat.
 
-The third option was implicit caching on Gemini 2.5 models and newer. When the start of a request matches a recent one, Google charges much less for that prefix. Keeping request prefixes stable became the core of my cost work in November.
+The third option was implicit caching on Gemini 2.5 models and newer. When the start of a request matches a recent one, Google charges much less for that prefix. Most of my cost work in November was about keeping that start the same.

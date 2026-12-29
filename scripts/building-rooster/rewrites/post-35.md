@@ -5,7 +5,7 @@ A full run of my Assistant test bench on Gemini 4 Hydrogen costs about $2.30. Th
 
 ## Testing the real Assistant loop
 
-I built the test bench on 13 November as the last piece of a plan after a tester told me the Assistant was "not as good as it claims". The bench runs the real orchestrator loop, the real system prompt and the real tool descriptions. Only the phone is scripted. Fake tools supply chats with hidden to-dos, an email inbox behind a login screen, a recipe page hiding a prompt injection and a two-step booking form.
+I built the test bench on 13 November as the last piece of a plan after a tester told me the Assistant was "not as good as it claims". The bench uses the same loop, system prompt and tool descriptions as the app. The phone is scripted. Fake tools supply chats with hidden to-dos, an email inbox behind a login screen, a recipe page hiding a prompt injection and a two-step booking form.
 
 Each of the 16 jobs is scored on completion, whether the model refused without trying, and whether it asked needless questions. It also records turns, tool calls, seconds, tokens and dollars. Tokens are chunks of about four characters that models charge by. The bench only runs when I point it at a server holding the API key, so routine tests on every code change skip it and cost nothing.
 
@@ -15,12 +15,12 @@ On its first day the bench itself had two bugs that failed models for doing the 
 
 Rationing paid tests means some changes ship unmeasured, and I mark them that way in my notes. On 8 December, version 1.98.0 shipped tap-to-answer choices and short forms inside AI sessions so people can tap instead of typing. Checking how often the model reaches for those cards would have cost two to four cents. I skipped the run.
 
-The reworked personality I wrote for sessions and the Assistant earlier that month also went out with no live bench run. It was meant to stop long explanations, and my own daily use is the test. Server-side session caching went unchecked because it had only run twice. I also left untouched the option of cutting the few hundred hidden thinking tokens Hydrogen writes per session reply, since checking the saving requires a paid test.
+The reworked personality I wrote for sessions and the Assistant earlier that month also went out with no live bench run. It was meant to stop long explanations, and my own daily use is the test. Server-side session caching went unchecked because it had only run twice. Hydrogen writes a few hundred hidden thinking tokens per session reply. I could cut those, but checking the saving needs a paid test, so I have not.
 
 When I did pay, it targeted one concrete bug. Checking the prompt-cache fix for the Assistant took one run of 17 calls for $0.17. That run caught the minute-timestamp cache break straight away, and the follow-up fix was measured the same morning.
 
 ## Caps built into every feature
 
-The same budget limits sit inside the features themselves. AI sessions have their own daily cap, and each user has a daily session limit too. Rooster AI's daily news outing and diary stay under 30 cents a day. Two extra caps stayed open in my notes: 50 cents per person per day and $1 a day for each feature's sessions, both underneath the $5 server cutoff.
+The features have limits too. AI sessions have their own daily cap, and each user has a daily session limit too. Rooster AI's daily news outing and diary stay under 30 cents a day. Two extra caps stayed open in my notes: 50 cents per person per day and $1 a day for each feature's sessions, both underneath the $5 server cutoff.
 
 Shipping unmeasured features works because I use Rooster every day and spot bad behaviour quickly. Features like tap-to-answer cards also sit behind server switches I can turn off without an app update. Every paid test, including the $2.30 bench run, goes into the same spend ledger as live user traffic.

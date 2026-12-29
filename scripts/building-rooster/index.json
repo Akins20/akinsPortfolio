@@ -518,7 +518,7 @@
   "title": "A command-line tool that reviews my UI with AI",
   "slug": "i-built-a-tool-to-critique-my-own-ui",
   "path": "/blog/building-rooster/i-built-a-tool-to-critique-my-own-ui",
-  "mins": 3,
+  "mins": 2,
   "hook": "The UI critic takes screenshots of the app, asks a vision model for faults and measures touch targets and contrast. It is open source on npm."
  },
  {

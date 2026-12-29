@@ -1,7 +1,7 @@
 Title: A command-line tool that reviews my UI with AI
 Hook: The UI critic takes screenshots of the app, asks a vision model for faults and measures touch targets and contrast. It is open source on npm.
 
-I work alone, so nobody reviews my screens. Tests and crash reports cover the code, but they do not say that a button is too small, that an icon has no label for a screen reader, or that grey text on grey is hard to read outdoors.
+I work alone, so nobody reviews my screens. Tests and crash reports cover the code. They do not tell me that a button is too small or that grey text is hard to read outdoors.
 
 The UI critic is a command-line program for that. It takes screenshots of the running app, sends them to a vision model and returns a ranked list of faults. After a change it takes the same screenshots and compares them.
 
@@ -11,7 +11,7 @@ I first used it on 6 October, the day I rebuilt Rooster's look. It gets a brief 
 
 It controls the phone through Android's `adb` tool and takes pictures with `screencap`. It finds buttons with `uiautomator`, by their visible text or their screen reader label. It does not tap fixed positions, because those break when the layout moves.
 
-It also measures. It lists touch targets smaller than 48dp and controls without a label, calculates contrast from the pixels, and records crashes and freezes. The model is Gemini by default, and OpenAI can be used too.
+The tool measures some things without the model: touch targets smaller than 48dp, controls without a label, and contrast, which it calculates from the pixels. It also records crashes and freezes. The model is Gemini by default, and OpenAI can be used too.
 
 ## Wrong contrast values
 
@@ -29,4 +29,4 @@ Some of those entries correct its measurements. It had reported chat list times 
 
 ## Publishing it
 
-Building it and fixing its layer blending and capture checks took many hours away from Rooster, but I still run it before and after every visual change. It is on npm as an open-source package, with a skill for code editors.
+The tool took many hours that I could have spent on Rooster. I run it before and after every visual change. It is on npm as an open-source package, with a skill for code editors.

@@ -1,7 +1,7 @@
 Title: How account recovery works without a server key
 Hook: You get back into Rooster from another phone or with a recovery phrase. I decided against security questions, server-held keys and Block Store.
 
-Getting someone back into an encrypted account and cloud drive after losing a phone, without giving the server decryption power, took three months of changes. Most of the work was deciding which convenient shortcuts to turn down.
+If you lose your phone, you need a way back into your encrypted account and cloud drive, and my server must not be able to open them. It took me three months of changes to settle how that works.
 
 ## Cloud drive codes: 30 characters down to 6
 
@@ -19,7 +19,7 @@ Account recovery instead uses a user-chosen phrase of at least 12 characters or 
 
 On 16 November I made the recovery phrase optional, like optional two-factor authentication. People struggled to keep a second secret beside their password and locked themselves out. A solo phone with no approved device now sets up encryption again on its own with a password. If the account already has a phrase, cloud and backup keys stay parked until the user enters it. Because the phrase is optional, anyone with your login password can enrol a new phone for future messages, and contacts see a note that your security code changed.
 
-On 16 November I also considered and rejected security questions like a first pet's name or home town. The recovery secret is an encryption key, not a login check. Low-entropy answers that can be found online would let an attacker crack wrapped keys offline. That day I suggested Android Block Store, a Google service that syncs keys under the phone's screen lock. On 17 November I ruled out both server-held keys and Block Store, locking recovery to another phone or the recovery phrase.
+On 16 November I also considered and rejected security questions like a first pet's name or home town. The recovery secret encrypts the keys, so anyone who has a wrapped copy can try answers offline, as often as they like. A pet's name can be guessed or found online. That day I suggested Android Block Store, a Google service that syncs keys under the phone's screen lock. On 17 November I ruled out both server-held keys and Block Store, so recovery works through another phone or the recovery phrase.
 
 ## Porting Argon2id for iPhone
 

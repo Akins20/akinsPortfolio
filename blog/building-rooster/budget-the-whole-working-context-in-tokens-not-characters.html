@@ -153,7 +153,7 @@
         "dateModified": "2027-03-10",
         "inLanguage": "en",
         "keywords": "cost, context-management, tokens, architecture",
-        "wordCount": 651,
+        "wordCount": 637,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-ai.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -257,9 +257,9 @@
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>On 12 November I set one rule for Rooster’s AI limits. Every budget would be counted in tokens, not characters, and would cover the full request. Models charge by tokens, chunks of about four characters, and input tokens were already most of my bill.</p>
+<p>On 12 November I set one rule for Rooster’s AI limits. Every budget is counted in tokens and covers the full request. Models charge by tokens, chunks of about four characters, and input tokens were already most of my bill.</p>
 <h2>What the character limits missed</h2>
-<p>Before 12 November the limits looked tidy on paper. AI sessions kept the last 20 chat lines at up to 600 characters each. The Assistant kept up to 160,000 characters of history, around 40,000 tokens.</p>
+<p>Before 12 November the limits were counted in characters. AI sessions kept the last 20 chat lines at up to 600 characters each. The Assistant kept up to 160,000 characters of history, around 40,000 tokens.</p>
 <p>Those caps left out the biggest pieces of every request. Each call starts with the system prompt, followed by tool declarations and loaded app guides. Worse, inside one Assistant reply, the model might search, open a page, read a chat and search again. Each step added its tool result to the next request, and nothing capped that growth.</p>
 <p>That morning I set a full working context budget for both features: 64,000 tokens for AI sessions and 128,000 tokens for the Assistant. The budget covers instructions, tools, history and in-turn tool results. After holding back space for the model’s answer, history gets whatever room remains.</p>
 <h2>Why I used a rough byte estimate</h2>
@@ -271,7 +271,7 @@
 <p>Later in November I hit a side effect of trimming oldest turns. Google discounts the start of a request when it matches a recent one from cache, and any change near the start bills everything after it at full price. Dropping the oldest line kept recent chat fresh while shifting the start of the request every turn.</p>
 <p>Sessions hit this first. Because history filled backwards from the newest line, every new message in a long session moved the start forward by one line and missed the cache. On 26 November I changed sessions to hold their starting point still while everything fits. When it overflows, the start jumps forward enough to leave a quarter of the budget free.</p>
 <p>The Assistant had the same bug at a larger scale. By 30 November its chats made up about three quarters of my AI bill, and a long chat could send up to 90,000 tokens on every question. Once a chat filled its 128,000-token budget, its start slid forward one turn per question and re-billed the full history every time.</p>
-<p>I lowered the Assistant’s opening window to at most 24,000 tokens of the newest turns, always starting on a user question. That starting point holds still while everything fits, then jumps forward with a quarter spare. A note at the start tells the model that older turns are hidden, and the recall tool used for long tool results can search those earlier turns too. The budgets stayed at 64,000 and 128,000 tokens while the request prefix finally stopped moving on every turn.</p>
+<p>I lowered the Assistant’s opening window to at most 24,000 tokens of the newest turns, always starting on a user question. That starting point holds still while everything fits, then jumps forward with a quarter spare. A note at the start tells the model that older turns are hidden, and the recall tool used for long tool results can search those earlier turns too. The budgets are still 64,000 and 128,000 tokens.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>cost</li><li>context-management</li><li>tokens</li><li>architecture</li></ul>
       </div>

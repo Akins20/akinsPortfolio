@@ -5,7 +5,7 @@ Rooster is an Android messaging app for friends, family calls and group chats. I
 
 ## The chatbot phase
 
-The first build was a single-screen native Android app written with Google's own Android tools. You typed a question, and the app sent it over an API to Gemini, Google's AI model. An API is a web doorway one program uses to call another. Answers streamed onto the screen word by word as the model produced them. The app could search Google before answering, format its replies and remember the conversation after a restart.
+The first build was a single-screen native Android app written with Google's own Android tools. You typed a question, and the app sent it over an API to Gemini, Google's AI model. An API is the address one program uses to call another. Answers streamed onto the screen word by word as the model produced them. The app could search Google before answering, format its replies and remember the conversation after a restart.
 
 Even after the product changed shape, I kept the original root package name. Five months later, the internal folder label in the code is still `geminichat`.
 
@@ -27,10 +27,10 @@ On 3 August, one-to-one chats became end-to-end encrypted. A message is locked o
 
 By late October Rooster was live on Google Play for everyone. At the end of October the server side of the organisation layer went live behind a switch, with teams, managers and announcements. In early November the assistant joined voice calls.
 
-Most of that speed came from reusing two core systems. The orchestrator is the loop that lets the AI pick a tool, run it, read the result and decide the next step. It started on the chatbot's tools, then drove Scout, then moved into chat and into voice calls. The sync code keeps data matching between the phone and the server. It first carried Scout's research reports and later carried scheduled digests, settings and social data.
+I could build this quickly because two parts were used again and again. The orchestrator is the loop that lets the AI pick a tool, run it, read the result and decide the next step. It started on the chatbot's tools, then drove Scout, then moved into chat and into voice calls. The sync code keeps data matching between the phone and the server. It first carried Scout's research reports and later carried scheduled digests, settings and social data.
 
 ## What was retired
 
-Not every mini-app made it to release. On 20 October I retired Scout, because the main assistant could already run deep research with sources inside chat. On the same day I folded Cadence into Tasks as a tab called Routines, because keeping "things I need to do" and "things that run for me" in two apps confused people. The sync code, the scheduler and the browser tools built for both apps stayed in production.
+On 20 October I retired Scout, because the main assistant could already run deep research with sources inside chat. On the same day I folded Cadence into Tasks as a tab called Routines, because keeping "things I need to do" and "things that run for me" in two apps confused people. The sync code, the scheduler and the browser tools built for both apps stayed in production.
 
 By December I had written a privacy and incident plan for the seven launch markets and started planning an iPhone version.

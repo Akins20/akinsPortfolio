@@ -11,7 +11,7 @@ I missed cached input. When the start of a request matches a recent one, Google 
 
 ## Why the error tripled the Assistant's bill
 
-That gap mattered heavily because of how the Assistant works. Every step resends a long system prompt, tool declarations and conversation history, and most of that repeats across turns. Out of 31.5 million recorded input tokens in the ledger, about 23.8 million came from cache, roughly three in four.
+The Assistant uses the cache more than any other feature. Every step resends a long system prompt, tool declarations and conversation history, and most of that repeats across turns. Out of 31.5 million recorded input tokens in the ledger, about 23.8 million came from cache, roughly three in four.
 
 Billing three quarters of input at twenty times its real rate put the reported Assistant bill at about three times the true cost. Every cost read-out over those 11 days carried that error. Because it overstated spend instead of hiding it, nothing looked wrong.
 
@@ -19,7 +19,7 @@ Billing three quarters of input at twenty times its real rate put the reported A
 
 I noticed the bug on 13 November while adding Gemini 4 Hydrogen to the meter after testing it against 3.8 Flash. Reading Google's pricing table for Hydrogen made the cached input line impossible to miss. I fixed it in the same commit that put Hydrogen on the Assistant. Cached tokens now use each model's cached price, and fall back to full price only when no cached rate is written down.
 
-Catching it that morning prevented a self-inflicted outage. Hydrogen's full input rate was double Flash's, so the old meter would have hit the $5 daily cap early and shut off AI while real spend stayed well under budget.
+I was lucky to see it that morning. Hydrogen's full input rate was double Flash's, so the old meter would have hit the $5 daily cap early and shut off AI while real spend stayed well under budget.
 
 The corrected figures also changed my view of Hydrogen versus Flash. On 26 November the fixed ledger showed that fresh input made up 82 percent of Hydrogen's bill. That led straight to the prompt cache-miss fix and moving the Assistant back to Flash that morning.
 
@@ -27,4 +27,4 @@ The corrected figures also changed my view of Hydrogen versus Flash. On 26 Novem
 
 Alongside the price fix, I added two numbers to the ledger using Google's own prompt counts: cached share and biggest prompt. The server status view displays both next to daily spend.
 
-Cached share shows whether the long start of each request is reused or re-billed at full price. Biggest prompt shows when long conversations creep toward my limits. Once the meter priced cache hits at the cached rate, the reported Assistant bill fell to roughly a third of what I had been looking at.
+From the cached share I can see if the start of each request is reused. The biggest prompt tells me when long conversations get close to my limits. With the right price for cached tokens, the reported Assistant bill fell to about a third.
