@@ -1,29 +1,40 @@
-Hook: Most of the people I build for carry phones with 2 to 4 GB of memory, and every on-device AI option I looked at was made for phones they don't own. So I wrote a plan, left it untouched for a month, and then built the whole first wave in three days.
+Title: On-device features for phones with 2 to 4 GB of RAM
+Hook: Scam warnings, quick replies and smart downloads in Rooster run on the phone. The first wave had to add less than 500 KB to the app.
 
-The first version of the plan is dated 26 October, and it had a long, slightly awkward title about small on-device models that learn each person. On-device means the work happens on the phone itself rather than on a server somewhere, which matters a great deal for a messenger, since the phone is the only place where an encrypted message is ever readable. A month later, on 24 November, I reread that plan and had to write a sentence at the top admitting that none of its models existed yet. So I rewrote it from scratch for the app as it had become, and this time I built it.
+Rooster's messages can be read only on the phone, so features that use them have to run there. I wrote a first plan for this on 26 October and had built none of it a month later. On 24 November I wrote a new plan and finished the first wave in three days.
 
-## What the phones in people's pockets can actually do
+## The phones
 
-The rewrite started with the market rather than the technology. StatCounter's figures for Nigeria, my first market, over the year to October 2026 put Tecno at about 21 percent of phones, Infinix at about 17, Samsung at about 17, Xiaomi at about 14, Apple at about 13 and itel at about 5. Nobody publishes a reliable split by memory for Nigeria, but the shape of that list told me to plan for 2 to 4 GB of RAM as the normal case, RAM being the working memory a phone uses for whatever's running.
+I started with the market. StatCounter's figures for Nigeria for the year to October 2026 show Tecno at about 21 percent, Infinix and Samsung at about 17 each, Xiaomi at about 14, Apple at about 13 and itel at about 5. I found no reliable figures on memory, so I assumed 2 to 4 GB of RAM as normal.
 
-Against that, the obvious options fell away one after another. Gemini Nano, Google's language model that runs on the phone, works through its Prompt API only on recent flagships such as the Pixel 9 and later, the Galaxy S26, some foldables and a few Xiaomi and OnePlus models. Tecno, Infinix and itel aren't on that list. So it could only ever be an optional extra for the lucky few. The small open models, Gemma 3n and Gemma 4 E2B, can run on a phone through a runtime called LiteRT-LM. They need 1.5 to 3 GB of memory and a download of about 2.6 GB, though, which rules them out as a default for people who pay for every megabyte. Even Google's offline translation, which covers 59 languages, has none of Yoruba, Hausa or Igbo, although its language identification does at least recognise them.
+That ruled out most ready-made options. Gemini Nano runs on recent flagships: the Pixel 9 and later, the Galaxy S26, some foldables and a few Xiaomi and OnePlus models. Gemma 3n and Gemma 4 E2B run through LiteRT-LM and need 1.5 to 3 GB of memory and a download of about 2.6 GB. Google's offline translation has 59 languages. Yoruba, Hausa and Igbo are not among them, though its language detection recognises them.
 
-## The problem that made it urgent
+## Two gaps in the app
 
-Meanwhile the app had two gaps I wasn't comfortable with. There was no scam protection anywhere, and the existing "smart replies" sent the last six decrypted messages to a cloud model every time a new message arrived, which is why they were switched off by default. In other words, the one AI feature closest to people's private chats was also the one that leaked the most, and the safety feature they needed most didn't exist.
+Rooster had no protection against scams. Its smart replies sent the last six decrypted messages to a cloud model for each new message, and were off by default for that reason.
 
-So the answer was a new package in the code, `app/learn/`, made of plain Kotlin logic and a few tiny classifiers trained off the phone. A classifier is a small program that sorts things into buckets, such as "probably a scam" and "probably fine", and int8 means its numbers are squeezed into single bytes so it stays a few kilobytes rather than a few hundred megabytes. I gave myself a budget of under 500 KB of extra app size for the whole first wave, and anything bigger would have to be downloaded separately. The plan even sorted phones into tiers, with the smallest getting only the Kotlin logic and the biggest getting extras like Gemini Nano where it exists.
+The new code is in the package `app/learn/`. It consists of plain Kotlin and a few small classifiers, programs that sort text into groups such as scam or normal. Each number in them is stored in one byte, so a classifier takes only a few kilobytes. Phones are sorted into tiers, and the smallest get the Kotlin part only.
 
-## The rules came before the features
+## Rules I set first
 
-Before writing any feature, I wrote down the guardrails, because this kind of software can easily turn into something creepy. Everything the phone learns lives in its own encrypted database file, `learned.db`, locked with SQLCipher and its own key from the Android Keystore, which is the phone's built-in safe for secrets. That file sits in a folder Android never backs up, it's kept out of sync between devices, and no event the app reports ever carries a score or a prediction. Models are only allowed to make things quieter, cheaper or safer, and nothing they do can send, block, delete or report anything by itself. Since everything lives in one file, the "Forget" button is simply that file being deleted.
+Everything the phone learns is in one encrypted file, `learned.db`, locked with SQLCipher and a key from the Android Keystore. The file is excluded from backups and sync. No report from the app contains a score or a prediction. "Forget" deletes the file.
 
-The groundwork and the scam warnings went in at 10:54 on 24 November, and then the features came quickly. Quick replies built from your own words came first, followed by one useful tip a day and a ranking for stickers and reactions. On 26 November came a trained scam classifier behind the rules, the people you talk to most coming first when other things are equal, and quieter notifications for chats you never open. After those came Smart downloads that learn which chats' media you actually look at, topic suggestions for posts and a gentle re-rank of the Feed page. The scam model even shipped as a signed download that the phone verifies before using, because releases only go out monthly and a new scam wave shouldn't have to wait weeks for an answer.
+A model can make something quieter, cheaper or safer, and it can never send, block, delete or report anything on its own.
 
-## What got cut, and what it costs
+## The first wave
 
-That said, not everything in the plan survived the three days. I built a kindness prompt that would have questioned your own comments before you posted them and removed it twenty-five minutes later. I dropped an explicit-image blur before it was built, and I cut sticker labels because the labels a phone gives a cartoon sticker rarely match what people type. A review of the leftovers on the last day also caught six of the learned stores treating an unreadable file as an empty one, which meant they could have saved over everything they'd learned. They now refuse to save until they've read properly.
+Scam warnings went in on 24 November at 10:54. Quick replies made from your own words, one tip a day and a ranking for stickers and reactions followed.
 
-To be fair about the limits, the guardrails come with a real price. There's no server-side A/B testing, where you show two versions to different groups and measure which works, and no telemetry telling me whether a feature helps anyone. All I have is a dogfood week per phase, which means living with the features on test phones, and a debug-only page on the tester's own phone that shows replay numbers. It tells you things like how often the top three replies were right, or how many warnings were waved away as "Not a scam", and none of it is reported anywhere. Accuracy is deliberately lower than a cloud model would give, and heavier features that need a full language model were simply turned down as out of reach for the phones people actually have.
+On 26 November I added a trained scam classifier, close-contact priority when other signals are equal, and quieter notifications for chats you never open. Smart downloads learn which chats' photos and videos you look at. There were also topic suggestions for posts and a light reordering of the Feed. The scam model can be updated as a signed download, because app releases are monthly.
 
-The technical frame stayed modest throughout. The app targets Android 16 while still supporting phones as old as Android 8, its local message database is at version 60, and the arm64 debug build weighed 76.7 MB when the plan was rewritten. The whole first wave had to fit in the gaps around that, on a phone with a few gigabytes of memory and a data plan someone pays for by the megabyte.
+## What I removed
+
+A prompt that questioned hurtful comments was built and removed after twenty-five minutes. I cancelled a blur for explicit images before building it. Sticker labels went too, because the labels a phone gives a cartoon rarely match what people type.
+
+On the last day a review found that six data stores treated an unreadable file as an empty one and could have overwritten what they had learned. They now save only after a successful read.
+
+## Limits
+
+I get no usage figures back from users. I use each phase myself for a week on test phones, and a debug page on the tester's phone shows how often the top three replies were right and how many warnings were marked "Not a scam". A cloud model would be more accurate, and features that need a full language model are not possible on these phones.
+
+At the time of the plan the app targeted Android 16, supported Android 8 and later, had its message database at version 60, and the arm64 debug build was 76.7 MB.

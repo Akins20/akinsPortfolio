@@ -1,29 +1,34 @@
-Hook: When an organisation's owner deleted their account and nobody was left to inherit it, the organisation and everything in it used to sit on the server forever. I built the clean-up in December, and the only decision that really mattered was when its clock should start.
+Title: Deleting organisations that have no owner left
+Hook: Rooster now deletes an ownerless organisation 30 days after the server first notices it. Seven old test workspaces are due on 13 January 2027.
 
-These seven organisations had been on my radar since late October. On 23 October I cleared out accounts that had been inactive since before September, and four days later, when I deployed the server side of Workspace organisations, its startup check found seven workspaces whose owner's account was gone, with nobody else left inside them. They were orphans, in other words, holding channels, messages and invites that no living account could reach. That same day I'd also made deleting an account hand an organisation on to its longest-serving admin, or failing that its longest-serving member, so no new orphans would be made that way. That did nothing for seven organisations with no one left to hand them to. They stayed there for seven weeks, until 14 December.
+When an organisation's owner deleted their account and nobody could take over, the organisation stayed on the server for good. The clean-up for this went live on 14 December.
 
-## When the clock starts
+I had known about seven such cases since 27 October. On 23 October I had removed accounts that had been inactive since before September. Four days later, the first deploy of organisations reported seven workspaces with no owner and no members. That day I also changed account deletion, so that the organisation passes to its longest-serving admin, or else to its longest-serving member. For these seven there was nobody.
 
-The fix has two halves. The first is a pass the server already ran, called reconcileOwners, which checks that every organisation has an owner and hands it to an heir if the owner has gone. It now writes down a timestamp the first time it finds an organisation with nobody to own it, and that needed a small change to the database, migration number 90, to add a column called ownerless_since. The second half is a removal pass that rides along with the sweep of organisations the server already runs every ten minutes, and it deletes an organisation and all of its data 30 days after that timestamp.
+## When the 30 days start
 
-The decision that mattered was what "30 days" was counted from. The obvious answer is the day the organisation actually lost its owner, but for those seven, that day was already weeks in the past, which meant that on the day I deployed, they'd have been over the line and would have vanished almost immediately. So the clock starts when the server first notices an organisation is ownerless, and since the server had never been counting before, all seven got a full 30 days from the deploy. They're due to clear around 13 January 2027.
+The server already had a pass called `reconcileOwners` that finds a new owner if the old one is gone. It now also stores the time when it first sees an organisation without one, in a new column, `ownerless_since`, added by migration 90. A second pass runs with the ten-minute sweep and deletes the organisation 30 days after that time.
 
-## Careful about what it deletes
+I could have counted from the day the owner left. For these seven, that was weeks ago, and they would have been deleted right after the deploy. Counting from the first sighting gives each a full 30 days. They are due around 13 January 2027.
 
-Since this is code whose whole job is deleting things, most of the work went into making it careful. The search for an heir used to give up on the first candidate it read, even if that person's account was also gone, so now it steps past dead accounts and keeps looking. Guests never inherit, because a guest was only ever invited into a single channel. If anyone in the organisation is under a legal hold, which protects a person's messages from deletion whatever the other settings say, the organisation isn't removed at all. And just before removing one, the pass checks all over again that it really is still ownerless, so if an heir has appeared in the meantime, the mark is cleared and the organisation stays.
+## Checks before deleting
 
-The removal itself reuses the same lists of database statements that deleting a channel uses, plus the tables that belong to organisations, such as teams, the drive, pages, tasks, invites and the audit log. Messages are deleted in batches of 500, each in its own short transaction, which is a bundle of changes the database applies all at once or not at all, with a brief pause between batches. The server's database has a single connection, so one enormous transaction would hold up everybody else's messages while it ran, the way one shopper with a full trolley holds up a queue at a single till. Everything else goes in one final transaction, with the organisation's own record removed last, so if the process stops halfway through, the organisation is still marked as due and the next sweep finishes the job.
+The search for a new owner used to stop at the first candidate, even if that account was deleted. It now continues to the next one, and guests cannot inherit. If any member is under a legal hold, the organisation is not deleted. Right before deleting, the server checks again that there is no owner, and clears the mark if one has appeared.
 
-Some things are deliberately kept. Abuse reports stay, the same way they do when a channel is deleted, because deleting a place mustn't delete the complaint about it. A group that was moved into the organisation from somewhere else keeps its note saying where it went, since that group belongs to someone else. Export files and any stored files that nothing else points to any more are removed once everything else has been committed, and any phone still connected is told that the workspace is gone, with "removed" given as the reason.
+## How it deletes
 
-## A leak I found on the way
+Messages go in batches of 500, each in a short transaction with a pause after it. The server has one database connection, and a single large transaction would block everyone's messages.
 
-While I was in that code I fixed a bug that had nothing to do with ownerless organisations directly. Each AI session in the app has a board, a shared space attached to the session, and deleting a session had been leaving its board behind every time. That happened whenever an organisation was purged and whenever an account was deleted, so in both cases leftover boards had been quietly piling up, and now a deleted session takes its board with it.
+Teams, drive, pages, tasks, invites and the audit log follow in one final transaction. The organisation's own record goes last. If the process stops halfway, the organisation is still due and the next sweep continues.
 
-Before shipping, I ran the migration on a copy of the live database, the same check I'd built for the organisation deploy back in October. It went from version 89 to 90 with every invariant, meaning the counts and checks that must never change, exactly where it should be, and it reported the same seven ownerless organisations. I then looked at those seven without changing anything. Every one of them was a test shell from July and August, with no active members, no live accounts, 23 channels and 21 messages between them, 2 dead invites, and no files, tasks or pages.
+Abuse reports are kept. A group that was moved into the organisation keeps the note of where it went. Export files and unused stored files are removed after the commit. Phones that are still connected are told that the workspace was removed.
 
-## Letting them go on schedule
+## Boards left behind
 
-I could have removed them early, by hand, and it would have been tidy. I chose to let them clear themselves on the normal schedule instead, since there was nothing in them that needed hurrying out of the way. Nobody gets notified when they go, since there's nobody left to tell.
+Each AI session has a board, a shared space that belongs to it. Deleting a session did not delete its board, so boards were left over after every deleted organisation and account. A deleted session now takes its board with it.
 
-That's the one real cost of starting the clock at first sight. Abandoned organisations linger for about 30 extra days after the deploy, rather than being swept away the moment the feature ships. I took that cost on purpose, so that no data vanishes in the same instant a new deletion feature goes live. It went out on 14 December with the migration check clean and the board leak fixed, and the seven test shells that first turned up in October are now counting down to 13 January.
+## The seven
+
+I ran the migration on a copy of the live database first. It went from version 89 to 90, all checks passed, and it listed the same seven.
+
+They are test workspaces from July and August. Together they have 23 channels, 21 messages and 2 dead invites, with no active members, files, tasks or pages. I could have deleted them by hand. I left them to the schedule, because then nothing is deleted at the moment the new code goes live. Nobody is notified, because nobody is left in them.

@@ -1,35 +1,28 @@
-Hook: My personal projects kept receiving pushes from my work account, and a few pushes I thought had finished had done nothing at all. Both problems came from small assumptions about my own machine that I'd never once questioned.
+Title: Two GitHub accounts on one Windows laptop
+Hook: Personal pushes went out under my work account because Git stores one HTTPS login per host. SSH remotes with an alias per account fixed it.
 
-One Windows laptop carries two GitHub identities for me, a personal account for side projects and a separate one for my day job. For a long time that worked fine, or at least I thought it did, until I noticed that pushes to my personal repositories were going out under my work account. On top of that, a couple of pushes that had looked finished in my terminal had quietly done nothing at all, and the two problems had completely different causes.
+I use two GitHub accounts on one Windows laptop, a personal one and one for my job. Pushes to my personal repositories were going out under the work account. Other pushes never ran because PowerShell rejected chained commands.
 
-## The two ways to talk to GitHub
+## One login for all of github.com
 
-To explain the first one, I need to describe how a computer talks to GitHub when you push code, which is the act of sending your saved changes up to the copy that lives online. There are two common routes. HTTPS is the same secure web connection your browser uses, and it proves who you are with a stored username and token. SSH is an older, separate kind of secure connection that proves who you are with a pair of keys, one kept private on your machine and one registered with GitHub.
+Git can talk to GitHub over HTTPS, with a stored username and token, or over SSH, with a pair of keys.
 
-I had set up SSH properly, or so I believed. For each account I'd made a host alias, which is a nickname in SSH's settings file that points at github.com but tells SSH which key to use. One nickname used my personal key and the other used my work key, so in theory every repository could pick the right identity just by which nickname it used.
+I had set up SSH with an alias for each account. An alias is a name in SSH's settings that points to github.com and selects a key.
 
-The trap was that some of my personal repositories weren't using SSH at all. Their remotes, the saved addresses a repository pushes to, were plain HTTPS addresses, and the SSH nicknames do absolutely nothing for an HTTPS remote. Those pushes went through Git's credential helper instead, the small piece of Git that remembers your login so you don't have to type it every time.
+Some of my personal repositories had HTTPS remotes, and SSH aliases do not apply to those. Git's credential helper handled them. Mine was set to `store` for the entire machine, which keeps one login per host, and the one for github.com was my work account.
 
-## A login filed under the wrong name
+Pushing to one private repository failed with "Repository not found". It existed, and the work account had no access to it. GitHub says "not found" in that case so that it does not reveal private projects.
 
-My credential helper was set to `store`, which keeps logins in a plain file in your home folder, and that setting was global, applying to every repository on the machine. The file is keyed on the hostname alone, so it holds at most one login for github.com, and the one it held was my work account. In other words, every HTTPS push from that machine authenticated as my work identity, no matter which repository it came from or whose project it was.
+## The change
 
-It's a bit like a house with one key hook by the door labelled "front door", when two different people live there with two different keys. Whoever hung theirs up last gets used for everyone.
+I switched each personal repository to SSH with `git remote set-url origin git@<personal-alias>:<owner>/<repo>.git`. `ssh -T` with the alias shows which account GitHub recognises, and after that check the rejected commits went through under the right name.
 
-The error messages didn't help. One personal repository refused a push with "Repository not found", which sent me looking for a typo in the address or a deleted project. In fact the repository was exactly where it should be, and GitHub was telling the truth from its own point of view, because the work account had been handed the credential and the work account had no access to that private repository. GitHub says "not found" rather than "forbidden" so that it doesn't reveal which private projects exist.
+New personal repositories get an SSH remote before the first push. The work repositories stay on HTTPS.
 
-## Moving each personal project onto SSH
+## Pushes that never ran
 
-So the fix for each personal repository was to switch its remote to SSH through my personal nickname, with `git remote set-url origin git@<personal-alias>:<owner>/<repo>.git`. Before trusting it, I check the connection with `ssh -T`, which makes GitHub reply with a greeting that names the account it recognised. If the greeting names my personal account, the next push will be mine, and once I'd done that, the commits that had been rejected went up correctly under the right name.
+The terminal on that laptop is Windows PowerShell 5.1, which does not support `&&`. I had typed lines such as `cd X && git push`. PowerShell reads the entire line first, cannot parse it, and runs none of it, not even the `cd`. It prints an error, which is easy to miss, and at least one push I thought was done had never started.
 
-I've now made that the order of things rather than a repair. Every personal repository gets an SSH remote through its own nickname before its first push, instead of after something goes wrong, and the work repositories stay on the HTTPS store exactly as they are, since that arrangement suits them.
+In that shell I use `;` or separate lines. If a command seems to have had no effect, I first check that it ran.
 
-## The pushes that never ran
-
-Meanwhile the second problem had nothing to do with GitHub. The terminal on that machine is Windows PowerShell 5.1, the older version of Microsoft's command shell that ships with Windows. In most shells you can join commands with `&&`, which means "run the next one only if the last one worked", and I typed one-liners like `cd X && git push` without thinking. In PowerShell 5.1, though, `&&` isn't a valid way to separate statements at all.
-
-What surprised me was how completely it failed. A line containing `&&` doesn't run the first half and stumble on the second, because PowerShell reads the whole line before running any of it, finds it can't parse it and runs nothing, not even the `cd`. An error does print, but it's easy to lose in a busy terminal, and at least one push that I believed was done had never started. The habit I've built since is simple, which is to give that shell `;` or separate lines, and whenever a command seems to have "done nothing", the first thing I check is whether it was ever really run.
-
-Looking back, none of this was clever, and it was hard to spot precisely because each part looked fine on its own. The SSH setup was correct, the HTTPS store was correct for my work, and `&&` is correct almost everywhere else I've ever typed it.
-
-Pushes now go out under the right identity, and the PowerShell separator is on my short list of things to check when a command seems to have vanished. The cost is that identity and remotes have to be managed repository by repository on a shared machine, and I can't simply set things once and forget them. GitHub's command-line tool is still signed in as only one of my accounts, so whenever a check needs re-running on the other account's repositories, I open a browser and click the button myself.
+GitHub's command-line tool is signed in to one of the two accounts. For the other account I use the browser when a check has to run again.

@@ -1,37 +1,34 @@
-Hook: An incoming call has to ring loudly even when the app is in the background or not running at all. Android forbids the one thing a call most needs to do from there, which is switch on the microphone and camera.
+Title: Ringing an Android phone when the app is closed
+Hook: Android blocks starting a microphone from the background. Rooster's call notification opens the app first and accepts the call from there.
 
-For the first day of calling, you could only receive a call if you already had the app open in front of you. If it was in the background, the call arrived through the same path as an ordinary message, so it turned up as a silent line of text in your notifications, with no ringtone and no way to answer it. On 17 July, with calls finally working on real phones, I set out to make a phone ring like a phone.
+For the first day of calling, you could only receive a call if Rooster was already open on screen. When the app sat in the background, a call arrived through the normal message path as silent text in the notification shade. There was no ringtone and no way to answer. On 17 July, once real-phone calls worked, I built a real incoming ring.
 
-## What a call push has to do
+## Call notifications on their own channel
 
-The way a sleeping app hears about anything is a push notification, a small message that Google's servers deliver to the phone even when the app isn't running, which wakes it up just long enough to react. My job was to make a "call" push do something very different from a "message" push.
+A stopped app hears about events through push notifications from Google's servers, which wake the app briefly to react. A call push needed to behave very differently from a chat push.
 
-So a call push now posts a proper incoming-call notification, using Android's CallStyle, which gives it the familiar caller's name with Answer and Decline buttons. It goes out on its own notification channel, the setting Android uses to decide how loud and how insistent a notification may be. That channel is marked high importance, with ringtone audio, vibration and a full-screen intent, which lets it take over the screen the way a normal phone call does. It's kept apart from the quiet, low-importance channel used by the notification you see during a call, and Android's own call monitoring picks it up as a real call.
+Rooster now posts an incoming-call notification with Android's `CallStyle`. It shows the caller's name with Answer and Decline buttons. It runs on its own high-importance channel with ringtone audio, vibration and a full-screen intent that takes over the screen like a phone call. That channel stays separate from the quiet channel used during an active call, and Android's call monitoring recognises it as a real call.
 
-## The button that can't answer
+## Why Answer opens the app first
 
-That's where the platform started to push back, and in the end its rules became the design. Answering a call means switching on the microphone, and the camera for video, and an app is only allowed to do that from a foreground service, which is a part of the app Android lets keep running with a visible notification. Android refuses to start one of those from the background, with a SecurityException, and the background is exactly where a ringing push lives.
+Answering a call requires starting the microphone, and the camera for video, inside a foreground service with a visible notification. Android throws a `SecurityException` if an app starts a media foreground service from the background. A ringing notification lives in the background.
 
-So Answer doesn't actually answer. It's a link that opens the app, and only once the app is in front of you, which Android calls the top process, does it accept the call and start the microphone. The phone's log confirmed it at the moment it mattered, showing the service allowed to start with the app's state marked as TOP. Answering from the notification still goes through the permission check, rather than assuming you've already said yes to the microphone.
+Because of that rule, tapping Answer does not answer in place. It opens the app to the front, which Android logs as the `TOP` process state. Only then does the app check permissions, accept the call and start the microphone. That adds one extra screen step when picking up, yet avoids crashing right as someone answers. Phone logs confirmed the service started once the app reached `TOP`, and answering from the notification still runs the permission check.
 
-Decline is the opposite case, and it must never touch the microphone or camera at all. It's a small receiver registered with Android in advance, which tells the server you've declined, clears the notification and finishes, without ever opening the app. Since it never starts capture, declining can never trip the error that answering has to tiptoe around.
+Decline takes the opposite path and never touches the microphone or camera. A pre-registered receiver tells the server you declined, clears the notification and exits without opening the app.
 
-## Ringing for an app that isn't running
+## Cold starts and Android 14 limits
 
-The next problem was that the app might not be running at all when the call arrives. Normally an incoming call reaches the app over its live connection to my server, but a phone that's been asleep has no live connection, so the ring can't be rebuilt from there.
+A sleeping app has no open live connection to my server when a call arrives. To handle cold starts, the push carries all call details, and the app saves them in a holding slot on wake. When the call screen starts listening, it reads that slot and rebuilds the call. That is the same trick I already used to open chats from notifications.
 
-So the push itself carries everything the person answering needs, and the app tucks it into a holding spot as soon as it wakes. When the screen that shows calls first starts listening, it picks the call up from that spot and rebuilds it. It's the same trick I already used for opening a conversation from a notification, and it means the app can be woken from nothing and still know exactly which call you're answering.
-
-On Android 14 and later there's one more limit. The permission that allows a full-screen ring is reserved for apps registered as calling or alarm apps, so on many phones the takeover screen quietly becomes a heads-up notification instead, the banner that drops down from the top. It's still answerable, and I treated it as the platform behaving as designed rather than as a bug to fight.
+On Android 14 and newer, full-screen ring permission is reserved for calling or alarm apps. On many phones the full-screen takeover falls back to a heads-up banner at the top of the screen. The call is still answerable, so I treated that as normal Android behaviour.
 
 {{screenshot}}
 
-I tested it on a real phone with the app in the background and its connection to the server dropped. The push rang with Answer and Decline, the notification said "Incoming video call" when it was one, and the ringtone took over the phone's audio. Answer opened the app and accepted from the front with no crash, while Decline left the app closed and started nothing. When I tried that same call again afterwards, the server said it no longer existed, which proved the decline had really landed.
+I tested this on a real phone with the app in the background and its live server socket dropped. The push rang with Answer and Decline, labelled video calls "Incoming video call" and took over phone audio. Answer opened the app and connected without a crash. Decline kept the app closed, and retrying that call showed the server had already ended it.
 
-## A launcher, not an actor
+## Later ring fixes
 
-The principle fits in a line, which is that the notification is a launcher and never an actor, and everything that captures sound or picture starts only once the app is in front. The price is one extra step when you answer, since the app opens and then accepts rather than accepting in place, but the alternative was crashing the app at the exact moment someone picks up.
+Ringing still had edge cases after that day. On 19 August I fixed a bug where a phone kept ringing forever if nobody answered. The server did not count them in the call and never sent the end signal. That same update tagged each ring with its call ID so two rings at once would not silence each other.
 
-Even so, ringing turned out to have more edges than one afternoon could find. A month later, on 19 August, I fixed a set of ring and teardown faults. Among them was a phone that kept ringing forever because the person had never answered, which meant the server didn't count them as part of the call and never told them it had ended. That same round tagged each ring with its own call, so two rings could exist at once without ending one silencing the other.
-
-On 10 November I stopped a refused microphone from declining the call outright, so it now keeps ringing and offers to try again. On 27 November I noticed the phone rang for a minute while the server gave up on an unanswered call after 45 seconds, so a phone that missed the end kept ringing for a call that was already over. It now gives up at the server's 45 seconds, with a test that reads the server's own number so the two can never drift apart. And the Settings screen finally tells you when Android has taken away the full-screen ring, with one tap to the switch that brings it back.
+On 10 November I stopped a refused microphone prompt from declining the call outright. It now keeps ringing and offers to retry. On 27 November I found the phone rang for 60 seconds while the server cancelled unanswered calls after 45 seconds. Both now use 45 seconds, verified by a test that reads the server's constant. Settings also warns when Android turns off the full-screen ring, with one tap to the system switch.

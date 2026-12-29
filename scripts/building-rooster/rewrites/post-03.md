@@ -1,33 +1,38 @@
-Hook: Before it was a messenger, the app was a small platform, where one loop of code let the AI use a tasks app, a web browser and its own on-screen layouts in a single reply. That loop turned out to be the most reused thing I ever wrote.
+Title: One AI tool orchestrator shared across mini-apps
+Hook: One loop and one tool registry run Rooster's tasks, browser and layout tools. In December they moved into code shared with the iPhone app.
 
-The thing that made a one-person super-app possible was refusing to build each feature as an island. A super-app is simply one app that does the work of several, and the danger with building one alone is that every feature ends up with its own plumbing, its own way of talking to the AI and its own bugs. So everything ran through a single piece of code I called the orchestrator, and almost everything else in this series grew out of it.
+If every feature of an app wires up its own AI client, every bug fix and model change has to be repeated everywhere. In Rooster every feature goes through one piece of code, which I called the orchestrator.
 
-## One loop, twelve steps at most
+## How the orchestrator loop works
 
-The orchestrator is built on something called function calling. Normally you send an AI model a message and it sends text back. With function calling you also hand it a list of tools, each with a name and a short description, such as "add a task" or "open this web page". The model can then reply with a request to use one of those tools instead of an answer, and the app runs the tool, sends the result back and lets the model carry on. The orchestrator is the loop that keeps that conversation going. In the earliest version I have, from 16 July, it allowed up to twelve rounds, and after that it stepped in with a line of its own, "I stopped after several steps to avoid looping", so a confused model couldn't spin forever.
+The orchestrator is built on function calling. Alongside a user's message, the app hands the AI model a list of named tools such as "add a task" or "open this web page". Instead of returning plain text, the model can ask to run one of those tools. The app runs it, sends the result back and lets the model continue.
 
-It also streamed, which means it showed the model's words as they arrived instead of waiting for the whole reply. Getting streaming and tools to live together took some care, because the two don't arrive the same way. Text trickles in piece by piece, but a tool request arrives complete in a single piece, and it has to be sent back exactly as it came, along with a thought signature. That's a sealed token the model attaches to its own reasoning, and if you lose it or change it, the model can't pick up where it left off. On top of that, Gemini's own Google Search feature, which runs on Google's side, had to work alongside the tools I'd declared myself, and the two had to be kept from tripping over each other.
+In the 16 July version, the loop allowed up to 12 rounds. After 12 steps it stepped in with "I stopped after several steps to avoid looping", so a confused model could not spin forever.
 
-There were two other rules in that first loop that I'd keep in any version. Some tools were marked as sensitive, and those paused to ask you first, so that if you said no the model was simply told "The user declined this action." and had to work with that. And when a job needed a particular tool, the loop could insist on it, so if the model tried to finish without using it, the app forced one more round to make sure it happened.
+Streaming text alongside tool calls took extra care. Text arrives piece by piece, while a tool call arrives complete and must be sent back unchanged with its thought signature. A thought signature is a sealed token attached to the model's reasoning; if you drop or alter it, the model cannot continue. Gemini's own Google Search tool also had to run beside my custom tools without clashes.
 
-## Mini-apps on one shelf
+Two rules from that first loop stayed in every later version. Sensitive tools pause to ask the user first, and a refusal sends "The user declined this action." back to the model. When a job requires a specific tool and the model tries to finish without it, the loop forces one extra round.
 
-On top of that loop I built mini-apps, which were small, focused apps living inside the main one. The first was a tasks app whose tools had strict, typed inputs, meaning the model had to say exactly which task and which field instead of describing it loosely.
+## Mini-apps in one registry
 
-Then came a browser the assistant could actually use. It was built on a WebView, which is the piece of Android that shows a web page inside an app, and the app kept it alive in the background so the AI's page didn't vanish between steps. The tools let the model open an address, run a search, read the current page, list the links and click one by its visible text, fill in a field and submit a form, scroll, and go back or forward. After that came a tool called `present`, which let the model show its answer as native layouts the app drew itself, such as a comparison table, a card or a highlighted note, rather than printing everything as plain text.
+Three toolsets sat on top of that loop. The first was a tasks app with strict typed inputs, so the model had to name the exact task and field.
 
-The decision that paid off most was putting every one of those tools in one registry, a single list the orchestrator read from. Because the tasks tools, the browser tools and the layout tools all sat on the same shelf, the AI could chain across apps in a single reply with no extra wiring at all. On a real phone, "search for three focus tips and add each as a task" opened the browser, read actual pages and wrote three tasks. Asking it to "add a task to buy a coffee grinder, look up a budget one, and put it in the notes" created the task, researched a pick and wrote it into that task's notes.
+The second was an in-app browser built on Android's WebView, the component that renders web pages inside an app. Rooster kept the WebView alive in the background so pages did not vanish between steps. Its tools could open an address, search, read the page, list links, click by visible text, fill fields, submit forms, scroll and go back or forward.
 
-## Where the browser bit back
+The third was a tool called `present`. It let the model draw native layouts such as a comparison table, a card or a highlighted note instead of printing plain text.
 
-That said, it wasn't free. Loading all of this made opening the app slower from cold, and there were a few traps in how the screens were layered. The worst was that the WebView had to stay attached to the screen and at full size, or the AI would read an empty page and start making things up about what it saw.
+Putting every tool in one registry let the AI chain across apps in a single reply with no extra wiring. On a real phone, "search for three focus tips and add each as a task" opened the browser, read real pages and wrote three tasks. Asking to "add a task to buy a coffee grinder, look up a budget one, and put it in the notes" created the task, researched a pick and saved it into that task's notes.
 
-The browser kept surprising me for months afterwards. In October I built a test bench for it, a set of made-up pages with known answers, and its first run on 20 October found three real faults. Every button counted as a form submission, since a button on the web is a "submit" button by default even outside a form. So harmless clicks were treated as approved actions, and a page's "Are you sure?" got answered yes. A scripted click on a link that opened a new window was being dropped by the WebView before my own rule could decide what to do with it, so the assistant could never follow one. And the outline I drew around whatever it was clicking counted as the page changing, so a click the page ignored was never retried. Once those were fixed, all 42 checks passed.
+## Browser bugs and fixes
 
-Two weeks later I found a bigger one. Every WebView in the app draws through one shared renderer, a separate process that turns pages into pixels. When that process died, because a page ran out of memory or Android reclaimed it, nothing in my code answered. So Android ended the whole app along with it. Since 4 November a dead page waits behind a "This page was closed" message with a Reload button instead, and the browser is capped at ten tabs, with only five holding a live page at once.
+Keeping a live WebView inside the app slowed cold startup and caused layout traps. The WebView had to stay attached to the screen at full size, or the AI read an empty page and invented what it saw.
 
-## Still the same loop
+In October I built a test bench of synthetic pages with known answers. Its first run on 20 October found three bugs. Every button on the web defaults to "submit" even outside a form, so harmless clicks counted as approved submissions and answered "Are you sure?" prompts with yes. Scripted clicks on links that opened a new window were dropped by WebView before my handler saw them. Also, the outline I drew around a clicked item counted as a page change, so ignored clicks were never retried. Fixing all three made the whole browser test bench pass.
 
-Even so, the shape held. When I later built chat, calls and the social side, I was extending a platform, not starting over, and the loop's quirks came along as knowledge rather than as fresh bugs. On 12 November the server needed to replay a streamed reply with its signed tool requests. It rebuilt the reply the same way the app's own code had been doing in production all along, with tool calls copied exactly and the thinking and search steps left out.
+On 4 November I hit a crash in WebView's shared renderer process, which turns web pages into pixels for every WebView in the app. When a heavy page ran out of memory or Android reclaimed the renderer, my code did not handle the callback and Android killed the whole app. Now a dead page shows "This page was closed" with a Reload button, and the browser caps open tabs at 10 with at most 5 live pages.
 
-The registry grew up too. By then the AI no longer carried every tool at once, so it loaded an app only when it needed one, within a fixed budget for how much tool description it could hold. On 11 December the loop itself moved into shared code, so that the iPhone version I'd started would run the very same one. It still has a limit on how many rounds it may take, although the twelve from July has become eighty.
+## Reuse on the server and iPhone
+
+When chat, calls and the social feed came later, they plugged into the same loop. On 12 November the server needed to replay streamed replies with signed tool requests. It used the client's approach: copy tool calls unchanged and leave out thinking and search steps.
+
+As the tool list grew, the registry switched to loading each app's tools only when needed inside a fixed description budget. On 11 December I moved the loop itself into shared code for the iPhone port and raised the round limit from July's 12 to 80.

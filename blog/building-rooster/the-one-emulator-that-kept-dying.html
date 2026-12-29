@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The one emulator that kept dying | Building Rooster</title>
-  <meta name="description" content="I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.">
+  <title>Booting an Android emulator reliably on a small PC | Building Rooster</title>
+  <meta name="description" content="Power cuts, Vulkan and old snapshots kept breaking my only emulator. These are the boot options I use now and the fault behind each one.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -13,16 +13,16 @@
   <meta property="og:type" content="article">
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="The one emulator that kept dying | Building Rooster">
-  <meta property="og:description" content="I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.">
+  <meta property="og:title" content="Booting an Android emulator reliably on a small PC | Building Rooster">
+  <meta property="og:description" content="Power cuts, Vulkan and old snapshots kept breaking my only emulator. These are the boot options I use now and the fault behind each one.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-one-emulator-that-kept-dying">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
-    <meta property="og:image:alt" content="The one emulator that kept dying | Building Rooster">
+    <meta property="og:image:alt" content="Booting an Android emulator reliably on a small PC | Building Rooster">
 <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="The one emulator that kept dying | Building Rooster">
-  <meta name="twitter:description" content="I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.">
+    <meta name="twitter:title" content="Booting an Android emulator reliably on a small PC | Building Rooster">
+  <meta name="twitter:description" content="Power cuts, Vulkan and old snapshots kept breaking my only emulator. These are the boot options I use now and the fault behind each one.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -145,15 +145,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-one-emulator-that-kept-dying#post",
-        "headline": "The one emulator that kept dying",
-        "description": "I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.",
+        "headline": "Booting an Android emulator reliably on a small PC",
+        "description": "Power cuts, Vulkan and old snapshots kept breaking my only emulator. These are the boot options I use now and the fault behind each one.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-one-emulator-that-kept-dying",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-one-emulator-that-kept-dying",
         "datePublished": "2027-06-16",
         "dateModified": "2027-06-16",
         "inLanguage": "en",
         "keywords": "android, emulator, tooling, solo-dev",
-        "wordCount": 1058,
+        "wordCount": 514,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-chats.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -197,7 +197,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "The one emulator that kept dying",
+            "name": "Booting an Android emulator reliably on a small PC",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/the-one-emulator-that-kept-dying"
           }
         ]
@@ -247,31 +247,36 @@
         <div class="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 8: Android &amp; on-device</p>
-            <h1 class="h1 mt-6">The one emulator that kept dying</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-16">16 June 2027</time> · 5 min read · Post 79 of 85</p>
+            <h1 class="h1 mt-6">Booting an Android emulator reliably on a small PC</h1>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-06-16">16 June 2027</time> · 3 min read · Post 79 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">I could only ever run one emulator at a time, on a budget Windows machine that had to live through power cuts, and for weeks it kept dying in ways that looked like bugs in my app. The recipe I boot it with now is a list of every way it failed.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">Power cuts, Vulkan and old snapshots kept breaking my only emulator. These are the boot options I use now and the fault behind each one.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>An emulator is a pretend phone that runs as a program on your computer, and for a solo developer it’s the cheapest way to see an app actually working. Mine was the only test phone I could run, because the machine I did all my device checks on couldn’t cope with two at once. So when it broke, everything stopped, and over a few months it broke in more ways than I knew were possible.</p>
-<h2>A power cut and a wiped account</h2>
-<p>The worst failure came on 23 October, after a power cut. When the emulator next started, Android’s core system process, the part that keeps the phone running, crashed in a loop while reading its saved permission settings. Each time it failed with “read failed: EIO”, which is the operating system admitting it couldn’t read the disk. The cut had corrupted the emulator’s data partition, the slice of its virtual disk where apps and settings live.</p>
-<p>On an emulator image without Google’s apps, I could have reached in with root access, the all-powerful administrator mode, and repaired the damaged file. But I was using a Play Store image, the kind that comes with Google’s apps so I can test things like notifications properly, and those images don’t allow root. The only repair was <code>-wipe-data</code>, which resets the emulator to factory state, and that signs the test account out and throws away its encryption keys and history. On an encrypted messenger, losing the keys means going through the whole business of reclaiming them, and I lost several test-account sign-ins and key reclaims to power cuts along the way.</p>
-<p>The emulator had a way of haunting me even after I’d stopped using one. On 17 November I deleted and reinstalled the app, and it still demanded my recovery phrase instead of letting me in with my password. That was because my account still listed an emulator as an approved device, one that hadn’t run for weeks and could never approve anything again, so the app thought another phone was in use. I fixed it that afternoon so that only a phone heard from in the last week counts as one that can approve.</p>
-<h2>Crashes that weren’t mine</h2>
-<p>That same day I finally traced a different problem, which was the emulator crashing on boot with exit code 139, the code a program leaves behind when it dies from touching memory it shouldn’t. Buried in the emulator’s own log was the line “Failed to unbox VkDevice”, printed just after a Google component called the Rive Android Runtime had started up. Rive draws animations, and it had arrived quietly through a Play Store update, the kind Google’s apps install on their own. When it started, it reached for Vulkan, a modern graphics system, and SwiftShader, the software stand-in the emulator uses for graphics, couldn’t handle what it asked for and took the whole emulator down with it. The fix was to boot with <code>-feature -Vulkan</code>, which simply switches Vulkan off.</p>
-<p>Graphics caused another oddity, too. For a while every screenshot came back solid black, even of the home screen, and that came from the emulator trying to use my computer’s graphics card through its driver. Switching to <code>-gpu swiftshader_indirect</code>, which draws everything in software instead, cleared it up. Meanwhile the emulator’s default DNS, the service that turns web addresses into the numbers computers actually connect to, kept timing out from inside, so I had to hand it a pair of public DNS servers with <code>-dns-server</code>.</p>
-<h2>The snapshot that turned back time</h2>
-<p>Then there were the quiet failures, which were worse because they didn’t look like failures at all. Emulators save a snapshot when they close so the next start can resume instantly, like waking a laptop from sleep. One day a stale snapshot loaded and silently put the whole disk back to an earlier day, including an older version of the app, an older sign-in and older keys. I’d assumed <code>-no-snapshot-save</code> would stop all that, but it only stops saving, not loading, so now every boot passes <code>-no-snapshot-load</code> as well.</p>
-<p>Storage ran out too. The emulator refused to install the app at about 250 MB free, and the cure was a command, <code>pm uninstall-system-updates</code>, run against the bundled Google apps, which threw away their accumulated updates and freed about 700 MB. I also learned what not to try on that machine, since both <code>-gpu host</code> and asking for 6 GB of memory with <code>-memory 6144</code> crashed with the same exit code 139.</p>
-<h2>Waiting out the thrash</h2>
-<p>By then I’d noticed a pattern in the bug reports I was filing against my own app. A freshly booted emulator thrashes for three to five minutes, meaning it spends nearly all its time shuffling memory to and from disk rather than doing real work. The load average, a rough count of how many things are waiting for the processor, goes over 100, and kswapd, the part of the system that does the shuffling, never stops. If the app froze in that window and Android called it an ANR, short for “application not responding”, the tell was 0 percent of time spent in the app’s own code. Alongside that came thousands of major page faults, which are moments when memory has to be fetched back from disk. That’s the environment struggling, not the app.</p>
-<p>So I standardised a boot recipe, and it’s really a list of scars. Every emulator starts with <code>-no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -feature -Vulkan</code>, plus the DNS servers, and I always capture its output to a log file so that when it dies the real cause is sitting there in writing. Then I wait out the thrash before trusting anything I see.</p>
-<p>That made device checks reliable enough to keep shipping, and a whole class of phantom ANR reports disappeared once I recognised boot-time thrash and graphics failures for what they were. It isn’t free, though. Software drawing is slower than using the graphics card, and with only one emulator at a time there’s no testing on several devices in parallel. Every check happens in sequence, on one pretend phone, and that phone now starts the same careful way every single time.</p>
+<p>My Windows computer could run one Android emulator at a time, and it was the only test phone I had there. Over a few months it failed in many ways, and several looked like bugs in Rooster.</p>
+<h2>Power cuts</h2>
+<p>On 23 October the emulator would not start after a power cut. Android’s system process crashed in a loop while reading its permission settings, with “read failed: EIO”. The data partition was damaged.</p>
+<p>I used an image with the Play Store, because I test notifications. Play Store images do not allow root access, so I could not repair the file. The only option was <code>-wipe-data</code>, which resets the phone. It signs out the test account and deletes its encryption keys and history. Power cuts cost me several test accounts’ keys.</p>
+<p>A wiped emulator also stays on the account’s device list. On 17 November I reinstalled the app on a phone, and it asked for my recovery phrase instead of my password, because an emulator that had not run for weeks was still listed as a device that could approve me. Since that afternoon only a device seen in the last week counts.</p>
+<h2>Crash on boot, exit code 139</h2>
+<p>The emulator’s log had the line “Failed to unbox VkDevice” right after Google’s Rive Android Runtime started. Rive draws animations and had come with a Play Store update. It uses Vulkan, a graphics API, and SwiftShader, the emulator’s software renderer, could not handle the request. The option <code>-feature -Vulkan</code> turns Vulkan off.</p>
+<h2>Black screenshots</h2>
+<p>Screenshots were completely black because the emulator used the computer’s graphics driver. <code>-gpu swiftshader_indirect</code> draws in software and fixed it. <code>-gpu host</code> and <code>-memory 6144</code> both crashed on that machine with code 139.</p>
+<h2>DNS timeouts</h2>
+<p>The emulator’s own DNS often timed out, so I pass two public DNS servers with <code>-dns-server</code>.</p>
+<h2>Old snapshots</h2>
+<p>The emulator saves a snapshot when it closes and loads it on the next boot. Once it loaded an old one, which brought back an earlier app version, sign-in and keys. <code>-no-snapshot-save</code> only stops it from saving a new snapshot, so every boot also needs <code>-no-snapshot-load</code>.</p>
+<h2>Full storage</h2>
+<p>The app could not be installed with about 250 MB free. <code>pm uninstall-system-updates</code> on the Google apps freed about 700 MB.</p>
+<h2>The first minutes after boot</h2>
+<p>For three to five minutes after a start the emulator is overloaded. The load average is above 100 and kswapd, the kernel’s swap process, moves memory to disk all the time. If the app stops responding in that period, Android reports an ANR, an Application Not Responding error. You can recognise this case: 0 percent of the time was spent in the app’s own code, and there are thousands of major page faults. I had reported several of these as app bugs.</p>
+<h2>The command line</h2>
+<p>I start every emulator with <code>-no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -feature -Vulkan</code> and the DNS servers, write its output to a log file, and wait a few minutes.</p>
+<p>Software rendering is slower, and with one emulator I cannot test two devices at the same time. The false ANR reports have stopped.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>android</li><li>emulator</li><li>tooling</li><li>solo-dev</li></ul>
       </div>
@@ -280,12 +285,12 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> alone, the app and the servers behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, 85 posts about how the app was built.</p>
       </div>
     </section>
 
     <nav aria-label="Series navigation" class="wrap mt-16 mb-8">
-      <div class="grid border-y border-line sm:grid-cols-2"><a href="/blog/building-rooster/a-64-kb-scam-classifier-and-the-honesty-of-its-numbers" data-release="2027-06-14T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8"><span class="meta">← Previous · Post 78</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">A 64 KB scam classifier, and the honesty of its numbers</span></a><a href="/blog/building-rooster/edge-to-edge-and-the-keyboard-that-pushed-the-input-off-the-top" data-release="2027-06-18T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"><span class="meta">Next → · Post 80</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">Edge-to-edge and the keyboard that pushed the input off the top of the screen</span></a></div>
+      <div class="grid border-y border-line sm:grid-cols-2"><a href="/blog/building-rooster/a-64-kb-scam-classifier-and-the-honesty-of-its-numbers" data-release="2027-06-14T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8"><span class="meta">← Previous · Post 78</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">A 64 KB scam classifier that runs on the phone</span></a><a href="/blog/building-rooster/edge-to-edge-and-the-keyboard-that-pushed-the-input-off-the-top" data-release="2027-06-18T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"><span class="meta">Next → · Post 80</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">Edge-to-edge and the keyboard in Jetpack Compose</span></a></div>
     </nav>
   </main>
 

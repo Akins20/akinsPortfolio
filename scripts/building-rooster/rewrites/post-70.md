@@ -1,37 +1,40 @@
-Hook: Every notification the app sent was shaped for Android, and on an iPhone most of them would have arrived late or not at all. The obvious fix ran straight into an iOS crash code, 0xdead10cc.
+Title: Push notifications on iPhone for an encrypted chat app
+Hook: Data-only pushes are delayed or dropped on iPhone. I added APNs, PushKit and an extension that decrypts messages without locking the database.
 
-When the iPhone work began in early December, the server already sent notifications to every Android phone, so it looked as if only the delivery would need to change. Then I read how iPhones treat the kind of message I'd been sending, and the job got a great deal bigger.
+When I started the iPhone version of Rooster in early December, the server already sent notifications to Android phones through Firebase Cloud Messaging. They were data-only messages: the app receives the data and decides what to show. On an iPhone these count as silent background pushes. Apple limits them and drops some, so a message could arrive minutes late or never.
 
-## Pushes that Apple would quietly drop
+## Sending through Apple
 
-A push notification is the small message a server sends to a phone through the phone maker's own delivery service, which can wake the app even when it isn't running. On Android that service is Firebase Cloud Messaging, or FCM, and the app had always used data-only messages, which carry information for the app to act on and leave it to the app to decide what, if anything, to show. That works well on Android, but on an iPhone a data-only message counts as a silent background push, and Apple throttles those and drops them when it decides the phone has better things to do. So a message from a friend might reach an iPhone minutes late, or never.
+Since 4 December each device has told the server its platform. An iPhone registers two tokens, one for APNs, Apple's normal push service, and one for PushKit, which is for incoming calls. The server talks to APNs directly and signs in with a short-lived token made from Apple's key.
 
-So on 4 December I rebuilt the server's side of it. Each device now registers which platform it is, Android or iPhone, and an iPhone registers two separate tokens, which are the addresses Apple's delivery service uses to find that one phone. One is for APNs, Apple's ordinary push service, and the other is for PushKit, the special channel reserved for incoming calls. A new sender talks to APNs directly, signing in with a short-lived token it makes from Apple's key and keeps cached so it isn't rebuilt for every push.
+The server now sends a separate push type for each job. Messages are visible alerts. The server cannot read them, because they are end-to-end encrypted, so a small program on the phone, the Notification Service Extension, decrypts the message and puts the text in.
 
-Once I could reach iPhones properly, I had to sort every push by how it behaves. Messages go as visible alerts with a flag set that lets a small helper program on the phone, called a Notification Service Extension, rewrite the text before you see it. That matters because messages are end-to-end encrypted, so the server only knows that someone sent you something and can't put the actual words in the notification. The extension's job is to decrypt the message on the phone and show the real preview.
+Calls use PushKit, which makes the phone ring and which Firebase cannot send.
 
-Incoming calls go as VoIP pushes through PushKit, which ring the phone like a real call, and FCM can't send those at all. Quiet events go as background pushes, such as a chat being read on your other phone, a reaction being taken back or a call ending, since being throttled is fine for those. Finally, posts from the official app account reach iPhones as one alert per device. On Android those posts go to a topic, a kind of mailing list that every phone joins, but an iPhone can't join an FCM topic, so the server sends each one individually and skips anyone who has muted the official chat.
+Background pushes are used for things that can wait, such as a chat read on another phone, a removed reaction or a call that ended.
 
-## The crash code that decided the design
+Posts from the official Rooster account go to a Firebase topic on Android. iPhones cannot join one, so the server sends them one by one and skips people who have muted the chat.
 
-The extension was where it got difficult, and the shape of it was decided entirely by a crash code. The extension runs as its own separate process, apart from the main app, so to decrypt a message it needs to share some files with the app. On an iPhone that shared space is called an App Group container, a folder that both the app and its helpers can reach.
+## 0xdead10cc
 
-The catch is a rule iOS enforces without mercy. If a process is suspended, meaning frozen in the background, while it holds a lock on a file in that shared folder, iOS kills it. The crash report carries the code 0xdead10cc, which fittingly reads like "dead lock". The database I use, SQLite, holds locks on its files for as long as a connection stays open, especially in the WAL mode that lets reads and writes overlap. So the obvious design, putting the app's message database in the shared folder where the extension can read it, is a well-known way to get your app killed at random.
+The extension runs as its own process and shares files with the app through a folder called an App Group container. If a process is suspended while it holds a lock on a file in that folder, iOS ends it with the code 0xdead10cc. SQLite holds locks while a connection is open, especially in WAL mode, where reads and writes overlap. An app that keeps its message database in that folder can be killed at any time.
 
-So the main database stays out of the shared folder entirely, and the extension never touches it. Only the identity store, the small database that holds this phone's encryption keys and sessions, moves into the group, and it's opened for the length of one decryption under a file lock that both processes respect, then closed again. Whatever the extension decrypts, it hands back to the app as a small sealed file named after the message, and the app collects those files the next time it runs. All of that has to fit inside about 24 MB of memory, which is the limit iOS gives a notification extension.
+So the message database stays outside that folder. Only the identity store, a small database with the phone's encryption keys and sessions, is in the shared folder. It is opened for one decryption, under a file lock that app and extension both respect, and closed again.
 
-There was one subtle rule I had to carry across from Android as well. The encryption uses a ratchet, a mechanism that moves forward to a new key with every message so that an old key can never open new messages. Opening a sealed message advances the ratchet, which means the same message can never be opened twice. If the extension opened a message and the app then tried to open it again, the second attempt would fail, so the handoff files are what let the app use what the extension already opened instead of trying again.
+The extension writes each decrypted message to a small sealed file, and the app collects these files the next time it runs. The extension is capped at about 24 MB of memory.
 
-## Photos and video from an iPhone camera
+The files are also needed because of how the encryption works. The key changes with every message, so a message can be opened only once. If the extension has opened it, the app must use that result.
 
-Meanwhile the iPhone's camera created its own problem, because it doesn't produce the files Android phones do. An iPhone records 10-bit HDR video in a format called HEVC by default, and saves photos as HEIC rather than JPEG. My first pass that afternoon only handled half of it. The video encoder now always writes standard 8-bit H.264, which nearly every phone can play, but I noted that HDR wasn't tone-mapped yet, so some clips might look flat. Tone mapping is the process of squeezing the extra brightness range of HDR into what a normal screen can show. I also noted that the server couldn't decode HEIC photos, so the iPhone app would have to upload JPEG.
+## HEIC photos and HDR video
 
-Those caveats lasted less than an hour. In the next commit the server learned to convert HEIC, HEIF and AVIF photos using libheif, with ffmpeg as a fallback, and to tone-map HDR video down to standard colour so that iPhone clips neither failed nor looked washed out. I tested it on the build machine's ffmpeg 8.0.1 and on a HEIC photo written by a Mac, through libheif 1.21. All of this went to a separate staging copy of the server the same day, and everything stayed switched off until Apple's keys were set.
+iPhones record 10-bit HDR video in HEVC and save photos as HEIC. At first I converted video to 8-bit H.264, which nearly every phone can play, and noted two gaps: HDR colours could look flat, and the server could not read HEIC.
 
-## Ten days of nothing arriving
+Both were closed within an hour. The server converts HEIC, HEIF and AVIF photos with libheif, or ffmpeg as a fallback, and converts HDR video to standard colours. I tested this with ffmpeg 8.0.1, libheif 1.21 and a HEIC photo made on a Mac. It went to the staging server the same day and stayed off until Apple's keys were set.
 
-Then there was a gap I hadn't noticed. The server had been able to send APNs pushes since 4 December, but the iPhone app never actually gave the server its token, so no push could possibly reach one. I fixed that on 14 December, along with a smaller bug in which tapping a notification opened nothing, because the chat it pointed at was tucked inside a part of the message the app wasn't reading.
+## The missing token
 
-The same day I built the extension itself. It reads the sign-in from the shared folder, opens the identity store under the shared lock, fetches the chat, opens the one message the push named and writes the real words into the notification. If anything goes wrong within 20 seconds, the server's placeholder line simply stays. PushKit followed that afternoon, so a locked or closed iPhone could finally ring for a call. Without a PushKit token, an iPhone only hears about a call as a plain alert.
+The iPhone app never sent its token to the server, so no push could arrive. I found that ten days later and fixed it on 14 December. Tapping a notification also did nothing, because the app did not read the field that names the chat.
 
-What I still couldn't do was watch the extension run. The simulator never starts a notification extension for a test push, and it has no connection to Apple's real push service. So a fresh message decrypting itself on a lock screen still needed a real iPhone, a signed build and the server's Apple key. Everything up to that point was checked, and the last step was waiting for hardware.
+I built the extension the same day. It reads the sign-in details from the shared folder, opens the identity store under the lock, loads the chat, decrypts the one message and shows its text. If that takes more than 20 seconds, the server's placeholder stays. PushKit followed in the afternoon, so a locked iPhone can ring.
+
+The simulator does not run the extension for test pushes and has no connection to Apple's push service. The last test needs a real iPhone, a signed build and Apple's key on the server, and I had not done it when I wrote this.

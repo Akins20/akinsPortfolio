@@ -1,29 +1,36 @@
-Hook: In October I shipped a whole new home for the app that looked and behaved like a phone's operating system, with widgets, floating windows and a bar you could ask for things. Two weeks later I sat down to judge it honestly and had to admit that almost nobody would see it, and that it mostly repeated the chat list.
+Title: Why I paused the OS-style home screen in Rooster
+Hook: Space was a home screen with widgets, windows and an Ask bar. It was off by default and mostly repeated the chat list, so I paused it on 2 December.
 
-The question I'd asked myself on 21 October was a playful one. What would the app feel like if it looked and behaved like an operating system, leaning towards the iPhone's style, and if the assistant could drive almost all of it? I answered it the way I answer most design questions now, with a prototype, a mock version of the screens that runs in a web browser. The home became a Space, with widgets for different parts of your life such as Personal, Work and Family, and one bar that turns a sentence into a plan you approve before anything runs. Around it sat a live strip showing jobs in progress, floating windows that apps could shrink into, and a journal of what had happened, with undo.
+On 21 October I asked myself how Rooster would feel as an operating system, with a style close to the iPhone's and an assistant that can control most of it. I built a prototype in the browser and called it Space. It had widgets for areas such as Personal, Work and Family, a bar that turns a sentence into a plan you approve, a strip with running jobs, floating windows, and a journal with undo.
 
-## Seven slices in a day
+## Version 1.87.0
 
-On 23 October I built it for real, as a mode you switch on in Settings, and the classic app stayed whole for everyone who didn't. It went in as seven slices that one day. First came the home with its live widgets, called Needs you, Next up, Assistant catch-up, Workspaces and Cloud, each reading the app's own data and opening the real screen behind it. Then came the Ask bar, which hands your words to the real assistant instead of pretending to plan anything itself, and asks for your OK before anything reaches other people. After that came the journal, with an undo that only offers what it can genuinely reverse. Spaces you define yourself, as filters for things like Personal and Work, came next, then floating windows. Last came backgrounds, a live island at the top that shows a call, a voice note or a download in progress, and an edit mode for moving widgets around.
+I built it in the app on 23 October, in seven steps, as a mode you switch on in Settings.
 
-Floating windows forced the one firm product rule of the whole project. Holding Assistant, Tasks or Cloud in the launcher opens it in a small window that floats over every other screen and settles into a corner when you drag it, up to three at a time. Social, though, never windows. It's reels, an immersive video player and a camera, so it needs the whole screen, and I made sure there's no route in the code that could ever shrink it. The browser kept the mini window it already had.
+The home screen had live widgets named Needs you, Next up, Assistant catch-up, Workspaces and Cloud. The Ask bar passed your words to the assistant, which asked before anything reached another person. The journal offered undo only for actions that can be undone. You could define your own Spaces as filters. The last parts were the floating windows, the backgrounds, a live island for calls, voice notes and downloads, and an edit mode for widgets.
 
-I also tried a look inspired by the iPhone's new Liquid Glass style on the dock and bar, where everything is clear and shimmery like glass, and I reverted it myself because it was simply too glassy to read comfortably. The frosted blur behind it stayed. By that afternoon the look had spread further than I'd planned, because the colours picked out from your chosen background now coloured the whole app, with every pair of text colours checked against AA, the accessibility standard for how readable text must be. I tested it on an emulator, a pretend phone running on my computer, checking the island, edit mode, backgrounds and the app-wide theme, and released it as version 1.87.0 the same day.
+Assistant, Tasks and Cloud could run in small windows, up to three at once. Social could not, because reels and the camera need the full screen.
 
-## The reassessment
+I tried a clear glass look on the dock and the bar, similar to the iPhone's Liquid Glass. Text on it was hard to read, so I removed it and kept the blur behind the bar. The chosen background's colours applied across the app by that afternoon. I checked the text colours against the AA contrast standard and released it the same day.
 
-On 5 November, though, I wrote a second proposal for Space, and I didn't spare it. Space was off by default and nothing in the app ever suggested switching it on, which meant almost nobody would meet it. "Needs you", the widget at the top, was really just three unread chats, which is to say a smaller copy of the chat list you'd already seen. And Space knew nothing about anything I'd built since 1.87.0, so it had never heard of Status, announcements from your Workspace, missed calls, message requests or contacts who'd just joined.
+## Looking at it again
 
-To be fair to the first version, an opt-in mode did exactly what it was meant to do, which was protect the classic app while I experimented. But that protection cut both ways. Almost nobody saw the work, while the look still leaked out to everyone, since the new colours had spread across the whole app, and the genuinely useful parts stayed trapped behind a switch most people would never flip.
+On 5 November I reviewed Space and wrote a second proposal.
 
-The proposal was to turn Space into Today, a single screen that answers three questions, which are what needs me, who's around and what's next. It would be a ranked list with the action sitting right on each row, the people in your Space shown with their Status, and search coming before the assistant. Rather than a hidden mode, it would be offered as a visible tab, while the operating-system parts, meaning the looks, the windows, the several Spaces and the focus features, would sit on top as extras for people who wanted them.
+It was off by default and nothing in the app mentioned it, so almost nobody would see it. "Needs you" showed three unread chats, which the chat list already shows. It had no support for anything added since 1.87.0: Status, workspace announcements, missed calls, message requests, or contacts who had joined.
 
-## A recorder and an imagined problem
+Keeping it optional had protected the normal app while I experimented. It also meant that useful parts were behind a switch, while its colours affected everyone.
 
-One side project from the prototype stage is still a favourite of mine. To share the design, I recorded the browser prototype as a video, running it in headless Chromium, which is the Chrome browser with no window on screen, controlled by a script. The browser streamed its frames out as a screencast to ffmpeg, the free video tool, which encoded them at high quality. I also added a portrait mode, so the demo could be watched comfortably on a phone instead of as a thin column in a wide frame.
+The proposal was a screen called Today with three things: what needs you, who is around, and what comes next. It would be a normal tab with a ranked list and an action on each row. People in your Space would appear with their Status, and search would come before the assistant. The themes, windows and extra Spaces would be optional.
 
-That recorder taught me two things. A browser page with no visible window never fires requestAnimationFrame, the signal a page uses to draw its next frame of animation. The entrance animations never started on their own, so I had to nudge them with a forced layout and a timer instead. The other was more humbling. A recording ran 156 seconds and looked slow, so I built a special recording mode to fix the slowness, and then I added up the pauses written into the tour itself and they came to 152 seconds. Nothing had been slow at all, so I deleted the mode I'd written for an imagined problem and made the recorder print when each scene starts instead.
+## Recording the prototype
 
-## Where it sits now
+To share the design I recorded the prototype as a video. It ran in headless Chromium, controlled by a script, and the frames went to ffmpeg. I added a portrait mode for watching on a phone.
 
-The Today proposal is written, with its decisions laid out, but it hasn't been built. On 2 December I went a step further and paused Space altogether. Its home, island and settings now only appear when the server switches it on, and the switch is off unless the server says otherwise, so a first launch or an offline phone never shows it. Anyone who'd turned Space on still has that choice saved, waiting for it to come back.
+A page without a visible window never fires `requestAnimationFrame`, so the entrance animations did not start. I started them with a forced layout and a timer.
+
+One recording took 156 seconds and I thought the recorder was slow, so I built a faster mode. Then I added up the pauses in my script, which came to 152 seconds. I deleted the faster mode, and the recorder now prints the time when each scene starts.
+
+## Now
+
+Today has not been built, and I paused Space on 2 December. Its home screen, island and settings appear only if the server switches them on, and the default is off, even when the phone is offline. People who had Space on keep that setting.

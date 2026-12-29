@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>A moderation gate that fails open because the AI credits ran out | Building Rooster</title>
-  <meta name="description" content="On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.">
+  <title>Content checks for public statuses when the AI is down | Building Rooster</title>
+  <meta name="description" content="When the AI check cannot run, a public status goes up as pending, stays off the website and is checked again every five minutes.">
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#f7f3ec">
 
@@ -13,16 +13,16 @@
   <meta property="og:type" content="article">
     <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="A moderation gate that fails open because the AI credits ran out | Building Rooster">
-  <meta property="og:description" content="On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.">
+  <meta property="og:title" content="Content checks for public statuses when the AI is down | Building Rooster">
+  <meta property="og:description" content="When the AI check cannot run, a public status goes up as pending, stays off the website and is checked again every five minutes.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out">
   <meta property="og:image" content="https://elijahogunbiyi.com/assets/img/og.png">
-    <meta property="og:image:alt" content="A moderation gate that fails open because the AI credits ran out | Building Rooster">
+    <meta property="og:image:alt" content="Content checks for public statuses when the AI is down | Building Rooster">
 <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="A moderation gate that fails open because the AI credits ran out | Building Rooster">
-  <meta name="twitter:description" content="On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.">
+    <meta name="twitter:title" content="Content checks for public statuses when the AI is down | Building Rooster">
+  <meta name="twitter:description" content="When the AI check cannot run, a public status goes up as pending, stays off the website and is checked again every five minutes.">
 <meta name="twitter:image" content="https://elijahogunbiyi.com/assets/img/og.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -145,15 +145,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out#post",
-        "headline": "A moderation gate that fails open because the AI credits ran out",
-        "description": "On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.",
+        "headline": "Content checks for public statuses when the AI is down",
+        "description": "When the AI check cannot run, a public status goes up as pending, stays off the website and is checked again every five minutes.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out",
         "datePublished": "2027-04-09",
         "dateModified": "2027-04-09",
         "inLanguage": "en",
         "keywords": "moderation, fail-open, status, constraints",
-        "wordCount": 1204,
+        "wordCount": 601,
         "image": "https://elijahogunbiyi.com/assets/shots/rooster-status.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -197,7 +197,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "A moderation gate that fails open because the AI credits ran out",
+            "name": "Content checks for public statuses when the AI is down",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out"
           }
         ]
@@ -247,32 +247,35 @@
         <div class="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
             <p class="kicker part-kicker">Building Rooster · Part 5: Social &amp; workspace</p>
-            <h1 class="h1 mt-6">A moderation gate that fails open because the AI credits ran out</h1>
-            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-04-09">9 April 2027</time> · 6 min read · Post 49 of 85</p>
+            <h1 class="h1 mt-6">Content checks for public statuses when the AI is down</h1>
+            <p class="meta mt-6">By <a href="/about" class="link">Elijah Ogunbiyi</a> · <time datetime="2027-04-09">9 April 2027</time> · 3 min read · Post 49 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><line x1="200" y1="120" x2="420" y2="220"/><line x1="420" y1="220" x2="640" y2="110"/><line x1="640" y1="110" x2="860" y2="240"/><line x1="420" y1="220" x2="560" y2="330"/><line x1="860" y1="240" x2="1040" y2="150"/><line x1="560" y1="330" x2="860" y2="240"/><line x1="200" y1="120" x2="300" y2="320"/></g><g class="cv-f"><circle cx="200" cy="120" r="18"/><circle cx="420" cy="220" r="26"/><circle cx="640" cy="110" r="16"/><circle cx="860" cy="240" r="30"/><circle cx="560" cy="330" r="14"/><circle cx="1040" cy="150" r="20"/><circle cx="300" cy="320" r="12"/></g></svg></div>
         </div>
-        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">On 30 October I shipped a safety check for public statuses that refused to let anything through when it couldn’t run. An hour later I reversed it, because the AI behind the check had run out of credit and the safety net had quietly become a wall.</p></aside>
+        <aside class="short-version mt-12 max-w-[42rem]"><p class="kicker part-kicker">The short version</p><p class="mt-3">When the AI check cannot run, a public status goes up as pending, stays off the website and is checked again every five minutes.</p></aside>
       </header>
 
       <div class="wrap mt-14 sm:mt-20">
         <div class="prose-case">
-<p>Status started life as the WhatsApp kind, where photos and short videos disappear after a day and only your contacts see them, but in late October I rebuilt it to work more like reels on TikTok. Statuses fill the whole screen, you swipe from one to the next, and if you post one to “Everyone”, people who don’t have you as a contact can find it. That discovery was the whole point of the rework, and it was also the reason the Everyone audience needed a content check, because anything posted there could land in front of a stranger.</p>
-<p>The check itself is an AI model, Google’s Gemini, which looks at the picture (or the first frame of a video) and the words, and answers yes or no for each kind of unsafe content. I made it answer category by category rather than give one overall score, so that the line between allowed and refused is drawn in my code instead of being left to the model’s sense of a threshold. Statuses for contacts or chosen people are never sent to the model at all, since they go to people the author already knows.</p>
-<h2>A check that failed closed, for an hour</h2>
-<p>So the first version, which went out at the same time as comments on statuses and lifespans of up to two weeks, failed closed. That’s the cautious design, where if the check can’t give an answer, the status simply doesn’t go to Everyone, the way a bouncer who can’t read your ID doesn’t let you in. I’d also made the free refusals run first and given the paid checks an hourly allowance, so that someone posting a refused picture over and over couldn’t run the bill up.</p>
-<p>The trouble was that the check couldn’t give an answer most of the time. My main AI key was coming back with a 402, the web’s code for “payment required”, because the prepaid credits had run out, while the backup key was coming back with a 429, which means “too many requests”. Topping the credits up wasn’t an option at that point, so in practice a failing-closed check meant hardly anyone could post to Everyone at all, and the feature I’d just rebuilt around discovery couldn’t discover anything.</p>
-<p>About an hour after shipping it, I changed my mind and made the check fail open. Now, when the model can’t answer, the status goes up anyway, but it’s marked as pending, which means it hasn’t been checked and isn’t trusted yet. A pending status is kept off the public website, so it can’t be found by anyone browsing from outside the app. Meanwhile a background loop wakes every five minutes, takes the oldest pending statuses in small batches, and asks the model again. If the model flags one, it’s moved from Everyone down to contacts only, where it stays up for the people who know its author but never reaches strangers. If the model still can’t answer, the loop stops at the first failure, since the rest would fail the same way. After any failure the check also rests for five minutes, so a model that’s out of credit isn’t asked again by every new post.</p>
-<blockquote>A security control bent to a budget, and I wanted to know exactly where it bent.</blockquote>
-<h2>Where the gap actually is</h2>
-<p>I want to be precise about what that decision gave away, because it’s easy to make fail-open sound safer than it is. While a status is pending, the author is never blocked, and the status reaches only the author’s own contacts inside the app, people who’d see it anyway, until the loop catches up and either clears it or moves it down. What fail-open never does is overrule a real answer, so if the model is working when you post and it flags your status, that’s a refusal, and the status never goes to Everyone. The only gap is the window between posting and the next successful check, and keeping pending statuses off the website is what stops that window from being open to the whole internet.</p>
-<p>In plain terms, a security control bent to a budget, and I wanted to know exactly where it bent. That residual risk was a conscious call, and I wrote it into the code’s own comments with the date, so that nobody, including me later, could mistake it for an accident.</p>
-<h2>Birth years and 1080p</h2>
-<p>The moderation gate wasn’t the only safety work in that rework, though. Three days earlier I’d added a birth year, asked once and never changeable, and never sent back to the phone. Since a year alone can’t tell me whether someone has had their birthday yet, anyone turning 18 in the current year counted as under 18 until the year ended. An account under 18 couldn’t post a status to Everyone, and a message request from a stranger to that account was dropped silently, because a refusal would have told the stranger they’d found a child. Reporting a status also worked without a social profile, since anyone who can see content needs a way to report it.</p>
-<p>The video side got a correction too. My first pass had held status videos to 540p, which would have made the server, which has a single processor, re-encode every 1080p video and throw the quality away, even though I’d already decided statuses should go out at full 1080p. A status fills the screen, which makes it the one place soft video really shows. Now a video exported by the app at 1080p is copied straight through without being encoded again, and statuses stay at 30 seconds, which keeps the data bill in check. On top of that came comments one level deep, a “reply privately” option that sends a normal chat message quoting the status, and share links that show a preview card when pasted elsewhere.</p>
-<h2>A meter that came too late</h2>
-<p>Four days later, on 2 November, I added the thing that should have existed first, which was a meter. Every call to the AI now records how much it cost, priced from the token counts the service reports, which are the small chunks of text it bills by. Once a daily budget of $5 is spent, nothing more goes out until midnight UTC, and I’m warned at 80 percent and again at 100. The status checks are charged against the same meter. The commit for it admits plainly that the credits had run out the week before and nothing had told me, until statuses stopped being checked.</p>
-<p>That same day the rules for younger people changed underneath everything, too, because I made the whole app 18 and over. Gemini’s own terms don’t allow apps likely to be used by under-18s, so sign-up now asks for a birth year and month and refuses anyone under 18 before anything is stored. The rules I’d written for minors on Status stayed in the code, but they were no longer the main protection. The five-minute loop is still there, waking up, looking for anything marked pending and asking again.</p>
+<p>Rooster’s Status began like WhatsApp’s: photos and short videos for your contacts, gone after a day. In late October I rebuilt it with full-screen statuses that you swipe through. A status posted to “Everyone” can be found by strangers, so it needs a content check.</p>
+<p>The check uses Google’s Gemini. It looks at the picture, or the first frame of a video, and the text, and answers yes or no for each kind of unsafe content. My code decides what to refuse. Statuses for contacts or selected people are never sent to the model.</p>
+<h2>The first version refused too much</h2>
+<p>The first version shipped on 30 October, together with comments on statuses and lifespans of up to two weeks. If the check gave no answer, the status did not go to Everyone. Free checks ran first, and the paid ones had an hourly limit so that repeated attempts could not run up a bill.</p>
+<p>My main AI key was returning 402 because the prepaid credits had run out. The backup key returned 429, too many requests. I could not top up at that point, so almost nobody could post to Everyone.</p>
+<h2>Pending statuses</h2>
+<p>About an hour later I changed it. If the model gives no answer, the status goes up and is marked as pending. A pending status is not shown on the public website.</p>
+<p>Every five minutes a background job takes the oldest pending statuses in small batches and asks the model again. A flagged status is moved from Everyone to contacts only. The job stops at the first failure, and after any failure the check pauses for five minutes.</p>
+<p>If the model answers while you post and flags the status, it is refused for Everyone.</p>
+<p>This leaves a gap. Until the next successful check, an unsafe status can be seen by the author’s contacts in the app. I accepted that and noted it with the date in the code.</p>
+<h2>Age rules</h2>
+<p>Three days earlier I had added a birth year, asked once and never sent back to the phone. A year does not show whether someone has had their birthday, so anyone turning 18 in the current year counted as under 18. They could not post to Everyone. A message request from a stranger to them was dropped without notice, because a refusal would have told the stranger that the account belonged to a minor.</p>
+<p>Anyone can also report a status without having a social profile.</p>
+<p>On 2 November I made the app 18 and over, because Gemini’s terms do not allow apps likely to be used by people under 18. Sign-up asks for birth year and month and refuses anyone under 18 before anything is stored. The older rules are still in the code.</p>
+<h2>Video quality</h2>
+<p>The first version limited status videos to 540p. The server has one processor and would have encoded every 1080p video again. Videos that the app exports at 1080p are now copied without re-encoding. Statuses are limited to 30 seconds, which keeps data use down.</p>
+<p>The same release added comments one level deep, “reply privately”, which sends a normal message quoting the status, and share links with a preview card.</p>
+<h2>The spend meter</h2>
+<p>On 2 November I also added a meter that records the cost of every AI call from its token count. At $5 a day it stops AI calls until midnight UTC, and it warns me at 80 and 100 percent. The status checks count towards it. With this meter I would have known a week earlier that the credits were gone.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>moderation</li><li>fail-open</li><li>status</li><li>constraints</li></ul>
       </div>
@@ -281,12 +284,12 @@
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> alone, the app and the servers behind it. This post is part of <a href="/blog/building-rooster/" class="link">Building Rooster</a>, 85 posts about how the app was built.</p>
       </div>
     </section>
 
     <nav aria-label="Series navigation" class="wrap mt-16 mb-8">
-      <div class="grid border-y border-line sm:grid-cols-2"><a href="/blog/building-rooster/shipping-a-social-backend-phase-by-phase-with-an-adversarial" data-release="2027-04-07T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8"><span class="meta">← Previous · Post 48</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">Shipping a social backend phase by phase, with an adversarial self-review that kept finding real DoS holes</span></a><a href="/blog/building-rooster/open-the-feed-on-whats-new-when-a-single-like-outweighed-all-of" data-release="2027-04-12T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"><span class="meta">Next → · Post 50</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">“Open the feed on what’s new”, when a single like outweighed all of freshness</span></a></div>
+      <div class="grid border-y border-line sm:grid-cols-2"><a href="/blog/building-rooster/shipping-a-social-backend-phase-by-phase-with-an-adversarial" data-release="2027-04-07T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:pr-8"><span class="meta">← Previous · Post 48</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">Security reviews for a social backend, phase by phase</span></a><a href="/blog/building-rooster/open-the-feed-on-whats-new-when-a-single-like-outweighed-all-of" data-release="2027-04-12T06:00:00Z" class="group block border-t border-line py-6 sm:border-t-0 sm:border-l sm:pl-8 sm:text-right"><span class="meta">Next → · Post 50</span><span class="mt-2 block font-serif text-[1.375rem] leading-tight group-hover:text-accent">Opening the Feed on the newest unseen post</span></a></div>
     </nav>
   </main>
 

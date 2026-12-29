@@ -19,6 +19,7 @@ ROOT = Path(sys.argv[1])
 OUT = ROOT / "blog" / "building-rooster"
 BASE = "https://elijahogunbiyi.com"
 SERIES = "/blog/building-rooster/"
+MODIFIED = "2026-12-29"  # when the texts were last rewritten
 DATE, DATE_H = "2026-12-14", "14 December 2026"
 POSTS = json.load(open(HERE / "posts.json"))
 START_HERE = [1, 2, 7, 8, 14, 27, 36, 46, 72, 82]
@@ -309,7 +310,7 @@ def post_page(i, p):
     <section class="wrap mt-20" aria-label="About the author">
       <div class="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-center">
         <img src="/assets/img/portrait-640.jpg" alt="" width="640" height="800" loading="lazy" class="portrait-oval aspect-[4/5] w-20 shrink-0 object-cover">
-        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> on his own, from the app on your phone to everything that runs behind it. This post is part of <a href="{SERIES}" class="link">Building Rooster</a>, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1.0625rem] leading-[1.7] text-muted"><span class="font-serif text-xl text-fg">Elijah Ogunbiyi</span> built <a href="/work/rooster" class="link">Rooster</a> alone, the app and the servers behind it. This post is part of <a href="{SERIES}" class="link">Building Rooster</a>, 85 posts about how the app was built.</p>
       </div>
     </section>
 
@@ -320,7 +321,7 @@ def post_page(i, p):
 '''
     desc = plain(p["hook"])
     graph = [{"@type": "BlogPosting", "@id": f"{BASE}{p['path']}#post", "headline": plain(p["title"]), "description": desc,
-              "url": BASE + p["path"], "mainEntityOfPage": BASE + p["path"], "datePublished": p["date"], "dateModified": p["date"],
+              "url": BASE + p["path"], "mainEntityOfPage": BASE + p["path"], "datePublished": p["date"], "dateModified": max(p["date"], MODIFIED),
               "inLanguage": "en", "keywords": ", ".join(p["tags"]), "wordCount": words(p),
               "image": f"{BASE}/assets/shots/rooster-{(shot or ('chats',))[0]}.jpg",
               "author": {"@id": f"{BASE}/#person"}, "publisher": {"@id": f"{BASE}/#person"},
@@ -362,13 +363,13 @@ def hub_page():
       <a href="/blog/" class="link block w-fit text-[0.9375rem] text-muted">← All posts</a>
       <p class="kicker mt-10">A series in nine parts</p>
       <h1 class="h1 mt-6 max-w-[14ch]">Building <em>Rooster</em></h1>
-      <p class="lede measure mt-8">In July 2026 I started building a small Android chatbot, and by December it had grown into a messaging app with calls, a social feed and spaces for teams, available on Google Play. I built it on my own, with an AI coding assistant as my only help, and these posts tell how it actually went, including the wrong turns, the bugs that fooled me and the decisions I’d make differently. You don’t need to be a developer to follow along, because every technical idea is explained as it comes up, and a new post arrives every Monday, Wednesday and Friday.</p>
+      <p class="lede measure mt-8">Rooster is a messaging app with calls, a social feed and workspaces for teams. I started it in July 2026 as a small Android chatbot and built it alone, with an AI coding assistant. Each post covers one part: how it works, what failed and how I fixed it. New posts come out every Monday, Wednesday and Friday.</p>
       <nav class="series-toc mt-10" aria-label="Parts">{toc}</nav>
     </header>
 
     <section class="wrap" aria-labelledby="start-title">
       <h2 id="start-title" class="h2">Start here</h2>
-      <p class="mt-4 text-muted">Ten posts that read well with no context.</p>
+      <p class="mt-4 text-muted">Ten posts to begin with. They can be read in any order.</p>
       <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{start}
       </ol>
     </section>
@@ -377,8 +378,7 @@ def hub_page():
 '''
     graph = [{"@type": "CreativeWorkSeries", "@id": f"{BASE}{SERIES}#series", "name": "Building Rooster", "url": BASE + SERIES,
               "description": "How Rooster, an Android chat, calls and social app, was built solo in five months, in 85 posts.",
-              "author": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": f"{BASE}/blog/#blog"},
-              "hasPart": [{"@id": f"{BASE}{p['path']}#post"} for p in POSTS]},
+              "author": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": f"{BASE}/blog/#blog"}},
              crumbs([("Home", "/"), ("Blog", "/blog/"), ("Building Rooster", SERIES)])]
     return page("Building Rooster: an 85-post engineering series | Elijah Ogunbiyi",
                 "How Rooster, an Android chat, calls and social app, was built solo in five months: encryption, calls, AI cost, backend, design and shipping, in 85 short posts.",
@@ -408,7 +408,7 @@ band = f'''<!-- rooster-band -->
         <div>
           <p class="kicker">Series · new posts Monday, Wednesday and Friday</p>
           <h2 id="series-title" class="h2 mt-4">Building <em>Rooster</em></h2>
-          <p class="lede measure mt-5">How a small Android chatbot grew into a full messaging app on Google Play in five months, built by one person and told with the wrong turns left in, so you can follow it without being a developer.</p>
+          <p class="lede measure mt-5">Rooster began as a small Android chatbot in July 2026 and was a messaging app on Google Play by October. Each post covers one part of it: what I built, what failed and how I fixed it.</p>
         </div>
         <a href="{SERIES}" class="btn btn-primary">Read the series</a>
       </div>
