@@ -46,7 +46,7 @@
    "when": "2023 to now",
    "note": "",
    "b": {
-    "own": "Build and run OTESC's products: Ogascounty, LettsTV, the Rooster app and the OTESC Store marketplace.",
+    "own": "Build and run OTESC's live products: Ogascounty, LettsTV and the Rooster app.",
     "api": "Design the APIs, the database schema, sign-in and the web clients on top of them.",
     "move": "Led the move off an old stack onto FastAPI and Next.js, replacing undocumented endpoints with versioned, specified ones.",
     "host": "Moved four live apps from a hosted platform to our own server, which cut the hosting bill by 78%.",
@@ -93,7 +93,8 @@
     "ai": "Rooster AI runs on Gemini with tools loaded only when needed, one spending limit for everything, and a prompt ordered so the cache keeps hitting.",
     "ds": "Its own design system for light and dark, where each colour has one job, shared by every screen.",
     "feel": "Works from Android 8 up, on small and cheap phones as well as large ones, with accessibility and data saving settings.",
-    "ws": "Workspaces with channels, tasks, shared files and an org chart, behind one permission engine for roles and teams."
+    "ws": "Workspaces with channels, tasks, shared files and an org chart, behind one permission engine for roles and teams.",
+    "truth": "A message is saved first and announced second. Redis carries events between the copies, and a phone that missed one catches up from the database."
    }
   },
   "letts": {
@@ -106,7 +107,8 @@
     "ai": "Built an AI newsroom of small roles: scouts, triage, a reporter, and four AI editors for facts, law, style and search. Health and legal stories wait for a person.",
     "fail": "Every stage runs on its own over a message bus. If the fact or legal check cannot run, the story stops. All AI calls share one daily spending limit.",
     "front": "Topic pages, social sign-in, reading a PDF inside the article, and an admin where editors publish without touching code.",
-    "look": "Every section has its own look, on a phone as well as on a desktop."
+    "look": "Every section has its own look, on a phone as well as on a desktop.",
+    "bus": "The stages never call each other. Each listens to its own RabbitMQ queue, so any of them can be stopped, restarted or run twice without touching the site."
    }
   },
   "ogas": {
@@ -115,12 +117,13 @@
    "link": "https://ogascounty.com",
    "stack": "Next.js, Node.js, MongoDB, Stripe, Printify, Expo",
    "b": {
-    "what": "An online clothing store that runs without manual order handling. Built the storefront, the Android app and the one API behind both.",
+    "what": "An online clothing store that holds no stock: every piece is printed after it is bought. Built the storefront, the Android app and the one API behind both.",
     "pay": "An order is created only after Stripe confirms the payment, then goes to the printer with the exact product and size.",
     "sync": "The catalogue syncs in on a schedule, so pages load fast and can be found on Google.",
     "ai": "AI shopping helpers: style, size and gift advice, and a chat assistant that knows the catalogue.",
     "ux": "A short checkout, search and gift ideas, and a bag that follows the shopper from guest to signed in.",
-    "app": "The Android app, built with Expo, runs on the same API as the web store, so both stay in step."
+    "app": "The Android app, built with Expo, runs on the same API as the web store, so both stay in step.",
+    "once": "If Stripe's confirmation arrives twice there is still one order, and if saving fails Stripe sends it again. The order is built from a copy of the bag taken at checkout."
    }
   },
   "bold": {
@@ -129,22 +132,10 @@
    "link": "https://boldpetals.com",
    "stack": "Next.js, React, Firebase, Paystack",
    "b": {
-    "what": "A booking marketplace for beauty and wellness. Customers find a verified professional, pick a free time and pay to confirm.",
+    "what": "A booking marketplace for beauty and wellness. Customers find a professional near them, pick a free time and pay to confirm.",
     "two": "Two sides in one product: search and filters for customers; bookings, opening hours and services for businesses.",
-    "fast": "The payment script loads after the page, so it never slows down the first view."
-   }
-  },
-  "store": {
-   "name": "OTESC Store",
-   "where": "In development",
-   "link": "https://elijahogunbiyi.com/work/otesc-store",
-   "stack": "Go, Next.js, Expo, PostgreSQL, Redis, Paystack",
-   "b": {
-    "what": "A marketplace of seven apps on one Go backend: web for customers, sellers and admins, mobile for shopping, selling and delivery.",
-    "split": "One checkout can go to several addresses. Each becomes its own order with its own rider, on a single payment, and refunds can never exceed what was paid.",
-    "arch": "Automatic checks keep the layers apart in Go and in TypeScript, so the boundaries hold whoever writes the code.",
-    "price": "Prices show instantly in the apps and are confirmed by the server. Both run the same test cases, so they cannot drift apart.",
-    "mob": "Three Expo apps, for shopping, selling and delivery, that run on both iPhone and Android."
+    "fast": "The payment script loads after the page, so it never slows down the first view.",
+    "stock": "Stock is taken off in a transaction per product, then the order, the customer and the vendor are saved together."
    }
   },
   "freya": {
@@ -155,28 +146,7 @@
    "b": {
     "what": "A desktop AI assistant that builds things, checks her own work and fixes what is broken before saying she is done. About 150 tools, voice in and out.",
     "safe": "Every action either just runs, shows exactly what will change first, or never runs at all. The most serious ones need a typed word, not a yes.",
-    "lean": "One small program in Go without a single outside library: about 52,000 lines of code and 21,000 lines of tests."
-   }
-  },
-  "postal": {
-   "name": "Postal",
-   "where": "Backend finished, web app in progress",
-   "link": "https://elijahogunbiyi.com/work/postal",
-   "stack": "Go, PostgreSQL, Redis, asynq, OpenAPI",
-   "b": {
-    "what": "A free social media scheduler: write a post once and publish it to every channel on time.",
-    "once": "Every publish has its own key, so a retry can never post twice. Access keys are encrypted before they are saved.",
-    "doc": "Roles, quotas, rate limits, an audit log and a written OpenAPI description from the start."
-   }
-  },
-  "chomp": {
-   "name": "Chomp",
-   "where": "Android game",
-   "link": "https://github.com/Akins20",
-   "stack": "C, raylib, Go",
-   "b": {
-    "what": "A maze game written in C, with mazes made on the fly and checked so that every one can be finished.",
-    "coop": "Two people play together in real time. The second phone predicts its own moves and corrects itself, so neither player feels a delay."
+    "lean": "One small program in Go without a single outside library, light enough for a 2014 laptop with no graphics card."
    }
   },
   "site": {

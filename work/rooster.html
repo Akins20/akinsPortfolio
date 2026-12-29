@@ -165,8 +165,6 @@
     <div class="ambient-layer" data-tint-layer="boldpetals"></div>
     <div class="ambient-layer" data-tint-layer="lettstv"></div>
     <div class="ambient-layer" data-tint-layer="freya"></div>
-    <div class="ambient-layer" data-tint-layer="otesc"></div>
-    <div class="ambient-layer" data-tint-layer="postal"></div>
   </div>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-btn focus:px-4 focus:py-2 focus:text-btn-fg">Skip to content</a>
   <aside class="sidebar" data-site-header aria-label="Elijah Ogunbiyi and site navigation">
@@ -176,8 +174,6 @@
       <div class="ambient-layer" data-tint-layer="boldpetals"></div>
       <div class="ambient-layer" data-tint-layer="lettstv"></div>
       <div class="ambient-layer" data-tint-layer="freya"></div>
-      <div class="ambient-layer" data-tint-layer="otesc"></div>
-      <div class="ambient-layer" data-tint-layer="postal"></div>
     </div>
     <div class="sidebar-inner">
       <div class="rail-head">
@@ -317,35 +313,79 @@
         </figure>
       </section>
 
-      <div class="pad section-band">
-        <div class="prose-case">
-          <h2>What it does</h2>
-          <ul>
-            <li>Chats and groups with text, photos, video, voice notes and files. Reply, react, edit, forward and pin.</li>
-            <li>Voice calls for up to eight people and video for up to four, with call waiting so a second call never cuts off the first.</li>
-            <li>Status for sharing your day with the people you pick, for a day or up to two weeks, and a feed where you can follow people beyond your contacts.</li>
-            <li>Workspaces for teams, with channels, tasks, shared files and an org chart, kept apart from your own chats.</li>
-            <li>Rooster AI, for planning a weekend or catching up on a busy chat, plus tasks and reminders, a private cloud drive and an in-app browser.</li>
-            <li>Personal chats and calls are end-to-end encrypted, and there are no ads.</li>
-          </ul>
+      <section class="section-band">
+        <div class="pad">
+          <div class="prose-case">
+            <h2>What it does</h2>
+            <ul>
+              <li>Chats and groups with text, photos, video, voice notes and files. Reply, react, edit, forward and pin.</li>
+              <li>Voice calls for up to eight people and video for up to four, with call waiting so a second call never cuts off the first.</li>
+              <li>Status for sharing your day with the people you pick, for a day or up to two weeks, and a feed where you can follow people beyond your contacts.</li>
+              <li>Workspaces for teams, with channels, tasks, shared files and an org chart, kept apart from your own chats.</li>
+              <li>Rooster AI, for planning a weekend or catching up on a busy chat, plus tasks and reminders, a private cloud drive and an in-app browser.</li>
+              <li>Personal chats and calls are end-to-end encrypted, and there are no ads.</li>
+            </ul>
 
-          <h2>Finding friends without giving up your contacts</h2>
-          <p>
-            Most messaging apps upload your whole address book to work out who you know. Rooster does not. Each number is scrambled into a fingerprint on your phone, and only those fingerprints are compared on the server. It can tell you who is on Rooster without ever seeing your contacts.
-          </p>
+            <h2>Finding friends without giving up your contacts</h2>
+            <p>
+              Most messaging apps upload your whole address book to work out who you know. Rooster does not. Each number is scrambled into a fingerprint on your phone, and only those fingerprints are compared on the server. It can tell you who is on Rooster without ever seeing your contacts.
+            </p>
 
-          <h2>Version 2.0</h2>
-          <p>
-            Rooster 2.0 came out on Google Play in December 2026, with a fresh look and a new logo. It is also much quicker: messages, photos and videos send and open faster, and calls hold steadier.
-          </p>
-          <p>
-            Most of the wait turned out to be on the phone itself, where the app was reading through its whole message store to find one chat. Now it goes straight to the right place. The server moved to a bigger machine as well, and three copies of it share the work behind a load balancer, so one can be updated while the others keep going.
-          </p>
+            <h2>Version 2.0</h2>
+            <p>
+              Rooster 2.0 came out on Google Play in December 2026, with a fresh look and a new logo. It is also much quicker: messages, photos and videos send and open faster, and calls hold steadier.
+            </p>
+            <p>
+              Most of the wait turned out to be on the phone itself, where the app was reading through its whole message store to find one chat. Now it goes straight to the right place. The server moved to a bigger machine as well, and three copies of it share the work behind a load balancer, so one can be updated while the others keep going.
+            </p>
 
-          <h2>Tech</h2>
-          <p>Kotlin, Jetpack Compose, Android, Go, PostgreSQL, WebRTC, Gemini</p>
+            <section class="how-section" aria-labelledby="how-title">
+              <h2 id="how-title">How a message travels</h2>
+              <p class="how-intro">A message should arrive quickly, arrive once, and still be there if your friend's phone was off.</p>
+              <ol class="how-flow" aria-label="Message path">
+                <li class="how-flow-node">Your phone</li>
+                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+                <li class="how-flow-node">Load balancer</li>
+                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+                <li class="how-flow-node">Three servers</li>
+                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+                <li class="how-flow-node">Database</li>
+                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+                <li class="how-flow-node">Your friend's phone</li>
+              </ol>
+              <ol class="how-steps">
+                <li class="how-step">
+                  <p class="how-step-plain">Your phone locks a personal chat before it leaves.</p>
+                  <p class="how-step-tech">End-to-end encrypted on the device. The server passes on sealed messages it cannot read.</p>
+                </li>
+                <li class="how-step">
+                  <p class="how-step-plain">Whichever of the three servers is free takes it.</p>
+                  <p class="how-step-tech">Three copies of one Go service behind a load balancer. Each copy holds its own WebSocket connections.</p>
+                </li>
+                <li class="how-step">
+                  <p class="how-step-plain">It is saved first, and then your friend is told.</p>
+                  <p class="how-step-tech">The database is the only truth. Redis carries events between the copies and holds nothing that has to survive a restart.</p>
+                </li>
+                <li class="how-step">
+                  <p class="how-step-plain">If your friend's phone is asleep, a push wakes it and it picks up what it missed.</p>
+                  <p class="how-step-tech">A client that lost its connection catches up from the database, so a dropped event never means a lost message.</p>
+                </li>
+                <li class="how-step">
+                  <p class="how-step-plain">Calls go straight from phone to phone where the network allows it.</p>
+                  <p class="how-step-tech">WebRTC carries sound and video. The server only introduces the two phones, and exactly one copy owns each call.</p>
+                </li>
+              </ol>
+              <aside class="how-choice">
+                <p class="how-choice-title">Why three copies</p>
+                <p class="how-choice-text">I can update one while the other two keep going, so a release goes out while people keep chatting. The price is that the copies have to agree on who holds which call, and that is what Redis is for.</p>
+              </aside>
+            </section>
+
+            <h2>Tech</h2>
+            <p>Kotlin, Jetpack Compose, Android, Go, PostgreSQL, WebRTC, Gemini</p>
+          </div>
         </div>
-      </div>
+      </section>
     </article>
 
     <section class="section-band" aria-label="Next steps">
@@ -355,10 +395,10 @@
         </p>
 
         <nav aria-label="More projects" style="margin-top: 2.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid;" class="sm:grid-cols-2">
-          <a href="/work/postal" style="display: block; padding: 1.35rem 0; text-decoration: none;" class="sm:pr-8">
+          <a href="/work/freya" style="display: block; padding: 1.35rem 0; text-decoration: none;" class="sm:pr-8">
             <span style="font-size: 0.85rem; color: var(--subtle);">&larr; Previous</span>
-            <span style="display: block; margin-top: 0.25rem; font-size: 1.15rem; font-weight: 600;">Postal</span>
-            <span style="font-size: 0.9rem; color: var(--muted);">Social media scheduler</span>
+            <span style="display: block; margin-top: 0.25rem; font-size: 1.15rem; font-weight: 600;">FREYA</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Desktop AI assistant in Go</span>
           </a>
           <a href="/work/ogascounty" style="display: block; padding: 1.35rem 0; border-top: 1px solid var(--line); text-decoration: none;" class="sm:border-t-0 sm:border-l sm:border-line sm:pl-8 sm:text-right">
             <span style="font-size: 0.85rem; color: var(--subtle);">Next &rarr;</span>

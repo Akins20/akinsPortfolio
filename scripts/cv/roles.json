@@ -3,7 +3,7 @@
   "file": "Elijah_Ogunbiyi_Full_Stack_Engineer",
   "title": "Full-Stack & AI Engineer",
   "short": "Full-Stack",
-  "summary": "I build web, mobile and AI products from the first plan to the servers they run on, and I keep them running. Four years in, my work includes a messaging app on Google Play, an online store that runs itself, a booking marketplace and a news platform with an AI newsroom, all live.",
+  "summary": "I build web, mobile and AI products from the first plan to the servers they run on, and I keep them running. Four years in, my work includes a messaging app on Google Play, an online clothing store, a booking marketplace and a news platform with an AI newsroom, all live.",
   "jobs": {
    "ai": [
     "engine",
@@ -40,14 +40,12 @@
    ],
    "ogas": [
     "what",
-    "pay"
+    "pay",
+    "app"
    ],
    "bold": [
-    "what"
-   ],
-   "store": [
     "what",
-    "split"
+    "two"
    ],
    "freya": [
     "what"
@@ -124,9 +122,6 @@
    ],
    "ogas": [
     "ai"
-   ],
-   "store": [
-    "arch"
    ]
   },
   "skills": [
@@ -186,25 +181,23 @@
    "rooster": [
     "what",
     "scale",
+    "truth",
     "ws"
    ],
-   "store": [
+   "letts": [
     "what",
-    "split",
-    "price",
-    "arch"
-   ],
-   "postal": [
-    "what",
-    "once",
-    "doc"
+    "bus",
+    "fail"
    ],
    "ogas": [
+    "what",
     "pay",
+    "once",
     "sync"
    ],
-   "letts": [
-    "fail"
+   "bold": [
+    "what",
+    "stock"
    ]
   },
   "skills": [
@@ -222,7 +215,7 @@
    ],
    [
     "Correctness",
-    "Safe retries, queues, backoff, concurrent updates, shared test cases, property testing"
+    "Safe retries, queues, backoff, concurrent updates, event-driven workers, one source of truth for money"
    ],
    [
     "Security",
@@ -276,10 +269,6 @@
    "letts": [
     "front",
     "look"
-   ],
-   "store": [
-    "what",
-    "price"
    ],
    "rooster": [
     "what",
@@ -349,17 +338,10 @@
     "ds"
    ],
    "ogas": [
-    "app",
-    "ai"
-   ],
-   "store": [
-    "mob",
-    "split",
-    "price"
-   ],
-   "chomp": [
     "what",
-    "coop"
+    "app",
+    "ux",
+    "ai"
    ]
   },
   "skills": [
@@ -385,7 +367,7 @@
    ],
    [
     "Also",
-    "C with raylib, TypeScript, Firebase Cloud Messaging"
+    "TypeScript, Firebase Cloud Messaging"
    ]
   ],
   "workFirst": true

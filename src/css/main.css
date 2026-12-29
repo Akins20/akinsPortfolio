@@ -853,7 +853,7 @@ main {
 /* ---------- Homepage & Work Project Plates ---------- */
 
 .section-band {
-  padding: clamp(2.75rem, 5.5vw, 4.75rem) 0;
+  padding-block: clamp(2.75rem, 5.5vw, 4.75rem);
 }
 .section-band + .section-band {
   border-top: 1px solid var(--line);
@@ -1312,6 +1312,11 @@ a.line-row:hover .row-title { color: var(--accent); }
   border-bottom: 1px solid var(--line);
   align-items: center;
 }
+.cv-proof-row h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .cv-proof-shot {
   border-radius: 10px;
   overflow: hidden;
@@ -1371,7 +1376,7 @@ textarea.field { min-height: 150px; resize: vertical; }
 }
 .field-error:empty { display: none; }
 
-/* Case Studies & Architectural Diagrams (OTESC Store / Postal) */
+/* Case Studies & "How it works" Architecture Flow */
 .case-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
@@ -1400,26 +1405,113 @@ textarea.field { min-height: 150px; resize: vertical; }
   width: 100%;
   height: auto;
 }
+.how-section {
+  margin-top: 3rem;
+}
+.how-intro {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+.prose-case .how-flow,
+.how-flow {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  list-style: none;
+}
+.how-flow-node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--fg);
+}
+.how-flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--subtle);
+  flex-shrink: 0;
+}
+.how-flow-arrow svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(90deg);
+}
+@media (min-width: 720px) {
+  .prose-case .how-flow,
+  .how-flow {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 1.15rem 1rem;
+  }
+  .how-flow-node {
+    flex: 1 1 0;
+    min-height: 46px;
+    padding: 0.55rem 0.5rem;
+    font-size: 0.84rem;
+  }
+  .how-flow-arrow svg {
+    transform: rotate(0deg);
+  }
+}
+.prose-case .how-steps,
 .how-steps {
-  margin-top: 1.5rem;
+  margin-top: 1.35rem;
   border-top: 1px solid var(--line);
   list-style: none;
   padding: 0;
+  gap: 0;
 }
 .how-step {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.3rem;
   padding: 1.05rem 0;
   border-bottom: 1px solid var(--line);
 }
 .how-step-plain {
-  font-size: 1.0125rem;
+  font-size: 1.02rem;
+  line-height: 1.55;
   font-weight: 500;
   color: var(--fg);
 }
 .how-step-tech {
   font-size: 0.9rem;
+  line-height: 1.55;
   color: var(--subtle);
+}
+.how-choice {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface);
+}
+.how-choice-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+.how-choice-text {
+  margin-top: 0.35rem;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--muted);
 }
 @media (prefers-reduced-motion: no-preference) {
   .arch-pulse {

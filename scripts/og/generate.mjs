@@ -56,7 +56,7 @@ const PART_SHORT = {
 };
 
 const SHOT_RULES = [
-  [['call', 'webrtc', 'ring', 'in-call'], '/assets/shots/rooster-call.jpg'],
+  [['call', 'webrtc', 'ring', 'in-call'], '/assets/shots/v2/group-md.webp'],
   [['workspace', 'organisation', 'permission'], '/assets/shots/v2/workspace-md.webp'],
   [['feed', 'status', 'social'], '/assets/shots/v2/status-md.webp'],
   [['ai', 'gemini', 'prompt', 'persona', 'llm'], '/assets/shots/v2/rooster-ai-md.webp'],
@@ -67,7 +67,7 @@ const SHOT_RULES = [
 const PART_FALLBACK_SHOT = {
   0: '/assets/shots/v2/chats-md.webp',
   1: '/assets/shots/v2/group-md.webp',
-  2: '/assets/shots/rooster-call.jpg',
+  2: '/assets/shots/v2/group-dark-md.webp',
   3: '/assets/shots/v2/rooster-ai-md.webp',
   4: '/assets/shots/v2/workspace-md.webp',
   5: '/assets/shots/v2/status-md.webp',
@@ -275,8 +275,8 @@ function siteCards(baseUrl) {
               <div class="stats">
                 <div class="stat"><strong>4+</strong><span>Years building</span></div>
                 <div class="stat"><strong>4</strong><span>Live products</span></div>
-                <div class="stat"><strong>78%</strong><span>Faster AI</span></div>
-                <div class="stat"><strong>7</strong><span>Projects</span></div>
+                <div class="stat"><strong>78%</strong><span>Lower hosting bill</span></div>
+                <div class="stat"><strong>5</strong><span>Projects</span></div>
               </div>
             </div>
             <div class="portrait-big"><img src="${baseUrl}/assets/img/portrait-640.jpg" alt=""></div>
@@ -351,8 +351,8 @@ function siteCards(baseUrl) {
               </div>
             </div>
             <div class="collage">
-              <div class="web-frame w1"><img src="${baseUrl}/assets/shots/ogascounty-960.webp" alt=""></div>
-              <div class="web-frame w2"><img src="${baseUrl}/assets/shots/lettstv-960.webp" alt=""></div>
+              <div class="web-frame w1"><img src="${baseUrl}/assets/shots/v3/ogascounty-shop-960.webp" alt=""></div>
+              <div class="web-frame w2"><img src="${baseUrl}/assets/shots/v3/lettstv-technology-960.webp" alt=""></div>
               <div class="phone-frame p1"><img src="${baseUrl}/assets/shots/v2/chats-md.webp" alt=""></div>
             </div>
           </div>
@@ -450,14 +450,14 @@ function siteCards(baseUrl) {
           <div class="grid">
             <div>
               <p class="eyebrow" style="color:#fda4af">Selected work</p>
-              <h1>Seven real products, built end to end.</h1>
-              <p class="sub">Rooster, Ogascounty, Bold Petals, LettsTV, FREYA, OTESC Store, and Postal.</p>
+              <h1>Five real products, built end to end.</h1>
+              <p class="sub">Rooster, Ogascounty, Bold Petals, LettsTV, and FREYA.</p>
             </div>
             <div class="shots">
               <div class="phone-frame p1"><img src="${baseUrl}/assets/shots/v2/chats-md.webp" alt=""></div>
               <div class="stack">
-                <div class="web-frame w"><img src="${baseUrl}/assets/shots/ogascounty-960.webp" alt=""></div>
-                <div class="web-frame w"><img src="${baseUrl}/assets/shots/boldpetals-960.webp" alt=""></div>
+                <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/ogascounty-shop-960.webp" alt=""></div>
+                <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/boldpetals-home-960.webp" alt=""></div>
               </div>
             </div>
           </div>
@@ -529,68 +529,101 @@ function siteCards(baseUrl) {
         </div>`
       ),
     },
-    // 10. OTESC Store
+    // 10. Ogascounty (fresh v3 live screenshots)
     {
-      out: 'assets/img/og/og-otesc-store.jpg',
+      out: 'assets/img/og/og-ogascounty.jpg',
       html: shell(
         baseUrl,
         `
-        .card { background: linear-gradient(145deg, #0b241d 0%, #103b2e 100%); color: #ffffff; }
-        h1 { font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: -0.036em; margin-top: 10px; }
-        .sub { margin-top: 12px; font-size: 22px; color: rgba(255,255,255,0.82); }
-        .diag { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
-        .node { border-radius: 14px; padding: 22px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); }
-        .node strong { display: block; font-size: 20px; font-weight: 600; }
-        .node span { display: block; margin-top: 8px; font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.4; }
+        .card { background: linear-gradient(135deg, #0c1322 0%, #16233d 100%); color: #ffffff; }
+        .grid { display: grid; grid-template-columns: 440px 1fr; gap: 40px; align-items: center; flex: 1; }
+        h1 { font-size: 56px; line-height: 1.04; font-weight: 600; letter-spacing: -0.036em; margin-top: 12px; }
+        .sub { margin-top: 16px; font-size: 21px; line-height: 1.48; color: rgba(255,255,255,0.8); }
+        .pair { position: relative; height: 390px; }
+        .w { position: absolute; left: 0; top: 18px; width: 520px; height: 325px; }
+        .p { position: absolute; right: 0; bottom: 0; width: 158px; height: 316px; border-radius: 22px; border-width: 5px; }
         `,
         `<div class="card">
           <div class="top-bar">
             <div class="brand">${ELI_MARK}<span>Elijah Ogunbiyi</span></div>
-            <span class="domain" style="opacity:0.82">elijahogunbiyi.com/work/otesc-store</span>
+            <span class="domain" style="opacity:0.82">elijahogunbiyi.com/work/ogascounty</span>
           </div>
-          <div>
-            <p class="eyebrow" style="color:#6ee7b7">In development · Marketplace</p>
-            <h1>OTESC Store</h1>
-            <p class="sub">Multi-vendor e-commerce platform built for Nigerian merchants and shoppers.</p>
-          </div>
-          <div class="diag">
-            <div class="node"><strong>Storefront</strong><span>Catalog, search &amp; cart</span></div>
-            <div class="node"><strong>Vendors</strong><span>Inventory &amp; payouts</span></div>
-            <div class="node"><strong>Checkout</strong><span>Split order routing</span></div>
-            <div class="node"><strong>Fulfilment</strong><span>Dispatch &amp; tracking</span></div>
+          <div class="grid">
+            <div>
+              <p class="eyebrow" style="color:#93c5fd">Live online store · Print on demand</p>
+              <h1>Ogascounty</h1>
+              <p class="sub">Printify catalogue, Stripe checkout, live order tracking and AI shopping helpers.</p>
+            </div>
+            <div class="pair">
+              <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/ogascounty-shop-960.webp" alt=""></div>
+              <div class="phone-frame p"><img src="${baseUrl}/assets/shots/v3/ogascounty-product-phone-390.webp" alt=""></div>
+            </div>
           </div>
         </div>`
       ),
     },
-    // 11. Postal
+    // 11. Bold Petals (fresh v3 live screenshots)
     {
-      out: 'assets/img/og/og-postal.jpg',
+      out: 'assets/img/og/og-boldpetals.jpg',
       html: shell(
         baseUrl,
         `
-        .card { background: linear-gradient(145deg, #12172b 0%, #1d2647 100%); color: #ffffff; }
-        h1 { font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: -0.036em; margin-top: 10px; }
-        .sub { margin-top: 12px; font-size: 22px; color: rgba(255,255,255,0.82); }
-        .diag { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
-        .node { border-radius: 14px; padding: 22px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); }
-        .node strong { display: block; font-size: 20px; font-weight: 600; }
-        .node span { display: block; margin-top: 8px; font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.4; }
+        .card { background: linear-gradient(135deg, #27151f 0%, #442234 100%); color: #ffffff; }
+        .grid { display: grid; grid-template-columns: 440px 1fr; gap: 40px; align-items: center; flex: 1; }
+        h1 { font-size: 56px; line-height: 1.04; font-weight: 600; letter-spacing: -0.036em; margin-top: 12px; }
+        .sub { margin-top: 16px; font-size: 21px; line-height: 1.48; color: rgba(255,255,255,0.82); }
+        .pair { position: relative; height: 390px; }
+        .w { position: absolute; left: 0; top: 18px; width: 520px; height: 325px; }
+        .p { position: absolute; right: 0; bottom: 0; width: 158px; height: 316px; border-radius: 22px; border-width: 5px; }
         `,
         `<div class="card">
           <div class="top-bar">
             <div class="brand">${ELI_MARK}<span>Elijah Ogunbiyi</span></div>
-            <span class="domain" style="opacity:0.82">elijahogunbiyi.com/work/postal</span>
+            <span class="domain" style="opacity:0.82">elijahogunbiyi.com/work/boldpetals</span>
           </div>
-          <div>
-            <p class="eyebrow" style="color:#93c5fd">In development · Mail infrastructure</p>
-            <h1>Postal</h1>
-            <p class="sub">Self-hosted transactional mail server for products that outgrow third-party quotas.</p>
+          <div class="grid">
+            <div>
+              <p class="eyebrow" style="color:#fbcfe8">Live marketplace · Beauty &amp; wellness</p>
+              <h1>Bold Petals</h1>
+              <p class="sub">Free booking times at a glance, Paystack checkout and dashboards for every provider.</p>
+            </div>
+            <div class="pair">
+              <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/boldpetals-home-960.webp" alt=""></div>
+              <div class="phone-frame p"><img src="${baseUrl}/assets/shots/v3/boldpetals-vendors-phone-390.webp" alt=""></div>
+            </div>
           </div>
-          <div class="diag">
-            <div class="node"><strong>API &amp; SMTP</strong><span>Authenticated ingest</span></div>
-            <div class="node"><strong>Signing</strong><span>SPF, DKIM &amp; DMARC</span></div>
-            <div class="node"><strong>Queue</strong><span>Retries &amp; rate limits</span></div>
-            <div class="node"><strong>Webhooks</strong><span>Delivery &amp; bounces</span></div>
+        </div>`
+      ),
+    },
+    // 12. LettsTV (fresh v3 live screenshots)
+    {
+      out: 'assets/img/og/og-lettstv.jpg',
+      html: shell(
+        baseUrl,
+        `
+        .card { background: linear-gradient(135deg, #160c10 0%, #2a121a 100%); color: #ffffff; }
+        .grid { display: grid; grid-template-columns: 440px 1fr; gap: 40px; align-items: center; flex: 1; }
+        h1 { font-size: 56px; line-height: 1.04; font-weight: 600; letter-spacing: -0.036em; margin-top: 12px; }
+        .sub { margin-top: 16px; font-size: 21px; line-height: 1.48; color: rgba(255,255,255,0.82); }
+        .pair { position: relative; height: 390px; }
+        .w { position: absolute; left: 0; top: 18px; width: 520px; height: 325px; }
+        .p { position: absolute; right: 0; bottom: 0; width: 158px; height: 316px; border-radius: 22px; border-width: 5px; }
+        `,
+        `<div class="card">
+          <div class="top-bar">
+            <div class="brand">${ELI_MARK}<span>Elijah Ogunbiyi</span></div>
+            <span class="domain" style="opacity:0.82">elijahogunbiyi.com/work/lettstv</span>
+          </div>
+          <div class="grid">
+            <div>
+              <p class="eyebrow" style="color:#fda4af">Live news platform · AI newsroom</p>
+              <h1>LettsTV</h1>
+              <p class="sub">An AI reporter, four parallel AI editors over RabbitMQ, and human approval for sensitive stories.</p>
+            </div>
+            <div class="pair">
+              <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/lettstv-technology-960.webp" alt=""></div>
+              <div class="phone-frame p"><img src="${baseUrl}/assets/shots/v3/lettstv-sports-phone-390.webp" alt=""></div>
+            </div>
           </div>
         </div>`
       ),
@@ -624,7 +657,7 @@ function standalonePostCards(baseUrl) {
               <h1>An AI newsroom that knows when to ask a human</h1>
               <p class="meta">Small AI roles, cheap checks first, and human editors where mistakes hurt most.</p>
             </div>
-            <div class="web-frame w"><img src="${baseUrl}/assets/shots/lettstv-960.webp" alt=""></div>
+            <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/lettstv-technology-960.webp" alt=""></div>
           </div>
         </div>`
       ),
@@ -651,7 +684,7 @@ function standalonePostCards(baseUrl) {
               <h1>Selling clothes that don’t exist yet</h1>
               <p class="meta">A switchboard between the shopper, Stripe webhooks, and the printer.</p>
             </div>
-            <div class="web-frame w"><img src="${baseUrl}/assets/shots/ogascounty-shop-960.webp" alt=""></div>
+            <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/ogascounty-shop-960.webp" alt=""></div>
           </div>
         </div>`
       ),

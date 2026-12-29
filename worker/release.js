@@ -5,6 +5,18 @@ import schedule from './rooster-schedule.json' with { type: 'json' };
 
 const SERIES = '/blog/building-rooster/';
 const PICTURES = '/blog/og/';
+const RETIRED_WORK = new Set(['/work/otesc-store', '/work/postal']);
+
+export function redirectTarget(pathname) {
+  let key = pathname;
+  try {
+    key = decodeURIComponent(key);
+  } catch {
+    return null;
+  }
+  key = key.replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase();
+  return RETIRED_WORK.has(key) ? '/work/' : null;
+}
 
 export const isReleased = (time, now) => Date.parse(time) <= Date.parse(now);
 

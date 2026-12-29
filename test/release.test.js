@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { isHidden, isReleased, withoutHidden } from '../worker/release.js';
+import { isHidden, isReleased, redirectTarget, withoutHidden } from '../worker/release.js';
 
 const TIMES = { '/blog/building-rooster/early': '2026-12-14T06:00:00Z', '/blog/building-rooster/late': '2027-03-01T06:00:00Z' };
 const NOW = '2026-12-29T09:00:00.000Z';
@@ -48,6 +48,22 @@ test('the sitemap and the feed lose exactly the lines of hidden posts', () => {
     '</urlset>',
   ];
   assert.deepEqual(withoutHidden(lines.join('\n'), NOW, TIMES).split('\n'), [lines[0], lines[1], lines[2], lines[6]]);
+});
+
+test('retired unfinished project pages redirect permanently to /work/', () => {
+  for (const path of [
+    '/work/otesc-store',
+    '/work/otesc-store/',
+    '/work/otesc-store.html',
+    '/work/postal',
+    '/work/postal/',
+    '/work/postal.html',
+  ]) {
+    assert.equal(redirectTarget(path), '/work/', path);
+  }
+  for (const active of ['/work/', '/work/rooster', '/work/ogascounty', '/work/boldpetals', '/work/lettstv', '/work/freya']) {
+    assert.equal(redirectTarget(active), null, active);
+  }
 });
 
 test('the built sitemap and feed keep every entry on one line', async () => {

@@ -148,8 +148,6 @@
     <div class="ambient-layer" data-tint-layer="boldpetals"></div>
     <div class="ambient-layer" data-tint-layer="lettstv"></div>
     <div class="ambient-layer" data-tint-layer="freya"></div>
-    <div class="ambient-layer" data-tint-layer="otesc"></div>
-    <div class="ambient-layer" data-tint-layer="postal"></div>
   </div>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-btn focus:px-4 focus:py-2 focus:text-btn-fg">Skip to content</a>
   <aside class="sidebar" data-site-header aria-label="Elijah Ogunbiyi and site navigation">
@@ -159,8 +157,6 @@
       <div class="ambient-layer" data-tint-layer="boldpetals"></div>
       <div class="ambient-layer" data-tint-layer="lettstv"></div>
       <div class="ambient-layer" data-tint-layer="freya"></div>
-      <div class="ambient-layer" data-tint-layer="otesc"></div>
-      <div class="ambient-layer" data-tint-layer="postal"></div>
     </div>
     <div class="sidebar-inner">
       <div class="rail-head">
@@ -282,26 +278,27 @@
         </figure>
       </section>
 
-      <div class="pad section-band">
-        <div class="prose-case">
-          <h2>What it is</h2>
-          <p>
-            FREYA runs on your desktop, in her own window or a terminal, and you can type to her or just talk. I wrote her in Go without a single outside library, so she is one small program that builds in seconds. The thinking is done by Gemini or Claude.
-          </p>
+      <section class="section-band">
+        <div class="pad">
+          <div class="prose-case">
+            <h2>What it is</h2>
+            <p>
+              FREYA runs on your desktop, in her own window or a terminal, and you can type to her or just talk. I wrote her in Go without a single outside library, so she is one small program that builds in seconds. The thinking is done by Gemini or Claude.
+            </p>
 
-          <h2>The problem she solves</h2>
-          <p>
-            Most AI tools tell you a job is finished when it is not. Ask for a website and you get pages with broken links and a contact form that goes nowhere. I kept running into this, so I built FREYA to check her own work.
-          </p>
-          <blockquote>
-            Telling her to be careful made her a little better. Having her count the broken links as she wrote them took the number to zero, and it stayed there.
-          </blockquote>
+            <h2>The problem she solves</h2>
+            <p>
+              Most AI tools tell you a job is finished when it is not. Ask for a website and you get pages with broken links and a contact form that goes nowhere. I kept running into this, so I built FREYA to check her own work.
+            </p>
+            <blockquote>
+              Telling her to be careful made her a little better. Having her count the broken links as she wrote them took the number to zero, and it stayed there.
+            </blockquote>
 
-          <h2>One real run</h2>
-          <p>
-            This is a real run of her building a four-page site for a plant nursery, tool by tool, with her reasoning between the steps cut for length:
-          </p>
-          <pre tabindex="0"><code>❯ build a four page site for my plant nursery
+            <h2>One real run</h2>
+            <p>
+              This is a real run of her building a four-page site for a plant nursery, tool by tool, with her reasoning between the steps cut for length:
+            </p>
+            <pre tabindex="0"><code>❯ build a four page site for my plant nursery
 
   → file_write   index.html · catalog.html · care.html · contact.html
   → site_check   contact.html: form action="#" submits to nowhere
@@ -310,32 +307,75 @@
   → review       three weakest things, from someone who has never seen her work
   → file_write   ×4  rewritten against the review
   → site_check   still clean</code></pre>
-          <p>24 rounds. Nobody asked her to check the form or to have the work reviewed.</p>
+            <p>24 rounds. Nobody asked her to check the form or to have the work reviewed.</p>
 
-          <h2>What she can do</h2>
-          <ul>
-            <li>Drive a real Chrome browser, with 43 tools for it: click, type, upload files, switch tabs and read pages that keep loading as you scroll.</li>
-            <li>Use desktop apps by reading their buttons, fields and menus, the same way a screen reader does.</li>
-            <li>Build a website, check every link and image, serve it and open it on your screen.</li>
-            <li>Remember where your things live, like which email you use and where your calendar is.</li>
-            <li>Show her work in a window of her own, where her thinking and every tool call stream in as they happen.</li>
-            <li>Around 150 tools in all, plus voice input and spoken replies.</li>
-          </ul>
+            <h2>What she can do</h2>
+            <ul>
+              <li>Drive a real Chrome browser, with 43 tools for it: click, type, upload files, switch tabs and read pages that keep loading as you scroll.</li>
+              <li>Use desktop apps by reading their buttons, fields and menus, the same way a screen reader does.</li>
+              <li>Build a website, check every link and image, serve it and open it on your screen.</li>
+              <li>Remember where your things live, like which email you use and where your calendar is.</li>
+              <li>Show her work in a window of her own, where her thinking and every tool call stream in as they happen.</li>
+              <li>Around 150 tools in all, plus voice input and spoken replies.</li>
+            </ul>
 
-          <h2>Careful with your stuff</h2>
-          <p>
-            Anything that cannot be undone asks you first, in her window, with a preview of exactly what will change. For the really serious actions a quick yes is not enough. You have to type the word out.
-          </p>
+            <section class="how-section" aria-labelledby="how-title">
+              <h2 id="how-title">How FREYA gets something done</h2>
+              <p class="how-intro">The language model decides what to do next. Everything around it makes sure that is safe, and that it really happened.</p>
+              <ol class="how-flow" aria-label="FREYA execution flow">
+                <li class="how-flow-node">You</li>
+                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+                <li class="how-flow-node">FREYA</li>
+                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+                <li class="how-flow-node">Guard</li>
+                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+                <li class="how-flow-node">Tools</li>
+                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+                <li class="how-flow-node">Checks</li>
+              </ol>
+              <ol class="how-steps">
+                <li class="how-step">
+                  <p class="how-step-plain">You type or talk, in her window or in a terminal.</p>
+                  <p class="how-step-tech">One background process owns the conversation. The window, the terminal and the voice are only ways in.</p>
+                </li>
+                <li class="how-step">
+                  <p class="how-step-plain">She picks the tools the job needs.</p>
+                  <p class="how-step-tech">A tool search finds the right ones, so the model does not have to choose from all of them every time.</p>
+                </li>
+                <li class="how-step">
+                  <p class="how-step-plain">Every action goes past a guard first.</p>
+                  <p class="how-step-tech">Each one is allowed, shown to you with a preview, or refused. Some actions stay refused even if you say yes.</p>
+                </li>
+                <li class="how-step">
+                  <p class="how-step-plain">She checks the result instead of believing it.</p>
+                  <p class="how-step-tech">Writing a page returns the number of dead links in it, at that moment, to the model that wrote it.</p>
+                </li>
+                <li class="how-step">
+                  <p class="how-step-plain">She is only done when the checks say so.</p>
+                  <p class="how-step-tech">The finish is a condition in the program and not a sentence from the model.</p>
+                </li>
+              </ol>
+              <aside class="how-choice">
+                <p class="how-choice-title">Why one process owns the memory</p>
+                <p class="how-choice-text">Two assistants writing in one diary would mix up each other's pages. So a second window opens the conversation that is already running, and never starts another one.</p>
+              </aside>
+            </section>
 
-          <h2>Lean on purpose</h2>
-          <p>
-            About 52,000 lines of Go and 21,000 lines of tests, built on a 2014 laptop with no graphics card. If she runs well there, she will run well anywhere.
-          </p>
+            <h2>Careful with your stuff</h2>
+            <p>
+              Anything that cannot be undone asks you first, in her window, with a preview of exactly what will change. For the really serious actions a quick yes is not enough. You have to type the word out.
+            </p>
 
-          <h2>Tech</h2>
-          <p>Go, Chrome DevTools Protocol, AT-SPI, Gemini, Claude, Speech-to-text</p>
+            <h2>Lean on purpose</h2>
+            <p>
+              She runs on a 2014 laptop with no graphics card. If she runs well there, she will run well anywhere.
+            </p>
+
+            <h2>Tech</h2>
+            <p>Go, Chrome DevTools Protocol, AT-SPI, Gemini, Claude, Speech-to-text</p>
+          </div>
         </div>
-      </div>
+      </section>
     </article>
 
     <section class="section-band" aria-label="Next steps">
@@ -350,10 +390,10 @@
             <span style="display: block; margin-top: 0.25rem; font-size: 1.15rem; font-weight: 600;">LettsTV</span>
             <span style="font-size: 0.9rem; color: var(--muted);">News &amp; AI newsroom</span>
           </a>
-          <a href="/work/otesc-store" style="display: block; padding: 1.35rem 0; border-top: 1px solid var(--line); text-decoration: none;" class="sm:border-t-0 sm:border-l sm:border-line sm:pl-8 sm:text-right">
+          <a href="/work/rooster" style="display: block; padding: 1.35rem 0; border-top: 1px solid var(--line); text-decoration: none;" class="sm:border-t-0 sm:border-l sm:border-line sm:pl-8 sm:text-right">
             <span style="font-size: 0.85rem; color: var(--subtle);">Next &rarr;</span>
-            <span style="display: block; margin-top: 0.25rem; font-size: 1.15rem; font-weight: 600;">OTESC Store</span>
-            <span style="font-size: 0.9rem; color: var(--muted);">Seven-app marketplace</span>
+            <span style="display: block; margin-top: 0.25rem; font-size: 1.15rem; font-weight: 600;">Rooster</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Mobile messaging &amp; calls</span>
           </a>
         </nav>
       </div>

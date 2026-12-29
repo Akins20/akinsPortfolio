@@ -29,11 +29,11 @@
  },
  "/work/ogascounty": {
   "title": "Ogascounty: Print-on-Demand Store | Case Study",
-  "description": "An online clothing store that runs without manual order handling: a Printify catalogue, Stripe checkout, live order tracking and AI helpers."
+  "description": "An online clothing store that holds no stock: a Printify catalogue, Stripe checkout, live order tracking and AI helpers."
  },
  "/work/boldpetals": {
   "title": "Bold Petals: Beauty Booking Marketplace | Case Study",
-  "description": "A booking marketplace for beauty and wellness: verified vendors, live availability, payment at booking, and dashboards for both sides."
+  "description": "A booking marketplace for beauty and wellness: free times at a glance, payment at booking, and dashboards for both sides."
  },
  "/work/lettstv": {
   "title": "LettsTV: A News Site with an AI Newsroom | Case Study",
@@ -42,14 +42,6 @@
  "/work/freya": {
   "title": "FREYA: A Desktop AI Assistant in Go | Case Study",
   "description": "My own open-source desktop AI assistant. She builds websites, checks her own work and fixes what is broken before she says she is done."
- },
- "/work/otesc-store": {
-  "title": "OTESC Store: Multi-vendor Marketplace | Case Study",
-  "description": "A seven-app marketplace for shoppers, sellers, delivery riders and admins, all running on one platform. How the pieces fit together."
- },
- "/work/postal": {
-  "title": "Postal: Free Social Media Scheduler | Case Study",
-  "description": "A free social media scheduler with no paywall. Write a post once, publish it everywhere. What it does and how it was built."
  },
  "/blog/": {
   "title": "Blog: Building Real Products | Elijah Ogunbiyi",

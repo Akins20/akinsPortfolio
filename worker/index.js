@@ -5,7 +5,7 @@
 
 import { onRequestPost as contact } from '../functions/api/contact.js';
 import { onRequestPost as inbound } from '../functions/api/inbound.js';
-import { isHidden, isReleased, withoutHidden } from './release.js';
+import { isHidden, isReleased, redirectTarget, withoutHidden } from './release.js';
 
 const ROUTES = { '/api/contact': contact, '/api/inbound': inbound };
 
@@ -58,6 +58,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const { pathname } = url;
+    const redirect = redirectTarget(pathname);
+    if (redirect) return Response.redirect(new URL(redirect, url), 301);
     if (pathname.startsWith('/blog') || pathname === '/sitemap.xml') return blogAndSitemap(request, env, url);
     const handler = ROUTES[pathname];
     if (!handler) return env.ASSETS.fetch(request);
