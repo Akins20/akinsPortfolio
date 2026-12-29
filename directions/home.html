@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Elijah Ogunbiyi | Full-Stack &amp; AI Engineer in Lagos, Nigeria</title>
+  <meta name="description" content="Elijah Ogunbiyi is a full-stack and AI engineer in Lagos, Nigeria. He builds online stores, marketplaces, news sites, mobile apps, custom AI agents and AI-powered dashboards.">
+  <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("/assets/fonts/plex-sans-var.woff2") format("woff2");
+      font-weight: 100 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @view-transition {
+      navigation: auto;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --fg: #101216;
+      --muted: #4b505d;
+      --subtle: #626877;
+      --line: #e6e8ee;
+      --line-strong: #c8cdd8;
+      --accent: #9b122b;
+      --btn-bg: #101216;
+      --btn-hover: #262a34;
+      --btn-fg: #ffffff;
+      --ok: #126b3f;
+      --ok-dot: #188c53;
+      --rooster-bg: #760c20;
+      --rooster-deep: #4e0715;
+      --ogas-bg: #181427;
+      --bold-bg: #f3ede6;
+      --letts-bg: #11151e;
+      --tint-opacity: 0.065;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #090a0d;
+        --surface: #13151b;
+        --fg: #f4f5f7;
+        --muted: #adb2c0;
+        --subtle: #8d93a3;
+        --line: #20232d;
+        --line-strong: #353a49;
+        --accent: #ff6b85;
+        --btn-bg: #9b122b;
+        --btn-hover: #b81734;
+        --btn-fg: #ffffff;
+        --ok: #5be09d;
+        --ok-dot: #38c97f;
+        --rooster-bg: #580917;
+        --rooster-deep: #37050e;
+        --ogas-bg: #141022;
+        --bold-bg: #1d1814;
+        --letts-bg: #10141d;
+        --tint-opacity: 0.14;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #090a0d;
+      --surface: #13151b;
+      --fg: #f4f5f7;
+      --muted: #adb2c0;
+      --subtle: #8d93a3;
+      --line: #20232d;
+      --line-strong: #353a49;
+      --accent: #ff6b85;
+      --btn-bg: #9b122b;
+      --btn-hover: #b81734;
+      --btn-fg: #ffffff;
+      --ok: #5be09d;
+      --ok-dot: #38c97f;
+      --rooster-bg: #580917;
+      --rooster-deep: #37050e;
+      --ogas-bg: #141022;
+      --bold-bg: #1d1814;
+      --letts-bg: #10141d;
+      --tint-opacity: 0.14;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      text-rendering: optimizeLegibility;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.62;
+      color: var(--fg);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3, p, ul, ol, figure {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Automatic light/dark image & icon swap */
+    .show-dark { display: none; }
+    .show-light { display: block; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .show-dark { display: block; }
+      :root:not([data-theme="light"]) .show-light { display: none; }
+    }
+    :root[data-theme="dark"] .show-dark { display: block; }
+    :root[data-theme="dark"] .show-light { display: none; }
+
+    /* Ambient colour tint layers following the work (GPU opacity-only crossfade) */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    .ambient-layer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: var(--tint-opacity);
+    }
+    .ambient-layer[data-tint-layer="rooster"]::before {
+      background: radial-gradient(70% 55% at 50% 25%, #8f1128 0%, transparent 72%);
+    }
+    .ambient-layer[data-tint-layer="ogascounty"]::before {
+      background: radial-gradient(70% 55% at 50% 45%, #4a2f8f 0%, transparent 72%);
+    }
+    .ambient-layer[data-tint-layer="boldpetals"]::before {
+      background: radial-gradient(70% 55% at 35% 50%, #a56e4e 0%, transparent 72%);
+    }
+    .ambient-layer[data-tint-layer="lettstv"]::before {
+      background: radial-gradient(70% 55% at 65% 50%, #1e3a5f 0%, transparent 72%);
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wrap {
+      width: min(100%, 78rem);
+      margin-inline: auto;
+      padding-inline: clamp(1.125rem, 4vw, 3rem);
+    }
+
+    /* Quiet Personal Top Bar (no CTA button in nav) */
+    .topbar {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .site-name {
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 140ms ease, transform 120ms ease;
+    }
+    .nav-links a:hover {
+      color: var(--fg);
+    }
+    .nav-links a:active {
+      transform: scale(0.97);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .icon-btn {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+    .mob-menu summary {
+      list-style: none;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mob-menu summary::-webkit-details-marker {
+      display: none;
+    }
+    .mob-drawer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 0.75rem clamp(1.125rem, 4vw, 3rem) 1.25rem;
+      z-index: 40;
+    }
+    .mob-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Opening: Headline from 3 + Real Portrait from 1, tight enough that Rooster shows on screen 1 */
+    .opening {
+      padding: clamp(1.35rem, 3.2vw, 2.75rem) 0 clamp(1.65rem, 3.2vw, 2.75rem);
+    }
+    .opening-grid {
+      display: grid;
+      gap: 1.25rem 3rem;
+      align-items: end;
+    }
+    .opening-h1 {
+      font-size: clamp(1.95rem, 1.35rem + 2.5vw, 3.65rem);
+      line-height: 1.06;
+      font-weight: 600;
+      letter-spacing: -0.036em;
+      max-width: 19ch;
+    }
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
+    }
+    .line-inner {
+      display: block;
+    }
+
+    /* Portrait + personal intro paired cleanly so on a phone it stays compact and shows full pose (4:5) */
+    .owner-block {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 1rem;
+      align-items: center;
+    }
+    .owner-portrait {
+      width: 88px;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .owner-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .owner-bio {
+      font-size: 0.9625rem;
+      line-height: 1.56;
+      color: var(--muted);
+    }
+    .owner-bio strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .owner-links {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 1.15rem;
+      font-size: 0.9rem;
+    }
+    .owner-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--fg);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 140ms ease, transform 120ms ease;
+    }
+    .owner-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.24em;
+    }
+    .owner-links a:active {
+      transform: scale(0.97);
+    }
+    .avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ok);
+      margin-bottom: 0.55rem;
+    }
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ok-dot);
+    }
+
+    /* Full-width Rooster Band: sticky scroll chapter progression on desktop, crisp clipped parallax on mobile */
+    .rooster-track {
+      position: relative;
+    }
+    .rooster-band {
+      position: relative;
+      background: var(--rooster-bg);
+      color: #ffffff;
+      overflow: clip;
+      padding: clamp(1.75rem, 4vw, 3.25rem) 0 clamp(2rem, 4.5vw, 3.5rem);
+    }
+    .rooster-glow {
+      position: absolute;
+      inset: -18% -10%;
+      background: radial-gradient(60% 60% at 68% 45%, rgba(255, 255, 255, 0.11) 0%, transparent 68%);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .rooster-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      align-items: center;
+    }
+    .rooster-meta {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .rooster-title {
+      margin-top: 0.45rem;
+      font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.95rem);
+      line-height: 1.06;
+      font-weight: 600;
+      letter-spacing: -0.032em;
+    }
+    .rooster-desc {
+      margin-top: 0.85rem;
+      font-size: 1.025rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 42ch;
+    }
+
+    /* Chapter indicator rail (desktop interactive & scroll-linked) */
+    .chapter-rail {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .chapter-btn {
+      background: transparent;
+      border: 0;
+      padding: 0.35rem 0;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.62);
+      cursor: pointer;
+      position: relative;
+      transition: color 180ms ease, transform 120ms ease;
+    }
+    .chapter-btn:hover {
+      color: #ffffff;
+    }
+    .chapter-btn:active {
+      transform: scale(0.97);
+    }
+    .chapter-btn[aria-pressed="true"] {
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .chapter-btn[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+    .chapter-caption {
+      margin-top: 0.55rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.84);
+      min-height: 1.5em;
+    }
+    .rooster-link {
+      margin-top: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 140ms ease;
+    }
+    .rooster-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.24em;
+    }
+    .rooster-link:active {
+      transform: scale(0.97);
+    }
+
+    /* Three-layer parallax Rooster phones */
+    .phone-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(0.75rem, 2vw, 1.4rem);
+      align-items: center;
+      padding-bottom: 0.5rem;
+      view-transition-name: project-rooster;
+    }
+    .phone-col {
+      will-change: transform;
+    }
+    .phone-col.desktop-third {
+      display: none;
+    }
+    .phone-shell {
+      position: relative;
+      border-radius: 22px;
+      border: 4px solid #0e0e11;
+      background: #0e0e11;
+      overflow: hidden;
+      aspect-ratio: 9 / 20;
+      box-shadow: 0 22px 42px -18px rgba(0, 0, 0, 0.48);
+    }
+    .phone-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    /* Stacked crossfading screens inside the focal center phone */
+    .slide-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .slide-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .slide-layer[data-active="true"] {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+    @media (max-width: 959px) {
+      .slide-layer[data-active="false"] {
+        display: none;
+      }
+    }
+
+    /* Selected Work: Ogascounty wide, Bold Petals & LettsTV side by side, each with wide + phone parallax */
+    .section-band {
+      padding: clamp(3.25rem, 6.5vw, 5.5rem) 0;
+    }
+    .section-band + .section-band {
+      border-top: 1px solid var(--line);
+    }
+    .band-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+    }
+    .band-title {
+      font-size: 0.975rem;
+      font-weight: 600;
+    }
+    .quiet-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--fg);
+      text-decoration: none;
+      transition: color 140ms ease, transform 120ms ease;
+    }
+    .quiet-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.24em;
+    }
+    .quiet-link:active {
+      transform: scale(0.97);
+    }
+
+    .work-grid {
+      display: grid;
+      gap: clamp(2.75rem, 5vw, 4.25rem) clamp(1.75rem, 3vw, 2.75rem);
+    }
+    .project-item {
+      display: block;
+      text-decoration: none;
+    }
+    .project-item:hover .project-name {
+      color: var(--accent);
+    }
+    .project-plate {
+      position: relative;
+      border-radius: 18px;
+      padding: clamp(1.1rem, 2.8vw, 2.4rem) clamp(1.1rem, 2.8vw, 2.4rem) clamp(1.4rem, 3.2vw, 2.75rem);
+      overflow: clip;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .project-plate.ogas {
+      background: var(--ogas-bg);
+      view-transition-name: project-ogascounty;
+    }
+    .project-plate.bold {
+      background: var(--bold-bg);
+      view-transition-name: project-boldpetals;
+    }
+    .project-plate.letts {
+      background: var(--letts-bg);
+      view-transition-name: project-lettstv;
+    }
+
+    /* Dual-layer device composition: desktop shot behind + floating phone shot in foreground */
+    .device-pair {
+      position: relative;
+      display: grid;
+      align-items: end;
+    }
+    .desktop-shot {
+      width: 86%;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.45);
+      will-change: transform;
+    }
+    .desktop-shot img {
+      width: 100%;
+      height: auto;
+    }
+    .mobile-shot {
+      position: absolute;
+      right: 0;
+      bottom: -0.35rem;
+      width: 24%;
+      min-width: 76px;
+      max-width: 185px;
+      border-radius: 14px;
+      border: 3px solid #0e0e11;
+      background: #0e0e11;
+      overflow: hidden;
+      box-shadow: 0 20px 38px -14px rgba(0, 0, 0, 0.55);
+      will-change: transform;
+    }
+    .mobile-shot img {
+      width: 100%;
+      height: auto;
+      border-radius: 11px;
+    }
+
+    .project-head {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1.25rem;
+    }
+    .project-name {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      transition: color 140ms ease;
+    }
+    .project-kind {
+      font-size: 0.9rem;
+      color: var(--subtle);
+    }
+    .project-copy {
+      margin-top: 0.5rem;
+      font-size: 0.9875rem;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    /* Three short rows underneath */
+    .short-rows {
+      margin-top: clamp(2.75rem, 5vw, 4.25rem);
+      border-top: 1px solid var(--line);
+    }
+    .short-row {
+      display: grid;
+      gap: 0.35rem 2rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      align-items: center;
+      transition: transform 140ms ease;
+    }
+    .short-row:hover .short-name {
+      color: var(--accent);
+    }
+    .short-row:active {
+      transform: scale(0.995);
+    }
+    .short-name {
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: color 140ms ease;
+    }
+    .short-desc {
+      font-size: 0.9625rem;
+      color: var(--muted);
+    }
+    .short-status {
+      font-size: 0.9rem;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+    .freya-pair {
+      display: flex;
+      gap: 6px;
+    }
+    .freya-pair img {
+      width: 58px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+    }
+
+    /* Writing & Experience */
+    .notes-grid {
+      display: grid;
+      gap: clamp(3rem, 6vw, 4.75rem);
+    }
+    .line-list {
+      border-top: 1px solid var(--line);
+    }
+    .line-row {
+      display: grid;
+      gap: 0.25rem 1.5rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      align-items: baseline;
+    }
+    a.line-row:hover .row-title {
+      color: var(--accent);
+    }
+    .row-title {
+      font-weight: 500;
+      font-size: 1.025rem;
+      line-height: 1.42;
+      transition: color 140ms ease;
+    }
+    .row-org {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .row-note {
+      font-size: 0.9rem;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    /* Closing with ONE main button */
+    .closing-grid {
+      display: grid;
+      gap: 1.75rem 3rem;
+      align-items: end;
+    }
+    .closing-h2 {
+      font-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.45rem);
+      line-height: 1.14;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      max-width: 24ch;
+    }
+    .closing-copy {
+      margin-top: 0.85rem;
+      color: var(--muted);
+      max-width: 50ch;
+    }
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+    }
+    .main-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0 1.5rem;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 0.975rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .main-btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+    .main-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Single-row personal footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 1.75rem 0 2.5rem;
+      font-size: 0.9rem;
+      color: var(--subtle);
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.35rem;
+    }
+    .footer-nav a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .footer-nav a:hover {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 0.24em;
+    }
+
+    /* Opening choreographed arrival (runs ONLY when JS flags .has-motion AND reduced-motion is off) */
+    @keyframes lineRise {
+      from {
+        transform: translate3d(0, 108%, 0);
+        opacity: 0;
+      }
+      to {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+    }
+    @keyframes itemRise {
+      from {
+        transform: translate3d(0, 18px, 0);
+        opacity: 0;
+      }
+      to {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html.has-motion .line-1 {
+        animation: lineRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+      }
+      html.has-motion .line-2 {
+        animation: lineRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+      }
+      html.has-motion .line-3 {
+        animation: lineRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+      }
+      html.has-motion .arrive-owner {
+        animation: itemRise 540ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+      }
+      html.has-motion .arrive-phone-1 {
+        animation: itemRise 600ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+      }
+      html.has-motion .arrive-phone-2 {
+        animation: itemRise 600ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+      }
+      html.has-motion .arrive-phone-3 {
+        animation: itemRise 600ms cubic-bezier(0.22, 1, 0.36, 1) 450ms both;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ambient-stage {
+        display: none;
+      }
+    }
+
+    /* Breakpoints */
+    @media (min-width: 640px) {
+      .phone-stage {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .phone-col.desktop-third {
+        display: block;
+      }
+      .phone-shell {
+        border-radius: 26px;
+        border-width: 5px;
+      }
+      .phone-shell img {
+        border-radius: 21px;
+      }
+      .line-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .mobile-shot {
+        border-radius: 18px;
+        border-width: 4px;
+      }
+      .mobile-shot img {
+        border-radius: 14px;
+      }
+    }
+
+    @media (min-width: 880px) {
+      .nav-links {
+        display: flex;
+      }
+      .mob-menu {
+        display: none;
+      }
+      .opening-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+        align-items: center;
+      }
+      .owner-block {
+        grid-template-columns: 188px minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: center;
+      }
+      .owner-portrait {
+        width: 188px;
+        border-radius: 14px;
+      }
+      .rooster-inner {
+        grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      }
+      .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .project-item.wide {
+        grid-column: 1 / -1;
+      }
+      .project-item.wide .desktop-shot {
+        width: 82%;
+      }
+      .project-item.wide .mobile-shot {
+        width: 22%;
+        max-width: 205px;
+      }
+      .short-row {
+        grid-template-columns: 11rem minmax(0, 1fr) auto;
+      }
+      .notes-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+      .closing-grid {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+    }
+
+    /* Sticky Rooster showcase on wide desktop when motion is enabled */
+    @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+      html.has-motion .rooster-track {
+        min-height: 175vh;
+      }
+      html.has-motion .rooster-band {
+        position: sticky;
+        top: 0;
+        min-height: min(100vh, 840px);
+        display: flex;
+        align-items: center;
+      }
+    }
+  </style>
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+    } catch {}
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("has-motion");
+    }
+  </script>
+</head>
+<body id="top">
+  <!-- Ambient background tint layers (GPU opacity only) -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-layer" data-tint-layer="rooster"></div>
+    <div class="ambient-layer" data-tint-layer="ogascounty"></div>
+    <div class="ambient-layer" data-tint-layer="boldpetals"></div>
+    <div class="ambient-layer" data-tint-layer="lettstv"></div>
+  </div>
+
+  <div class="page-content">
+    <a href="#main" class="sr-only">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-row">
+        <a href="/" class="site-name">Elijah Ogunbiyi</a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/blog/">Writing</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="top-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme">
+            <svg class="show-light" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            <svg class="show-dark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <details class="mob-menu">
+            <summary aria-label="Open menu">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </summary>
+            <div class="mob-drawer">
+              <ul>
+                <li><a href="/work/">Work</a></li>
+                <li><a href="/blog/">Writing</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/contact">Contact</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Opening: Headline from 3 + Full-pose 4:5 Portrait from 1 -->
+      <section class="opening" aria-labelledby="hero-title">
+        <div class="wrap opening-grid">
+          <div>
+            <p class="avail"><span class="avail-dot" aria-hidden="true"></span>Available for freelance work &middot; Lagos</p>
+            <h1 id="hero-title" class="opening-h1">
+              <span class="line-mask"><span class="line-inner line-1">I build web, mobile</span></span>
+              <span class="line-mask"><span class="line-inner line-2">and AI products, and</span></span>
+              <span class="line-mask"><span class="line-inner line-3">keep them running.</span></span>
+            </h1>
+          </div>
+
+          <div class="owner-block arrive-owner">
+            <figure class="owner-portrait">
+              <picture>
+                <source type="image/webp" srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-640.webp 640w" sizes="(min-width: 880px) 188px, 88px">
+                <img src="/assets/img/portrait-640.jpg" alt="Elijah Ogunbiyi" width="640" height="800" fetchpriority="high">
+              </picture>
+            </figure>
+
+            <div>
+              <p class="owner-bio">
+                I am Elijah, a full-stack and AI engineer in Lagos with 4+ years shipping end to end. <strong>You deal with one person, from the first call to long after launch.</strong>
+              </p>
+              <div class="owner-links">
+                <a href="mailto:ogunbiye@gmail.com">Email</a>
+                <a href="https://wa.me/2348113209561" target="_blank" rel="noopener">WhatsApp &nearr;</a>
+                <a href="https://github.com/Akins20" target="_blank" rel="noopener">GitHub &nearr;</a>
+                <a href="https://www.linkedin.com/in/ogunbiyi-elijah" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+                <a href="/assets/cv/Ogunbiyi_Elijah_CV_2026.pdf" download>CV (PDF)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-width Rooster Band: already visible on screen 1, sticky scroll story + 3-layer parallax -->
+      <section class="rooster-track" data-rooster-track data-tint-zone="rooster" aria-labelledby="rooster-title">
+        <div class="rooster-band" data-parallax-group>
+          <div class="rooster-glow" data-parallax="-14" aria-hidden="true"></div>
+
+          <div class="wrap rooster-inner">
+            <div>
+              <p class="rooster-meta">Live on Google Play &middot; Built solo in Kotlin and Go</p>
+              <h2 id="rooster-title" class="rooster-title">Rooster</h2>
+              <p class="rooster-desc">
+                A messaging, calling and team workspace app for Android that I designed, engineered and shipped on my own, from the native phone app to the real-time Go backend and built-in AI assistant.
+              </p>
+
+              <div class="chapter-rail" role="group" aria-label="Rooster screens">
+                <button type="button" class="chapter-btn" data-rooster-tab="0" aria-pressed="true">Chats</button>
+                <button type="button" class="chapter-btn" data-rooster-tab="1" aria-pressed="false">Status</button>
+                <button type="button" class="chapter-btn" data-rooster-tab="2" aria-pressed="false">Workspace</button>
+              </div>
+              <p class="chapter-caption" data-rooster-caption aria-live="polite">Daily chats, voice notes and group polls without clutter.</p>
+
+              <a href="/work/rooster" class="rooster-link">
+                Read the Rooster case study
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+            </div>
+
+            <div class="phone-stage">
+              <!-- Phone 1 (left, glides upward faster) -->
+              <div class="phone-col arrive-phone-1" data-parallax="-26">
+                <figure class="phone-shell">
+                  <img class="show-light" src="/assets/shots/v2/group-sm.webp" srcset="/assets/shots/v2/group-sm.webp 360w, /assets/shots/v2/group-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster group conversation in light mode">
+                  <img class="show-dark" src="/assets/shots/v2/group-dark-sm.webp" srcset="/assets/shots/v2/group-dark-sm.webp 360w, /assets/shots/v2/group-dark-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster group conversation in dark mode">
+                </figure>
+              </div>
+
+              <!-- Phone 2 (center focal: crossfades Chats -> Status -> Workspace as you scroll on desktop) -->
+              <div class="phone-col arrive-phone-2" data-parallax="24">
+                <figure class="phone-shell">
+                  <div class="slide-stack">
+                    <div class="slide-layer" data-rooster-slide="0" data-active="true">
+                      <img class="show-light" src="/assets/shots/v2/chats-sm.webp" srcset="/assets/shots/v2/chats-sm.webp 360w, /assets/shots/v2/chats-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Android chats list in light mode">
+                      <img class="show-dark" src="/assets/shots/v2/chats-dark-sm.webp" srcset="/assets/shots/v2/chats-dark-sm.webp 360w, /assets/shots/v2/chats-dark-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Android chats list in dark mode">
+                    </div>
+                    <div class="slide-layer" data-rooster-slide="1" data-active="false">
+                      <img src="/assets/shots/v2/status-sm.webp" srcset="/assets/shots/v2/status-sm.webp 360w, /assets/shots/v2/status-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Status screen">
+                    </div>
+                    <div class="slide-layer" data-rooster-slide="2" data-active="false">
+                      <img class="show-light" src="/assets/shots/v2/workspace-sm.webp" srcset="/assets/shots/v2/workspace-sm.webp 360w, /assets/shots/v2/workspace-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Workspace channels in light mode">
+                      <img class="show-dark" src="/assets/shots/v2/workspace-dark-sm.webp" srcset="/assets/shots/v2/workspace-dark-sm.webp 360w, /assets/shots/v2/workspace-dark-md.webp 520w" sizes="(min-width: 880px) 220px, 110px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster Workspace channels in dark mode">
+                    </div>
+                  </div>
+                </figure>
+              </div>
+
+              <!-- Phone 3 (right, desktop & tablet only so mobile stays lean) -->
+              <div class="phone-col desktop-third arrive-phone-3" data-parallax="-40">
+                <figure class="phone-shell">
+                  <img class="show-light" src="/assets/shots/v2/rooster-ai-sm.webp" srcset="/assets/shots/v2/rooster-ai-sm.webp 360w, /assets/shots/v2/rooster-ai-md.webp 520w" sizes="220px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster AI assistant screen in light mode">
+                  <img class="show-dark" src="/assets/shots/v2/rooster-ai-dark-sm.webp" srcset="/assets/shots/v2/rooster-ai-dark-sm.webp 360w, /assets/shots/v2/rooster-ai-dark-md.webp 520w" sizes="220px" width="360" height="800" loading="lazy" decoding="async" alt="Rooster AI assistant screen in dark mode">
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Work: Ogascounty wide, Bold Petals & LettsTV side by side, each with wide + phone parallax -->
+      <section id="work" class="section-band" aria-labelledby="work-heading">
+        <div class="wrap">
+          <div class="band-head">
+            <h2 id="work-heading" class="band-title">More live products</h2>
+            <a href="/work/" class="quiet-link">All 7 projects &rarr;</a>
+          </div>
+
+          <div class="work-grid">
+            <!-- Ogascounty (wide) -->
+            <a href="/work/ogascounty" class="project-item wide" data-tint-zone="ogascounty">
+              <div class="project-plate ogas" data-parallax-group data-tilt>
+                <div class="device-pair">
+                  <figure class="desktop-shot" data-parallax="-12">
+                    <img src="/assets/shots/v2/ogascounty-640.webp" srcset="/assets/shots/v2/ogascounty-640.webp 640w, /assets/shots/ogascounty-960.webp 960w, /assets/shots/ogascounty-1600.webp 1600w" sizes="(min-width: 880px) 840px, 210px" width="960" height="600" loading="lazy" decoding="async" alt="Ogascounty desktop storefront">
+                  </figure>
+                  <figure class="mobile-shot" data-parallax="24">
+                    <img src="/assets/shots/v2/ogascounty-mobile-sm.webp" srcset="/assets/shots/v2/ogascounty-mobile-sm.webp 280w, /assets/shots/ogascounty-product-mobile.webp 390w" sizes="(min-width: 880px) 205px, 85px" width="390" height="720" loading="lazy" decoding="async" alt="Ogascounty mobile product page">
+                  </figure>
+                </div>
+              </div>
+              <div class="project-head">
+                <h3 class="project-name">Ogascounty</h3>
+                <span class="project-kind">Live online store &middot; Next.js, Stripe and Printify</span>
+              </div>
+              <p class="project-copy">
+                A worldwide faith-inspired clothing store that runs without manual order handling. Products sync straight from Printify, and an order reaches the printer only once Stripe confirms payment.
+              </p>
+            </a>
+
+            <!-- Bold Petals (side by side left) -->
+            <a href="/work/boldpetals" class="project-item" data-tint-zone="boldpetals">
+              <div class="project-plate bold" data-parallax-group data-tilt>
+                <div class="device-pair">
+                  <figure class="desktop-shot" data-parallax="-10">
+                    <img src="/assets/shots/v2/boldpetals-640.webp" srcset="/assets/shots/v2/boldpetals-640.webp 640w, /assets/shots/boldpetals-960.webp 960w, /assets/shots/boldpetals-1600.webp 1600w" sizes="(min-width: 880px) 460px, 210px" width="960" height="600" loading="lazy" decoding="async" alt="Bold Petals booking marketplace">
+                  </figure>
+                  <figure class="mobile-shot" data-parallax="20">
+                    <img src="/assets/shots/v2/boldpetals-mobile-sm.webp" srcset="/assets/shots/v2/boldpetals-mobile-sm.webp 280w, /assets/shots/boldpetals-mobile.webp 390w" sizes="(min-width: 880px) 160px, 85px" width="390" height="720" loading="lazy" decoding="async" alt="Bold Petals mobile booking screen">
+                  </figure>
+                </div>
+              </div>
+              <div class="project-head">
+                <h3 class="project-name">Bold Petals</h3>
+                <span class="project-kind">Live booking marketplace &middot; Next.js, Firebase and Paystack</span>
+              </div>
+              <p class="project-copy">
+                A beauty and wellness marketplace where customers book verified stylists and pay upfront to confirm, while vendors run schedules and payouts from their own dashboard.
+              </p>
+            </a>
+
+            <!-- LettsTV (side by side right) -->
+            <a href="/work/lettstv" class="project-item" data-tint-zone="lettstv">
+              <div class="project-plate letts" data-parallax-group data-tilt>
+                <div class="device-pair">
+                  <figure class="desktop-shot" data-parallax="-10">
+                    <img src="/assets/shots/v2/lettstv-640.webp" srcset="/assets/shots/v2/lettstv-640.webp 640w, /assets/shots/lettstv-960.webp 960w, /assets/shots/lettstv-1600.webp 1600w" sizes="(min-width: 880px) 460px, 210px" width="960" height="600" loading="lazy" decoding="async" alt="LettsTV news platform">
+                  </figure>
+                  <figure class="mobile-shot" data-parallax="20">
+                    <img src="/assets/shots/v2/lettstv-mobile-sm.webp" srcset="/assets/shots/v2/lettstv-mobile-sm.webp 280w, /assets/shots/lettstv-mobile.webp 390w" sizes="(min-width: 880px) 160px, 85px" width="390" height="720" loading="lazy" decoding="async" alt="LettsTV mobile news reader">
+                  </figure>
+                </div>
+              </div>
+              <div class="project-head">
+                <h3 class="project-name">LettsTV</h3>
+                <span class="project-kind">Live news platform &middot; Next.js, React and Node.js</span>
+              </div>
+              <p class="project-copy">
+                A news site powered by an AI editorial panel that drafts and checks stories automatically, pausing sensitive articles so a human editor has the final say.
+              </p>
+            </a>
+          </div>
+
+          <!-- Three short rows underneath -->
+          <div class="short-rows">
+            <a href="/work/freya" class="short-row">
+              <span class="short-name">FREYA</span>
+              <span class="short-desc">Open-source desktop AI assistant in Go that writes a website, checks every link and image, fixes broken markup and opens the finished page.</span>
+              <span class="freya-pair" aria-hidden="true">
+                <img src="/assets/shots/freya-built-plant-nursery.webp" width="58" height="36" loading="lazy" decoding="async" alt="">
+                <img src="/assets/shots/freya-built-crumb-and-crust-bakery.webp" width="58" height="36" loading="lazy" decoding="async" alt="">
+              </span>
+            </a>
+            <a href="/work/otesc-store" class="short-row">
+              <span class="short-name">OTESC Store</span>
+              <span class="short-desc">A commerce marketplace with separate apps for shoppers, sellers, delivery riders and admins. Seven apps sharing one Go backend.</span>
+              <span class="short-status">In development</span>
+            </a>
+            <a href="/work/postal" class="short-row">
+              <span class="short-name">Postal</span>
+              <span class="short-desc">A free Buffer alternative built with Go, PostgreSQL and Redis that publishes scheduled posts on time without ever posting twice.</span>
+              <span class="short-status">In development</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Writing & Experience -->
+      <section class="section-band" data-tint-zone="" aria-label="Writing and experience">
+        <div class="wrap notes-grid">
+          <div>
+            <div class="band-head">
+              <h2 class="band-title">Writing</h2>
+              <a href="/blog/" class="quiet-link">All posts &rarr;</a>
+            </div>
+            <ul class="line-list">
+              <li>
+                <a href="/blog/building-rooster/from-a-gemini-chatbot-to-a-shipped-app-in-five-months" class="line-row">
+                  <span class="row-title">From a Gemini chatbot to a shipped app, in five months</span>
+                  <span class="row-note">Building Rooster</span>
+                </a>
+              </li>
+              <li>
+                <a href="/blog/ai-newsroom-that-knows-when-to-ask-a-human" class="line-row">
+                  <span class="row-title">An AI newsroom that knows when to ask a human</span>
+                  <span class="row-note">LettsTV &middot; 6 min read</span>
+                </a>
+              </li>
+              <li>
+                <a href="/blog/selling-clothes-that-dont-exist-yet" class="line-row">
+                  <span class="row-title">Selling clothes that don&rsquo;t exist yet</span>
+                  <span class="row-note">Ogascounty &middot; 4 min read</span>
+                </a>
+              </li>
+              <li>
+                <a href="/blog/when-the-free-plan-runs-out" class="line-row">
+                  <span class="row-title">When the free plan runs out (78% off the hosting bill)</span>
+                  <span class="row-note">Hosting &middot; 5 min read</span>
+                </a>
+              </li>
+              <li>
+                <a href="/journey" class="line-row">
+                  <span class="row-title">From building screens to designing systems</span>
+                  <span class="row-note">Long read</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="band-head">
+              <h2 class="band-title">Experience</h2>
+              <a href="/about" class="quiet-link">More about me &rarr;</a>
+            </div>
+            <ol class="line-list">
+              <li class="line-row">
+                <span class="row-title">AI Engineer <span class="row-org">at an AI company in Lagos</span></span>
+                <span class="row-note">Jul 2025 to now</span>
+              </li>
+              <li class="line-row">
+                <span class="row-title">Full-Stack Engineer <span class="row-org">at OTESC</span></span>
+                <span class="row-note">2023 to now</span>
+              </li>
+              <li class="line-row">
+                <span class="row-title">Backend Engineer <span class="row-org">at Food Surplus Limited</span></span>
+                <span class="row-note">2025 &middot; contract</span>
+              </li>
+              <li class="line-row">
+                <span class="row-title">Mobile App Developer, Intern <span class="row-org">at Bincom Dev Center</span></span>
+                <span class="row-note">2022 to 2023</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Sign-off (ONE main button) -->
+      <section class="section-band" aria-labelledby="closing-title">
+        <div class="wrap closing-grid">
+          <div>
+            <h2 id="closing-title" class="closing-h2">Have something in mind? Write to me directly.</h2>
+            <p class="closing-copy">
+              Tell me what you are building and I will tell you honestly how I would approach it. I read every message myself, or you can see <a href="/services" style="color: var(--fg); text-underline-offset: 0.22em;">what I take on</a>.
+            </p>
+          </div>
+          <div class="closing-actions">
+            <a href="/contact" class="main-btn">Get in touch</a>
+            <a href="https://wa.me/2348113209561" target="_blank" rel="noopener" class="quiet-link">WhatsApp &nearr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p>&copy; 2026 Elijah Ogunbiyi &middot; Lagos &middot; <time data-clock>--:--</time> WAT</p>
+        <div class="footer-nav">
+          <a href="/work/">Work</a>
+          <a href="/blog/">Writing</a>
+          <a href="/services">Services</a>
+          <a href="/about">About</a>
+          <a href="/journey">Journey</a>
+          <a href="/contact">Contact</a>
+          <a href="#top">Top &uarr;</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/directions/motion.js" defer></script>
+</body>
+</html>
