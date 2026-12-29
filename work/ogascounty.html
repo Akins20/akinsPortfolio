@@ -290,52 +290,60 @@
 
             <h2>What I built</h2>
             <p>
-              I built the store from top to bottom: the storefront, an Android app, and one API that serves both. Nothing is printed until someone buys it, so the whole design connects the shop, Stripe and Printify, with every order ready for the printer and final approval given from the admin tools.
+              I built the store from top to bottom: the storefront, an Android app, and one API that serves both. Nothing is printed until someone buys it, so the whole design connects the shop, Stripe and Printify, with every order ready for the printer, and the final go for printing is given by hand.
             </p>
+          </div>
+        </div>
+      </section>
 
-            <section class="how-section" aria-labelledby="how-title">
-              <h2 id="how-title">How an order reaches the printer</h2>
-              <p class="how-intro">The shop holds no stock. Its job is to connect the shopper, the payment and the printer, and to lose nothing on the way.</p>
-              <ol class="how-flow" aria-label="Order path">
-                <li class="how-flow-node">Shopper</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Store</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Stripe</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">API and database</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Printify</li>
-              </ol>
-              <ol class="how-steps">
-                <li class="how-step">
-                  <p class="how-step-plain">Products come from the printer's own catalogue.</p>
-                  <p class="how-step-tech">A job runs every six hours and copies Printify into MongoDB. Every size and colour keeps its Printify ID.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">Shoppers browse the shop's copy, so pages open fast.</p>
-                  <p class="how-step-tech">The Next.js store and the Android app read the same Node.js API. Printify is not asked while you browse.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">You pay on Stripe's page, and the shop never sees your card.</p>
-                  <p class="how-step-tech">Hosted checkout keeps card data out of the system completely.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">Only when the money has arrived does the order exist.</p>
-                  <p class="how-step-tech">Stripe's confirmation creates exactly one order, built from a copy of the bag taken when checkout started.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">The order goes to the printer, and you can follow it to your door.</p>
-                  <p class="how-step-tech">Each line carries the exact Printify product and variant. Tracking is read live from Printify, so it is never an old copy.</p>
-                </li>
-              </ol>
-              <aside class="how-choice">
-                <p class="how-choice-title">Why the order comes last</p>
-                <p class="how-choice-text">If the shop made the order first, a closed browser tab would leave an unpaid order behind. Now Stripe is the only one who can start it. If its message arrives twice there is still one order, and if saving fails, Stripe sends it again.</p>
-              </aside>
-            </section>
+      <section class="section-band how-band" aria-labelledby="how-title">
+        <div class="pad">
+          <h2 id="how-title" class="section-h2">How an order reaches the printer</h2>
+          <p class="how-intro">The shop holds no stock. Its job is to connect the shopper, the payment and the printer, and to lose nothing on the way.</p>
+          <ol class="how-flow" aria-label="Order path">
+            <li class="how-flow-node">Shopper</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Store</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Stripe</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">API and database</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Printify</li>
+          </ol>
+          <ol class="how-steps">
+            <li class="how-step">
+              <p class="how-step-plain">Products come from the printer's own catalogue.</p>
+              <p class="how-step-tech">A job runs every six hours and copies Printify into MongoDB. Every size and colour keeps its Printify ID.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">Shoppers browse the shop's copy, so pages open fast.</p>
+              <p class="how-step-tech">The Next.js store and the Android app read the same Node.js API. Printify is not asked while you browse.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">You pay on Stripe's page, and the shop never sees your card.</p>
+              <p class="how-step-tech">Hosted checkout keeps card data out of the system completely.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">Only when the money has arrived does the order exist.</p>
+              <p class="how-step-tech">Stripe's confirmation creates exactly one order, built from a copy of the bag taken when checkout started.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">The order goes to the printer, and you can follow it to your door.</p>
+              <p class="how-step-tech">Each line carries the exact Printify product and variant. Tracking is read live from Printify, so it is never an old copy.</p>
+            </li>
+          </ol>
+          <div class="how-choice">
+            <h3 class="how-choice-title">Why the order comes last</h3>
+            <p class="how-choice-text">If the shop made the order first, a closed browser tab would leave an unpaid order behind. Now Stripe is the only one who can start it. If its message arrives twice there is still one order, and if saving fails, Stripe sends it again.</p>
+          </div>
+        </div>
+      </section>
 
-            <h2>For shoppers</h2>
+      <section class="section-band">
+        <div class="pad">
+          <div class="prose-case">
+            <h2 style="margin-top: 0;">For shoppers</h2>
             <p>
               Search, categories and gift ideas, a bag that follows you from browsing as a guest to signing in, and an account with order history and tracking. Shipping is folded into every price so there are no surprises at checkout, and public tracking shows only status and shipments, never a customer&rsquo;s name or address.
             </p>

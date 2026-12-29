@@ -318,50 +318,58 @@
               <li>Show her work in a window of her own, where her thinking and every tool call stream in as they happen.</li>
               <li>Around 150 tools in all, plus voice input and spoken replies.</li>
             </ul>
+          </div>
+        </div>
+      </section>
 
-            <section class="how-section" aria-labelledby="how-title">
-              <h2 id="how-title">How FREYA gets something done</h2>
-              <p class="how-intro">The language model decides what to do next. Everything around it makes sure that is safe, and that it really happened.</p>
-              <ol class="how-flow" aria-label="FREYA execution flow">
-                <li class="how-flow-node">You</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">FREYA</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Guard</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Tools</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Checks</li>
-              </ol>
-              <ol class="how-steps">
-                <li class="how-step">
-                  <p class="how-step-plain">You type or talk, in her window or in a terminal.</p>
-                  <p class="how-step-tech">One background process owns the conversation. The window, the terminal and the voice are only ways in.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">She picks the tools the job needs.</p>
-                  <p class="how-step-tech">A tool search finds the right ones, so the model does not have to choose from all of them every time.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">Every action goes past a guard first.</p>
-                  <p class="how-step-tech">Each one is allowed, shown to you with a preview, or refused. Some actions stay refused even if you say yes.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">She checks the result instead of believing it.</p>
-                  <p class="how-step-tech">Writing a page returns the number of dead links in it, at that moment, to the model that wrote it.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">She is only done when the checks say so.</p>
-                  <p class="how-step-tech">The finish is a condition in the program and not a sentence from the model.</p>
-                </li>
-              </ol>
-              <aside class="how-choice">
-                <p class="how-choice-title">Why one process owns the memory</p>
-                <p class="how-choice-text">Two assistants writing in one diary would mix up each other's pages. So a second window opens the conversation that is already running, and never starts another one.</p>
-              </aside>
-            </section>
+      <section class="section-band how-band" aria-labelledby="how-title">
+        <div class="pad">
+          <h2 id="how-title" class="section-h2">How FREYA gets something done</h2>
+          <p class="how-intro">The language model decides what to do next. Everything around it makes sure that is safe, and that it really happened.</p>
+          <ol class="how-flow" aria-label="FREYA execution flow">
+            <li class="how-flow-node">You</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">FREYA</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Guard</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Tools</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Checks</li>
+          </ol>
+          <ol class="how-steps">
+            <li class="how-step">
+              <p class="how-step-plain">You type or talk, in her window or in a terminal.</p>
+              <p class="how-step-tech">One background process owns the conversation. The window, the terminal and the voice are only ways in.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">She picks the tools the job needs.</p>
+              <p class="how-step-tech">A tool search finds the right ones, so the model does not have to choose from all of them every time.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">Every action goes past a guard first.</p>
+              <p class="how-step-tech">Each one is allowed, shown to you with a preview, or refused. Some actions stay refused even if you say yes.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">She checks the result instead of believing it.</p>
+              <p class="how-step-tech">Writing a page returns the number of dead links in it, at that moment, to the model that wrote it.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">She is only done when the checks say so.</p>
+              <p class="how-step-tech">The finish is a condition in the program and not a sentence from the model.</p>
+            </li>
+          </ol>
+          <div class="how-choice">
+            <h3 class="how-choice-title">Why one process owns the memory</h3>
+            <p class="how-choice-text">Two assistants writing in one diary would mix up each other's pages. So a second window opens the conversation that is already running, and never starts another one.</p>
+          </div>
+        </div>
+      </section>
 
-            <h2>Careful with your stuff</h2>
+      <section class="section-band">
+        <div class="pad">
+          <div class="prose-case">
+            <h2 style="margin-top: 0;">Careful with your stuff</h2>
             <p>
               Anything that cannot be undone asks you first, in her window, with a preview of exactly what will change. For the really serious actions a quick yes is not enough. You have to type the word out.
             </p>

@@ -296,50 +296,58 @@
               <img src="/assets/shots/v3/boldpetals-vendors-640.webp" srcset="/assets/shots/v3/boldpetals-vendors-640.webp 640w, /assets/shots/v3/boldpetals-vendors-960.webp 960w, /assets/shots/v3/boldpetals-vendors-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 92vw" width="960" height="600" loading="lazy" decoding="async" alt="Four beauty businesses with photos of their work, next to the filters" class="shot">
               <figcaption>Four beauty businesses with photos of their work, next to the filters.</figcaption>
             </figure>
+          </div>
+        </div>
+      </section>
 
-            <section class="how-section" aria-labelledby="how-title">
-              <h2 id="how-title">How a booking works</h2>
-              <p class="how-intro">Two kinds of people use one platform: the customer who wants a time, and the vendor who has to be able to trust the calendar.</p>
-              <ol class="how-flow" aria-label="Booking path">
-                <li class="how-flow-node">Customer</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Website</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Paystack</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Firebase</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Vendor dashboard</li>
-              </ol>
-              <ol class="how-steps">
-                <li class="how-step">
-                  <p class="how-step-plain">Customers and vendors each get their own kind of account.</p>
-                  <p class="how-step-tech">Firebase Auth with two user types. Rules on the database let vendors change only their own services and products.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">You search by category and place, and pages are ready when they open.</p>
-                  <p class="how-step-tech">Next.js renders the listings on the server from Firestore.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">The calendar shows which times are still free. You pick one and pay, and the booking is confirmed.</p>
-                  <p class="how-step-tech">Free times are the vendor's opening hours minus what is already booked. Paystack takes the payment before the booking is stored.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">When two orders come in at the same moment, the stock count stays right.</p>
-                  <p class="how-step-tech">Stock is taken off in a transaction per product. The order, the customer and the vendor are then saved in one batch.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">Customer and vendor can talk to each other.</p>
-                  <p class="how-step-tech">Messages run on Firebase's Realtime Database, apart from the bookings.</p>
-                </li>
-              </ol>
-              <aside class="how-choice">
-                <p class="how-choice-title">Why there is no server to look after</p>
-                <p class="how-choice-text">The site runs on functions that start when somebody needs them, and Firebase keeps the data. A small business gets a platform that nobody has to restart at night. The price is planning every search ahead, because Firestore only answers questions it has an index for.</p>
-              </aside>
-            </section>
+      <section class="section-band how-band" aria-labelledby="how-title">
+        <div class="pad">
+          <h2 id="how-title" class="section-h2">How a booking works</h2>
+          <p class="how-intro">Two kinds of people use one platform: the customer who wants a time, and the vendor who has to be able to trust the calendar.</p>
+          <ol class="how-flow" aria-label="Booking path">
+            <li class="how-flow-node">Customer</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Website</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Paystack</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Firebase</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Vendor dashboard</li>
+          </ol>
+          <ol class="how-steps">
+            <li class="how-step">
+              <p class="how-step-plain">Customers and vendors each get their own kind of account.</p>
+              <p class="how-step-tech">Firebase Auth with two user types. Rules on the database let vendors change only their own services and products.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">You search by category and place, and pages are ready when they open.</p>
+              <p class="how-step-tech">Next.js renders the listings on the server from Firestore.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">The calendar shows which times are still free. You pick one and pay, and the booking is confirmed.</p>
+              <p class="how-step-tech">Free times are the vendor's opening hours minus what is already booked. Paystack takes the payment before the booking is stored.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">When two orders come in at the same moment, the stock count stays right.</p>
+              <p class="how-step-tech">Stock is taken off in a transaction per product. The order, the customer and the vendor are then saved in one batch.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">Customer and vendor can talk to each other.</p>
+              <p class="how-step-tech">Messages run on Firebase's Realtime Database, apart from the bookings.</p>
+            </li>
+          </ol>
+          <div class="how-choice">
+            <h3 class="how-choice-title">Why there is no server to look after</h3>
+            <p class="how-choice-text">The site runs on functions that start when somebody needs them, and Firebase keeps the data. A small business gets a platform that nobody has to restart at night. The price is planning every search ahead, because Firestore only answers questions it has an index for.</p>
+          </div>
+        </div>
+      </section>
 
-            <h2>Payments</h2>
+      <section class="section-band">
+        <div class="pad">
+          <div class="prose-case">
+            <h2 style="margin-top: 0;">Payments</h2>
             <p>
               A booking is paid for when it is made, through Paystack, and Mastercard, Visa and Verve cards all work. The checkout script loads after the page itself, so it never slows down the first view.
             </p>

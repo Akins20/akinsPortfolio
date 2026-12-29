@@ -338,50 +338,58 @@
             <p>
               Most of the wait turned out to be on the phone itself, where the app was reading through its whole message store to find one chat. Now it goes straight to the right place. The server moved to a bigger machine as well, and three copies of it share the work behind a load balancer, so one can be updated while the others keep going.
             </p>
+          </div>
+        </div>
+      </section>
 
-            <section class="how-section" aria-labelledby="how-title">
-              <h2 id="how-title">How a message travels</h2>
-              <p class="how-intro">A message should arrive quickly, arrive once, and still be there if your friend's phone was off.</p>
-              <ol class="how-flow" aria-label="Message path">
-                <li class="how-flow-node">Your phone</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Load balancer</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Three servers</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Database</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Your friend's phone</li>
-              </ol>
-              <ol class="how-steps">
-                <li class="how-step">
-                  <p class="how-step-plain">Your phone locks a personal chat before it leaves.</p>
-                  <p class="how-step-tech">End-to-end encrypted on the device. The server passes on sealed messages it cannot read.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">Whichever of the three servers is free takes it.</p>
-                  <p class="how-step-tech">Three copies of one Go service behind a load balancer. Each copy holds its own WebSocket connections.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">It is saved first, and then your friend is told.</p>
-                  <p class="how-step-tech">The database is the only truth. Redis carries events between the copies and holds nothing that has to survive a restart.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">If your friend's phone is asleep, a push wakes it and it picks up what it missed.</p>
-                  <p class="how-step-tech">A client that lost its connection catches up from the database, so a dropped event never means a lost message.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">Calls go straight from phone to phone where the network allows it.</p>
-                  <p class="how-step-tech">WebRTC carries sound and video. The server only introduces the two phones, and exactly one copy owns each call.</p>
-                </li>
-              </ol>
-              <aside class="how-choice">
-                <p class="how-choice-title">Why three copies</p>
-                <p class="how-choice-text">I can update one while the other two keep going, so a release goes out while people keep chatting. The price is that the copies have to agree on who holds which call, and that is what Redis is for.</p>
-              </aside>
-            </section>
+      <section class="section-band how-band" aria-labelledby="how-title">
+        <div class="pad">
+          <h2 id="how-title" class="section-h2">How a message travels</h2>
+          <p class="how-intro">A message should arrive quickly, arrive once, and still be there if your friend's phone was off.</p>
+          <ol class="how-flow" aria-label="Message path">
+            <li class="how-flow-node">Your phone</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Load balancer</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Three servers</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Database</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Your friend's phone</li>
+          </ol>
+          <ol class="how-steps">
+            <li class="how-step">
+              <p class="how-step-plain">Your phone locks a personal chat before it leaves.</p>
+              <p class="how-step-tech">End-to-end encrypted on the device. The server passes on sealed messages it cannot read.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">Whichever of the three servers is free takes it.</p>
+              <p class="how-step-tech">Three copies of one Go service behind a load balancer. Each copy holds its own WebSocket connections.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">It is saved first, and then your friend is told.</p>
+              <p class="how-step-tech">The database is the only truth. Redis carries events between the copies and holds nothing that has to survive a restart.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">If your friend's phone is asleep, a push wakes it and it picks up what it missed.</p>
+              <p class="how-step-tech">A client that lost its connection catches up from the database, so a dropped event never means a lost message.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">Calls go straight from phone to phone where the network allows it.</p>
+              <p class="how-step-tech">WebRTC carries sound and video. The server only introduces the two phones, and exactly one copy owns each call.</p>
+            </li>
+          </ol>
+          <div class="how-choice">
+            <h3 class="how-choice-title">Why three copies</h3>
+            <p class="how-choice-text">I can update one while the other two keep going, so a release goes out while people keep chatting. The price is that the copies have to agree on who holds which call, and that is what Redis is for.</p>
+          </div>
+        </div>
+      </section>
 
-            <h2>Tech</h2>
+      <section class="section-band">
+        <div class="pad">
+          <div class="prose-case">
+            <h2 style="margin-top: 0;">Tech</h2>
             <p>Kotlin, Jetpack Compose, Android, Go, PostgreSQL, WebRTC, Gemini</p>
           </div>
         </div>

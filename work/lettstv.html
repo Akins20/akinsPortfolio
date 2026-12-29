@@ -297,52 +297,60 @@
               <img src="/assets/shots/v3/lettstv-sports-640.webp" srcset="/assets/shots/v3/lettstv-sports-640.webp 640w, /assets/shots/v3/lettstv-sports-960.webp 960w, /assets/shots/v3/lettstv-sports-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 210px" width="960" height="600" loading="lazy" decoding="async" alt="The sports page with a celebrating team in the lead story" class="shot">
               <figcaption>The sports page with a celebrating team in the lead story.</figcaption>
             </figure>
+          </div>
+        </div>
+      </section>
 
-            <section class="how-section" aria-labelledby="how-title">
-              <h2 id="how-title">How a story moves through the newsroom</h2>
-              <p class="how-intro">Every role in the newsroom is its own small worker. They never call each other. They pass stories along on a message bus.</p>
-              <ol class="how-flow" aria-label="Newsroom pipeline">
-                <li class="how-flow-node">Scouts</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Triage</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Reporter</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">Four editors</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">A person</li>
-                <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
-                <li class="how-flow-node">The site</li>
-              </ol>
-              <ol class="how-steps">
-                <li class="how-step">
-                  <p class="how-step-plain">Scouts watch the news feeds and hand in what is new.</p>
-                  <p class="how-step-tech">Every stage listens to its own RabbitMQ queue on one shared exchange.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">Triage throws out what the site already has.</p>
-                  <p class="how-step-tech">The cheapest checks run first. Then stories are compared by meaning, so a reworded copy is caught too.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">A reporter writes the draft, and four editors read it at the same time.</p>
-                  <p class="how-step-tech">Facts, law, style and search run in parallel. Their notes come back as one rewrite request.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">Sensitive stories wait for a person.</p>
-                  <p class="how-step-tech">If the fact or legal check cannot run, the story stops. If style or search fails, it goes on.</p>
-                </li>
-                <li class="how-step">
-                  <p class="how-step-plain">What gets published is an ordinary post.</p>
-                  <p class="how-step-tech">Caching, notifications and search treat it like any other article, because it takes the same road as one.</p>
-                </li>
-              </ol>
-              <aside class="how-choice">
-                <p class="how-choice-title">Why a message bus</p>
-                <p class="how-choice-text">Any stage can be stopped, restarted or run twice without touching the site, and when a worker dies its story goes back in the queue. One ledger counts every paid AI call and refuses the next one when the day's budget is gone.</p>
-              </aside>
-            </section>
+      <section class="section-band how-band" aria-labelledby="how-title">
+        <div class="pad">
+          <h2 id="how-title" class="section-h2">How a story moves through the newsroom</h2>
+          <p class="how-intro">Every role in the newsroom is its own small worker. They never call each other. They pass stories along on a message bus.</p>
+          <ol class="how-flow" aria-label="Newsroom pipeline">
+            <li class="how-flow-node">Scouts</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Triage</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Reporter</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">Four editors</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">A person</li>
+            <li class="how-flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></li>
+            <li class="how-flow-node">The site</li>
+          </ol>
+          <ol class="how-steps">
+            <li class="how-step">
+              <p class="how-step-plain">Scouts watch the news feeds and hand in what is new.</p>
+              <p class="how-step-tech">Every stage listens to its own RabbitMQ queue on one shared exchange.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">Triage throws out what the site already has.</p>
+              <p class="how-step-tech">The cheapest checks run first. Then stories are compared by meaning, so a reworded copy is caught too.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">A reporter writes the draft, and four editors read it at the same time.</p>
+              <p class="how-step-tech">Facts, law, style and search run in parallel. Their notes come back as one rewrite request.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">Sensitive stories wait for a person.</p>
+              <p class="how-step-tech">If the fact or legal check cannot run, the story stops. If style or search fails, it goes on.</p>
+            </li>
+            <li class="how-step">
+              <p class="how-step-plain">What gets published is an ordinary post.</p>
+              <p class="how-step-tech">Caching, notifications and search treat it like any other article, because it takes the same road as one.</p>
+            </li>
+          </ol>
+          <div class="how-choice">
+            <h3 class="how-choice-title">Why a message bus</h3>
+            <p class="how-choice-text">Any stage can be stopped, restarted or run twice without touching the site, and when a worker dies its story goes back in the queue. One ledger counts every paid AI call and refuses the next one when the day's budget is gone.</p>
+          </div>
+        </div>
+      </section>
 
-            <figure class="phone-shot">
+      <section class="section-band">
+        <div class="pad">
+          <div class="prose-case">
+            <figure class="phone-shot" style="margin-top: 0;">
               <img src="/assets/shots/v3/lettstv-article-phone-390.webp" srcset="/assets/shots/v3/lettstv-article-phone-390.webp 390w, /assets/shots/v3/lettstv-article-phone-780.webp 780w" sizes="(min-width: 1024px) 272px, 260px" width="390" height="720" loading="lazy" decoding="async" alt="An article about smart glasses on a phone">
               <figcaption>An article about smart glasses on a phone.</figcaption>
             </figure>

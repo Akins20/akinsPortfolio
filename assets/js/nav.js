@@ -10,9 +10,17 @@ export function initNav() {
 
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
 
-  document.addEventListener('click', (e) => {
-    if (menu.open && !menu.contains(e.target)) close();
-  });
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (menu.open && !menu.contains(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    },
+    { capture: true },
+  );
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menu.open) {

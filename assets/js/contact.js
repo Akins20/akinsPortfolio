@@ -97,15 +97,21 @@ export function initContact() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       });
       const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error || `Request failed (${res.status}).`);
+      if (!res.ok) {
+        if (res.status === 400 && body.error) {
+          setStatus(form, 'error', body.error);
+          return;
+        }
+        throw new Error('send_failed');
+      }
       setStatus(form, 'idle');
       showSuccess();
       form.reset();
-    } catch (err) {
+    } catch {
       setStatus(
         form,
         'error',
-        `Sorry, the message didn’t go through (${err.message}). Please email me directly at ${SITE.email}.`,
+        `Sorry, the message didn’t go through. Please email me directly at ${SITE.email}.`,
       );
     }
   });

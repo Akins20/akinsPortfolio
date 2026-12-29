@@ -1036,7 +1036,8 @@ a.line-row:hover .row-title { color: var(--accent); }
 /* ---------- Inner Page Structure (About, Journey, Services, Contact, CV, Work, Blog) ---------- */
 
 .page-head {
-  padding: clamp(1.6rem, 3.5vw, 3.25rem) 0 clamp(1.75rem, 3.5vw, 2.75rem);
+  padding-top: clamp(1.6rem, 3.5vw, 3.25rem);
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 .page-eyebrow {
   font-size: 0.9rem;
@@ -1405,36 +1406,35 @@ textarea.field { min-height: 150px; resize: vertical; }
   width: 100%;
   height: auto;
 }
-.how-section {
-  margin-top: 3rem;
+.how-band {
+  border-top: 1px solid var(--line);
 }
 .how-intro {
-  margin-top: 0.6rem;
+  margin-top: 0.65rem;
   color: var(--muted);
   max-width: 60ch;
 }
 .prose-case .how-flow,
 .how-flow {
-  margin-top: 1.35rem;
+  margin-top: 1.75rem;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.4rem;
-  padding: 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  gap: 0.45rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   list-style: none;
 }
 .how-flow-node {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: var(--bg);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
@@ -1452,66 +1452,74 @@ textarea.field { min-height: 150px; resize: vertical; }
   height: 16px;
   transform: rotate(90deg);
 }
-@media (min-width: 720px) {
-  .prose-case .how-flow,
-  .how-flow {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 1.15rem 1rem;
-  }
-  .how-flow-node {
-    flex: 1 1 0;
-    min-height: 46px;
-    padding: 0.55rem 0.5rem;
-    font-size: 0.84rem;
-  }
-  .how-flow-arrow svg {
-    transform: rotate(0deg);
-  }
-}
 .prose-case .how-steps,
 .how-steps {
-  margin-top: 1.35rem;
-  border-top: 1px solid var(--line);
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   list-style: none;
   padding: 0;
   gap: 0;
 }
 .how-step {
   display: grid;
+  align-content: start;
   gap: 0.3rem;
-  padding: 1.05rem 0;
+  padding: 1.15rem 0;
   border-bottom: 1px solid var(--line);
 }
 .how-step-plain {
-  font-size: 1.02rem;
-  line-height: 1.55;
+  font-size: 1.03rem;
+  line-height: 1.5;
   font-weight: 500;
   color: var(--fg);
 }
 .how-step-tech {
-  font-size: 0.9rem;
+  font-size: 0.9125rem;
   line-height: 1.55;
   color: var(--subtle);
 }
 .how-choice {
-  margin-top: 1.5rem;
-  padding: 1rem 1.25rem;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 10px 10px 0;
-  background: var(--surface);
+  margin-top: 2.25rem;
+  max-width: 62ch;
 }
 .how-choice-title {
-  font-size: 0.95rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
   font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--fg);
 }
 .how-choice-text {
-  margin-top: 0.35rem;
-  font-size: 0.94rem;
-  line-height: 1.62;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.68;
   color: var(--muted);
+}
+@media (min-width: 720px) {
+  .prose-case .how-flow,
+  .how-flow {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 1.5rem 0;
+  }
+  .how-flow-node {
+    flex: 1 1 0;
+    min-height: 52px;
+    padding: 0.65rem 0.65rem;
+    font-size: 0.925rem;
+  }
+  .how-flow-arrow svg {
+    transform: rotate(0deg);
+  }
+}
+@media (min-width: 860px) {
+  .prose-case .how-steps,
+  .how-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .arch-pulse {
