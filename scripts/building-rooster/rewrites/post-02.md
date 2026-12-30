@@ -1,7 +1,7 @@
 Title: Why Rooster avoids Android Accessibility automation
 Hook: I rejected Android Accessibility automation for Rooster in July and again in November. I built my own tools and used official APIs instead.
 
-Before Rooster had any messaging features, there were two ways to build an AI assistant for Android. I called them Model A and Model B. The choice between them set the boundaries for every tool I built after that.
+Before Rooster had any messaging features, there were two ways to build an AI assistant for Android. I called them Model A and Model B. Every tool I have built since follows from that choice.
 
 ## Why I turned down Model B
 
@@ -11,7 +11,7 @@ Google Play does not allow Accessibility services for an AI that acts by itself,
 
 ## Choosing Model A
 
-Model A meant building first-party features inside my own app and reaching outside services only through supported doors. That meant official APIs, OAuth for scoped account sign-in, and MCP, a newer standard for connecting AI assistants to outside tools.
+Model A meant building the features inside my own app. For outside services it could use only what they officially offer: their APIs, OAuth for signing in with limited rights, and MCP, a newer standard for connecting AI assistants to outside tools.
 
 That choice meant far more work upfront, and I could not ride on another app's existing network of users. In exchange, no feature depends on a permission Android or Google Play can revoke, and nothing breaks when someone else moves a button.
 

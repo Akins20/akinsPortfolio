@@ -113,7 +113,7 @@
   "title": "Getting back in after a reinstall on your only phone",
   "slug": "approve-from-your-old-device-but-it-was-the-only-phone",
   "path": "/blog/building-rooster/approve-from-your-old-device-but-it-was-the-only-phone",
-  "mins": 4,
+  "mins": 3,
   "hook": "After a reinstall, Rooster asked me to approve the phone from the one I had just wiped. The server now recognises the same phone and releases lost keys."
  },
  {

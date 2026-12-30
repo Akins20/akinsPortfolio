@@ -166,7 +166,7 @@
         "dateModified": "2027-06-11",
         "inLanguage": "en",
         "keywords": "on-device-ml, privacy, android, low-end",
-        "wordCount": 631,
+        "wordCount": 623,
         "articleSection": "Android, on-device models and working alone",
         "image": "https://elijahogunbiyi.com/blog/og/on-device-intelligence-for-the-phones-the-flagships-forgot.jpg",
         "author": {
@@ -342,7 +342,7 @@
 <p>The new code is in the package <code>app/learn/</code>. It consists of plain Kotlin and a few small classifiers, programs that sort text into groups such as scam or normal. Each number in them is stored in one byte, so a classifier takes only a few kilobytes. Phones are sorted into tiers, and the smallest get the Kotlin part only.</p>
 <h2>Rules I set first</h2>
 <p>Everything the phone learns is in one encrypted file, <code>learned.db</code>, locked with SQLCipher and a key from the Android Keystore. The file is excluded from backups and sync. Scores and predictions are never part of a report from the app, and “Forget” deletes the file.</p>
-<p>A model may quieten a notification or show a warning. It may not send, block, delete or report anything on its own.</p>
+<p>The most a model may do on its own is quieten a notification or show a warning.</p>
 <h2>The first wave</h2>
 <p>Scam warnings went in on 24 November at 10:54. Quick replies made from your own words, one tip a day and a ranking for stickers and reactions followed.</p>
 <p>On 26 November I added a trained scam classifier, close-contact priority when other signals are equal, and quieter notifications for chats you never open. Smart downloads learn which chats’ photos and videos you look at. There were also topic suggestions for posts and a light reordering of the Feed. The scam model can be updated as a signed download, because app releases are monthly.</p>
@@ -350,8 +350,8 @@
 <p>A prompt that questioned hurtful comments was built and removed after twenty-five minutes. I cancelled a blur for explicit images before building it. Sticker labels went too, because the labels a phone gives a cartoon rarely match what people type.</p>
 <p>On the last day a review found that six data stores treated an unreadable file as an empty one and could have overwritten what they had learned. They now save only after a successful read.</p>
 <h2>Limits</h2>
-<p>I get no usage figures back from users. I use each phase myself for a week on test phones, and a debug page on the tester’s phone shows how often the top three replies were right and how many warnings were marked “Not a scam”. A cloud model would be more accurate. Features that need a full language model do not run on these phones.</p>
-<p>At the time of the plan the app targeted Android 16, supported Android 8 and later, had its message database at version 60, and the arm64 debug build was 76.7 MB.</p>
+<p>I get no usage figures back from users. I use each phase myself for a week on test phones, and a debug page on the tester’s phone shows how often the top three replies were right and how many warnings were marked “Not a scam”. These small models are less accurate than one in the cloud would be, and anything that needs a full language model cannot run on these phones.</p>
+<p>When I wrote the plan, the app supported Android 8 and later and its debug build for arm64 phones was 76.7 MB.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>on-device-ml</li><li>privacy</li><li>android</li><li>low-end</li></ul>
       </div>

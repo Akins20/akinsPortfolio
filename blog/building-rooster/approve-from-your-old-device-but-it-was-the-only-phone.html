@@ -166,7 +166,7 @@
         "dateModified": "2027-01-25",
         "inLanguage": "en",
         "keywords": "account-recovery, key-management, server-protocol, e2e-encryption",
-        "wordCount": 741,
+        "wordCount": 697,
         "articleSection": "End-to-end encryption and storage",
         "image": "https://elijahogunbiyi.com/blog/og/approve-from-your-old-device-but-it-was-the-only-phone.jpg",
         "author": {
@@ -328,7 +328,7 @@
           <div>
             <p class="part-kicker">Building Rooster · Part 1: Encryption</p>
             <h1 class="page-h1">Getting back in after a reinstall on your only phone</h1>
-            <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-25">25 January 2027</time> · 4 min read · Post 13 of 85</p>
+            <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-25">25 January 2027</time> · 3 min read · Post 13 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div>
         </div>
@@ -337,21 +337,26 @@
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>When I uninstalled and reinstalled Rooster on my only phone, the app did not recognise the phone. It told me to approve the new device from my old phone, which was the same phone I had just wiped. My encrypted cloud drive was also unreachable because its master key had lived only on the copy I deleted.</p>
-<h2>Rejecting a single-device lock</h2>
-<p>In my notes on 30 October, my first instinct was a single-device lock that forbade two phones on one account. I even wrote down that WhatsApp would not allow two phones either. Checking showed I was wrong on both counts. WhatsApp has allowed up to four companion devices alongside a phone since 2021. More importantly, a device lock would not save keys wiped by an uninstall, and it would break the cloud drive’s recovery path where one approved phone vouches for another.</p>
-<h2>Install hints and key release</h2>
-<p>I split the reinstall fix into two parts and built both in a day.</p>
-<p>First, an uninstalled copy had stayed listed as active for 45 days until the server’s stale-device sweep retired it. Senders kept sealing messages to it, and the fresh install asked it for approval. Each phone now sends an install hint, an HMAC of Android’s per-app device ID mixed with the account ID. An HMAC is a keyed one-way fingerprint, so the server sees when the same install returns without learning the raw ID, and the hint is never shown. When a reinstall sends the same hint, the server retires the earlier copy with the reason “replaced”.</p>
-<p>Second, an account pinned its master key first-writer-wins with no way to replace an orphaned key. A new server route now lets an approved phone release a master key that no phone holds, or just the history root for chat backups. Normal first-writer-wins setup can then mint a fresh key. Nothing is wiped right away. The old key record, its escrowed copy and the backup pointer stay parked for 30 days, and backup files stay pinned while they wait.</p>
-<p>The server refuses release if any other phone that might hold the key was seen in the last 7 days, whether listed or retired. It ignores this phone’s own earlier copies, phones the owner removed and installs marked “replaced”. An endpoint tells the app which phone blocks release and until when. On sign-in, the app now picks one of four routes: approve from another phone, approve or use the recovery phrase, use the phrase, or set up as new.</p>
-<h2>Fifteen review defects behind green tests</h2>
-<p>That first version passed every test I had. Two independent reviews then found 15 real defects. In the worst one, a phone could keep using a key that the account had already replaced, or the account could point to a key that no phone had. Both lose the cloud drive.</p>
-<p>The fix had to run on both sides. Each phone now checks its local key against the account’s pinned key at least every 10 minutes. If a key was released, the phone sets it aside instead of sealing with it. On the server, the 7-day guard checks recently seen phones, including retired ones. A check on live phones alone fails because “set up as new” retires other phones right before release, so no live phones would be left to check.</p>
-<p>I kept cloud drive and chat backups end-to-end encrypted over a server-held key or a password-derived key. Recovery therefore works only through another phone or the recovery phrase. The reinstall flow also could not be tested on an emulator, and the server routes had to deploy before the app shipped.</p>
+<p>I reinstalled Rooster on the only phone I had, and the app treated it as a new one. It asked me to approve it from my old phone, which was the same phone before the reinstall. My encrypted cloud drive was closed as well, because the master key for it had been stored only in the copy I had just deleted.</p>
+<h2>Why I did not lock accounts to one phone</h2>
+<p>My notes from 30 October say that an account should only ever be active on one phone, and that WhatsApp does it the same way. When I looked it up, WhatsApp had allowed up to four extra devices since 2021.</p>
+<p>A lock would not have helped me either. Uninstalling the app deletes the keys, whether or not there is a second phone. The cloud drive also needs that second phone, since an approved phone is what lets a new one in.</p>
+<h2>Recognising the same phone</h2>
+<p>The deleted copy stayed on my account as an active phone for 45 days, until the server’s clean-up removed it. During that time people’s apps kept encrypting messages for it, and my new install was told to ask it for approval.</p>
+<p>Each phone now sends the server an install hint. It is made from Android’s ID for the app on that phone and the account ID, using a keyed one-way function called an HMAC. The server can see that the same phone has come back and cannot work out the ID behind the hint. When that happens, it retires the old copy and marks it “replaced”.</p>
+<h2>Replacing a lost key</h2>
+<p>The first phone on an account sets the master key, and there was no way to change it later. If no phone had the key any more, the drive stayed closed.</p>
+<p>An approved phone can now ask the server to release such a key, or only the one for chat backups, and then set a new one. The server keeps the old key record and the backup files for another 30 days.</p>
+<p>It refuses if any other phone that might still have the key was seen in the last 7 days, even one that has been retired. Earlier copies of the same phone and phones the owner removed do not count. The app can ask which phone is in the way and until when.</p>
+<p>At sign-in the app now chooses between four ways in. You approve from another phone, you approve or type the recovery phrase, you type the phrase, or you set the phone up as new.</p>
+<h2>Fifteen faults the tests had missed</h2>
+<p>All my tests passed. I then had the code reviewed twice, independently, and the reviews found 15 faults. The worst could lose the cloud drive for good. The key on the phone and the key on the account could stop matching, and the app showed no error.</p>
+<p>Phones now compare their key with the account’s at least every 10 minutes, and put a released key aside instead of encrypting with it. On the server I had to count retired phones too. “Set up as new” retires all other phones just before the release, so a check of active phones would find none.</p>
+<p>I could have made recovery easier by keeping a key on the server or deriving it from the password. I decided against both, to keep the drive and the backups end-to-end encrypted. You get back in with another phone or with the recovery phrase.</p>
+<p>A reinstall cannot be tested on the emulator, and the server part had to be live before the app was released.</p>
 <h2>A forgotten emulator</h2>
-<p>On 17 November I hit one more problem on my own account. The day before, I had made the recovery phrase optional so a password alone could get you back in. After reinstalling, the app still asked me for the phrase. A forgotten emulator that had not run for weeks was still listed on my account and counted as an approver.</p>
-<p>Only a phone heard from in the last 7 days now counts as able to approve, which matches the server’s release guard. When another active phone exists, sign-in leads with phone approval and offers password-only setup. That same day I settled recovery for good as another phone or the phrase. That closed out both server-held keys and Android Block Store, Google’s screen-lock key transfer service.</p>
+<p>On 16 November I made the recovery phrase optional, so that a password is enough to get back in. The next day I reinstalled the app and was asked for the phrase anyway. An emulator I had not started for weeks was still on my account, and the server counted it as a phone that could approve me.</p>
+<p>A phone now has to have been seen in the last 7 days to count. If you do have another active phone, the app suggests approving from it first and also offers to set up with your password.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>account-recovery</li><li>key-management</li><li>server-protocol</li><li>e2e-encryption</li></ul>
       </div>

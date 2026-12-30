@@ -1,19 +1,19 @@
 Title: Building and testing the backend before any UI
 Hook: After an earlier project broke on half-built server code, I built and tested Rooster's social and organisation backends end to end before any UI.
 
-On an earlier web portal project, I built screens over a half-finished backend. The interfaces looked done while data-model, transaction, realtime and background-job bugs stayed hidden. Fixing them later cost far more. Since then I finish and prove the full backend before building any screen on top of it.
+In an earlier project, a web portal, I built the screens while the backend was half finished. The portal looked done, but there were faults in the data model, the transactions and the background jobs that nobody could see on the screens. Fixing them later cost far more. Since then I finish and test the backend before I start on a screen.
 
 I call a backend finished when its test suites pass and the seed data can be loaded through the real services, without direct database inserts. I also run data through the live server and its background worker, which handles slow jobs like video processing. Then I check the results on the same web addresses and live connections the app will use.
 
 ## Why screens hide backend bugs
 
-When I click through a screen, I test one path with one user. Transactions, caches, realtime updates and background jobs are not part of that, so a flow can look finished while the server behind it is not.
+Clicking through a screen tests one path with one user. I don't see what happens when two people change the same thing, when a cache is out of date or when a background job stops halfway.
 
 ## Nine phases for the social backend
 
 I built the public social side in nine phases before touching any UI. It covers profiles, posts, feeds and likes. Phase 0 started on 13 August with a separate service, its own database and a health check covering both data stores. I added one protected test route and checked it over HTTPS from outside. Unauthenticated calls were refused, and a real account got through.
 
-Eight more phases followed: identity and following, media, posts, engagement, feeds, search, activity and notifications, and safety and admin tools. Each phase ended with multi-angle AI adversarial reviews. I checked every finding against the code before fixing it.
+The other eight phases covered identity and following, media, posts, engagement, feeds, search, notifications, and safety with the admin tools. At the end of each one I had AI reviewers try to break the code from several angles. I checked every finding against the code before fixing it.
 
 Those reviews caught bugs in code whose tests had already passed. In the identity phase, a 60-second cache window let a blocked person follow the user who had just blocked them. Display names also accepted invisible characters that allowed impersonation. In the media phase, abandoned video uploads never reserved quota and could fill shared disk past the 2 GB per-user limit. A video lying about its length could also tie up the server's single CPU for 15 minutes. In the engagement phase, one user could push the public share count on their own post to about 2,880 shares a day, which would skew feed ranking.
 

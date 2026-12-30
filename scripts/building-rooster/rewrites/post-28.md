@@ -17,7 +17,7 @@ At first I planned to absorb the gap until 1 January 2027, when Google's announc
 
 ## Model quirks found in testing
 
-Testing Hydrogen turned up several quirks. Both models generate hidden thinking tokens that you pay for. Passing a thinking budget of zero was accepted by Hydrogen without error while it kept thinking anyway. The lowest named thinking level, "minimal", failed with an error on both models.
+Both models generate hidden thinking tokens that you pay for. Passing a thinking budget of zero was accepted by Hydrogen without error while it kept thinking anyway. The lowest named thinking level, "minimal", failed with an error on both models.
 
 Output limits also caused blank replies. I had capped short in-chat AI comments at 1,024 tokens, and Hydrogen often returned empty text because hidden thinking used up the same allowance. I raised that cap to 4,096 tokens and set thinking to low. Hydrogen also offered only automatic caching at $0.075 per million cached tokens, with no manual cache controls.
 
@@ -27,4 +27,4 @@ Hydrogen returned on 3 December for a different feature: AI sessions, where Roos
 
 I ran Hydrogen five times on a three-turn exchange and got answers in 5 to 8 seconds every time. Sessions had spent only $0.56 in total up to that point, with $0.34 on the busiest day. On 3 December I moved sessions alone to Hydrogen while keeping the Assistant on Flash.
 
-The Assistant sends large requests all day, so the price of input matters most there. A session sends a short request while someone is waiting for the answer. At low thinking, Hydrogen still writes 450 to 560 hidden thinking tokens per reply. I have not tested a lower setting, because that needs a paid run. The comparison changes again in January 2027, when Flash doubles in price.
+I chose by request size. The Assistant sends large requests all day, and most of its cost is input. In a session the request is short and someone is waiting for the answer, so speed matters more. At low thinking, Hydrogen still writes 450 to 560 hidden thinking tokens per reply. I have not tested a lower setting, because that needs a paid run. That may change in January 2027, when Flash doubles in price.

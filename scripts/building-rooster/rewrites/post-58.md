@@ -9,7 +9,7 @@ The UI critic is a command-line program for that. It takes screenshots of the ru
 
 I first used it on 6 October, the day I rebuilt Rooster's look. It gets a brief with the product, its users, the brand colours and the priorities. The first priority is that text is readable at arm's length on a mid-range phone. It also gets a list of areas to judge, such as spacing, typography, motion and accessibility.
 
-It controls the phone through Android's `adb` tool and takes pictures with `screencap`. It finds buttons with `uiautomator`, by their visible text or their screen reader label. It does not tap fixed positions, because those break when the layout moves.
+It controls the phone and takes its pictures through Android's `adb` tool. To press a button it looks for the button's text or screen reader label with `uiautomator`, since a fixed position on the screen would be wrong as soon as the layout moves.
 
 The tool measures some things without the model: touch targets smaller than 48dp, controls without a label, and contrast, which it calculates from the pixels. It also records crashes and freezes. The model is Gemini by default, and OpenAI can be used too.
 
@@ -25,8 +25,8 @@ I told it to tap a colour swatch without a label. The tap did nothing, and the t
 
 In October and November I used it on the voice recorder, the Assistant, the Social screens and Workspace. It kept raising points I had already decided. It now reads a file with settled decisions and another with answers to its usual questions.
 
-Some of those entries correct its measurements. It had reported chat list times at 11.5sp by measuring the wrong row; they are 13sp. It measured the plain coral as the text colour, when the text uses a darker shade. It reported a white disc over Workspace as a stuck overlay, and that was the moon in my test account's background picture.
+Some of those entries correct its measurements. The times in the chat list are 13sp, but the tool had looked at the wrong row and reported 11.5sp. For coral text it had taken the plain coral, although the text uses a darker shade. In Workspace it saw a white disc and called it a stuck overlay. It was the moon in my test account's background picture.
 
 ## Publishing it
 
-The tool took many hours that I could have spent on Rooster. I run it before and after every visual change. It is on npm as an open-source package, with a skill for code editors.
+I now run the tool before and after every visual change. Anyone can install it from npm as an open-source package, and it comes with a skill for code editors.

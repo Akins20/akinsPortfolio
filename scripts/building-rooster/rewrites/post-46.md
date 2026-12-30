@@ -7,13 +7,13 @@ Because nothing is random, I can trace every position back to a few numbers. The
 
 ## The score
 
-Each score multiplies four parts. The first is interest: how well the post's hashtags match the topics you spend time on. A logarithm limits this part, so a favourite topic lifts a post without filling the feed. It cannot go below zero.
+Each score multiplies four parts. Interest is how well the post's hashtags match the topics you spend time on. A logarithm limits it, so a favourite topic lifts a post without filling the feed. It cannot go below zero.
 
-The second is engagement, which is likes, comments and shares divided by views. A small account with a well-liked post can rank above a large one. Shares count more than comments, comments more than likes, and a logarithm limits this part as well.
+Engagement is likes, comments and shares divided by views. A small account with a well-liked post can rank above a large one. Shares count more than comments, comments more than likes, and a logarithm is used here too.
 
-The third is age, which lowers the score slowly over the days, so a strong post from last week can still appear.
+Age lowers the score slowly over the days, so a strong post from last week can still appear.
 
-The fourth is novelty: posts that few people have seen get a small bonus with a fixed maximum, so it does not grow with the number of users.
+Posts that few people have seen get a small novelty bonus. It has a fixed maximum, so it does not grow with the number of users.
 
 At the end the server checks the result for "not a number" and infinity, so one bad value cannot change the order of the others.
 

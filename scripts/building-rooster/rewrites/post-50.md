@@ -17,12 +17,12 @@ Freshness was worth at most 2, for a brand new post, and fell quickly. One like 
 
 ## Why I did not sort by date
 
-Sorting by newest would have been the simplest fix. The Feed has a rule from November that close people come first: a day-old post from a saved contact ranks above a new one from someone who only shares a group with you. Sorting by date would remove that.
+Sorting by newest would have been the simplest fix, but since November the Feed has shown close people first. A day-old post from a saved contact ranks above a new one from someone who only shares a group with you. Sorting by date would have undone that.
 
 I split the posts into two groups instead. Unseen posts are ordered by closeness and then by date, and reactions do not count. Seen posts come after them and keep the full score.
 
-This is harder to read in the code than one sort. Two tests cover it: one checks that close people still come first, the other that the Feed opens on the newest unseen post.
+It takes more code than one sort. I wrote two tests for it, one for close people coming first and one for the Feed opening on the newest unseen post.
 
 ## Release
 
-The app's part shipped on 8 December in version 1.98.0. That evening I moved the code of the post screens into shared code, so the iPhone version uses the same rule. The server's part went live on 14 December, with a short note on Rooster's blog called "The Feed now opens on what's new".
+The app's part shipped on 8 December in version 1.98.0. That evening I moved the code of the post screens into shared code, so the iPhone version uses the same rule. The server's part went live on 14 December. Rooster's own blog has a short note about it, "The Feed now opens on what's new".

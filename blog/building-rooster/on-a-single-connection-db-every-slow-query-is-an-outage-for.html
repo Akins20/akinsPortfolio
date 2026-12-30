@@ -166,7 +166,7 @@
         "dateModified": "2027-03-29",
         "inLanguage": "en",
         "keywords": "performance, sqlite, database",
-        "wordCount": 470,
+        "wordCount": 467,
         "articleSection": "Backend scale and running it solo",
         "image": "https://elijahogunbiyi.com/blog/og/on-a-single-connection-db-every-slow-query-is-an-outage-for.jpg",
         "author": {
@@ -338,7 +338,7 @@
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
 <p>Rooster’s messenger keeps its data in SQLite and uses one connection to it. SQLite allows one writer at a time, so I chose a single connection to keep the code simple. The side effect is that a slow query delays everyone, because all other queries wait for it to finish.</p>
-<p>On 21 August I read the database code for the requests every user makes in every session. I looked for two things: N+1 queries, where a list is loaded with one query and then one more per item, and table scans, where the database reads every row because no index fits.</p>
+<p>On 21 August I read the database code for the requests every user makes in every session. I was looking for lists that needed one more query for every item in them, known as N+1 queries. I also looked for table scans, where the database reads every row because no index fits.</p>
 <h2>The chat list</h2>
 <p>This request was the slowest. For each conversation it asked for the members, and then asked again for your role, which the list already contained. That made one query plus two or three per conversation, each time the app started or reconnected.</p>
 <p>It now loads the members of all conversations in one query and uses the role it already has. Only a group admin costs one extra query.</p>
@@ -349,11 +349,11 @@
 <p>Server search used a pattern that starts with a wildcard, so the text can match anywhere in a message. An index cannot help with that. Each search read the entire messages table and blocked every other request until it was done.</p>
 <p>The new query starts from your memberships, the list of conversations you are in, and then reads only the messages in those. Both steps use an index. I wrote it with a <code>CROSS JOIN</code>, which in SQLite fixes the order of the tables. <code>EXPLAIN QUERY PLAN</code> shows how SQLite will run a query, and it confirmed that the messages table is no longer scanned. The results and their order are the same as before, and I did not need a new index.</p>
 <h2>Permission to post</h2>
-<p>On every message sent, the check for permission to post read the conversation twice. It now reads it once.</p>
+<p>For every message, the check whether you may post read the conversation twice, and now it reads it once.</p>
 <h2>Why there is no full-text index</h2>
 <p>SQLite has full-text search built in, called FTS5, but the server stores message bodies encrypted, so the index would contain only ciphertext. Proper search runs on the phone, where the messages are readable, and the server’s search stays limited.</p>
 <p>The first server fixes were deployed that morning, and all of it was in version 1.83.0 the same day.</p>
-<p>In November a different problem appeared on the same connection: a transaction that was never closed blocked the messenger completely.</p>
+<p>In November a transaction that was never closed blocked the messenger completely, on this same connection.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>performance</li><li>sqlite</li><li>database</li></ul>
       </div>

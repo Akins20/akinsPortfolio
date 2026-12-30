@@ -11,7 +11,7 @@ The check is a pure function called `decide`. It uses only its input, reads no d
 
 It starts from bundles, which are fixed sets of rights. Your role as owner, admin or member gives the first one. A team lead gets a lead bundle for that team and all teams below it. A team member gets a member bundle for that team only, so someone in Sales can create channels in Sales and not in Field.
 
-Grants are exceptions for one team, channel or folder, applied from the top of the organisation down. On the same level a deny beats an allow, and between levels the deeper one wins. The owner is never refused, and an inactive person is never allowed.
+A grant is an exception for one team, channel or folder. `decide` goes through the grants from the top of the organisation down, and the deepest one counts. If there are two on the same level, the one that denies wins. Whatever the grants say, the owner may do everything and a deactivated person nothing.
 
 The server asks this on almost every message, so it keeps each organisation's rules in memory with a counter. A saved change raises the counter and the next check loads the rules again, which means that most checks read nothing from the database.
 
@@ -23,11 +23,11 @@ I tested the migration on a database built the way the previous version left it,
 
 Channels owned by an organisation refuse end-to-end encrypted messages, because the organisation could not keep or export them. The tests also found two bugs before release: a new team lead was not added to the team's channels, and a channel's owner could not share the channel.
 
-Join requests are linked to a conversation. A suspension records which channels it removed someone from, so lifting it restores those and no others. Guests join one channel for 90 days, and a job every ten minutes removes expired ones. The limits of 100 members and 5 guests, as well as joining by email domain, apply only when enabled in a server setting.
+Every request to join is linked to a conversation. If a member is suspended, the server notes which channels they were removed from and puts them back in those when the suspension ends. A guest can be in one channel for 90 days, and a job that runs every ten minutes removes guests whose time is up. The limits of 100 members and 5 guests, as well as joining by email domain, apply only when enabled in a server setting.
 
 ## Retention, drive and pages
 
-Messages can be kept forever, for 90 days, for one year or for three years. A legal hold protects a person's messages in every case. Old messages are deleted in small batches, at most every six hours. The owner, and admins the owner names, can export the data. One export runs at a time, and the zip file is available for seven days.
+An organisation chooses how long messages are kept: 90 days, one year, three years or without limit. The messages of a person under legal hold stay whatever the setting is. The server deletes old messages in small batches, at most every six hours. The owner, and admins the owner names, can export the data. One export runs at a time, and the zip file is available for seven days.
 
 The team drive has folders up to eight levels deep, file versions and a limit of 5 GB. I had to add folders as a place in the permission engine. Without that, a rule on a folder would have had no effect. Each team can pin 12 links, and they must be https. Pages keep their versions, refuse to overwrite a newer edit, and can be searched with FTS5, SQLite's full-text search. Organisation files do not count towards your own storage, and they stay when you delete your account.
 

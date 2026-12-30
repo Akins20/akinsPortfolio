@@ -7,9 +7,9 @@ On 23 October every AI feature in Rooster stopped at the same time. The Assistan
 
 That day I built a key pool for my server's gateway and background jobs. I added a second key on Google's free tier to step in when the main key ran out. Every call tried the main key first. If that key was spent, the server sent the request again on the next key so the app never saw an error.
 
-Each kind of refusal put a key to rest for a different time before the pool tried it again. A rate limit, too many requests in a short burst, rested a key for one minute. A daily quota cap rested it for an hour. A spending cap or a refused key rested it for 15 minutes, after which the pool tried the main key again.
+A refused key was left alone for a while before the pool tried it again. After too many requests in a short time that was one minute, and after a used-up daily quota an hour. For a spending cap or a rejected key it was 15 minutes.
 
-The errors were hard to tell apart. Error 429 means too many requests, yet Google also returns 429 with a vague free-tier message asking you to check plan and billing details. The pool only treats an error as a spending cap when the message literally says "spending cap". Vaguer 429 replies take the shorter rests.
+It was hard to tell these cases apart. Error 429 means too many requests, but Google also sends it with a general message asking you to check your plan and billing details. The pool only treats an error as a spending cap when the message literally says "spending cap". All other 429 replies get one of the shorter waits.
 
 ## The 402 error the pool missed
 
@@ -21,7 +21,7 @@ My pool only knew about 429, 401 and 403 for rate limits, bad keys and refused k
 
 On 2 November I removed the free backup key on purpose. Reading Google's terms showed two problems. Unpaid keys are not allowed in an app offered to people in the UK. On an unpaid key, Google may also use request text to improve its products, with human reviewers reading some of it. Because Rooster sends users' messages, routing them through a free key on a bad day broke what my privacy policy promised.
 
-The pool became a pool of one. When the paid key runs out of quota or credit, AI stops and no user text moves to a free tier. On 2 November I also added a hard daily budget of about $5 in the server's spend ledger. Once spending reaches $5, calls to Google stop until midnight UTC.
+Only the paid key is left. When it runs out of quota or credit, the AI features stop, and no user text goes to a free tier. On 2 November I also added a hard daily budget of about $5 in the server's spend ledger. Once spending reaches $5, calls to Google stop until midnight UTC.
 
 On 15 November my prepaid credit ran out again, and AI failed for a day and a half with a generic error until a tester told me the Assistant was broken. Since then, Google's 402 maps to "unavailable", which every released build shows as "Rooster AI isn't available right now". When the last key runs out of credit or quota, the server also alerts me by email and in the app at most once every six hours.
 
@@ -29,4 +29,4 @@ On 15 November my prepaid credit ran out again, and AI failed for a day and a ha
 
 While working near these caps, I looked into Google's cheaper billing options. The Batch API is half price and can take up to 24 hours to reply, which rules out anything a user waits on. Flex inference is also half price and replies in one to fifteen minutes, though Google may drop it under load. That fits server background routines and not live chat.
 
-The third option was implicit caching on Gemini 2.5 models and newer. When the start of a request matches a recent one, Google charges much less for that prefix. Most of my cost work in November was about keeping that start the same.
+The third option was implicit caching on Gemini 2.5 models and newer. When the start of a request matches a recent one, Google charges much less for that prefix. I spent much of November making sure the start of each request stays the same.

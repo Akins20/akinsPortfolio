@@ -1,32 +1,42 @@
 Title: Getting back in after a reinstall on your only phone
 Hook: After a reinstall, Rooster asked me to approve the phone from the one I had just wiped. The server now recognises the same phone and releases lost keys.
 
-When I uninstalled and reinstalled Rooster on my only phone, the app did not recognise the phone. It told me to approve the new device from my old phone, which was the same phone I had just wiped. My encrypted cloud drive was also unreachable because its master key had lived only on the copy I deleted.
+I reinstalled Rooster on the only phone I had, and the app treated it as a new one. It asked me to approve it from my old phone, which was the same phone before the reinstall. My encrypted cloud drive was closed as well, because the master key for it had been stored only in the copy I had just deleted.
 
-## Rejecting a single-device lock
+## Why I did not lock accounts to one phone
 
-In my notes on 30 October, my first instinct was a single-device lock that forbade two phones on one account. I even wrote down that WhatsApp would not allow two phones either. Checking showed I was wrong on both counts. WhatsApp has allowed up to four companion devices alongside a phone since 2021. More importantly, a device lock would not save keys wiped by an uninstall, and it would break the cloud drive's recovery path where one approved phone vouches for another.
+My notes from 30 October say that an account should only ever be active on one phone, and that WhatsApp does it the same way. When I looked it up, WhatsApp had allowed up to four extra devices since 2021.
 
-## Install hints and key release
+A lock would not have helped me either. Uninstalling the app deletes the keys, whether or not there is a second phone. The cloud drive also needs that second phone, since an approved phone is what lets a new one in.
 
-I split the reinstall fix into two parts and built both in a day.
+## Recognising the same phone
 
-First, an uninstalled copy had stayed listed as active for 45 days until the server's stale-device sweep retired it. Senders kept sealing messages to it, and the fresh install asked it for approval. Each phone now sends an install hint, an HMAC of Android's per-app device ID mixed with the account ID. An HMAC is a keyed one-way fingerprint, so the server sees when the same install returns without learning the raw ID, and the hint is never shown. When a reinstall sends the same hint, the server retires the earlier copy with the reason "replaced".
+The deleted copy stayed on my account as an active phone for 45 days, until the server's clean-up removed it. During that time people's apps kept encrypting messages for it, and my new install was told to ask it for approval.
 
-Second, an account pinned its master key first-writer-wins with no way to replace an orphaned key. A new server route now lets an approved phone release a master key that no phone holds, or just the history root for chat backups. Normal first-writer-wins setup can then mint a fresh key. Nothing is wiped right away. The old key record, its escrowed copy and the backup pointer stay parked for 30 days, and backup files stay pinned while they wait.
+Each phone now sends the server an install hint. It is made from Android's ID for the app on that phone and the account ID, using a keyed one-way function called an HMAC. The server can see that the same phone has come back and cannot work out the ID behind the hint. When that happens, it retires the old copy and marks it "replaced".
 
-The server refuses release if any other phone that might hold the key was seen in the last 7 days, whether listed or retired. It ignores this phone's own earlier copies, phones the owner removed and installs marked "replaced". An endpoint tells the app which phone blocks release and until when. On sign-in, the app now picks one of four routes: approve from another phone, approve or use the recovery phrase, use the phrase, or set up as new.
+## Replacing a lost key
 
-## Fifteen review defects behind green tests
+The first phone on an account sets the master key, and there was no way to change it later. If no phone had the key any more, the drive stayed closed.
 
-That first version passed every test I had. Two independent reviews then found 15 real defects. In the worst one, a phone could keep using a key that the account had already replaced, or the account could point to a key that no phone had. Both lose the cloud drive.
+An approved phone can now ask the server to release such a key, or only the one for chat backups, and then set a new one. The server keeps the old key record and the backup files for another 30 days.
 
-The fix had to run on both sides. Each phone now checks its local key against the account's pinned key at least every 10 minutes. If a key was released, the phone sets it aside instead of sealing with it. On the server, the 7-day guard checks recently seen phones, including retired ones. A check on live phones alone fails because "set up as new" retires other phones right before release, so no live phones would be left to check.
+It refuses if any other phone that might still have the key was seen in the last 7 days, even one that has been retired. Earlier copies of the same phone and phones the owner removed do not count. The app can ask which phone is in the way and until when.
 
-I kept cloud drive and chat backups end-to-end encrypted over a server-held key or a password-derived key. Recovery therefore works only through another phone or the recovery phrase. The reinstall flow also could not be tested on an emulator, and the server routes had to deploy before the app shipped.
+At sign-in the app now chooses between four ways in. You approve from another phone, you approve or type the recovery phrase, you type the phrase, or you set the phone up as new.
+
+## Fifteen faults the tests had missed
+
+All my tests passed. I then had the code reviewed twice, independently, and the reviews found 15 faults. The worst could lose the cloud drive for good. The key on the phone and the key on the account could stop matching, and the app showed no error.
+
+Phones now compare their key with the account's at least every 10 minutes, and put a released key aside instead of encrypting with it. On the server I had to count retired phones too. "Set up as new" retires all other phones just before the release, so a check of active phones would find none.
+
+I could have made recovery easier by keeping a key on the server or deriving it from the password. I decided against both, to keep the drive and the backups end-to-end encrypted. You get back in with another phone or with the recovery phrase.
+
+A reinstall cannot be tested on the emulator, and the server part had to be live before the app was released.
 
 ## A forgotten emulator
 
-On 17 November I hit one more problem on my own account. The day before, I had made the recovery phrase optional so a password alone could get you back in. After reinstalling, the app still asked me for the phrase. A forgotten emulator that had not run for weeks was still listed on my account and counted as an approver.
+On 16 November I made the recovery phrase optional, so that a password is enough to get back in. The next day I reinstalled the app and was asked for the phrase anyway. An emulator I had not started for weeks was still on my account, and the server counted it as a phone that could approve me.
 
-Only a phone heard from in the last 7 days now counts as able to approve, which matches the server's release guard. When another active phone exists, sign-in leads with phone approval and offers password-only setup. That same day I settled recovery for good as another phone or the phrase. That closed out both server-held keys and Android Block Store, Google's screen-lock key transfer service.
+A phone now has to have been seen in the last 7 days to count. If you do have another active phone, the app suggests approving from it first and also offers to set up with your password.

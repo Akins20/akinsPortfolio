@@ -175,7 +175,7 @@
         "isPartOf": {
           "@id": "https://elijahogunbiyi.com/blog/#blog"
         },
-        "wordCount": 816
+        "wordCount": 836
       },
       {
         "@type": "BreadcrumbList",
@@ -327,20 +327,20 @@
         <div class="prose-case">
 <p>LettsTV is a Nigerian news site whose small editorial team needed help keeping up with daily news. A false or careless story would go out under their name. So I built a chain of small AI roles that write and check drafts, and riskier stories wait for a human editor.</p>
 <h2>Small roles on a message queue</h2>
-<p>I avoided writing one giant prompt telling a model to find and publish news, because there is no way to trace what broke when a story goes wrong. Instead I split the pipeline like a real newsroom, with an AI model inside narrow roles.</p>
-<p>Scouts watch Nigerian and international feeds and turn each new item into a lead. Triage decides whether a lead is worth time. A desk checks editorial policy, such as whether LettsTV covers that section and whether other outlets already ran the same story. Next a reporter drafts the article, a panel of editors reviews it and a publisher makes the final call.</p>
-<p>Each role runs as its own small program and passes jobs over a message queue, a shared to-do list the site already used for other work. Because no new infrastructure was needed and each role pulls work when ready, I can switch off, speed up or replace one role without touching the rest. If a role crashes midway, the job goes back to the queue.</p>
+<p>I could have written one long prompt that finds and publishes news. When a story goes wrong, though, nobody can tell which part of the prompt caused it. So I divided the work the way a newsroom does, and each AI model has one job.</p>
+<p>Scouts watch Nigerian and international feeds and turn each new item into a lead. The next role, triage, decides whether the lead is worth any time. A desk then looks at editorial policy, for example whether LettsTV covers that section or other outlets already ran the story. After that a reporter writes the draft, a panel of editors reviews it, and a publisher has the last word.</p>
+<p>Each role runs as its own small program and passes jobs over a message queue, a shared to-do list the site already used for other work. A role takes its next job when it is ready, so I can stop or replace one while the others keep working. If a role crashes midway, the job goes back to the queue.</p>
 <h2>Cheap checks before expensive models</h2>
-<p>Most AI spend in a news pipeline goes toward stories that never publish, so the order of checks matters. Triage starts with free filters that drop empty, tiny or promotional items. It then turns each lead into a numeric fingerprint by meaning and compares it against articles published over the last few days. That catches a rewritten copy of yesterday’s story even when every sentence changed. Leads that are close but not the same are flagged for a person.</p>
-<p>Only surviving leads reach a small, fast model that scores relevance. International stories follow the same pattern. A cheap model first answers one question, whether the story has a real Nigerian angle. If it does, a stronger and more expensive model rewrites the brief around that angle. If not, the story ends there.</p>
+<p>Most of the AI cost would go to stories that are never published, so the cheap checks come first. Triage starts with free filters that drop empty items, very short ones and adverts. It then turns each lead into a numeric fingerprint by meaning and compares it against articles published over the last few days. That catches a rewritten copy of yesterday’s story even when every sentence changed. Leads that are close but not the same are flagged for a person.</p>
+<p>The leads that are left go to a small, fast model that scores how relevant they are. For an international story, a cheap model is asked whether it has a Nigerian angle. A stronger and more expensive model then rewrites the brief around that angle, but only if there is one.</p>
 <h2>Four AI editors in parallel</h2>
 <p>Once the reporter finishes a draft, four AI editors check it at the same time. Fact-check tests every claim against the sources. Legal scans for defamation, unverified claims about named people and private details. Style checks the writing, and SEO prepares the search title and description. The reporter is told upfront never to invent quotes or numbers and to drop a story if the sources are thin.</p>
-<p>All four return one combined set of notes so the reporter revises once per round. If fact-check or legal flags a problem, the draft goes straight back without waiting for style or SEO. If the fact-check or legal model cannot be reached, the story stops. Without style or SEO it can continue.</p>
+<p>All four return one combined set of notes so the reporter revises once per round. A problem found by fact-check or legal sends the draft back at once, before style and SEO have finished. If the model for one of those two checks cannot be reached, the story stops there, while a missing style or SEO check does not hold it up.</p>
 <h2>When a human editor decides</h2>
-<p>Having a person approve every article would not scale, so review follows risk. Routine stories publish once the AI editors pass them. Health stories, legal stories and anything that may overlap recent coverage wait in the admin panel for a human editor. Politics started in that manual queue as well, and LettsTV’s editors later moved it to automatic publishing.</p>
+<p>The team is too small to approve every article by hand. Routine stories are published once the AI editors pass them. Health and legal stories wait in the admin panel for a human editor, and so does anything that may repeat recent coverage. Politics started in that manual queue as well, and LettsTV’s editors later moved it to automatic publishing.</p>
 <p>When a human editor has approved a story, the automatic daily caps and search checks can no longer stop it.</p>
-<h2>Guardrails learned from real bills</h2>
-<p>Most limits came from things that went wrong. The system once started with a backlog, ran many stories at the same time and spent a full day’s AI budget in minutes. Since then there is a cap on stories in progress and on new ones per day. Newer models also bill for hidden reasoning, which my ledger did not count at first, so the spending looked lower than it was. A forgotten image-generation test once cost more than the entire newsroom.</p>
+<h2>Limits on spending</h2>
+<p>I added most of the limits after something had gone wrong. Once the system started with a backlog, worked on many stories at the same time and used a full day’s AI budget in a few minutes. Now only a few stories can be in progress at once, and there is a daily limit on new ones. Newer models also bill for hidden reasoning, which my ledger did not count at first, so the spending looked lower than it was. A forgotten image-generation test once cost more than the entire newsroom.</p>
 <p>Every paid AI call now goes through one spend ledger with a daily ceiling that drops lower on weekends. Once the ceiling hits, paid calls stop across every role. A watchdog flags any story stuck too long at one stage, and small automatic health probes test AI providers and social platforms so the pipeline can skip a service that is down.</p>
 <h2>Publishing as normal posts</h2>
 <p>Accepted stories publish through the same CMS path human editors use. Caching, reader notifications, search indexing and social sharing treat them like any other post, with no special handling for AI stories elsewhere in the site.</p>

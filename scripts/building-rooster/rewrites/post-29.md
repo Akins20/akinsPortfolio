@@ -17,7 +17,7 @@ Billing three quarters of input at twenty times its real rate put the reported A
 
 ## Caught while adding Hydrogen
 
-I noticed the bug on 13 November while adding Gemini 4 Hydrogen to the meter after testing it against 3.8 Flash. Reading Google's pricing table for Hydrogen made the cached input line impossible to miss. I fixed it in the same commit that put Hydrogen on the Assistant. Cached tokens now use each model's cached price, and fall back to full price only when no cached rate is written down.
+I noticed the bug on 13 November while adding Gemini 4 Hydrogen to the meter after testing it against 3.8 Flash. In Google's price table for Hydrogen I saw a separate line for cached input. I fixed it in the same commit that put Hydrogen on the Assistant. Cached tokens now use each model's cached price, and fall back to full price only when no cached rate is written down.
 
 I was lucky to see it that morning. Hydrogen's full input rate was double Flash's, so the old meter would have hit the $5 daily cap early and shut off AI while real spend stayed well under budget.
 
@@ -27,4 +27,4 @@ The corrected figures also changed my view of Hydrogen versus Flash. On 26 Novem
 
 Alongside the price fix, I added two numbers to the ledger using Google's own prompt counts: cached share and biggest prompt. The server status view displays both next to daily spend.
 
-From the cached share I can see if the start of each request is reused. The biggest prompt tells me when long conversations get close to my limits. With the right price for cached tokens, the reported Assistant bill fell to about a third.
+The first shows me if the start of each request is reused, and the second warns me when long conversations get close to my limits. With the right price for cached tokens, the reported Assistant bill fell to about a third.

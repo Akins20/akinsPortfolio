@@ -166,7 +166,7 @@
         "dateModified": "2027-02-24",
         "inLanguage": "en",
         "keywords": "model-selection, latency, cost, gemini",
-        "wordCount": 620,
+        "wordCount": 622,
         "articleSection": "The AI assistant and what it costs to run",
         "image": "https://elijahogunbiyi.com/blog/og/gemini-4-hydrogen-a-real-speed-win-whose-money-case-is-in-the.jpg",
         "author": {
@@ -345,12 +345,12 @@
 <p>Hydrogen cost about 76 percent more per call on real requests. Part came from list prices and part came from behaviour. Hydrogen followed multi-step plans more strictly, which often added an extra round trip on multi-tool tasks, and it ran web searches roughly twice as often.</p>
 <p>At first I planned to absorb the gap until 1 January 2027, when Google’s announced price hike doubles 3.8 Flash and makes Hydrogen 12 percent cheaper. Until January, however, Hydrogen’s fresh input cost roughly double Flash’s. When I read the spend ledger on 26 November, fresh input made up 82 percent of the Assistant’s bill. Half an hour after fixing the prompt cache misses that morning, I moved the Assistant back to Flash because fresh input was nearly the whole bill.</p>
 <h2>Model quirks found in testing</h2>
-<p>Testing Hydrogen turned up several quirks. Both models generate hidden thinking tokens that you pay for. Passing a thinking budget of zero was accepted by Hydrogen without error while it kept thinking anyway. The lowest named thinking level, “minimal”, failed with an error on both models.</p>
+<p>Both models generate hidden thinking tokens that you pay for. Passing a thinking budget of zero was accepted by Hydrogen without error while it kept thinking anyway. The lowest named thinking level, “minimal”, failed with an error on both models.</p>
 <p>Output limits also caused blank replies. I had capped short in-chat AI comments at 1,024 tokens, and Hydrogen often returned empty text because hidden thinking used up the same allowance. I raised that cap to 4,096 tokens and set thinking to low. Hydrogen also offered only automatic caching at $0.075 per million cached tokens, with no manual cache controls.</p>
 <h2>Moving AI sessions to Hydrogen a week later</h2>
 <p>Hydrogen returned on 3 December for a different feature: AI sessions, where Rooster AI joins a chat between people and replies when asked. From the evening of 1 December, with no change on my side, 3.8 Flash slowed badly on those small single-turn, no-tool requests. Replies took 40 seconds to over a minute. On the morning of 3 December one request waited 45 seconds for its first word with no thinking, and another hung for 85 seconds until Google timed out.</p>
 <p>I ran Hydrogen five times on a three-turn exchange and got answers in 5 to 8 seconds every time. Sessions had spent only $0.56 in total up to that point, with $0.34 on the busiest day. On 3 December I moved sessions alone to Hydrogen while keeping the Assistant on Flash.</p>
-<p>The Assistant sends large requests all day, so the price of input matters most there. A session sends a short request while someone is waiting for the answer. At low thinking, Hydrogen still writes 450 to 560 hidden thinking tokens per reply. I have not tested a lower setting, because that needs a paid run. The comparison changes again in January 2027, when Flash doubles in price.</p>
+<p>I chose by request size. The Assistant sends large requests all day, and most of its cost is input. In a session the request is short and someone is waiting for the answer, so speed matters more. At low thinking, Hydrogen still writes 450 to 560 hidden thinking tokens per reply. I have not tested a lower setting, because that needs a paid run. That may change in January 2027, when Flash doubles in price.</p>
         </div>
         <ul class="tag-list mt-12" aria-label="Topics"><li>model-selection</li><li>latency</li><li>cost</li><li>gemini</li></ul>
       </div>

@@ -3,7 +3,7 @@ Hook: One slow query blocks every user when the server has one database connecti
 
 Rooster's messenger keeps its data in SQLite and uses one connection to it. SQLite allows one writer at a time, so I chose a single connection to keep the code simple. The side effect is that a slow query delays everyone, because all other queries wait for it to finish.
 
-On 21 August I read the database code for the requests every user makes in every session. I looked for two things: N+1 queries, where a list is loaded with one query and then one more per item, and table scans, where the database reads every row because no index fits.
+On 21 August I read the database code for the requests every user makes in every session. I was looking for lists that needed one more query for every item in them, known as N+1 queries. I also looked for table scans, where the database reads every row because no index fits.
 
 ## The chat list
 
@@ -25,7 +25,7 @@ The new query starts from your memberships, the list of conversations you are in
 
 ## Permission to post
 
-On every message sent, the check for permission to post read the conversation twice. It now reads it once.
+For every message, the check whether you may post read the conversation twice, and now it reads it once.
 
 ## Why there is no full-text index
 
@@ -33,4 +33,4 @@ SQLite has full-text search built in, called FTS5, but the server stores message
 
 The first server fixes were deployed that morning, and all of it was in version 1.83.0 the same day.
 
-In November a different problem appeared on the same connection: a transaction that was never closed blocked the messenger completely.
+In November a transaction that was never closed blocked the messenger completely, on this same connection.

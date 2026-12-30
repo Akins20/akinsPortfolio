@@ -166,7 +166,7 @@
         "dateModified": "2026-12-30",
         "inLanguage": "en",
         "keywords": "ranking, feeds, adversarial-review, go",
-        "wordCount": 746,
+        "wordCount": 732,
         "articleSection": "The public side: Social, Workspace, Status, Space",
         "image": "https://elijahogunbiyi.com/blog/og/a-deterministic-for-you-feed-and-the-14-bugs-an-adversarial.jpg",
         "author": {
@@ -340,10 +340,10 @@
 <p>I built most of Rooster’s For You feed on 17 August. The server takes a few hundred recent posts, gives each a score, and shows the highest first. The same person and the same posts always give the same order. If two scores are equal, the newer post wins.</p>
 <p>Because nothing is random, I can trace every position back to a few numbers. The app uses this to show why a post is in your feed.</p>
 <h2>The score</h2>
-<p>Each score multiplies four parts. The first is interest: how well the post’s hashtags match the topics you spend time on. A logarithm limits this part, so a favourite topic lifts a post without filling the feed. It cannot go below zero.</p>
-<p>The second is engagement, which is likes, comments and shares divided by views. A small account with a well-liked post can rank above a large one. Shares count more than comments, comments more than likes, and a logarithm limits this part as well.</p>
-<p>The third is age, which lowers the score slowly over the days, so a strong post from last week can still appear.</p>
-<p>The fourth is novelty: posts that few people have seen get a small bonus with a fixed maximum, so it does not grow with the number of users.</p>
+<p>Each score multiplies four parts. Interest is how well the post’s hashtags match the topics you spend time on. A logarithm limits it, so a favourite topic lifts a post without filling the feed. It cannot go below zero.</p>
+<p>Engagement is likes, comments and shares divided by views. A small account with a well-liked post can rank above a large one. Shares count more than comments, comments more than likes, and a logarithm is used here too.</p>
+<p>Age lowers the score slowly over the days, so a strong post from last week can still appear.</p>
+<p>Posts that few people have seen get a small novelty bonus. It has a fixed maximum, so it does not grow with the number of users.</p>
 <p>At the end the server checks the result for “not a number” and infinity, so one bad value cannot change the order of the others.</p>
 <h2>The interest profile</h2>
 <p>The first version learned only from hashtags on posts you liked, saved or commented on. About twenty minutes later I replaced it with a table that keeps a score per topic.</p>
