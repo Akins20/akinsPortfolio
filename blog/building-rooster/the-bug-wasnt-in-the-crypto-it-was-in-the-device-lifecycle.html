@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Fixing unreadable messages caused by old phones</title>
-  <meta name="description" content="Messages stayed unreadable for two months because old phones were never removed from an account. Version 1.85.4 fixed that.">
+  <title>Messages nobody could open, and how I fixed them</title>
+  <meta name="description" content="For two months some messages in Rooster couldn’t be opened. People had changed phones, and the app was still writing to the old ones.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Fixing unreadable messages caused by old phones">
-  <meta property="og:description" content="Messages stayed unreadable for two months because old phones were never removed from an account. Version 1.85.4 fixed that.">
+  <meta property="og:title" content="Messages nobody could open, and how I fixed them">
+  <meta property="og:description" content="For two months some messages in Rooster couldn’t be opened. People had changed phones, and the app was still writing to the old ones.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle.jpg">
-  <meta property="og:image:alt" content="Fixing unreadable messages caused by old phones, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="Messages nobody could open, and how I fixed them, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2026-12-21">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fixing unreadable messages caused by old phones">
-  <meta name="twitter:description" content="Messages stayed unreadable for two months because old phones were never removed from an account. Version 1.85.4 fixed that.">
+  <meta name="twitter:title" content="Messages nobody could open, and how I fixed them">
+  <meta name="twitter:description" content="For two months some messages in Rooster couldn’t be opened. People had changed phones, and the app was still writing to the old ones.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle.jpg">
-  <meta name="twitter:image:alt" content="Fixing unreadable messages caused by old phones, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="Messages nobody could open, and how I fixed them, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,16 +158,16 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle#post",
-        "headline": "Fixing unreadable messages caused by old phones",
-        "description": "Messages stayed unreadable for two months because old phones were never removed from an account. Version 1.85.4 fixed that.",
+        "headline": "Messages nobody could open, and how I fixed them",
+        "description": "For two months some messages in Rooster couldn’t be opened. People had changed phones, and the app was still writing to the old ones.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-29",
+        "dateModified": "2026-12-30",
         "inLanguage": "en",
         "keywords": "e2e-encryption, device-lifecycle, android, security-review",
-        "wordCount": 701,
-        "articleSection": "End-to-end encryption and storage",
+        "wordCount": 439,
+        "articleSection": "Keeping it private",
         "image": "https://elijahogunbiyi.com/blog/og/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Fixing unreadable messages caused by old phones",
+            "name": "Messages nobody could open, and how I fixed them",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle"
           }
         ]
@@ -285,14 +285,14 @@
             </picture>
           </figure>
           <div>
-            <p class="rail-role">Full-stack &amp; AI engineer</p>
+            <p class="rail-role">Websites, apps and AI</p>
             <p class="rail-loc">Lagos</p>
             <p class="rail-avail" data-availability><span class="avail-dot" aria-hidden="true"></span>Available for freelance work</p>
           </div>
         </div>
 
         <p class="rail-intro">
-          Four years of building websites, apps and the servers behind them. <strong>You work with me directly.</strong>
+          Websites, apps and AI tools, made for you and <strong>looked after once they&rsquo;re live.</strong>
         </p>
 
         <nav class="rail-nav" aria-label="Primary">
@@ -324,64 +324,60 @@
     <article class="series-post" style="--part: #0d9488" data-variant="2">
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
-        <p class="part-kicker mt-5">Building Rooster · Part 1: Encryption</p>
-        <h1 class="page-h1">Fixing unreadable messages caused by old phones</h1>
-        <p class="page-lede">Messages stayed unreadable for two months because old phones were never removed from an account. Version 1.85.4 fixed that.</p>
-        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2026-12-21">21 December 2026</time> · 3 min read · Post 8 of 85</p>
+        <p class="part-kicker mt-5">Building Rooster · Part 1: Keeping it private</p>
+        <h1 class="page-h1">Messages nobody could open, and how I fixed them</h1>
+        <p class="page-lede">For two months some messages in Rooster couldn’t be opened. People had changed phones, and the app was still writing to the old ones.</p>
+        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2026-12-21">21 December 2026</time> · 2 min read · Post 8 of 85</p>
         <div class="part-cover part-cover-band mt-8"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div>
       </header>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>By early October I had a pile of encryption reports that did not make sense. People opened chats to see “This message can’t be read on this device”, or got stuck on device-approval screens that never cleared. Before writing any code, I wrote down one rule. The app had to either prevent an unreadable message or heal it on its own.</p>
-<h2>How messages are locked to phones</h2>
-<p>In Rooster’s end-to-end encryption, each phone holds a public and private key pair. Conversation keys rotate on every message through a ratchet, so stealing today’s key cannot open yesterday’s messages. Above individual phones sits an account key, a long-term signing key that belongs to the person. When a phone enrols, the account key signs its public key. Contacts check that signature before trusting the phone so the server cannot slip in a phone of its own.</p>
-<h2>The August workaround</h2>
-<p>An audit on 6 August had already found the root cause. Signing out, reinstalling or moving to a new phone wiped the private account key, and the server only ever accepted the first account key it saw. The old phone stayed listed and signed in the directory, so contacts kept sealing messages to a dead device.</p>
-<p>My August fix only gave people a reset. I added a “set up encryption again” option that retired every phone on the account and published a fresh account key. On 18 August I moved it out of the buried Devices screen so people could find it. That reset forced contacts to accept a new security code and left old messages permanently unreadable.</p>
-<h2>The 5 October overhaul</h2>
-<p>In early October I ran a six-part audit across the system and collected 43 findings. Phones that left an account were never removed from the list, and reinstalled phones had no way to prove they belonged.</p>
-<p>The overhaul shipped on 5 October in version 1.85.4, build 110, alongside server schema version 43. The server now keeps an encrypted copy of the account key, locked with the same master key as the backups. After a reinstall, the recovery phrase brings the account key back and the new phone can be signed without a reset. Enrolled phones also re-check their standing in the directory roughly every 10 minutes to catch drift quickly.</p>
-<p>Sending and opening now return typed results: <code>Sealed</code>, <code>Plain</code> or <code>Refused</code>. <code>Plain</code> is only allowed when a contact has no pinned key on this phone, no keys and no device. Anything else that cannot be sealed is refused with an error.</p>
-<p>The receive side now heals itself. When a message fails to open, the app retries the stored sealed copy and then sends a resend request to the sender’s phones. A decline only counts once every live sender phone has checked, and only people in the chat when the message was sent may ask. Reseals have their own rate limit so a backlog cannot stall normal sends. Runs of unreadable messages collapse into one line.</p>
-<p>On the server, a sweep retires any phone that has gone 45 days without keys. Its first run cleared 10 dead devices. Removing a phone now signs it out as well and requires it to enrol again as a new device. Account keys stay pinned on phones, so the server never decides trust.</p>
-<h2>Second review and open items</h2>
-<p>A second review of the new code before release found 55 real issues. I fixed the critical one and every high before shipping 1.85.4. In the same release I tuned recovery-phrase hashing with Argon2id, a slow memory-hard function that resists brute force. It uses 32 MiB of memory over 3 passes. Chat backups became automatic every 12 hours, the previous snapshot is kept, and a backup never overwrites one it could not open.</p>
-<p>Three limitations stayed open and documented at release. Associated data on the account copy of a message binds only the user’s ID. Merging two backups on restore can bring back a message deleted just for yourself. Rotating the account key when you remove a device is still unsolved.</p>
-<p>On 16 November the heal path gained one more case. People added late to a group can now make one automatic request for messages sent before they joined.</p>
+<p>You open a chat and in place of what your friend wrote, there’s a grey line telling you the message can’t be read on this phone. That was happening to people in Rooster through September, and I hated it. Nobody cares how well a message is protected if they can’t read it.</p>
+<p>So before I touched anything in October, I gave myself one condition. Either the app stops this from happening, or it repairs it without bothering anyone.</p>
+<h2>What was going on</h2>
+<p>Every phone in Rooster has its own key. When you write to a friend, your message is locked for the phones your friend is using. That’s what keeps me, and anybody else, out of it.</p>
+<p>Now picture your friend buying a new phone. The old one is in a drawer, or sold, but nobody told Rooster. It stayed on the list, looking perfectly alive. Your app kept locking messages for a phone nobody would ever open again, while the new phone stood there with no way to prove who it belonged to.</p>
+<p>I had already found this in August. My answer back then was a button that let people start over. It worked, in the sense that you could chat again, but your old messages stayed unreadable for good. Not my finest hour.</p>
+<h2>Doing it properly</h2>
+<p>In October I went through the whole thing from one end to the other and wrote down 43 things I didn’t like. The new version went out on 5 October, and this is what changed for people:</p>
+<ul><li>A new phone can prove it’s yours with your recovery phrase, and you don’t have to start over.</li><li>Old phones get removed. The first clean-up threw out ten that hadn’t been heard from in weeks.</li><li>If a message won’t open, your phone quietly asks your friend’s phone to send it again.</li><li>If something can’t be sent safely, the app says so. It never sends it unprotected.</li><li>Your chats back themselves up every twelve hours.</li></ul>
+<p>I had the new version checked before I released it, and that turned up another 55 problems. I fixed all the serious ones first. If you’re wondering how anything this carefully planned can have 55 problems, so was I.</p>
+<h2>What still isn’t perfect</h2>
+<p>If you deleted a message only for yourself and later restore a backup, it can come back. It’s rare and harmless, but it’s on my list.</p>
+<p>In November I sorted out one more case. If you’re added to a group late, your phone can now ask, once, for the messages from before you joined.</p>
         </div>
-        <ul class="tag-list mt-12" aria-label="Topics"><li>e2e-encryption</li><li>device-lifecycle</li><li>android</li><li>security-review</li></ul>
       </div>
     </article>
 
     <section class="pad mt-14" aria-label="About the author">
       <div class="author-note">
-        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own. This is one of 85 short posts about how that went.</p>
         <div class="author-note-links">
-          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
-          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
-          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+          <a href="/work/rooster" class="quiet-link">See what Rooster does &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">More from this series &rarr;</a>
+          <a href="/contact" class="quiet-link">Got something to build? &rarr;</a>
         </div>
       </div>
     </section>
 
     <section class="pad mt-12" data-release="2026-12-18T06:00:00Z" aria-labelledby="related-title">
-      <p id="related-title" class="page-eyebrow mb-4">More in Part 1: Encryption</p>
+      <p id="related-title" class="page-eyebrow mb-4">More in Part 1: Keeping it private</p>
       <ol class="series-list">
           <li data-release="2026-12-18T06:00:00Z"><a href="/blog/building-rooster/the-crash-my-telemetry-couldnt-see" class="series-item" style="--part: #0d9488">
-            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 7 &middot; Encryption</span>
-            <span class="series-item-title">Fixing a SQLCipher crash hidden from crash reports</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 7 &middot; Keeping it private</span>
+            <span class="series-item-title">The app kept crashing and my reports said it was fine</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2027-01-15T06:00:00Z"><a href="/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank" class="series-item" style="--part: #0d9488">
-            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 9 &middot; Encryption</span>
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 9 &middot; Keeping it private</span>
             <span class="series-item-title">Scaling encrypted groups with content-key fan-out</span>
             <span class="series-item-meta">4 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/the-crash-my-telemetry-couldnt-see" data-release="2026-12-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 7</span><span class="blog-post-nav-title">Fixing a SQLCipher crash hidden from crash reports</span></a><a href="/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank" data-release="2027-01-15T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 9</span><span class="blog-post-nav-title">Scaling encrypted groups with content-key fan-out</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/the-crash-my-telemetry-couldnt-see" data-release="2026-12-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 7</span><span class="blog-post-nav-title">The app kept crashing and my reports said it was fine</span></a><a href="/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank" data-release="2027-01-15T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 9</span><span class="blog-post-nav-title">Scaling encrypted groups with content-key fan-out</span></a></div>
     </nav>
   </main>
 

@@ -167,7 +167,7 @@
         "inLanguage": "en",
         "keywords": "webrtc, reverse-engineering, in-call-ai, android",
         "wordCount": 536,
-        "articleSection": "Calls and in-call AI",
+        "articleSection": "Calls",
         "image": "https://elijahogunbiyi.com/blog/og/the-setter-that-did-nothing-decompiling-the-webrtc-jar-to-find.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -285,14 +285,14 @@
             </picture>
           </figure>
           <div>
-            <p class="rail-role">Full-stack &amp; AI engineer</p>
+            <p class="rail-role">Websites, apps and AI</p>
             <p class="rail-loc">Lagos</p>
             <p class="rail-avail" data-availability><span class="avail-dot" aria-hidden="true"></span>Available for freelance work</p>
           </div>
         </div>
 
         <p class="rail-intro">
-          Four years of building websites, apps and the servers behind them. <strong>You work with me directly.</strong>
+          Websites, apps and AI tools, made for you and <strong>looked after once they&rsquo;re live.</strong>
         </p>
 
         <nav class="rail-nav" aria-label="Primary">
@@ -345,23 +345,22 @@
 <h2>The listen sockets</h2>
 <p>That same day I changed the design. The AI now runs as a “guest” hosted on the caller’s phone. The phone mixes its local microphone with voices from other callers who said yes to being heard. It streams that mix to the AI only while someone speaks.</p>
 <p>Because the AI’s voice could not ride back through WebRTC, my server opens a listen socket to each other phone on the call. It passes rebuilt AI audio down those sockets for local playback. Listen sockets carry only what the AI says, never human speech or usage figures. I also kept a marker-word filter in reserve so replies could be blocked before display if I ever needed a fallback.</p>
-<figure class="diagram"><svg class="dg" viewBox="0 0 800 245" role="img" aria-labelledby="dgt-36059"><title id="dgt-36059">The in-call AI as a guest hosted on the caller's phone</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><rect class="zone" x="10" y="20" width="330" height="200" rx="14"/><text x="26" y="44" font-size="13" font-weight="600">Caller’s phone (host)</text><rect class="box" x="30" y="60" width="140" height="60" rx="10"/><text x="100.0" y="86.05" text-anchor="middle" font-size="13">Host mic</text><text x="100.0" y="103.05" text-anchor="middle" font-size="13">+ consented voices</text><line class="arr acc" x1="170" y1="90" x2="196" y2="90" marker-end="url(#ah)"/><rect class="box acc-line" x="198" y="60" width="126" height="60" rx="10"/><text x="261.0" y="86.05" text-anchor="middle" font-size="13" font-weight="600">AI “guest”</text><text x="261.0" y="103.05" text-anchor="middle" font-size="13" font-weight="600">hears the mix</text><text x="30" y="150" font-size="12" class="muted">Mixed on the phone from the</text><text x="30" y="166" font-size="12" class="muted">host’s mic and the remote sinks</text><text x="30" y="182" font-size="12" class="muted">of people who consented.</text><rect class="box" x="420" y="70" width="150" height="60" rx="10"/><text x="495.0" y="96.05" text-anchor="middle" font-size="13" font-weight="600">Relay</text><text x="495.0" y="113.05" text-anchor="middle" font-size="13" font-weight="600">“listen” sockets</text><line class="arr acc" x1="324" y1="100" x2="418" y2="100" marker-end="url(#ah)"/><text x="330" y="88" font-size="11" class="acc-text">AI’s voice</text><rect class="box" x="650" y="30" width="140" height="46" rx="10"/><text x="720.0" y="49.2" text-anchor="middle" font-size="12">Participant 1</text><text x="720.0" y="65.2" text-anchor="middle" font-size="12">plays it locally</text><line class="arr" x1="570" y1="100" x2="648" y2="53" marker-end="url(#ah)"/><rect class="box" x="650" y="110" width="140" height="46" rx="10"/><text x="720.0" y="129.2" text-anchor="middle" font-size="12">Participant 2</text><text x="720.0" y="145.2" text-anchor="middle" font-size="12">plays it locally</text><line class="arr" x1="570" y1="100" x2="648" y2="133" marker-end="url(#ah)"/><rect class="box" x="650" y="190" width="140" height="46" rx="10"/><text x="720.0" y="209.2" text-anchor="middle" font-size="12">Participant 3</text><text x="720.0" y="225.2" text-anchor="middle" font-size="12">plays it locally</text><line class="arr" x1="570" y1="100" x2="648" y2="213" marker-end="url(#ah)"/><text x="420" y="160" font-size="12" class="muted">The AI’s audio crosses the server</text><text x="420" y="176" font-size="12" class="muted">relay: a privacy seam, labelled</text><text x="420" y="192" font-size="12" class="muted">honestly, not papered over.</text></svg><figcaption class="meta mt-4">With the injection hook dead, the AI’s voice reaches others through the relay, and each phone plays it locally.</figcaption></figure>
+<figure class="diagram"><svg class="dg" viewBox="0 0 800 210" role="img" aria-labelledby="dgt-7796"><title id="dgt-7796">How everyone in the call hears the AI</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><rect class="zone" x="10" y="20" width="330" height="180" rx="14"/><text x="26" y="44" font-size="13" font-weight="600">The phone that invited the AI</text><rect class="box" x="30" y="60" width="140" height="60" rx="10"/><text x="100.0" y="86.05" text-anchor="middle" font-size="13">Everyone who</text><text x="100.0" y="103.05" text-anchor="middle" font-size="13">said yes</text><line class="arr acc" x1="170" y1="90" x2="196" y2="90" marker-end="url(#ah)"/><rect class="box acc-line" x="198" y="60" width="126" height="60" rx="10"/><text x="261.0" y="86.05" text-anchor="middle" font-size="13" font-weight="600">The AI</text><text x="261.0" y="103.05" text-anchor="middle" font-size="13" font-weight="600">hears them</text><text x="30" y="154" font-size="12" class="muted">Voices are put together on this phone,</text><text x="30" y="170" font-size="12" class="muted">so the AI is a guest in the call.</text><rect class="box" x="420" y="70" width="150" height="60" rx="10"/><text x="495.0" y="96.05" text-anchor="middle" font-size="13" font-weight="600">My server</text><text x="495.0" y="113.05" text-anchor="middle" font-size="13" font-weight="600">passes it on</text><line class="arr acc" x1="324" y1="100" x2="418" y2="100" marker-end="url(#ah)"/><text x="330" y="88" font-size="11" class="acc-text">its answer</text><rect class="box" x="650" y="20" width="140" height="46" rx="10"/><text x="720.0" y="39.2" text-anchor="middle" font-size="12">Person 1</text><text x="720.0" y="55.2" text-anchor="middle" font-size="12">hears the AI</text><line class="arr" x1="570" y1="100" x2="648" y2="43" marker-end="url(#ah)"/><rect class="box" x="650" y="86" width="140" height="46" rx="10"/><text x="720.0" y="105.2" text-anchor="middle" font-size="12">Person 2</text><text x="720.0" y="121.2" text-anchor="middle" font-size="12">hears the AI</text><line class="arr" x1="570" y1="100" x2="648" y2="109" marker-end="url(#ah)"/><rect class="box" x="650" y="152" width="140" height="46" rx="10"/><text x="720.0" y="171.2" text-anchor="middle" font-size="12">Person 3</text><text x="720.0" y="187.2" text-anchor="middle" font-size="12">hears the AI</text><line class="arr" x1="570" y1="100" x2="648" y2="175" marker-end="url(#ah)"/></svg><figcaption class="meta mt-4">The AI sits on one phone. Its answers go through my server, and each phone plays them.</figcaption></figure>
 <p>My commit at the end of 6 November warned in capital letters that none of it had been tested on a real call yet. When I tested it live, the guest stayed quiet across two segments of human talk. When I asked “Rooster, what’s twelve times twelve?”, it answered in 0.56 seconds.</p>
 <h2>What this changes for privacy</h2>
 <p>Routing AI audio over my server created a privacy boundary the peer-to-peer plan did not have. When I built call recording on 1 December, I noted that the AI’s voice is left out of recordings because it plays outside the call’s audio. On 18 December I moved the active-AI indicator under the call timer. On voice calls I let it replace the end-to-end line, because once my server relays AI audio, the call is no longer only between the two phones.</p>
 <p>The dead setter is still a trap in version 1.3.8. In December I built a noise filter and screen-share audio sharing that both use <code>AudioRecordDataCallback</code> on the same library version behind off-by-default switches. Both have only passed unit tests on my code so far and still need testing on two real phones.</p>
         </div>
-        <ul class="tag-list mt-12" aria-label="Topics"><li>webrtc</li><li>reverse-engineering</li><li>in-call-ai</li><li>android</li></ul>
       </div>
     </article>
 
     <section class="pad mt-14" aria-label="About the author">
       <div class="author-note">
-        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own. This is one of 85 short posts about how that went.</p>
         <div class="author-note-links">
-          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
-          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
-          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+          <a href="/work/rooster" class="quiet-link">See what Rooster does &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">More from this series &rarr;</a>
+          <a href="/contact" class="quiet-link">Got something to build? &rarr;</a>
         </div>
       </div>
     </section>

@@ -2,20 +2,20 @@
  {
   "num": 1,
   "part": 0,
-  "title": "From a Gemini chatbot to an Android messenger",
+  "title": "How a small chatbot became a messaging app",
   "slug": "from-a-gemini-chatbot-to-a-shipped-app-in-five-months",
   "path": "/blog/building-rooster/from-a-gemini-chatbot-to-a-shipped-app-in-five-months",
-  "mins": 3,
-  "hook": "Rooster started as a native Android Gemini chatbot in July 2026 and shipped on Google Play across seven markets by late October."
+  "mins": 2,
+  "hook": "Rooster began in July 2026 as a little app that answered questions. By late October it was a messaging app on Google Play. This is how that happened."
  },
  {
   "num": 2,
   "part": 0,
-  "title": "Why Rooster avoids Android Accessibility automation",
+  "title": "Why my assistant stays out of your other apps",
   "slug": "model-a-versus-model-b-and-why-i-refused-to-automate-other",
   "path": "/blog/building-rooster/model-a-versus-model-b-and-why-i-refused-to-automate-other",
-  "mins": 3,
-  "hook": "I rejected Android Accessibility automation for Rooster in July and again in November. I built my own tools and used official APIs instead."
+  "mins": 2,
+  "hook": "I could have built an AI that taps around in the apps on your phone. It would have broken the rules and failed far too often, so I built something calmer."
  },
  {
   "num": 3,
@@ -56,20 +56,20 @@
  {
   "num": 7,
   "part": 1,
-  "title": "Fixing a SQLCipher crash hidden from crash reports",
+  "title": "The app kept crashing and my reports said it was fine",
   "slug": "the-crash-my-telemetry-couldnt-see",
   "path": "/blog/building-rooster/the-crash-my-telemetry-couldnt-see",
-  "mins": 3,
-  "hook": "Rooster crashed on opening while my dashboard showed three crashes. The cause was a bug in SQLCipher 4.7.1, and upgrading the library fixed it."
+  "mins": 2,
+  "hook": "Testers told me Rooster crashed all the time. My own dashboard had counted three crashes. The testers were right, and it took me two months to find the cause."
  },
  {
   "num": 8,
   "part": 1,
-  "title": "Fixing unreadable messages caused by old phones",
+  "title": "Messages nobody could open, and how I fixed them",
   "slug": "the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle",
   "path": "/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle",
-  "mins": 3,
-  "hook": "Messages stayed unreadable for two months because old phones were never removed from an account. Version 1.85.4 fixed that."
+  "mins": 2,
+  "hook": "For two months some messages in Rooster couldn't be opened. People had changed phones, and the app was still writing to the old ones."
  },
  {
   "num": 9,
@@ -119,11 +119,11 @@
  {
   "num": 14,
   "part": 1,
-  "title": "What Rooster does when a contact's key changes",
+  "title": "What happens when a friend gets a new phone",
   "slug": "never-let-the-server-fix-a-key",
   "path": "/blog/building-rooster/never-let-the-server-fix-a-key",
-  "mins": 3,
-  "hook": "When a contact reinstalled, you could not message them until you tapped \"Accept anyway\". The app now accepts the new key and can show a notice."
+  "mins": 2,
+  "hook": "I reset a test phone and my own app refused to let the other one write to it. New phones are normal, so Rooster now mentions it and carries on."
  },
  {
   "num": 15,
@@ -236,11 +236,11 @@
  {
   "num": 27,
   "part": 3,
-  "title": "Why my AI assistant paid full price on every step",
+  "title": "My AI helper was paying full price for everything",
   "slug": "the-prompt-that-re-billed-itself-on-every-step",
   "path": "/blog/building-rooster/the-prompt-that-re-billed-itself-on-every-step",
-  "mins": 4,
-  "hook": "Status lines at the top of each request changed on every step, so Google's cache could not be used. Moving them to the end lowered the cost per call."
+  "mins": 2,
+  "hook": "A small habit in how Rooster's assistant worked made it cost almost three times what it should. Fixing it took a morning and 17 cents of testing."
  },
  {
   "num": 28,
@@ -317,11 +317,11 @@
  {
   "num": 36,
   "part": 4,
-  "title": "Load testing a Go chat server from 200 to 5,000 users",
+  "title": "How my small server went from 200 people to 5,000",
   "slug": "the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on",
   "path": "/blog/building-rooster/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on",
-  "mins": 3,
-  "hook": "A 2.3 MB accounts file was rewritten on every request. Saving it once a second cut the median send from 1,346 ms to 1.6 ms at 3,000 users."
+  "mins": 2,
+  "hook": "With 3,000 people online, sending a message got painfully slow. The cause was a careless habit in my own code, and fixing it made sending about 840 times faster."
  },
  {
   "num": 37,
@@ -407,11 +407,11 @@
  {
   "num": 46,
   "part": 5,
-  "title": "How the For You feed in Rooster ranks posts",
+  "title": "How Rooster decides what to show you first",
   "slug": "a-deterministic-for-you-feed-and-the-14-bugs-an-adversarial",
   "path": "/blog/building-rooster/a-deterministic-for-you-feed-and-the-14-bugs-an-adversarial",
-  "mins": 4,
-  "hook": "Each post gets a score from interest, engagement, age and novelty. The feed can explain every result, and a review found 14 faults on day one."
+  "mins": 2,
+  "hook": "The feed looks at what you watch, like and skip, and it can tell you why you're seeing a post. I also tried to break it on purpose and found 14 problems."
  },
  {
   "num": 47,

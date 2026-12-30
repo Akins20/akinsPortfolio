@@ -19,7 +19,7 @@ ROOT = Path(sys.argv[1])
 OUT = ROOT / "blog" / "building-rooster"
 BASE = "https://elijahogunbiyi.com"
 SERIES = "/blog/building-rooster/"
-MODIFIED = "2026-12-29"  # when the texts were last rewritten
+MODIFIED = "2026-12-30"  # when the texts were last rewritten
 DATE, DATE_H = "2026-12-14", "14 December 2026"
 POSTS = json.load(open(HERE / "posts.json"))
 START_HERE = [1, 2, 7, 8, 14, 27, 36, 46, 72, 82]
@@ -27,8 +27,7 @@ START_HERE = [1, 2, 7, 8, 14, 27, 36, 46, 72, 82]
 # One accent per part, so each part of the series has its own colour.
 PART_COLOR = {0: "#7c3aed", 1: "#0d9488", 2: "#be123c", 3: "#d97706", 4: "#2563eb",
               5: "#16a34a", 6: "#c026d3", 7: "#ea580c", 8: "#0891b2"}
-PART_SHORT = {0: "Origin", 1: "Encryption", 2: "Calls", 3: "AI cost", 4: "Backend",
-              5: "Social & workspace", 6: "Design", 7: "Shipping & growth", 8: "Android & on-device"}
+PART_SHORT = {0: "How it started", 1: "Keeping it private", 2: "Calls", 3: "What AI costs", 4: "Behind the scenes", 5: "Feed and teams", 6: "How it looks", 7: "Getting people in", 8: "Phones and tools"}
 
 # ---------------------------------------------------------------- text helpers
 
@@ -347,17 +346,16 @@ def post_page(i, p):
         <div class="prose-case">
 {chr(10).join(body)}
         </div>
-        <ul class="tag-list mt-12" aria-label="Topics">{tags}</ul>
       </div>
     </article>
 
     <section class="pad mt-14" aria-label="About the author">
       <div class="author-note">
-        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own. This is one of 85 short posts about how that went.</p>
         <div class="author-note-links">
-          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
-          <a href="{SERIES}" class="quiet-link">All Building Rooster posts &rarr;</a>
-          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+          <a href="/work/rooster" class="quiet-link">See what Rooster does &rarr;</a>
+          <a href="{SERIES}" class="quiet-link">More from this series &rarr;</a>
+          <a href="/contact" class="quiet-link">Got something to build? &rarr;</a>
         </div>
       </div>
     </section>
@@ -412,13 +410,13 @@ def hub_page():
       <a href="/blog/" class="quiet-link">&larr; All posts</a>
       <p class="page-eyebrow mt-5">A series in nine parts</p>
       <h1 class="page-h1">Building Rooster</h1>
-      <p class="page-lede">Rooster is a messaging app with calls, a social feed and workspaces for teams. I started it in July 2026 as a small Android chatbot and built it alone, with an AI coding assistant. Each post covers one part: how it works, what failed and how I fixed it. New posts come out every Monday, Wednesday and Friday.</p>
+      <p class="page-lede">I built a messaging app by myself, with an AI coding assistant for company. It took five months and I got plenty of things wrong. These are the stories, a few minutes each, and you don’t need to know anything about code. There’s a new one every Monday, Wednesday and Friday.</p>
       <nav class="series-toc mt-8" aria-label="Parts">{toc}</nav>
     </header>
 
     <section class="pad mt-4" aria-labelledby="start-title">
       <h2 id="start-title" class="section-h2">Start here</h2>
-      <p class="mt-2 text-muted">Ten posts to begin with. They can be read in any order.</p>
+      <p class="mt-2 text-muted">Ten good ones to begin with, in any order you like.</p>
       <ol class="series-list mt-6">{start}
       </ol>
     </section>
@@ -427,11 +425,11 @@ def hub_page():
   </main>
 '''
     graph = [{"@type": "CreativeWorkSeries", "@id": f"{BASE}{SERIES}#series", "name": "Building Rooster", "url": BASE + SERIES,
-              "description": "How Rooster, an Android chat, calls and social app, was built solo in five months, in 85 posts.",
+              "description": "How one person built a messaging app in five months, told in 85 short posts.",
               "author": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": f"{BASE}/blog/#blog"}},
              crumbs([("Home", "/"), ("Blog", "/blog/"), ("Building Rooster", SERIES)])]
-    return page("Building Rooster: an 85-post engineering series | Elijah Ogunbiyi",
-                "How Rooster, an Android chat, calls and social app, was built by one person: encryption, calls, AI cost, backend, design and shipping, in 85 short posts.",
+    return page("Building Rooster, the whole story | Elijah Ogunbiyi",
+                "How I built a messaging app by myself, told in 85 short posts: the crashes, the AI bills, the calls that wouldn’t end and the people who tested it.",
                 SERIES, graph, main, "website")
 
 
@@ -473,7 +471,7 @@ band = f'''<!-- rooster-band -->
           <div>
             <p class="page-eyebrow">Series &middot; new posts Monday, Wednesday and Friday</p>
             <h2 id="series-title" class="section-h2 mt-2">Building Rooster</h2>
-            <p class="page-lede mt-3">Rooster began as a small Android chatbot in July 2026 and was a messaging app on Google Play by October. Each post covers one part of it: what I built, what failed and how I fixed it.</p>
+            <p class="page-lede mt-3">I built a messaging app by myself in five months. These are the stories from it: what I tried, what broke and what I’d do again.</p>
           </div>
           <a href="{SERIES}" class="btn-primary">Read the series</a>
         </div>

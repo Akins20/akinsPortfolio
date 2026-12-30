@@ -1,34 +1,30 @@
-Title: Why Rooster avoids Android Accessibility automation
-Hook: I rejected Android Accessibility automation for Rooster in July and again in November. I built my own tools and used official APIs instead.
+Title: Why my assistant stays out of your other apps
+Hook: I could have built an AI that taps around in the apps on your phone. It would have broken the rules and failed far too often, so I built something calmer.
 
-Before Rooster had any messaging features, there were two ways to build an AI assistant for Android. I called them Model A and Model B. Every tool I have built since follows from that choice.
+You've probably seen the videos. Somebody tells an AI to order food, and the phone starts tapping by itself, opening apps and filling in boxes. It looks great, and when I started Rooster I had to decide whether I wanted to build that.
 
-## Why I turned down Model B
+I didn't.
 
-Model B was an AI that operates third-party apps on your phone. It would open another app, read the screen, tap buttons and type into boxes for you. On Android, apps do this through Accessibility services, a system feature built for assistive tools that read screens aloud and press controls for people with disabilities.
+## What bothered me about it
 
-Google Play does not allow Accessibility services for an AI that acts by itself, and a newer Android release removes that access anyway. The large messaging platforms also ban AI agents in their terms of service. Apart from the rules, reading a screen and pressing buttons fails 10 to 15 percent of the time, because a button moves, a pop-up appears or a page loads late. I did not want an assistant that fails that often.
+On Android, the only way to do it is through a feature made for people who can't see the screen or can't press the buttons. Google doesn't allow it for an AI that acts on its own, and I think that's fair. The big messaging apps don't allow AI helpers inside them either.
 
-## Choosing Model A
+Then there's the part the videos leave out. It fails somewhere between one time in ten and one in seven. A button moves, something pops up, a page loads slowly, and the AI taps the wrong spot. I wouldn't hire a person who got it wrong that often, and I certainly wouldn't give them my phone.
 
-Model A meant building the features inside my own app. For outside services it could use only what they officially offer: their APIs, OAuth for signing in with limited rights, and MCP, a newer standard for connecting AI assistants to outside tools.
+## What I built
 
-That choice meant far more work upfront, and I could not ride on another app's existing network of users. In exchange, no feature depends on a permission Android or Google Play can revoke, and nothing breaks when someone else moves a button.
+Rooster's assistant works inside Rooster, with features I made for it. When it needs another service, it goes through the entrance that service offers to other programs. It was a lot more work. But nobody can switch it off from under me, and it doesn't break because somebody at another company moved a button.
 
-The first commit on 16 July already follows Model A. The assistant drives Rooster's internal mini-apps through "typed agent tools behind a consent gate", a fixed list of named actions where sensitive ones wait for approval. That commit also added guardrails so that the assistant does not follow instructions it finds in web pages or incoming messages. Before a message is sent, the app checks who it is going to.
+It also doesn't take orders from strangers. If a web page or a message contains instructions for the AI, it ignores them. And before it sends anything, the app checks who it's going to.
 
-## Phone tools in November
+## Letting it help with the phone
 
-Four months later, on 13 November, I designed phone integrations for calendar, alarms and timers, battery level, contacts and rough location. Each capability uses Android's normal permissions behind its own switch, which starts off.
+In November I gave it a few things on the phone itself: your calendar, alarms, battery, contacts and roughly where you are. Each one has its own switch, and they all start off.
 
-Anything that changes data on the phone, such as adding a calendar event, asks the user first. When another app is needed, Rooster hands over control. It opens directions in the maps app, puts a number ready in the dialer, or drafts a text in the user's messaging app so the person presses call or send.
+If it wants to change something, like adding an event, it asks. If you want to call somebody, it opens the dialer with the number filled in, and you press the green button. The same goes for texts and directions. Your text messages, your call history and the notifications from your other apps are off limits. They're none of its business.
 
-The 13 November plan had a section called "Left out, and why". Text messages and call logs are on that list, because Google Play restricts both to the default messaging or phone app. So are other apps' notifications, which hold private messages, and controlling other apps through Accessibility services.
+## A silly mistake
 
-## Fixing the approval order
+The first version had its questions in the wrong order. If your calendar was switched off and you asked it to move a meeting, it would politely ask for your permission, you'd say yes, and then it would tell you it couldn't. I'd be annoyed too.
 
-The Phone app went in on 13 November with 14 tools. Every tool checked its own switch, the Android permission and, for actions that open another app, whether Rooster was on screen.
-
-In the first commit, actions that needed approval asked the user before running those checks. If calendar access was switched off and the AI tried to move an event, the app asked you to approve it and then refused to run it. People who see that a few times stop reading the question.
-
-Two minutes later in the commit history, I moved the checks ahead of the prompt. Rooster now asks for approval only when the switch is on, Android has granted permission and, for alarms, the app is on screen.
+I fixed it two minutes later. Now it finds out whether it can do the thing before it asks if it may. People who get asked pointless questions stop reading them, and I need them to read the ones that matter.

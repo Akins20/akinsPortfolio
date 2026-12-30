@@ -1,30 +1,26 @@
-Title: What Rooster does when a contact's key changes
-Hook: When a contact reinstalled, you could not message them until you tapped "Accept anyway". The app now accepts the new key and can show a notice.
+Title: What happens when a friend gets a new phone
+Hook: I reset a test phone and my own app refused to let the other one write to it. New phones are normal, so Rooster now mentions it and carries on.
 
-On 1 September I reset encryption on a test phone. My contact on a second phone was blocked from sending me anything until they tapped "Accept anyway". I had built that Signal-style safety-number block four weeks earlier, and hitting it live showed how much friction it added to an ordinary reset.
+On 1 September I reset one of my two test phones. Then I picked up the other one to send it a message, and Rooster wouldn't let me. There was a warning, a red banner and a button that said something like "accept this anyway".
 
-## How pinning and security codes were built
+I'd built that warning myself, four weeks earlier. I was very strict about it at the time. Using it as a normal person took me about a minute to dislike.
 
-Rooster uses trust on first use for each contact's long-term account key. The first time your phone sees a contact's key, it pins it. Any later change looks suspicious because a reinstall and an impersonation look identical to the receiving app.
+## Why there was a warning at all
 
-In early August, a changed key stopped messages with a permanent "Not sent" status and no way to accept the new key. On 6 August I added a banner that named the contact, explained that a reinstall and an impersonation look the same, and offered to accept. Later on 6 August I added a 60-digit security code computed from both account keys. I used digits so letters like b, p and d are not confused when read aloud on a voice call. Code comparison came first, and "Accept anyway" sat beside it.
+Each person in Rooster has a kind of signature that goes with their account. The first time you write to somebody, your phone remembers theirs. If it suddenly looks different, there are two explanations. Your friend got a new phone, or somebody is pretending to be your friend. From where your phone is standing, those look exactly the same.
 
-## Never block, always notify
+So stopping everything sounds sensible, until you count how often each one happens. People drop phones, sell phones and reinstall apps every day.
 
-On 1 September I weighed three choices: keep blocking, auto-accept changes only for unverified contacts, or never block and notify. I chose never block and notify.
+## What I changed
 
-When a contact's account key changes, the app now re-pins the new key on its own, keeps sending and shows a dismissible notice once. It also clears any old "verified" mark for that contact because the earlier comparison no longer applies. Auto re-pinning favours ease over strictness by default, while strict code comparison stays one menu away.
+I thought about three options: keep blocking, block only for some people, or never block and simply mention it. I went with the last one. Your message goes out, and if you want, Rooster puts a small line in the chat saying your friend's security code has changed. It's off unless you switch it on.
 
-I asked myself whether the server could fix changed keys for everyone, and ruled it out. The server only relays public keys while each phone checks for mismatches on its own. Moving trust to the server would reduce end-to-end encryption to transport encryption and let a compromised server swap keys in the middle, a man-in-the-middle attack.
+If you're the careful type, or the conversation is a serious one, you can still compare codes with the other person. It's a row of 60 digits. I chose digits because people read them out over the phone, and "b, p or d?" is no way to spend an evening.
 
-## Missing keys are not changed keys
+## Where I didn't give in
 
-The code keeps a changed key separate from a missing key. Keys do not un-publish themselves, so a blank reply from the directory means the server is withholding a key, and the app still refuses to send. Only a present, different key gets re-pinned. Treating blank and changed keys alike would push the app toward sending without encryption.
+There's one case where the app still refuses. If my server can't show a signature at all, your phone won't send. A signature doesn't just vanish, so a missing one means something is wrong, and I'd rather annoy you than send your message without protection.
 
-Later on 1 September I matched WhatsApp's display. The red top banner went away, replaced by a line inside the chat that reads "Your security code with [name] changed". That line sits behind an off-by-default setting and uses its own message type, so it never shows as a chat-list preview or counts as unread. It reached testers in version 1.85.3 on 10 September.
+I also don't let the server decide who to trust. It would be easier, and it would mean that anyone who got into my server could quietly put themselves in the middle of your chats. Your phone decides.
 
-## Stricter rules for your own account
-
-In version 1.85.4 on 5 October each phone also began pinning its own account key. If a new key appears in the directory for your own account, the app waits for you to confirm a reset so a server cannot slip in a device unnoticed. Contacts get the low-friction notice, whereas your own account stays strict because you always know if you reset it.
-
-When I made the recovery phrase optional in November, contacts saw the same security-code line whenever someone set up again with a password. When I swapped the encryption library in December, I kept the original account-key format so every 60-digit security code stayed unchanged.
+And it's strict about your own account. If a new signature turns up for you, Rooster stops and asks, because you're the one person who knows whether you just got a new phone.

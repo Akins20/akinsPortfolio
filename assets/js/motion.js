@@ -63,9 +63,9 @@ export function initMotion() {
   const tintZones = Array.from(document.querySelectorAll('[data-tint-zone]'));
 
   const CHAPTER_CAPTIONS = [
-    'Daily chats, voice notes and group polls in one clean thread.',
-    'Full-bleed Status updates shared only with the people you choose.',
-    'Team rooms, shared files and Rooster AI built into the same app.',
+    'Chats, voice notes and polls, all in one place.',
+    'Share your day with the people you pick.',
+    'A separate space for you and your team.',
   ];
 
   let vw = window.innerWidth;

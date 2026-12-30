@@ -44,15 +44,15 @@ const PART_COLOR = {
 };
 
 const PART_SHORT = {
-  0: 'Origin',
-  1: 'Encryption',
+  0: 'How it started',
+  1: 'Keeping it private',
   2: 'Calls',
-  3: 'AI cost',
-  4: 'Backend',
-  5: 'Social & workspace',
-  6: 'Design',
-  7: 'Shipping & growth',
-  8: 'Android & on-device',
+  3: 'What AI costs',
+  4: 'Behind the scenes',
+  5: 'Feed and teams',
+  6: 'How it looks',
+  7: 'Getting people in',
+  8: 'Phones and tools',
 };
 
 const SHOT_RULES = [
@@ -235,8 +235,8 @@ function siteCards(baseUrl) {
           <div class="grid">
             <div>
               <div class="portrait"><img src="${baseUrl}/assets/img/portrait-640.jpg" alt=""></div>
-              <h1>Web, mobile and AI products, end to end.</h1>
-              <p class="sub">Full-stack &amp; AI engineer · Lagos</p>
+              <h1>Websites, apps and AI tools people use every day.</h1>
+              <p class="sub">Made and looked after by one person · Lagos</p>
             </div>
             <div class="phones">
               <div class="phone-frame p1"><img src="${baseUrl}/assets/shots/v2/chats-md.webp" alt=""></div>
@@ -270,8 +270,8 @@ function siteCards(baseUrl) {
           <div class="grid">
             <div>
               <p class="eyebrow" style="color:#6d1020">About</p>
-              <h1>Full-stack &amp; AI engineer in Lagos.</h1>
-              <p class="sub">Websites, apps and the servers behind them.</p>
+              <h1>I build websites, apps and AI tools.</h1>
+              <p class="sub">Four years, four live products and one AI assistant.</p>
               <div class="stats">
                 <div class="stat"><strong>4+</strong><span>Years building</span></div>
                 <div class="stat"><strong>4</strong><span>Live products</span></div>
@@ -304,8 +304,8 @@ function siteCards(baseUrl) {
           </div>
           <div>
             <p class="eyebrow" style="color:#fda4af">Journey · Eight steps</p>
-            <h1>From building screens to designing systems.</h1>
-            <p class="sub">From mobile screens to backends, whole products and AI agents.</p>
+            <h1>How I got from phone screens to AI.</h1>
+            <p class="sub">From an internship and slow screens to building whole products.</p>
           </div>
           <div class="steps">
             <div><div class="step-n">01</div><div class="step-l">First HTML</div></div>
@@ -343,11 +343,11 @@ function siteCards(baseUrl) {
           <div class="grid">
             <div>
               <p class="eyebrow" style="color:#6d1020">Services</p>
-              <h1>Products built and kept running.</h1>
+              <h1>What I can build for you.</h1>
               <div class="list">
-                <div>Web &amp; mobile applications</div>
-                <div>AI workflows &amp; automation</div>
-                <div>Backends, payments &amp; shipping</div>
+                <div>Websites, stores and phone apps</div>
+                <div>AI that does the repetitive work</div>
+                <div>Rescue jobs and monthly care</div>
               </div>
             </div>
             <div class="collage">
@@ -381,8 +381,8 @@ function siteCards(baseUrl) {
           <div class="grid">
             <div>
               <p class="eyebrow" style="color:#6d1020">Contact</p>
-              <h1>Tell me what you are building.</h1>
-              <p class="sub">Email, WhatsApp, or a short message. I read and answer every message myself.</p>
+              <h1>Tell me what you need.</h1>
+              <p class="sub">A few lines by email, WhatsApp or the form are enough to start.</p>
               <p class="avail"><span class="dot" style="background:#16a34a"></span>Available for freelance work · Lagos</p>
             </div>
             <div class="portrait-big"><img src="${baseUrl}/assets/img/portrait-640.jpg" alt=""></div>
@@ -412,8 +412,8 @@ function siteCards(baseUrl) {
           <div class="grid">
             <div>
               <p class="eyebrow" style="color:#6d1020">Curriculum Vitae</p>
-              <h1>One CV per role, ready to download.</h1>
-              <p class="sub">Pick the role you are hiring for and get the tailored PDF with live proof.</p>
+              <h1>Pick the CV that fits the job.</h1>
+              <p class="sub">The same four years, with the work that matters for you on top.</p>
             </div>
             <div class="roles">
               <div class="role">Full-Stack Engineer <span>PDF</span></div>
@@ -450,8 +450,8 @@ function siteCards(baseUrl) {
           <div class="grid">
             <div>
               <p class="eyebrow" style="color:#fda4af">Selected work</p>
-              <h1>Five real products, built end to end.</h1>
-              <p class="sub">Rooster, Ogascounty, Bold Petals, LettsTV, and FREYA.</p>
+              <h1>Five things I built.</h1>
+              <p class="sub">A messaging app, a clothing store, a booking site, a news site and an AI assistant.</p>
             </div>
             <div class="shots">
               <div class="phone-frame p1"><img src="${baseUrl}/assets/shots/v2/chats-md.webp" alt=""></div>
@@ -484,13 +484,13 @@ function siteCards(baseUrl) {
           </div>
           <div>
             <p class="eyebrow" style="color:#6d1020">Writing</p>
-            <h1>Notes on products I build and run.</h1>
-            <p class="sub">How they work, what broke and what I changed.</p>
+            <h1>Stories from things I built.</h1>
+            <p class="sub">What I tried, what broke and what I did about it.</p>
           </div>
           <div class="rows">
             <div class="row">Building Rooster: 85 posts in nine parts <span>Series</span></div>
-            <div class="row">How the AI newsroom I built for LettsTV works <span>LettsTV</span></div>
-            <div class="row">How Ogascounty’s print-on-demand store works <span>Ogascounty</span></div>
+            <div class="row">The AI newsroom that asks before it publishes <span>LettsTV</span></div>
+            <div class="row">How Ogascounty sells clothes it hasn’t printed yet <span>Ogascounty</span></div>
           </div>
         </div>`
       ),
@@ -518,7 +518,7 @@ function siteCards(baseUrl) {
             <div>
               <p class="eyebrow" style="color:#fda4af">85 posts · Nine parts</p>
               <h1>Building Rooster.</h1>
-              <p class="sub">How a small Android chatbot became a messaging app on Google Play.</p>
+              <p class="sub">One person, five months and a messaging app.</p>
             </div>
             <div class="phones">
               <div class="phone-frame p"><img src="${baseUrl}/assets/shots/v2/chats-md.webp" alt=""></div>
@@ -550,9 +550,9 @@ function siteCards(baseUrl) {
           </div>
           <div class="grid">
             <div>
-              <p class="eyebrow" style="color:#93c5fd">Live online store · Print on demand</p>
+              <p class="eyebrow" style="color:#93c5fd">Live online store</p>
               <h1>Ogascounty</h1>
-              <p class="sub">Printify catalogue, Stripe checkout, live order tracking and AI shopping helpers.</p>
+              <p class="sub">A clothing store that prints each piece after it’s sold.</p>
             </div>
             <div class="pair">
               <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/ogascounty-shop-960.webp" alt=""></div>
@@ -583,9 +583,9 @@ function siteCards(baseUrl) {
           </div>
           <div class="grid">
             <div>
-              <p class="eyebrow" style="color:#fbcfe8">Live marketplace · Beauty &amp; wellness</p>
+              <p class="eyebrow" style="color:#fbcfe8">Live booking site</p>
               <h1>Bold Petals</h1>
-              <p class="sub">Free booking times at a glance, Paystack checkout and dashboards for every provider.</p>
+              <p class="sub">Find a stylist near you, pick a free time and pay.</p>
             </div>
             <div class="pair">
               <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/boldpetals-home-960.webp" alt=""></div>
@@ -616,9 +616,9 @@ function siteCards(baseUrl) {
           </div>
           <div class="grid">
             <div>
-              <p class="eyebrow" style="color:#fda4af">Live news platform · AI newsroom</p>
+              <p class="eyebrow" style="color:#fda4af">Live news site</p>
               <h1>LettsTV</h1>
-              <p class="sub">An AI reporter, four parallel AI editors over RabbitMQ, and human approval for sensitive stories.</p>
+              <p class="sub">AI helpers find and check the stories. A person approves the sensitive ones.</p>
             </div>
             <div class="pair">
               <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/lettstv-technology-960.webp" alt=""></div>
@@ -653,8 +653,8 @@ function standalonePostCards(baseUrl) {
           </div>
           <div class="grid">
             <div>
-              <p class="eyebrow" style="color:#fda4af"><span class="dot" style="background:#f43f5e"></span>Case note · 4 min read</p>
-              <h1>How the AI newsroom I built for LettsTV works</h1>
+              <p class="eyebrow" style="color:#fda4af"><span class="dot" style="background:#f43f5e"></span>Case note · 3 min read</p>
+              <h1>The AI newsroom that asks before it publishes</h1>
               <p class="meta">AI roles find, draft and check stories. Editors approve the risky ones.</p>
             </div>
             <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/lettstv-technology-960.webp" alt=""></div>
@@ -681,7 +681,7 @@ function standalonePostCards(baseUrl) {
           <div class="grid">
             <div>
               <p class="eyebrow" style="color:#93c5fd"><span class="dot" style="background:#3b82f6"></span>Case note · 2 min read</p>
-              <h1>How Ogascounty’s print-on-demand store works</h1>
+              <h1>How Ogascounty sells clothes it hasn’t printed yet</h1>
               <p class="meta">How the shopper, Stripe and the printer are connected.</p>
             </div>
             <div class="web-frame w"><img src="${baseUrl}/assets/shots/v3/ogascounty-shop-960.webp" alt=""></div>
@@ -709,8 +709,8 @@ function standalonePostCards(baseUrl) {
             <span class="domain">Infrastructure · Hosting</span>
           </div>
           <div>
-            <p class="eyebrow" style="color:#93c5fd"><span class="dot" style="background:#60a5fa"></span>Infrastructure · 3 min read</p>
-            <h1>Cutting hosting usage before moving three sites off Vercel</h1>
+            <p class="eyebrow" style="color:#93c5fd"><span class="dot" style="background:#60a5fa"></span>Hosting · 2 min read</p>
+            <h1>What I did when two of my sites went offline</h1>
             <p class="meta">What used up the free plan, and where each site runs now.</p>
           </div>
           <div class="flow">

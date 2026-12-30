@@ -167,7 +167,7 @@
         "inLanguage": "en",
         "keywords": "android-backup, data-leak, testing, privacy",
         "wordCount": 561,
-        "articleSection": "End-to-end encryption and storage",
+        "articleSection": "Keeping it private",
         "image": "https://elijahogunbiyi.com/blog/og/plaintext-media-was-riding-googles-backup-off-the-phone.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -285,14 +285,14 @@
             </picture>
           </figure>
           <div>
-            <p class="rail-role">Full-stack &amp; AI engineer</p>
+            <p class="rail-role">Websites, apps and AI</p>
             <p class="rail-loc">Lagos</p>
             <p class="rail-avail" data-availability><span class="avail-dot" aria-hidden="true"></span>Available for freelance work</p>
           </div>
         </div>
 
         <p class="rail-intro">
-          Four years of building websites, apps and the servers behind them. <strong>You work with me directly.</strong>
+          Websites, apps and AI tools, made for you and <strong>looked after once they&rsquo;re live.</strong>
         </p>
 
         <nav class="rail-nav" aria-label="Primary">
@@ -324,7 +324,7 @@
     <article class="series-post" style="--part: #0d9488" data-variant="2">
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
-        <p class="part-kicker mt-5">Building Rooster · Part 1: Encryption</p>
+        <p class="part-kicker mt-5">Building Rooster · Part 1: Keeping it private</p>
         <h1 class="page-h1">Stopping Android Auto Backup from leaking chat media</h1>
         <p class="page-lede">Moving chat media out of cache on 23 November exposed it to Android Auto Backup. Both rule files now list what may leave, and a test checks them.</p>
         <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-20">20 January 2027</time> · 3 min read · Post 11 of 85</p>
@@ -347,31 +347,30 @@
 <p>I also added <code>BackupRulesTest</code>. It scans the Android code and the shared code for every preferences file and private storage folder, and fails the build if any path is unclassified. Each one must be marked as backed up or kept on the phone. The change merged to main on 7 December and shipped in version 1.98.0 on 8 December.</p>
 <p>I could not inspect a real backup payload on a device. Reading backup archives needs root access, and Google Play emulator images block root. <code>BackupRulesTest</code> is therefore the guard keeping private folders off Google’s servers.</p>
         </div>
-        <ul class="tag-list mt-12" aria-label="Topics"><li>android-backup</li><li>data-leak</li><li>testing</li><li>privacy</li></ul>
       </div>
     </article>
 
     <section class="pad mt-14" aria-label="About the author">
       <div class="author-note">
-        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own. This is one of 85 short posts about how that went.</p>
         <div class="author-note-links">
-          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
-          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
-          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+          <a href="/work/rooster" class="quiet-link">See what Rooster does &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">More from this series &rarr;</a>
+          <a href="/contact" class="quiet-link">Got something to build? &rarr;</a>
         </div>
       </div>
     </section>
 
     <section class="pad mt-12" data-release="2027-01-15T06:00:00Z" aria-labelledby="related-title">
-      <p id="related-title" class="page-eyebrow mb-4">More in Part 1: Encryption</p>
+      <p id="related-title" class="page-eyebrow mb-4">More in Part 1: Keeping it private</p>
       <ol class="series-list">
           <li data-release="2027-01-18T06:00:00Z"><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" class="series-item" style="--part: #0d9488">
-            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 10 &middot; Encryption</span>
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 10 &middot; Keeping it private</span>
             <span class="series-item-title">Stopping a malicious server from adding a ghost device</span>
             <span class="series-item-meta">4 min read</span>
           </a></li>
           <li data-release="2027-01-15T06:00:00Z"><a href="/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank" class="series-item" style="--part: #0d9488">
-            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 9 &middot; Encryption</span>
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 9 &middot; Keeping it private</span>
             <span class="series-item-title">Scaling encrypted groups with content-key fan-out</span>
             <span class="series-item-meta">4 min read</span>
           </a></li>

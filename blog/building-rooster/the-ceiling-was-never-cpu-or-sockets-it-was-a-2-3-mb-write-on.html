@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Load testing a Go chat server from 200 to 5,000 users</title>
-  <meta name="description" content="A 2.3 MB accounts file was rewritten on every request. Saving it once a second cut the median send from 1,346 ms to 1.6 ms at 3,000 users.">
+  <title>How my small server went from 200 people to 5,000</title>
+  <meta name="description" content="With 3,000 people online, sending a message got painfully slow. The cause was a careless habit in my own code, and fixing it made sending about 840 times faster.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Load testing a Go chat server from 200 to 5,000 users">
-  <meta property="og:description" content="A 2.3 MB accounts file was rewritten on every request. Saving it once a second cut the median send from 1,346 ms to 1.6 ms at 3,000 users.">
+  <meta property="og:title" content="How my small server went from 200 people to 5,000">
+  <meta property="og:description" content="With 3,000 people online, sending a message got painfully slow. The cause was a careless habit in my own code, and fixing it made sending about 840 times faster.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on.jpg">
-  <meta property="og:image:alt" content="Load testing a Go chat server from 200 to 5,000 users, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="How my small server went from 200 people to 5,000, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2026-12-28">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Load testing a Go chat server from 200 to 5,000 users">
-  <meta name="twitter:description" content="A 2.3 MB accounts file was rewritten on every request. Saving it once a second cut the median send from 1,346 ms to 1.6 ms at 3,000 users.">
+  <meta name="twitter:title" content="How my small server went from 200 people to 5,000">
+  <meta name="twitter:description" content="With 3,000 people online, sending a message got painfully slow. The cause was a careless habit in my own code, and fixing it made sending about 840 times faster.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on.jpg">
-  <meta name="twitter:image:alt" content="Load testing a Go chat server from 200 to 5,000 users, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="How my small server went from 200 people to 5,000, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,16 +158,16 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on#post",
-        "headline": "Load testing a Go chat server from 200 to 5,000 users",
-        "description": "A 2.3 MB accounts file was rewritten on every request. Saving it once a second cut the median send from 1,346 ms to 1.6 ms at 3,000 users.",
+        "headline": "How my small server went from 200 people to 5,000",
+        "description": "With 3,000 people online, sending a message got painfully slow. The cause was a careless habit in my own code, and fixing it made sending about 840 times faster.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on",
         "datePublished": "2026-12-28",
-        "dateModified": "2026-12-29",
+        "dateModified": "2026-12-30",
         "inLanguage": "en",
         "keywords": "performance, load-testing, backend",
-        "wordCount": 588,
-        "articleSection": "Backend scale and running it solo",
+        "wordCount": 417,
+        "articleSection": "Behind the scenes",
         "image": "https://elijahogunbiyi.com/blog/og/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Load testing a Go chat server from 200 to 5,000 users",
+            "name": "How my small server went from 200 people to 5,000",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/the-ceiling-was-never-cpu-or-sockets-it-was-a-2-3-mb-write-on"
           }
         ]
@@ -285,14 +285,14 @@
             </picture>
           </figure>
           <div>
-            <p class="rail-role">Full-stack &amp; AI engineer</p>
+            <p class="rail-role">Websites, apps and AI</p>
             <p class="rail-loc">Lagos</p>
             <p class="rail-avail" data-availability><span class="avail-dot" aria-hidden="true"></span>Available for freelance work</p>
           </div>
         </div>
 
         <p class="rail-intro">
-          Four years of building websites, apps and the servers behind them. <strong>You work with me directly.</strong>
+          Websites, apps and AI tools, made for you and <strong>looked after once they&rsquo;re live.</strong>
         </p>
 
         <nav class="rail-nav" aria-label="Primary">
@@ -324,61 +324,54 @@
     <article class="series-post" style="--part: #2563eb" data-variant="0">
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
-        <p class="part-kicker mt-5">Building Rooster · Part 4: Backend</p>
-        <h1 class="page-h1">Load testing a Go chat server from 200 to 5,000 users</h1>
-        <blockquote class="pull mt-6 max-w-[38rem]">A 2.3 MB accounts file was rewritten on every request. Saving it once a second cut the median send from 1,346 ms to 1.6 ms at 3,000 users.</blockquote>
-        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2026-12-28">28 December 2026</time> · 3 min read · Post 36 of 85</p>
+        <p class="part-kicker mt-5">Building Rooster · Part 4: Behind the scenes</p>
+        <h1 class="page-h1">How my small server went from 200 people to 5,000</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">With 3,000 people online, sending a message got painfully slow. The cause was a careless habit in my own code, and fixing it made sending about 840 times faster.</blockquote>
+        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2026-12-28">28 December 2026</time> · 2 min read · Post 36 of 85</p>
       </header>
       <div class="pad mt-2"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div></div>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>Rooster’s server had a hard limit of 200 connections. I had guessed that number when I rented a small, cheap server, and nobody had tested it. On 29 October I wanted to know if the server could hold between 500 and 5,000 people online, so I wrote a load tester.</p>
-<h2>The load tester</h2>
-<p>It creates thousands of fake accounts. Each one opens a socket, the connection a phone keeps open so messages arrive at once. The accounts then send messages at a rate I set. The tool records how long each send takes, how long each message takes to reach the other side, and the server’s memory and processor use.</p>
-<p>It runs against a scratch copy of the server on a separate machine, never against the live one.</p>
-<h2>3,000 users, slow sends, idle processor</h2>
-<p>At 3,000 people online and about 98 messages a second, the processor had plenty of room left. Sending was still very slow, with a median of 1,346 milliseconds. The p95, the time that 95 percent of sends beat, was 6,343 milliseconds, and the p99 was 6,604. One message in twenty took more than six seconds.</p>
-<h2>The cause: a full file write per request</h2>
-<p>Every time a signed-in phone asks the server for something, a function called TouchSession records when that person was last seen. The app uses this for “last seen a minute ago”.</p>
-<p>The account store was one file. To save any change, the code turned the entire store into text and wrote the file again. By then it held around 6,000 accounts and was 2.3 MB. The code also held a lock during the write, so no other request could use the store until it finished.</p>
-<p>Each session was touched about once a minute. With 3,000 people, that meant dozens of 2.3 MB writes every second, one after another, and every message send waited in the same queue.</p>
-<figure class="diagram"><svg class="dg" viewBox="0 0 800 305" role="img" aria-labelledby="dgt-8207"><title id="dgt-8207">A full-file write on every request, before and after coalescing</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><text x="10" y="22" font-size="14" font-weight="600">Before</text><rect class="box" x="10" y="36" width="120" height="52" rx="10"/><text x="70.0" y="58.05" text-anchor="middle" font-size="13">Every</text><text x="70.0" y="75.05" text-anchor="middle" font-size="13">request</text><line class="arr" x1="130" y1="62" x2="160" y2="62" marker-end="url(#ah)"/><rect class="box" x="162" y="36" width="150" height="52" rx="10"/><text x="237.0" y="58.05" text-anchor="middle" font-size="13">TouchSession</text><text x="237.0" y="75.05" text-anchor="middle" font-size="13">persist()</text><line class="arr" x1="312" y1="62" x2="342" y2="62" marker-end="url(#ah)"/><rect class="box warn" x="344" y="36" width="250" height="52" rx="10"/><text x="469.0" y="58.05" text-anchor="middle" font-size="13">Rewrite the whole 2.3 MB</text><text x="469.0" y="75.05" text-anchor="middle" font-size="13">account file, holding the lock</text><text x="610" y="58" font-size="12" class="muted">every other request</text><text x="610" y="74" font-size="12" class="muted">waits in line</text><text x="10" y="128" font-size="14" font-weight="600">After</text><rect class="box" x="10" y="142" width="120" height="52" rx="10"/><text x="70.0" y="164.05" text-anchor="middle" font-size="13">Every</text><text x="70.0" y="181.05" text-anchor="middle" font-size="13">request</text><line class="arr acc" x1="130" y1="168" x2="160" y2="168" marker-end="url(#ah)"/><rect class="box acc-line" x="162" y="142" width="150" height="52" rx="10"/><text x="237.0" y="164.05" text-anchor="middle" font-size="13">Update last-seen</text><text x="237.0" y="181.05" text-anchor="middle" font-size="13">in memory</text><line class="arr acc" x1="312" y1="168" x2="342" y2="168" marker-end="url(#ah)"/><rect class="box acc-fill" x="344" y="142" width="250" height="52" rx="10"/><text x="469.0" y="164.05" text-anchor="middle" font-size="13">One flusher writes once a</text><text x="469.0" y="181.05" text-anchor="middle" font-size="13">second, coalescing changes</text><text x="610" y="160" font-size="12" class="muted">accounts, tokens and</text><text x="610" y="176" font-size="12" class="muted">passwords still write</text><text x="610" y="192" font-size="12" class="muted">immediately</text><text x="10" y="236" font-size="13" font-weight="600">Median send at 3,000 people online</text><rect class="bar-muted" x="10" y="248" width="700" height="20" rx="4"/><text x="718" y="263" font-size="12">1,346 ms</text><rect class="bar-acc" x="10" y="276" width="6" height="20" rx="3"/><text x="24" y="291" font-size="12" class="acc-text">1.6 ms after the fix</text></svg><figcaption class="meta mt-4">The ceiling was never CPU or sockets. It was one function rewriting the whole account store on every request.</figcaption></figure>
-<p>With a few hundred users there are only a few writes a second, which is why I had not noticed it.</p>
-<h2>Saving once a second</h2>
-<p>Since the morning of 30 October, TouchSession has only marked the store as changed. A background job checks once a second and writes the file if something is marked. A second with one visitor and a second with a thousand both cost one write.</p>
-<p>Accounts, sign-in tokens and passwords are still written to disk before the server answers. A test covers both cases. If the server is killed between two writes, up to a second of last-seen times is lost, and those are set again when people reconnect.</p>
-<p>The same test then gave a median of 1.6 milliseconds and a p95 of 13. That made the typical send about 840 times faster, with no refused connections and no dropped messages.</p>
-<p>I left a comment in the code about it. A future change that puts a full file write back on a path every request uses would bring the slowdown back, and small tests would not show it.</p>
-<h2>The new limit</h2>
-<p>The cap of 200 is now a setting. It shipped together with the load tester, so the limit can be raised after a machine has been measured.</p>
-<p>One person online costs about 60 to 85 KB of memory. On a single processor core, the same as the live server had, the test ran with 5,000 people and 334 messages a second. Across all runs, one process held 5,000 to 6,000 people at about 400 messages a second. Past that, the message database is the limit.</p>
+<p>When I first put Rooster online I rented a small, cheap server and told it to let in 200 people at a time. Where did 200 come from? I made it up. It felt safe.</p>
+<p>By the end of October I wanted a real number. If somebody shared the app and a few thousand people showed up, would it hold? I’d rather find that out on a quiet Thursday than on the day it happens.</p>
+<h2>Inventing 3,000 people</h2>
+<p>I wrote a small program that pretends to be a crowd. It makes thousands of fake accounts, connects them all and has them chat with each other while I watch how long everything takes. It runs on a separate machine, so no real person ever noticed.</p>
+<p>With 3,000 of them online, a normal message took more than a second to send. One in twenty took over six. If you’ve ever stared at a message that won’t go, you know how long six seconds is.</p>
+<p>The odd part was that the server wasn’t busy. It was mostly sitting there.</p>
+<h2>The queue</h2>
+<p>You know the line in a chat app that says when somebody was last online? Every time a phone checked in, my server wrote that down. Fair enough. But the way I’d built it, writing down one person’s time meant writing out the entire list of people again, all 6,000 accounts, from the first to the last. While it did that, everybody else had to wait.</p>
+<p>With a few friends testing, you’d never notice. With 3,000 people, it was rewriting the whole book dozens of times a second, and every message stood in the same line.</p>
+<figure class="diagram"><svg class="dg" viewBox="0 0 800 305" role="img" aria-labelledby="dgt-2711"><title id="dgt-2711">Why sending was slow, and what changed</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><text x="10" y="22" font-size="14" font-weight="600">Before</text><rect class="box" x="10" y="36" width="150" height="52" rx="10"/><text x="85.0" y="58.05" text-anchor="middle" font-size="13">Somebody</text><text x="85.0" y="75.05" text-anchor="middle" font-size="13">checks in</text><line class="arr" x1="160" y1="62" x2="200" y2="62" marker-end="url(#ah)"/><rect class="box warn" x="202" y="36" width="300" height="52" rx="10"/><text x="352.0" y="58.05" text-anchor="middle" font-size="13">Write out the whole list</text><text x="352.0" y="75.05" text-anchor="middle" font-size="13">of 6,000 people again</text><text x="520" y="58" font-size="12" class="muted">everybody else</text><text x="520" y="74" font-size="12" class="muted">waits in line</text><text x="10" y="128" font-size="14" font-weight="600">Now</text><rect class="box" x="10" y="142" width="150" height="52" rx="10"/><text x="85.0" y="164.05" text-anchor="middle" font-size="13">Somebody</text><text x="85.0" y="181.05" text-anchor="middle" font-size="13">checks in</text><line class="arr acc" x1="160" y1="168" x2="200" y2="168" marker-end="url(#ah)"/><rect class="box acc-line" x="202" y="142" width="140" height="52" rx="10"/><text x="272.0" y="164.05" text-anchor="middle" font-size="13">Make a</text><text x="272.0" y="181.05" text-anchor="middle" font-size="13">quick note</text><line class="arr acc" x1="342" y1="168" x2="382" y2="168" marker-end="url(#ah)"/><rect class="box acc-fill" x="384" y="142" width="240" height="52" rx="10"/><text x="504.0" y="164.05" text-anchor="middle" font-size="13">Once a second, write</text><text x="504.0" y="181.05" text-anchor="middle" font-size="13">everything down</text><text x="640" y="164" font-size="12" class="muted">nobody has</text><text x="640" y="180" font-size="12" class="muted">to wait</text><text x="10" y="236" font-size="13" font-weight="600">Sending a message with 3,000 people online</text><rect class="bar-muted" x="10" y="248" width="670" height="20" rx="4"/><text x="690" y="263" font-size="12">1.3 seconds</text><rect class="bar-acc" x="10" y="276" width="6" height="20" rx="3"/><text x="24" y="291" font-size="12" class="acc-text">under two thousandths of a second</text></svg><figcaption class="meta mt-4">It used to rewrite the whole list each time. Now it takes notes and saves them once a second.</figcaption></figure>
+<p>Now it makes a note that something changed, and once a second it writes everything down in one go. The important things, like passwords and new accounts, are still saved right away. If the server dies at a bad moment, the worst you lose is one second of “last seen”.</p>
+<h2>What it can take now</h2>
+<p>The same crowd, the same machine, and a message went from more than a second to under two thousandths of one. Nobody got turned away and nothing got lost.</p>
+<p>After that I let in 5,000. It held, on the same small kind of server I was already paying for. I had been close to renting a bigger one, and it would have been just as slow, only more expensive.</p>
         </div>
-        <ul class="tag-list mt-12" aria-label="Topics"><li>performance</li><li>load-testing</li><li>backend</li></ul>
       </div>
     </article>
 
     <section class="pad mt-14" aria-label="About the author">
       <div class="author-note">
-        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own. This is one of 85 short posts about how that went.</p>
         <div class="author-note-links">
-          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
-          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
-          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+          <a href="/work/rooster" class="quiet-link">See what Rooster does &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">More from this series &rarr;</a>
+          <a href="/contact" class="quiet-link">Got something to build? &rarr;</a>
         </div>
       </div>
     </section>
 
     <section class="pad mt-12" data-release="2027-03-15T06:00:00Z" aria-labelledby="related-title">
-      <p id="related-title" class="page-eyebrow mb-4">More in Part 4: Backend</p>
+      <p id="related-title" class="page-eyebrow mb-4">More in Part 4: Behind the scenes</p>
       <ol class="series-list">
           <li data-release="2027-03-15T06:00:00Z"><a href="/blog/building-rooster/a-production-deadlock-where-health-stayed-green-while-the-app" class="series-item" style="--part: #2563eb">
-            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 37 &middot; Backend</span>
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 37 &middot; Behind the scenes</span>
             <span class="series-item-title">A database deadlock the health check did not report</span>
             <span class="series-item-meta">3 min read</span>
           </a></li>
           <li data-release="2027-03-17T06:00:00Z"><a href="/blog/building-rooster/load-tested-to-the-breaking-point-and-the-limit-is-one-sqlite" class="series-item" style="--part: #2563eb">
-            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 38 &middot; Backend</span>
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 38 &middot; Behind the scenes</span>
             <span class="series-item-title">How many users one SQLite chat server can hold</span>
             <span class="series-item-meta">3 min read</span>
           </a></li>

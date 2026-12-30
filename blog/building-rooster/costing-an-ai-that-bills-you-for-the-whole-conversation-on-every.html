@@ -167,7 +167,7 @@
         "inLanguage": "en",
         "keywords": "llm-cost, gemini-live, metering, architecture",
         "wordCount": 684,
-        "articleSection": "Calls and in-call AI",
+        "articleSection": "Calls",
         "image": "https://elijahogunbiyi.com/blog/og/costing-an-ai-that-bills-you-for-the-whole-conversation-on-every.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -285,14 +285,14 @@
             </picture>
           </figure>
           <div>
-            <p class="rail-role">Full-stack &amp; AI engineer</p>
+            <p class="rail-role">Websites, apps and AI</p>
             <p class="rail-loc">Lagos</p>
             <p class="rail-avail" data-availability><span class="avail-dot" aria-hidden="true"></span>Available for freelance work</p>
           </div>
         </div>
 
         <p class="rail-intro">
-          Four years of building websites, apps and the servers behind them. <strong>You work with me directly.</strong>
+          Websites, apps and AI tools, made for you and <strong>looked after once they&rsquo;re live.</strong>
         </p>
 
         <nav class="rail-nav" aria-label="Primary">
@@ -342,7 +342,7 @@
 <h2>Why the tenth minute costs more</h2>
 <p>Gemini Live charges by the token, which for sound is a very short slice of audio. In my test, speech used about 20 tokens a second whether it was mine or the AI’s, and producing the AI’s voice added about 26 a second. Each turn also had about 24 tokens of text.</p>
 <p>For every answer the model goes through the whole conversation again, and Google bills all of it. When the model gives its sixtieth answer, I also pay for the fifty-nine turns before it.</p>
-<figure class="diagram"><svg class="dg" viewBox="0 0 800 250" role="img" aria-labelledby="dgt-64789"><title id="dgt-64789">Why live voice AI cost grows every turn, and how a context cap bounds it</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><line class="axis" x1="60" y1="220" x2="760" y2="220"/><line class="axis" x1="60" y1="20" x2="60" y2="220"/><text x="760" y="242" font-size="12" text-anchor="end" class="muted">turns in the conversation</text><text x="14" y="30" font-size="12" class="muted">tokens</text><text x="14" y="46" font-size="12" class="muted">billed</text><text x="14" y="62" font-size="12" class="muted">per turn</text><polyline class="line muted-line" points="60,220.0 95,210.5 130,201.0 165,191.5 200,182.0 235,172.5 270,163.0 305,153.5 340,144.0 375,134.5 410,125.0 445,115.5 480,106.0 515,96.5 550,87.0 585,77.5 620,68.0 655,58.5 690,49.0 725,39.5 760,30.0"/><text x="390" y="58" font-size="12" class="muted">uncapped: grows without bound</text><line class="guide" x1="60" y1="100" x2="760" y2="100"/><text x="756" y="94" font-size="12" text-anchor="end" class="muted">trigger: 6,000</text><line class="guide" x1="60" y1="160" x2="760" y2="160"/><text x="756" y="176" font-size="12" text-anchor="end" class="muted">target: 3,000</text><polyline class="line acc" points="60,220 95,210.5 130,201.0 165,191.5 200,182.0 235,172.5 270,163.0 305,153.5 340,144.0 375,134.5 410,125.0 445,115.5 480,106.0 515,100 515,160 550,150.5 585,141.0 620,131.5 655,122.0 690,112.5 725,103.0"/><text x="290" y="204" font-size="12" class="acc-text">sliding-window cap keeps each turn bounded</text></svg><figcaption class="meta mt-4">Every turn is billed for the whole conversation so far. Capping the context window turns an endless climb into a bounded sawtooth.</figcaption></figure>
+<figure class="diagram"><svg class="dg" viewBox="0 0 800 250" role="img" aria-labelledby="dgt-50057"><title id="dgt-50057">Why a long call with an AI gets more expensive</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><line class="axis" x1="60" y1="220" x2="760" y2="220"/><line class="axis" x1="60" y1="20" x2="60" y2="220"/><text x="760" y="242" font-size="12" text-anchor="end" class="muted">answers in the call</text><text x="14" y="30" font-size="12" class="muted">cost</text><text x="14" y="46" font-size="12" class="muted">of each</text><text x="14" y="62" font-size="12" class="muted">answer</text><polyline class="line muted-line" points="60,220.0 95,210.5 130,201.0 165,191.5 200,182.0 235,172.5 270,163.0 305,153.5 340,144.0 375,134.5 410,125.0 445,115.5 480,106.0 515,96.5 550,87.0 585,77.5 620,68.0 655,58.5 690,49.0 725,39.5 760,30.0"/><text x="390" y="58" font-size="12" class="muted">no limit: every answer costs more</text><line class="guide" x1="60" y1="100" x2="760" y2="100"/><text x="756" y="94" font-size="12" text-anchor="end" class="muted">too long: forget the oldest part</text><line class="guide" x1="60" y1="160" x2="760" y2="160"/><text x="756" y="176" font-size="12" text-anchor="end" class="muted">back to the last few minutes</text><polyline class="line acc" points="60,220 95,210.5 130,201.0 165,191.5 200,182.0 235,172.5 270,163.0 305,153.5 340,144.0 375,134.5 410,125.0 445,115.5 480,106.0 515,100 515,160 550,150.5 585,141.0 620,131.5 655,122.0 690,112.5 725,103.0"/><text x="290" y="204" font-size="12" class="acc-text">with a limit, the cost stays in a range</text></svg><figcaption class="meta mt-4">For every answer you pay for the whole conversation again. Letting it forget the oldest part keeps that in check.</figcaption></figure>
 <p>Gemini Live has a setting called a sliding window that makes it forget the oldest part once the conversation passes a certain size. I had it start at 6,000 tokens and cut back to 3,000, which is the last two to four minutes of talk. The cost per minute then climbs, drops after each cut and climbs again. Google counts differently from me, by a factor of about 1.6, so in its figures the cuts came at around 9,650 tokens and went down to about 4,600.</p>
 <h2>Limits on the server</h2>
 <p>Google does not bill silence. I had left gaps of 20 seconds in the test and they cost nothing, so the phone can keep its microphone open as it does on any call. It also turned out that a few short calls are cheaper than one long one, since each call starts with an empty conversation.</p>
@@ -351,17 +351,16 @@
 <p>For direct calls with the AI I turned the sliding window off again the same day. An assistant that forgets what you said three minutes ago feels broken, so I accepted that a long call can cost about $1.39.</p>
 <p>By 17 November I had figures from real use. After the first minute, a call cost about 13 cents a minute. The weekly allowance was 10 minutes for direct calls and 5 for calls between people, and that had become my largest cost. I cut both to 3 minutes a week. Sixteen minutes later I made the limits editable on the running server, so the next change does not need a new release.</p>
         </div>
-        <ul class="tag-list mt-12" aria-label="Topics"><li>llm-cost</li><li>gemini-live</li><li>metering</li><li>architecture</li></ul>
       </div>
     </article>
 
     <section class="pad mt-14" aria-label="About the author">
       <div class="author-note">
-        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own. This is one of 85 short posts about how that went.</p>
         <div class="author-note-links">
-          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
-          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
-          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+          <a href="/work/rooster" class="quiet-link">See what Rooster does &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">More from this series &rarr;</a>
+          <a href="/contact" class="quiet-link">Got something to build? &rarr;</a>
         </div>
       </div>
     </section>

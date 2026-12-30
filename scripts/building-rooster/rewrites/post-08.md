@@ -1,34 +1,32 @@
-Title: Fixing unreadable messages caused by old phones
-Hook: Messages stayed unreadable for two months because old phones were never removed from an account. Version 1.85.4 fixed that.
+Title: Messages nobody could open, and how I fixed them
+Hook: For two months some messages in Rooster couldn't be opened. People had changed phones, and the app was still writing to the old ones.
 
-By early October I had a pile of encryption reports that did not make sense. People opened chats to see "This message can't be read on this device", or got stuck on device-approval screens that never cleared. Before writing any code, I wrote down one rule. The app had to either prevent an unreadable message or heal it on its own.
+You open a chat and in place of what your friend wrote, there's a grey line telling you the message can't be read on this phone. That was happening to people in Rooster through September, and I hated it. Nobody cares how well a message is protected if they can't read it.
 
-## How messages are locked to phones
+So before I touched anything in October, I gave myself one condition. Either the app stops this from happening, or it repairs it without bothering anyone.
 
-In Rooster's end-to-end encryption, each phone holds a public and private key pair. Conversation keys rotate on every message through a ratchet, so stealing today's key cannot open yesterday's messages. Above individual phones sits an account key, a long-term signing key that belongs to the person. When a phone enrols, the account key signs its public key. Contacts check that signature before trusting the phone so the server cannot slip in a phone of its own.
+## What was going on
 
-## The August workaround
+Every phone in Rooster has its own key. When you write to a friend, your message is locked for the phones your friend is using. That's what keeps me, and anybody else, out of it.
 
-An audit on 6 August had already found the root cause. Signing out, reinstalling or moving to a new phone wiped the private account key, and the server only ever accepted the first account key it saw. The old phone stayed listed and signed in the directory, so contacts kept sealing messages to a dead device.
+Now picture your friend buying a new phone. The old one is in a drawer, or sold, but nobody told Rooster. It stayed on the list, looking perfectly alive. Your app kept locking messages for a phone nobody would ever open again, while the new phone stood there with no way to prove who it belonged to.
 
-My August fix only gave people a reset. I added a "set up encryption again" option that retired every phone on the account and published a fresh account key. On 18 August I moved it out of the buried Devices screen so people could find it. That reset forced contacts to accept a new security code and left old messages permanently unreadable.
+I had already found this in August. My answer back then was a button that let people start over. It worked, in the sense that you could chat again, but your old messages stayed unreadable for good. Not my finest hour.
 
-## The 5 October overhaul
+## Doing it properly
 
-In early October I ran a six-part audit across the system and collected 43 findings. Phones that left an account were never removed from the list, and reinstalled phones had no way to prove they belonged.
+In October I went through the whole thing from one end to the other and wrote down 43 things I didn't like. The new version went out on 5 October, and this is what changed for people:
 
-The overhaul shipped on 5 October in version 1.85.4, build 110, alongside server schema version 43. The server now keeps an encrypted copy of the account key, locked with the same master key as the backups. After a reinstall, the recovery phrase brings the account key back and the new phone can be signed without a reset. Enrolled phones also re-check their standing in the directory roughly every 10 minutes to catch drift quickly.
+- A new phone can prove it's yours with your recovery phrase, and you don't have to start over.
+- Old phones get removed. The first clean-up threw out ten that hadn't been heard from in weeks.
+- If a message won't open, your phone quietly asks your friend's phone to send it again.
+- If something can't be sent safely, the app says so. It never sends it unprotected.
+- Your chats back themselves up every twelve hours.
 
-Sending and opening now return typed results: `Sealed`, `Plain` or `Refused`. `Plain` is only allowed when a contact has no pinned key on this phone, no keys and no device. Anything else that cannot be sealed is refused with an error.
+I had the new version checked before I released it, and that turned up another 55 problems. I fixed all the serious ones first. If you're wondering how anything this carefully planned can have 55 problems, so was I.
 
-The receive side now heals itself. When a message fails to open, the app retries the stored sealed copy and then sends a resend request to the sender's phones. A decline only counts once every live sender phone has checked, and only people in the chat when the message was sent may ask. Reseals have their own rate limit so a backlog cannot stall normal sends. Runs of unreadable messages collapse into one line.
+## What still isn't perfect
 
-On the server, a sweep retires any phone that has gone 45 days without keys. Its first run cleared 10 dead devices. Removing a phone now signs it out as well and requires it to enrol again as a new device. Account keys stay pinned on phones, so the server never decides trust.
+If you deleted a message only for yourself and later restore a backup, it can come back. It's rare and harmless, but it's on my list.
 
-## Second review and open items
-
-A second review of the new code before release found 55 real issues. I fixed the critical one and every high before shipping 1.85.4. In the same release I tuned recovery-phrase hashing with Argon2id, a slow memory-hard function that resists brute force. It uses 32 MiB of memory over 3 passes. Chat backups became automatic every 12 hours, the previous snapshot is kept, and a backup never overwrites one it could not open.
-
-Three limitations stayed open and documented at release. Associated data on the account copy of a message binds only the user's ID. Merging two backups on restore can bring back a message deleted just for yourself. Rotating the account key when you remove a device is still unsolved.
-
-On 16 November the heal path gained one more case. People added late to a group can now make one automatic request for messages sent before they joined.
+In November I sorted out one more case. If you're added to a group late, your phone can now ask, once, for the messages from before you joined.

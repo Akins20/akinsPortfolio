@@ -1,42 +1,30 @@
-Title: Load testing a Go chat server from 200 to 5,000 users
-Hook: A 2.3 MB accounts file was rewritten on every request. Saving it once a second cut the median send from 1,346 ms to 1.6 ms at 3,000 users.
+Title: How my small server went from 200 people to 5,000
+Hook: With 3,000 people online, sending a message got painfully slow. The cause was a careless habit in my own code, and fixing it made sending about 840 times faster.
 
-Rooster's server had a hard limit of 200 connections. I had guessed that number when I rented a small, cheap server, and nobody had tested it. On 29 October I wanted to know if the server could hold between 500 and 5,000 people online, so I wrote a load tester.
+When I first put Rooster online I rented a small, cheap server and told it to let in 200 people at a time. Where did 200 come from? I made it up. It felt safe.
 
-## The load tester
+By the end of October I wanted a real number. If somebody shared the app and a few thousand people showed up, would it hold? I'd rather find that out on a quiet Thursday than on the day it happens.
 
-It creates thousands of fake accounts. Each one opens a socket, the connection a phone keeps open so messages arrive at once. The accounts then send messages at a rate I set. The tool records how long each send takes, how long each message takes to reach the other side, and the server's memory and processor use.
+## Inventing 3,000 people
 
-It runs against a scratch copy of the server on a separate machine, never against the live one.
+I wrote a small program that pretends to be a crowd. It makes thousands of fake accounts, connects them all and has them chat with each other while I watch how long everything takes. It runs on a separate machine, so no real person ever noticed.
 
-## 3,000 users, slow sends, idle processor
+With 3,000 of them online, a normal message took more than a second to send. One in twenty took over six. If you've ever stared at a message that won't go, you know how long six seconds is.
 
-At 3,000 people online and about 98 messages a second, the processor had plenty of room left. Sending was still very slow, with a median of 1,346 milliseconds. The p95, the time that 95 percent of sends beat, was 6,343 milliseconds, and the p99 was 6,604. One message in twenty took more than six seconds.
+The odd part was that the server wasn't busy. It was mostly sitting there.
 
-## The cause: a full file write per request
+## The queue
 
-Every time a signed-in phone asks the server for something, a function called TouchSession records when that person was last seen. The app uses this for "last seen a minute ago".
+You know the line in a chat app that says when somebody was last online? Every time a phone checked in, my server wrote that down. Fair enough. But the way I'd built it, writing down one person's time meant writing out the entire list of people again, all 6,000 accounts, from the first to the last. While it did that, everybody else had to wait.
 
-The account store was one file. To save any change, the code turned the entire store into text and wrote the file again. By then it held around 6,000 accounts and was 2.3 MB. The code also held a lock during the write, so no other request could use the store until it finished.
-
-Each session was touched about once a minute. With 3,000 people, that meant dozens of 2.3 MB writes every second, one after another, and every message send waited in the same queue.
+With a few friends testing, you'd never notice. With 3,000 people, it was rewriting the whole book dozens of times a second, and every message stood in the same line.
 
 {{diagram}}
 
-With a few hundred users there are only a few writes a second, which is why I had not noticed it.
+Now it makes a note that something changed, and once a second it writes everything down in one go. The important things, like passwords and new accounts, are still saved right away. If the server dies at a bad moment, the worst you lose is one second of "last seen".
 
-## Saving once a second
+## What it can take now
 
-Since the morning of 30 October, TouchSession has only marked the store as changed. A background job checks once a second and writes the file if something is marked. A second with one visitor and a second with a thousand both cost one write.
+The same crowd, the same machine, and a message went from more than a second to under two thousandths of one. Nobody got turned away and nothing got lost.
 
-Accounts, sign-in tokens and passwords are still written to disk before the server answers. A test covers both cases. If the server is killed between two writes, up to a second of last-seen times is lost, and those are set again when people reconnect.
-
-The same test then gave a median of 1.6 milliseconds and a p95 of 13. That made the typical send about 840 times faster, with no refused connections and no dropped messages.
-
-I left a comment in the code about it. A future change that puts a full file write back on a path every request uses would bring the slowdown back, and small tests would not show it.
-
-## The new limit
-
-The cap of 200 is now a setting. It shipped together with the load tester, so the limit can be raised after a machine has been measured.
-
-One person online costs about 60 to 85 KB of memory. On a single processor core, the same as the live server had, the test ran with 5,000 people and 334 messages a second. Across all runs, one process held 5,000 to 6,000 people at about 400 messages a second. Past that, the message database is the limit.
+After that I let in 5,000. It held, on the same small kind of server I was already paying for. I had been close to renting a bigger one, and it would have been just as slow, only more expensive.

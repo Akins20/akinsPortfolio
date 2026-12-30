@@ -167,7 +167,7 @@
         "inLanguage": "en",
         "keywords": "group-encryption, protocol-design, forgery, android",
         "wordCount": 893,
-        "articleSection": "End-to-end encryption and storage",
+        "articleSection": "Keeping it private",
         "image": "https://elijahogunbiyi.com/blog/og/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank.jpg",
         "author": {
           "@id": "https://elijahogunbiyi.com/#person"
@@ -285,14 +285,14 @@
             </picture>
           </figure>
           <div>
-            <p class="rail-role">Full-stack &amp; AI engineer</p>
+            <p class="rail-role">Websites, apps and AI</p>
             <p class="rail-loc">Lagos</p>
             <p class="rail-avail" data-availability><span class="avail-dot" aria-hidden="true"></span>Available for freelance work</p>
           </div>
         </div>
 
         <p class="rail-intro">
-          Four years of building websites, apps and the servers behind them. <strong>You work with me directly.</strong>
+          Websites, apps and AI tools, made for you and <strong>looked after once they&rsquo;re live.</strong>
         </p>
 
         <nav class="rail-nav" aria-label="Primary">
@@ -324,7 +324,7 @@
     <article class="series-post" style="--part: #0d9488" data-variant="0">
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
-        <p class="part-kicker mt-5">Building Rooster · Part 1: Encryption</p>
+        <p class="part-kicker mt-5">Building Rooster · Part 1: Keeping it private</p>
         <h1 class="page-h1">Scaling encrypted groups with content-key fan-out</h1>
         <blockquote class="pull mt-6 max-w-[38rem]">Copying every group message per phone capped groups at 50 devices. Content-key fan-out raised the cap to 250 after reviews caught a forgery.</blockquote>
         <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-01-15">15 January 2027</time> · 4 min read · Post 9 of 85</p>
@@ -344,7 +344,7 @@
 <h2>Three checks before opening a message</h2>
 <p>The shipped format runs three checks on every phone before opening a group message. First, each phone’s sealed packet, its slice, carries a SHA-256 hash of the message body beside the content key over the sender’s private channel. That binds the body to the sender.</p>
 <p>Second, a hash of the content key sits in the visible message header so every member sees the same commitment. Without it, a sender could build two keys that open one ciphertext into two different texts for different halves of the room. Third, length-prefixed associated data binds the room, sender, sender device number, sender message ID and revision number into the seal. Prefixing each field with its length stops two field sets from blurring together, and blocks cross-room moves or edit replays.</p>
-<figure class="diagram"><svg class="dg" viewBox="0 0 800 295" role="img" aria-labelledby="dgt-5689"><title id="dgt-5689">Group encryption before and after content-key fan-out</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><text x="10" y="22" font-size="14" font-weight="600">Before: the whole message, once per phone</text><rect class="box" x="10" y="40" width="140" height="56" rx="10"/><text x="80.0" y="64.05" text-anchor="middle" font-size="13">Message</text><text x="80.0" y="81.05" text-anchor="middle" font-size="13">+ photo preview</text><line class="arr" x1="150" y1="68" x2="214" y2="39" marker-end="url(#ah)"/><rect class="box" x="216" y="30" width="150" height="18" rx="5"/><text x="291" y="43" font-size="11" text-anchor="middle">full copy, phone 1</text><line class="arr" x1="150" y1="68" x2="214" y2="61" marker-end="url(#ah)"/><rect class="box" x="216" y="52" width="150" height="18" rx="5"/><text x="291" y="65" font-size="11" text-anchor="middle">full copy, phone 2</text><line class="arr" x1="150" y1="68" x2="214" y2="83" marker-end="url(#ah)"/><rect class="box" x="216" y="74" width="150" height="18" rx="5"/><text x="291" y="87" font-size="11" text-anchor="middle">full copy, phone 3</text><line class="arr" x1="150" y1="68" x2="214" y2="105" marker-end="url(#ah)"/><rect class="box" x="216" y="96" width="150" height="18" rx="5"/><text x="291" y="109" font-size="11" text-anchor="middle">full copy, phone 4</text><text x="10" y="138" font-size="12" class="muted">Capped groups at 50 devices</text><text x="420" y="22" font-size="14" font-weight="600">After: encrypt once, fan out only the key</text><rect class="box acc-line" x="420" y="40" width="160" height="56" rx="10"/><text x="500.0" y="64.05" text-anchor="middle" font-size="13">Body sealed once</text><text x="500.0" y="81.05" text-anchor="middle" font-size="13">with a one-message key</text><line class="arr acc" x1="580" y1="68" x2="644" y2="39" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="30" width="144" height="18" rx="5"/><text x="718" y="43" font-size="11" text-anchor="middle">key only, phone 1</text><line class="arr acc" x1="580" y1="68" x2="644" y2="61" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="52" width="144" height="18" rx="5"/><text x="718" y="65" font-size="11" text-anchor="middle">key only, phone 2</text><line class="arr acc" x1="580" y1="68" x2="644" y2="83" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="74" width="144" height="18" rx="5"/><text x="718" y="87" font-size="11" text-anchor="middle">key only, phone 3</text><line class="arr acc" x1="580" y1="68" x2="644" y2="105" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="96" width="144" height="18" rx="5"/><text x="718" y="109" font-size="11" text-anchor="middle">key only, phone 4</text><text x="420" y="138" font-size="12" class="muted">Up to 250 devices when every phone reads the new format</text><text x="10" y="182" font-size="14" font-weight="600">Before opening anything, the receiver runs three checks</text><rect class="box" x="10" y="196" width="250" height="58" rx="10"/><text x="135.0" y="221.05" text-anchor="middle" font-size="13">Body hash in each slice</text><text x="135.0" y="238.05" text-anchor="middle" font-size="13">binds it to the sender</text><rect class="box" x="272" y="196" width="250" height="58" rx="10"/><text x="397.0" y="221.05" text-anchor="middle" font-size="13">Key committed in the clear</text><text x="397.0" y="238.05" text-anchor="middle" font-size="13">so no one gets a different key</text><rect class="box" x="534" y="196" width="250" height="58" rx="10"/><text x="659.0" y="221.05" text-anchor="middle" font-size="13">Room, sender, device, id</text><text x="659.0" y="238.05" text-anchor="middle" font-size="13">and revision bound in</text><text x="10" y="282" font-size="12" class="muted">A failed check is a hard refusal, never retried.</text></svg><figcaption class="meta mt-4">The fix sent the body once and only the key per device. The three checks closed the forgery that revision 1 opened.</figcaption></figure>
+<figure class="diagram"><svg class="dg" viewBox="0 0 800 150" role="img" aria-labelledby="dgt-35362"><title id="dgt-35362">Sending a group message, before and now</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><text x="10" y="22" font-size="14" font-weight="600">Before: a full copy for every phone</text><rect class="box" x="10" y="40" width="140" height="56" rx="10"/><text x="80.0" y="64.05" text-anchor="middle" font-size="13">Your message</text><text x="80.0" y="81.05" text-anchor="middle" font-size="13">and photo</text><line class="arr" x1="150" y1="68" x2="214" y2="39" marker-end="url(#ah)"/><rect class="box" x="216" y="30" width="150" height="18" rx="5"/><text x="291" y="43" font-size="11" text-anchor="middle">full copy, phone 1</text><line class="arr" x1="150" y1="68" x2="214" y2="61" marker-end="url(#ah)"/><rect class="box" x="216" y="52" width="150" height="18" rx="5"/><text x="291" y="65" font-size="11" text-anchor="middle">full copy, phone 2</text><line class="arr" x1="150" y1="68" x2="214" y2="83" marker-end="url(#ah)"/><rect class="box" x="216" y="74" width="150" height="18" rx="5"/><text x="291" y="87" font-size="11" text-anchor="middle">full copy, phone 3</text><line class="arr" x1="150" y1="68" x2="214" y2="105" marker-end="url(#ah)"/><rect class="box" x="216" y="96" width="150" height="18" rx="5"/><text x="291" y="109" font-size="11" text-anchor="middle">full copy, phone 4</text><text x="10" y="138" font-size="12" class="muted">Fine for up to 50 phones</text><text x="420" y="22" font-size="14" font-weight="600">Now: one copy, and a small key each</text><rect class="box acc-line" x="420" y="40" width="160" height="56" rx="10"/><text x="500.0" y="64.05" text-anchor="middle" font-size="13">One locked copy</text><text x="500.0" y="81.05" text-anchor="middle" font-size="13">for everybody</text><line class="arr acc" x1="580" y1="68" x2="644" y2="39" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="30" width="144" height="18" rx="5"/><text x="718" y="43" font-size="11" text-anchor="middle">key for phone 1</text><line class="arr acc" x1="580" y1="68" x2="644" y2="61" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="52" width="144" height="18" rx="5"/><text x="718" y="65" font-size="11" text-anchor="middle">key for phone 2</text><line class="arr acc" x1="580" y1="68" x2="644" y2="83" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="74" width="144" height="18" rx="5"/><text x="718" y="87" font-size="11" text-anchor="middle">key for phone 3</text><line class="arr acc" x1="580" y1="68" x2="644" y2="105" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="96" width="144" height="18" rx="5"/><text x="718" y="109" font-size="11" text-anchor="middle">key for phone 4</text><text x="420" y="138" font-size="12" class="muted">Up to 250 phones</text></svg><figcaption class="meta mt-4">The heavy part is sent once. Each phone only gets the small key that opens it.</figcaption></figure>
 <p>A failed check causes a hard refusal with no retries and shows a clear notice in the chat without blaming the reader’s phone. <code>GroupSealTest</code> now tests these protections, including the member forgery attack.</p>
 <h2>Keeping envelope version 1</h2>
 <p>My first draft gave the new format a new envelope version number. The reviews warned that older builds unable to read it would think the message was not addressed to them, loop resend requests for two weeks and then tell the user the messages were missing from their phone.</p>
@@ -354,38 +354,37 @@
 <p>I chose this over Signal-style sender keys, where each member reuses one key across messages until someone leaves. An August review found that sender keys fixed none of the known breaks and weakened immediate removal and device seizure. No key in Rooster’s group design outlives a single message.</p>
 <p>When I logged the build, only one build carried the new code, so a real two-phone send and large-room network timings were not yet measured. Only the emulator was publishing the new envelope version in the live directory.</p>
         </div>
-        <ul class="tag-list mt-12" aria-label="Topics"><li>group-encryption</li><li>protocol-design</li><li>forgery</li><li>android</li></ul>
       </div>
     </article>
 
     <section class="pad mt-14" aria-label="About the author">
       <div class="author-note">
-        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own, from the app on your phone to everything that runs behind it. This post is part of Building Rooster, the story of those five months in 85 posts.</p>
+        <p class="measure text-[1rem] leading-[1.68] text-muted"><strong class="font-semibold text-fg">Elijah Ogunbiyi</strong> built Rooster on his own. This is one of 85 short posts about how that went.</p>
         <div class="author-note-links">
-          <a href="/work/rooster" class="quiet-link">Read the Rooster case study &rarr;</a>
-          <a href="/blog/building-rooster/" class="quiet-link">All Building Rooster posts &rarr;</a>
-          <a href="/contact" class="quiet-link">Work with me &rarr;</a>
+          <a href="/work/rooster" class="quiet-link">See what Rooster does &rarr;</a>
+          <a href="/blog/building-rooster/" class="quiet-link">More from this series &rarr;</a>
+          <a href="/contact" class="quiet-link">Got something to build? &rarr;</a>
         </div>
       </div>
     </section>
 
     <section class="pad mt-12" data-release="2026-12-18T06:00:00Z" aria-labelledby="related-title">
-      <p id="related-title" class="page-eyebrow mb-4">More in Part 1: Encryption</p>
+      <p id="related-title" class="page-eyebrow mb-4">More in Part 1: Keeping it private</p>
       <ol class="series-list">
           <li data-release="2026-12-21T06:00:00Z"><a href="/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle" class="series-item" style="--part: #0d9488">
-            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 8 &middot; Encryption</span>
-            <span class="series-item-title">Fixing unreadable messages caused by old phones</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 8 &middot; Keeping it private</span>
+            <span class="series-item-title">Messages nobody could open, and how I fixed them</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2026-12-18T06:00:00Z"><a href="/blog/building-rooster/the-crash-my-telemetry-couldnt-see" class="series-item" style="--part: #0d9488">
-            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 7 &middot; Encryption</span>
-            <span class="series-item-title">Fixing a SQLCipher crash hidden from crash reports</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 7 &middot; Keeping it private</span>
+            <span class="series-item-title">The app kept crashing and my reports said it was fine</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle" data-release="2026-12-21T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 8</span><span class="blog-post-nav-title">Fixing unreadable messages caused by old phones</span></a><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" data-release="2027-01-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 10</span><span class="blog-post-nav-title">Stopping a malicious server from adding a ghost device</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle" data-release="2026-12-21T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 8</span><span class="blog-post-nav-title">Messages nobody could open, and how I fixed them</span></a><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" data-release="2027-01-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 10</span><span class="blog-post-nav-title">Stopping a malicious server from adding a ghost device</span></a></div>
     </nav>
   </main>
 
