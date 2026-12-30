@@ -31,6 +31,33 @@ export function initTheme() {
   const dark = currentTheme() === 'dark';
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(dark));
-    btn.addEventListener('click', () => setTheme(currentTheme() === 'dark' ? 'light' : 'dark'));
+    btn.addEventListener('click', () => spread(btn, currentTheme() === 'dark' ? 'light' : 'dark'));
+  });
+}
+
+// The new colours grow out of the button as a circle where the browser can do that, and simply appear elsewhere.
+function spread(btn, theme) {
+  const root = document.documentElement;
+  if (!document.startViewTransition || !root.classList.contains('has-motion')) {
+    setTheme(theme);
+    return;
+  }
+  const box = btn.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  root.classList.add('theme-spread', 'theme-changed');
+  const change = document.startViewTransition(() => setTheme(theme));
+  change.ready
+    .then(() => {
+      root.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+        { duration: 620, easing: 'cubic-bezier(0.5, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    })
+    .catch(() => {});
+  change.finished.finally(() => {
+    root.classList.remove('theme-spread');
+    setTimeout(() => root.classList.remove('theme-changed'), 500);
   });
 }

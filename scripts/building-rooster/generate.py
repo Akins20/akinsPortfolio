@@ -406,7 +406,7 @@ def hub_page():
     first = {k: min((q for q in POSTS if q["part"] == k), key=lambda q: q["release"]) for k in range(9)}
     toc = "".join(f'<a href="#part-{k}"{rel(first[k])} style="--part: {PART_COLOR[k]}"><span class="series-dot" aria-hidden="true"></span><span>{k} &middot; {H.escape(PART_SHORT[k])}</span></a>' for k in range(9))
     main = f'''  <main id="main">
-    <header class="pad page-head">
+    <header class="pad page-head" data-dots="chat">
       <a href="/blog/" class="quiet-link">&larr; All posts</a>
       <p class="page-eyebrow mt-5">A series in nine parts</p>
       <h1 class="page-h1">Building Rooster</h1>

@@ -7,6 +7,14 @@
 import { SITE } from './config.js';
 import { toast } from './toast.js';
 
+const TICK = '<svg class="done-tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M2.5 8.5l3.7 3.7 7.3-8"/></svg>';
+
+const dots = (detail) => document.dispatchEvent(new CustomEvent('dots', { detail }));
+const middle = (el) => {
+  const box = el.getBoundingClientRect();
+  return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+};
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const RULES = {
@@ -64,7 +72,9 @@ export function initContact() {
   if (!form) return;
   form.setAttribute('action', SITE.formEndpoint);
 
+  // The envelope in the header stirs as the message is written.
   form.addEventListener('input', (e) => {
+    dots({ shake: 90 });
     const name = e.target.name;
     if (RULES[name] && e.target.getAttribute('aria-invalid') === 'true') {
       setError(form, name, RULES[name](e.target.value));
@@ -78,8 +88,12 @@ export function initContact() {
     const success = document.querySelector('[data-form-success]');
     const showSuccess = () => {
       success.querySelector('[data-success-email]').textContent = form.elements.email.value.trim();
+      const from = middle(form.querySelector('[type="submit"]'));
       form.hidden = true;
       success.hidden = false;
+      const dot = success.querySelector('.avail-dot');
+      if (dot) dot.outerHTML = TICK;
+      dots({ shape: 'plane', burst: from });
       success.focus();
     };
 
@@ -130,9 +144,25 @@ function initCopyButtons() {
       try {
         await navigator.clipboard.writeText(value);
         toast(`Copied ${value}`);
+        confirmCopy(btn);
       } catch {
         toast(value);
       }
     });
   });
+}
+
+// The word on the button turns into a tick for a moment. The button keeps its width.
+function confirmCopy(btn) {
+  if (btn.dataset.done) return;
+  const before = [...btn.childNodes];
+  btn.dataset.done = '1';
+  btn.style.minWidth = `${btn.offsetWidth}px`;
+  btn.innerHTML = TICK;
+  dots({ burst: middle(btn) });
+  setTimeout(() => {
+    btn.replaceChildren(...before);
+    btn.style.minWidth = '';
+    delete btn.dataset.done;
+  }, 1700);
 }

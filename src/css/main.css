@@ -4,6 +4,7 @@
    ========================================================================== */
 
 @import "tailwindcss" source(none);
+@import "./motion.css";
 
 @source "../../index.html";
 @source "../../404.html";
@@ -73,13 +74,10 @@
   font-display: swap;
 }
 
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(site-sidebar),
-::view-transition-new(site-sidebar) {
-  animation: none;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 /* ---------- Theme Tokens (Light is ALWAYS default; Dark only when toggled) ---------- */
@@ -329,7 +327,6 @@
   z-index: 30;
   background: var(--rail-bg);
   border-bottom: 1px solid var(--line);
-  overflow: clip;
   view-transition-name: site-sidebar;
 }
 
@@ -450,11 +447,12 @@
 .mob-menu[open] .mob-icon-open { display: none; }
 .mob-menu[open] .mob-icon-close { display: block; }
 
+/* Placed from the header, not the screen: Safari cuts off a fixed panel inside a clipped header. */
 .mob-drawer {
-  position: fixed;
+  position: absolute;
   left: 0;
   right: 0;
-  top: 66px;
+  top: 100%;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
   padding: 0.75rem clamp(1.125rem, 4vw, 2rem) 1.25rem;
@@ -1950,7 +1948,7 @@ textarea.field { min-height: 150px; resize: vertical; }
 
 /* Toast */
 .toast {
-  transform: translate(-50%, 160%);
+  transform: translate(-50%, calc(100% + 2rem));
   transition: transform 0.25s ease-out;
 }
 .toast.on {
@@ -2138,6 +2136,7 @@ textarea.field { min-height: 150px; resize: vertical; }
     position: sticky;
     top: 0;
     height: 100vh;
+    overflow: clip;
     border-bottom: 0;
     border-right: 1px solid var(--line);
   }

@@ -714,11 +714,11 @@ function standalonePostCards(baseUrl) {
             <p class="meta">What used up the free plan, and where each site runs now.</p>
           </div>
           <div class="flow">
-            <div class="box"><strong>Quota frozen</strong><span>Uncached SSR &amp; image proxy</span></div>
+            <div class="box"><strong>Both sites offline</strong><span>One shared allowance ran out</span></div>
             <div class="arrow">&rarr;</div>
-            <div class="box"><strong>Fix inside site</strong><span>Direct Cloudinary &amp; cache paths</span></div>
+            <div class="box"><strong>Fixed the waste</strong><span>Photos, and pages built once</span></div>
             <div class="arrow">&rarr;</div>
-            <div class="box"><strong>Right host</strong><span>Cloudflare Workers &amp; own server</span></div>
+            <div class="box"><strong>A home for each</strong><span>Moved, tested, or on its own server</span></div>
           </div>
         </div>`
       ),

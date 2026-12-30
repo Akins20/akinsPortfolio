@@ -2,6 +2,15 @@
 // Without JS, all 6 role sections stay visible in order and anchor links jump to each.
 // With JS, one role is shown at a time, synced with the URL hash (e.g. /cv#ai-engineer).
 
+const DRAWINGS = {
+  'full-stack-engineer': 'layers',
+  'ai-engineer': 'chat',
+  'backend-engineer': 'racks',
+  'frontend-developer': 'site',
+  'mobile-developer': 'phone',
+  'web-designer': 'pen',
+};
+
 export function initCv() {
   const root = document.querySelector('[data-cv-page]');
   if (!root) return;
@@ -29,6 +38,7 @@ export function initCv() {
         panel.classList.add('is-switching');
       }
     });
+    if (animate) document.dispatchEvent(new CustomEvent('dots', { detail: { shape: DRAWINGS[target] } }));
     if (updateHash && window.location.hash !== `#${target}`) {
       history.replaceState(null, '', `#${target}`);
     }

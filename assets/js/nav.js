@@ -4,9 +4,25 @@ export function initNav() {
   const menu = document.querySelector('[data-mob-menu]');
   if (!menu) return;
 
+  const moves = document.documentElement.classList.contains('has-motion');
   const close = () => {
-    if (menu.open) menu.open = false;
+    if (!menu.open || menu.classList.contains('closing')) return;
+    if (!moves) {
+      menu.open = false;
+      return;
+    }
+    menu.classList.add('closing');
+    setTimeout(() => {
+      menu.open = false;
+      menu.classList.remove('closing');
+    }, 190);
   };
+
+  menu.querySelector('summary').addEventListener('click', (e) => {
+    if (!menu.open) return;
+    e.preventDefault();
+    close();
+  });
 
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
 
