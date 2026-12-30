@@ -1,30 +1,26 @@
-Title: Keeping budget alerts in order with one goroutine
-Hook: My AI budget alerts for 80 and 100 percent could arrive in the wrong order. A queue with one sender fixed it the same afternoon.
+Title: My spending alerts could arrive in the wrong order
+Hook: I set up two alerts for my AI spending, one at 80 percent and one at 100. They could arrive the wrong way round.
 
-On 2 November I built a spend meter for Rooster's AI features. A week earlier the prepaid credits for Google's Gemini models had run out and nothing told me. I noticed only because statuses were no longer being checked, and that check uses the same AI.
+At the end of October the money for Rooster's AI ran out, and I only found out because something else stopped working. So on 2 November I built an alarm. When 80 percent of the day's budget is gone, I get a message. At 100 percent I get another, and the AI stops until the next day.
 
-## What the meter does
+About an hour and a half later I found a mistake in it.
 
-Each reply from Google includes the number of tokens used. The meter multiplies them by the model's list price and adds the cost to the day's total. The budget is 5 US dollars a day. When it is spent, nothing more goes to Google until midnight UTC, and people's scheduled routines wait.
+## Two messengers
 
-I get two alerts, at 80 and at 100 percent, each by email and as a phone notification.
+The app hands each warning to a messenger and carries on, because a person is waiting for an answer and shouldn't have to wait for my email. That's sensible. But I'd given each warning its own messenger. If the second one was a faster runner, the message saying "everything's gone" got to me first, and a moment later came "careful, you're at 80 percent".
 
-## The bug
+Picture reading that at breakfast. You'd think that it had recovered.
 
-Each alert was sent in its own goroutine, a background task in Go, so a slow mail server would not hold up the request. Goroutines run side by side, and nothing guarantees which one finishes first.
+I found it because I run every test I have after a change, even the ones that have nothing to do with it. One of them noticed the order was wrong. No real warning had gone out yet.
 
-That meant the 100 percent alert could arrive before the 80 percent one. Read in that order, the emails say that spending hit the limit and then went back to 80 percent.
+## One messenger
 
-Running the full test suite showed the timing problem. The meter had gone in at five to one, and the fix followed about an hour and a half later. No wrong pair of alerts had reached me by then.
+Now there's one messenger with a small bag. Warnings go into it in order and come out in order. If the bag is full, which would mean something is very wrong, the warning goes into my notes and nobody has to wait for it.
 
-## The fix
+I also made sure that I get each warning once a day. If the server restarts in the evening, it remembers that it has already told me.
 
-The day's ledger now has one sender goroutine and a queue with room for eight alerts. Alerts are sent in the order they were added, and the queue closes together with the ledger.
+## Changing my mind
 
-If the queue is full, the meter writes a line to the server log and drops the alert. The alert is created while someone waits for an AI reply, and that person should not wait for my email.
+Since the middle of November I can change the budget while everything's running. If I raise it, the warnings move along with it. If I set it lower than what's been spent already, the AI stops on the spot.
 
-## Repeats and budget changes
-
-Each alert is sent once a day. The server remembers this across restarts, so a restart does not send it again.
-
-Since 13 November I have been able to change the budget while the server is running, and the alerts are recalculated for the new amount. With a higher budget, the 80 percent alert can fire again. If the new budget is below what has been spent, AI calls stop at once.
+I check how alarms behave more carefully than nearly anything else. When a normal feature breaks, somebody tells me. When an alarm breaks, it's quiet, and quiet is what I'm hoping for anyway.

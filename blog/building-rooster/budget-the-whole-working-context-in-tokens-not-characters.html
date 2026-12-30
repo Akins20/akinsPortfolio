@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Counting AI context limits in tokens</title>
-  <meta name="description" content="My AI limits counted characters on chat history only and missed tools and prompts. Token budgets fixed the cap, then broke prompt caching.">
+  <title>Giving my AI a budget for every answer</title>
+  <meta name="description" content="The longer you talk to an AI, the more each answer costs. I put a ceiling on that, and then found out that my ceiling was costing me money.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Counting AI context limits in tokens">
-  <meta property="og:description" content="My AI limits counted characters on chat history only and missed tools and prompts. Token budgets fixed the cap, then broke prompt caching.">
+  <meta property="og:title" content="Giving my AI a budget for every answer">
+  <meta property="og:description" content="The longer you talk to an AI, the more each answer costs. I put a ceiling on that, and then found out that my ceiling was costing me money.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/budget-the-whole-working-context-in-tokens-not-characters.jpg">
-  <meta property="og:image:alt" content="Counting AI context limits in tokens, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="Giving my AI a budget for every answer, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-03-10">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Counting AI context limits in tokens">
-  <meta name="twitter:description" content="My AI limits counted characters on chat history only and missed tools and prompts. Token budgets fixed the cap, then broke prompt caching.">
+  <meta name="twitter:title" content="Giving my AI a budget for every answer">
+  <meta name="twitter:description" content="The longer you talk to an AI, the more each answer costs. I put a ceiling on that, and then found out that my ceiling was costing me money.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/budget-the-whole-working-context-in-tokens-not-characters.jpg">
-  <meta name="twitter:image:alt" content="Counting AI context limits in tokens, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="Giving my AI a budget for every answer, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters#post",
-        "headline": "Counting AI context limits in tokens",
-        "description": "My AI limits counted characters on chat history only and missed tools and prompts. Token budgets fixed the cap, then broke prompt caching.",
+        "headline": "Giving my AI a budget for every answer",
+        "description": "The longer you talk to an AI, the more each answer costs. I put a ceiling on that, and then found out that my ceiling was costing me money.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters",
         "datePublished": "2027-03-10",
         "dateModified": "2027-03-10",
         "inLanguage": "en",
         "keywords": "cost, context-management, tokens, architecture",
-        "wordCount": 632,
+        "wordCount": 407,
         "articleSection": "What AI costs",
         "image": "https://elijahogunbiyi.com/blog/og/budget-the-whole-working-context-in-tokens-not-characters.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Counting AI context limits in tokens",
+            "name": "Giving my AI a budget for every answer",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters"
           }
         ]
@@ -327,31 +327,28 @@
         <div class="mt-5 grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
             <p class="part-kicker">Building Rooster · Part 3: What AI costs</p>
-            <h1 class="page-h1">Counting AI context limits in tokens</h1>
-            <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-03-10">10 March 2027</time> · 3 min read · Post 34 of 85</p>
+            <h1 class="page-h1">Giving my AI a budget for every answer</h1>
+            <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-03-10">10 March 2027</time> · 2 min read · Post 34 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><polyline points="80,330 200,300 320,250 440,180 560,120 640,200 760,140 880,90 960,170 1100,110"/><line x1="80" y1="120" x2="1120" y2="120" stroke-dasharray="10 10"/></g><g class="cv-f"><circle cx="200" cy="300" r="9"/><circle cx="440" cy="180" r="9"/><circle cx="640" cy="200" r="9"/><circle cx="880" cy="90" r="9"/><circle cx="1100" cy="110" r="9"/></g></svg></div>
         </div>
-        <aside class="short-version mt-8 max-w-[42rem]"><p class="part-kicker">The short version</p><p class="mt-2">My AI limits counted characters on chat history only and missed tools and prompts. Token budgets fixed the cap, then broke prompt caching.</p></aside>
+        <aside class="short-version mt-8 max-w-[42rem]"><p class="part-kicker">The short version</p><p class="mt-2">The longer you talk to an AI, the more each answer costs. I put a ceiling on that, and then found out that my ceiling was costing me money.</p></aside>
       </header>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>On 12 November I set one rule for Rooster’s AI limits. Every budget is counted in tokens and covers the full request. Models charge by tokens, chunks of about four characters, and input tokens were already most of my bill.</p>
-<h2>What the character limits missed</h2>
-<p>Before 12 November the limits were counted in characters. AI sessions kept the last 20 chat lines at up to 600 characters each. The Assistant kept up to 160,000 characters of history, around 40,000 tokens.</p>
-<p>Most of a request was not counted at all. Each call starts with the system prompt, the list of tools and the guides for the apps in use. While it works on one reply, the Assistant may also search, open a page, read a chat and search again. The result of every step is added to the next request, and there was no limit on that.</p>
-<p>That morning I gave both features a budget for the whole request, 64,000 tokens for AI sessions and 128,000 for the Assistant. Instructions, tools and tool results are counted first, some room is kept for the answer, and the chat history gets what is left.</p>
-<h2>Why I used a rough byte estimate</h2>
-<p>An exact count needs the model’s own tokenizer. I divide the size of the text in bytes by four, because Google says a token is about four characters. Emoji and many scripts take two to four bytes per character, so their count comes out too high. That is fine here, since the request then stays below the budget.</p>
-<p>Both the server for sessions and the Android app for the Assistant run that check before every model turn. A session that is over budget loses its oldest lines, and if that is not enough, the results of earlier steps are shortened. The Assistant does it the other way round and shortens tool results before it drops old turns. The current question and the newest step are never cut.</p>
-<p>Sessions also have a small check that runs every few seconds and decides whether the AI should speak at all. It still reads only the last 16 lines.</p>
-<p>With a fixed budget I can work out the highest price of a request. At Gemini Flash’s 2026 prices, a full-context session turn costs about 5 cents and a full-context Assistant turn costs about 10 cents.</p>
-<h2>How trimming from the front broke caching</h2>
-<p>Later in November I found that this trimming cost money. If a request starts the same way as a recent one, Google charges much less for that part, and everything after the first difference is billed in full. Each time the oldest line was dropped, the start of the request changed.</p>
-<p>I noticed it in sessions first. In a long one, every new message pushed out an old line, so no request could use the cache. Since 26 November the history keeps the same first line for as long as everything fits. When it no longer does, enough lines go at once to leave a quarter of the budget free.</p>
-<p>In the Assistant it cost much more. By 30 November its chats were about three quarters of my AI bill, and a long chat could send up to 90,000 tokens with every question. Once a chat had filled its budget, one old turn was dropped per question, so Google billed the full history each time.</p>
-<p>The Assistant now gets at most 24,000 tokens of the newest turns, always starting with a question from the user, and its history is cut in the same large steps. A note at the start tells the model that older turns are hidden. It can search them with the recall tool, which I had built for long tool results. The budgets are still 64,000 and 128,000 tokens.</p>
+<p>When you ask an AI something, it first reads your whole conversation again. Then its instructions. Then the list of things it can do, and whatever it looked up a moment ago. You pay for all of that, every time.</p>
+<p>I’d set a limit on the conversation and felt responsible. On 12 November I noticed that I’d forgotten the rest. If the assistant opened a long web page while it was working for you, that page was read again with every next step, and nothing was keeping count.</p>
+<p>So I gave each answer one budget for everything together. If something has to go, the oldest part goes first. Your question and the last thing it found out are never touched.</p>
+<p>What I like about it is that I can now tell you the most an answer can ever cost me. It’s about ten cents. Most cost a lot less.</p>
+<h2>The ceiling that cost money</h2>
+<p>A couple of weeks later I was looking at the bill and something didn’t add up.</p>
+<p>Google gives a discount if the beginning of what it reads is the same as last time. It’s a generous one. But in a long chat that had reached its limit, I was throwing away the oldest line with each new question. So the beginning was different every time, and the discount was gone. My careful way of saving was making me pay full price for everything.</p>
+<p>It’s like cutting the first page out of a book each evening and wondering why the bookmark is never in the right place.</p>
+<h2>Fewer, bigger cuts</h2>
+<p>Now I leave the beginning alone for as long as possible. When there’s really no room left, I cut a big piece in one go, and then leave it alone again for a long time.</p>
+<p>I also looked at what the assistant really needs. By the end of November its chats were three quarters of my entire AI bill, and a long one could send a small novel with every question. Now it gets the most recent part and a note that says there’s more if you want it. When it needs something from last week, it goes and searches for it.</p>
+<p>That’s how I do it myself, come to think of it. I don’t reread all our emails before I answer you.</p>
         </div>
       </div>
     </article>
@@ -372,18 +369,18 @@
       <ol class="series-list">
           <li data-release="2027-03-08T06:00:00Z"><a href="/blog/building-rooster/giving-the-ai-a-life-for-under-a-cent-a-day" class="series-item" style="--part: #d97706">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 33 &middot; What AI costs</span>
-            <span class="series-item-title">Giving Rooster AI a day of its own on a small budget</span>
-            <span class="series-item-meta">4 min read</span>
+            <span class="series-item-title">I gave my AI a day of its own</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2027-03-05T06:00:00Z"><a href="/blog/building-rooster/living-inside-googles-spending-caps-the-key-pool-and-the-402" class="series-item" style="--part: #d97706">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 32 &middot; What AI costs</span>
-            <span class="series-item-title">What happened when my Gemini key hit its spending cap</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-title">The day all the AI in Rooster stopped</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/giving-the-ai-a-life-for-under-a-cent-a-day" data-release="2027-03-08T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 33</span><span class="blog-post-nav-title">Giving Rooster AI a day of its own on a small budget</span></a><a href="/blog/building-rooster/cost-discipline-at-the-scale-of-cents-paid-tests-gated-on" data-release="2027-03-12T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 35</span><span class="blog-post-nav-title">Why some AI features shipped without a paid test</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/giving-the-ai-a-life-for-under-a-cent-a-day" data-release="2027-03-08T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 33</span><span class="blog-post-nav-title">I gave my AI a day of its own</span></a><a href="/blog/building-rooster/cost-discipline-at-the-scale-of-cents-paid-tests-gated-on" data-release="2027-03-12T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 35</span><span class="blog-post-nav-title">A full test of my AI costs $2.30, so I don’t do it often</span></a></div>
     </nav>
   </main>
 

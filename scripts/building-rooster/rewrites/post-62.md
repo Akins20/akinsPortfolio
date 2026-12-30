@@ -1,26 +1,24 @@
-Title: Sizing retry and progress icons to the control
-Hook: A 44dp Retry button covered small voice notes in Rooster. Small bubbles now change the icon inside their own button.
+Title: My Retry button was bigger than the message
+Hook: When a voice note didn't send, Rooster gave you a big Retry button. It was so big that you couldn't see the voice note.
 
-Until 4 December, a failed upload in a Rooster chat showed a small clock or a thin red line and no way to try again. That day I added a retry button with the word Retry in place of the progress ring.
+Until December, if something didn't send in Rooster, you got a tiny clock or a thin red line, and that was it. You couldn't try again. So on 4 December I added a button for that.
 
-It worked on photos. On voice notes and files I put the icon and the word on a dark rounded button, 44dp high with a shadow. A voice note is only a little larger than its play button and waveform, so the new button covered most of it. I changed it the same day.
+On a photo it looked great. It was a dark round button in the middle, with the word Retry. Then I looked at a voice note. A voice note is a small thing, a play button and a wiggly line. My new button sat on top of it like a hat on a hamster.
 
-## Large and small bubbles
+I'd drawn one button and put it everywhere.
 
-Photos and videos have enough room for a 44dp circle with a short label on a dark layer.
+## Fit the thing you're on
 
-In a voice note, a file or an icon in a list row, the symbol inside the existing control changes. The play triangle or the file icon becomes a retry arrow in the same size and colour, with no label and no dark layer.
+I changed it the same day. A photo has room, so it keeps the big button. A voice note doesn't, so the play triangle simply turns into a little arrow. It's the same size and in the same place. You already know where to press.
 
-In the code, each bubble type now handles its own stopped and progress states. Voice note and file bubbles take the symbol from one shared place. That is more code than one shared layer, which could not tell whether it covered a large photo or a small button.
+Files do the same with their icon. While something's being sent, a thin ring runs around that button, and if you tap it, it pauses.
 
-## Progress
+Behind the scenes this is a bit more work, because each kind of message now looks after itself. I'd tried to be clever with one button for all, and it couldn't tell whether it was sitting on a photo or on a peanut.
 
-The progress ring had the same problem. Voice notes and files now show a 2dp ring inside their button, with an X that pauses the upload and no percentage, and downloads look the same. Photos and videos keep the large ring with the number.
+## Pausing, and changing your mind
 
-## A bug with pause and resume
+I found something else that day. If you paused a photo on a slow connection and then carried on straight away, the ring disappeared and you couldn't pause any more. The first attempt was still packing up its things, and when it finally left, it took the new one's ring with it.
 
-If you paused on a slow connection and resumed before the old upload had stopped, the new upload had no ring and could not be paused. The message was still marked as stopping until the old upload sent its last chunk. When that finished, it removed the new upload's ring.
+Now the new one doesn't listen to the old one.
 
-A new upload now clears the mark, reports from the old one are ignored, and the end of the old one no longer changes the ring.
-
-This went out the same day in version 1.97.0. In that version, tapping the X on a photo or video being sent pauses the upload, where previously it deleted it.
+And one last thing, which I should have done long before. If you tapped the X on a photo while it was being sent, Rooster used to delete the photo. People who press that usually just want it to stop for a moment. So now it pauses. If you want it gone, you can still delete it, and then you'll have meant it.

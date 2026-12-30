@@ -1,32 +1,26 @@
-Title: Building and testing the backend before any UI
-Hook: After an earlier project broke on half-built server code, I built and tested Rooster's social and organisation backends end to end before any UI.
+Title: Why I build the part you can't see first
+Hook: A project can look finished and be broken underneath. I learned that on an earlier job, and now I do things in a different order.
 
-In an earlier project, a web portal, I built the screens while the backend was half finished. The portal looked done, but there were faults in the data model, the transactions and the background jobs that nobody could see on the screens. Fixing them later cost far more. Since then I finish and test the backend before I start on a screen.
+Before Rooster I built a web portal. I made the screens early, while the part behind them was half done, because everybody likes to see something. It looked finished. Then the problems underneath came out, one after another, and fixing them cost far more than doing it properly would have.
 
-I call a backend finished when its test suites pass and the seed data can be loaded through the real services, without direct database inserts. I also run data through the live server and its background worker, which handles slow jobs like video processing. Then I check the results on the same web addresses and live connections the app will use.
+So now I do the hidden part first. Payments, accounts, who's allowed to see what, what happens when two people press the same button at once. I test that until it holds. Then I draw the screens.
 
-## Why screens hide backend bugs
+## Why screens fool you
 
-Clicking through a screen tests one path with one user. I don't see what happens when two people change the same thing, when a cache is out of date or when a background job stops halfway.
+When you click through a new app, you're one person doing things in the right order. Real life isn't like that. Two people book the same slot. Somebody loses their signal halfway through a payment. Your eleven-year-old nephew finds the one button nobody was supposed to press.
 
-## Nine phases for the social backend
+You can't see any of that in a demo, because in a demo everybody behaves.
 
-I built the public social side in nine phases before touching any UI. It covers profiles, posts, feeds and likes. Phase 0 started on 13 August with a separate service, its own database and a health check covering both data stores. I added one protected test route and checked it over HTTPS from outside. Unauthenticated calls were refused, and a real account got through.
+## How it went for Rooster
 
-The other eight phases covered identity and following, media, posts, engagement, feeds, search, notifications, and safety with the admin tools. At the end of each one I had AI reviewers try to break the code from several angles. I checked every finding against the code before fixing it.
+In August I built the public side of Rooster, with profiles, posts and followers. I did it in nine steps, and there wasn't a single screen until all nine were done. After each step I had it attacked by reviewers whose only job was to break it.
 
-Those reviews caught bugs in code whose tests had already passed. In the identity phase, a 60-second cache window let a blocked person follow the user who had just blocked them. Display names also accepted invisible characters that allowed impersonation. In the media phase, abandoned video uploads never reserved quota and could fill shared disk past the 2 GB per-user limit. A video lying about its length could also tie up the server's single CPU for 15 minutes. In the engagement phase, one user could push the public share count on their own post to about 2,880 shares a day, which would skew feed ranking.
+They were good at it. If you blocked somebody, there was a minute in which they could still follow you. A person could put invisible letters in their name and look exactly like you. Somebody could send a video that lied about its own length and keep the server busy for a quarter of an hour.
 
-On the morning of 14 August I ran one final review across the whole social backend. The first screen, the home feed, went in about 30 minutes later.
+Nobody would have noticed any of that by clicking around. Half an hour after the last check, I started on the first screen.
 
-## What the screens still broke
+## And the screens?
 
-The screens still had bugs, but the server checks its input, so they were easy to trace. On 18 August I found that no video clip had ever posted. A reused name in the Android code sent a post status of "ready" after upload and processing finished. That is not a valid server status, so the server refused it and the app threw away the uploaded clip.
+They had problems too, of course. For a few days not one video clip could be posted, because the app was using a wrong word when it talked to the server. The server didn't accept it. That's how it should be: the mistake was in one place, and I found it quickly.
 
-On 19 August I fixed eight more tap-handling bugs on the screens. On video clips, like buttons never updated their state. Unliking was impossible, and each tap bumped the main feed's count higher.
-
-## The same rule for organisations
-
-When workspaces grew into an organisation layer with teams, managers, announcements and an audit log, the 26 October plan kept the same order. On 27 October I added a test that starts the real server on seeded accounts and a fresh database. It drives HTTP and WebSocket calls like the app will. It creates teams and channels, sends announcements and collects confirmations, admits a guest to one channel, runs a background export job and removes a member.
-
-Before the organisation server went live, the dry run on a copy of the real data counted seven workspaces with no owner and nobody left in them.
+If we work together, this is why the first thing I show you may look a bit plain. Give me a little time with the plain part. It's the part that lets you sleep.

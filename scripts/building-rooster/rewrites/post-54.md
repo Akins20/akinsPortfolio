@@ -1,36 +1,30 @@
-Title: Three Android bugs that only appeared on a device
-Hook: A null check broke every photo post, a duplicate key crashed the comments, and a closing sheet cancelled its own follow-up dialog.
+Title: Three bugs I only found by using the app
+Hook: They'd passed every check. Then I picked up a phone and pressed a button, and nothing happened.
 
-These three bugs in Rooster compiled and passed review, and I found them only by running the app.
+You can read through a piece of work ten times and it looks right. These three did. I found them by using Rooster the way anybody else would.
 
-## Every photo post failed
+## The photo that couldn't be read
 
-On the morning of 14 August the screen for writing a post was finished. On the phone, each post failed with "Couldn't read one of the images".
+The screen for posting photos was ready in the middle of August. I took a photo, pressed post, and it said that it couldn't read the picture. It said that about every picture I tried.
 
-Before uploading, the app shrinks the photo. To find its size without loading it, Android's `BitmapFactory` has a bounds-only mode. It fills in width and height and returns null on purpose. My code treated that null as a missing file and stopped. I removed the check and wrote it down in my notes.
+Before it uploads a photo, the app asks Android how big it is. Android answers with the size and says "I haven't opened it, by the way". My app took that to mean that there was no photo.
 
-Six days later I wrote the same check in the Cloud viewer, which opens stored photos in full quality. It always fell back to a blurry 512-pixel preview. The files are encrypted, so I suspected the encryption until the emulator showed that the decrypted file was identical to the original, byte for byte. The fault was the check in the decoder again.
+I fixed it and wrote it down so that it wouldn't happen again. Six days later I did it again somewhere else. This time the photos came out blurry, and I suspected the encryption before I recognised my old friend.
 
-## Comments crashed the screen
+## Your comment, twice
 
-On 14 August I also ran a review of the social side. It reported 18 faults, and 17 were confirmed.
+If you wrote a comment under a post, the app showed it straight away, which is nice. Then the server sent the list of comments, and yours was in there too. The app now had the same comment twice, and it couldn't cope with that at all. It closed.
 
-The most serious one crashed the screen for a single post. When you comment, the app adds your comment to the list at once. The next page from the server contained it again, and the app added it a second time. The list is a `LazyColumn`, which needs a unique key per row and crashes on a duplicate. The app now remembers which comments are on screen and skips repeats.
+A review that day found 17 real problems on that side of the app, and this was the worst. I fixed them all, and it went out in the afternoon.
 
-Among the smaller faults, going back could show an old post or profile, and the comment box stayed active under a post that failed to open. Raw server error codes were visible. Signing out did not clear everything, late replies appeared after you had moved on, and an expired sign-in did not send you back to sign in.
+## The buttons that did nothing
 
-In the same tests, an account without a social profile got a "not found" error with no way forward. The button to create a profile appeared only after a profile had loaded. The empty screen now has a "Create profile" button.
+In October I built the screens for managing a team. You tap a person, a panel slides up, you choose "Change title", and nothing happens. "Remove" and "Pause" did nothing either.
 
-All of this was fixed within two hours of the compose screen's first version, and the social side shipped that afternoon.
+The panel closed as soon as you'd chosen something, and the next step lived in the panel. It was gone before it could begin. I'd put the note inside the envelope and then thrown away the envelope.
 
-## Actions that did nothing
+## Why so late?
 
-On 29 October I found the third bug in the admin screens for organisations. Rooster has one shared action sheet, a panel that slides up with choices. It closes before it runs the choice you tapped, and everything inside it is removed.
+I test on a pretend phone on my computer, and I turn it off while I'm building because the two of them fight over the same machine. So I'd got into the habit of trying things later, in one go.
 
-On the People screen the follow-up dialogs were inside the sheet. Setting a title or a manager, handing over, pausing, removing and holding a person did nothing. In the team drive, "Upload a new version" read its file from the closed sheet.
-
-The follow-up now belongs to the screen that opened the sheet. I checked all other places that use the sheet, and they were correct.
-
-## Why they were found late
-
-I keep the emulator off during long builds, because both compete for the same computer. Device checks come later in batches. Tapping each button once would have caught all three bugs.
+Pressing each button once would have found all three. It takes a couple of minutes, and it's worth it most on the days when I'm certain.

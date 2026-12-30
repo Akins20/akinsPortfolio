@@ -1,36 +1,26 @@
-Title: What a voice call with Gemini Live costs per minute
-Hook: The first minute cost about 2.4 cents and the tenth 13 to 14, because every answer bills the conversation again. I set limits on the server.
+Title: A ten-minute call with my AI costs about a dollar
+Hook: The first minute of talking to the AI cost me two cents. The tenth cost thirteen. I needed to know why before I let anybody else call it.
 
-I had about $5 a day for all the AI in Rooster, and the chat assistant was already using part of it. Before I drew any screen for voice calls with the AI, I wanted to know what such a call costs. On 6 November I ran a test call against Google's Gemini Live model. The first minute cost about 2.4 cents. In the tenth minute, with the same amount of speech, it was between 13 and 14 cents.
+I wanted people to be able to ring Rooster's AI and just talk to it. I also had about five dollars a day for all the AI in the app. So before I drew a single button, I went and found out what a call costs.
 
-## The test
+I wrote a small program that acts as the caller. It asked a question every nine seconds for about ten minutes. The AI answered in little over half a second. I was impressed. Then I looked at the bill.
 
-I wrote two small programs. One runs on my server and sits between the phone and Google. It holds the connection to Gemini Live, so my Google key is never on a phone, and the server decides which settings the model gets.
+The first minute cost 2.4 cents. By minute ten it was between 13 and 14, for exactly the same amount of talking.
 
-The other one plays the caller. It sent recorded speech to the server at normal speaking speed and asked a question about every 9 seconds. The call lasted about 10 minutes and had 66 turns.
+## Why it keeps going up
 
-The test ran a long way from the server, and the replies still came quickly. Half of them started within 0.60 seconds of the question and nine in ten within 0.77. The slowest took 1.03 seconds.
-
-The bill was about $0.39 after five minutes and about $1.05 after ten. With no limit on the conversation's length, a session reached about $1.39.
-
-## Why the tenth minute costs more
-
-Gemini Live charges by the token, which for sound is a very short slice of audio. In my test, speech used about 20 tokens a second whether it was mine or the AI's, and producing the AI's voice added about 26 a second. Each turn also had about 24 tokens of text.
-
-For every answer the model goes through the whole conversation again, and Google bills all of it. When the model gives its sixtieth answer, I also pay for the fifty-nine turns before it.
+Imagine a friend who, before every answer, repeats the entire conversation from the beginning. That's how these models work. To give you the sixtieth answer, it goes through the fifty-nine before it, and you pay for all of them again.
 
 {{diagram}}
 
-Gemini Live has a setting called a sliding window that makes it forget the oldest part once the conversation passes a certain size. I had it start at 6,000 tokens and cut back to 3,000, which is the last two to four minutes of talk. The cost per minute then climbs, drops after each cut and climbs again. Google counts differently from me, by a factor of about 1.6, so in its figures the cuts came at around 9,650 tokens and went down to about 4,600.
+You can tell it to forget the oldest part when the conversation gets long. That keeps the price in check. It also means that three minutes in, it has no idea what you told it at the start. I tried that and took it out again. Nobody wants to talk to somebody like that. So the calls got a time limit and kept their memory.
 
-## Limits on the server
+Two things worked in my favour. Silence is free, so you can think as long as you like. And a few short calls are cheaper than one long one, because each starts fresh.
 
-Google does not bill silence. I had left gaps of 20 seconds in the test and they cost nothing, so the phone can keep its microphone open as it does on any call. It also turned out that a few short calls are cheaper than one long one, since each call starts with an empty conversation.
+## Putting a lid on it
 
-A 10-minute call costs about $1, so $5 a day pays for about five of them if nobody uses the chat assistant.
+Ten minutes comes to about a dollar. My five dollars would buy five of those a day, for everybody together. So there had to be limits, and they had to be on my server. If the limit is in the app, somebody will find a way around it.
 
-Whoever holds the phone can get around a limit that exists only in the app. The server therefore counts each person's minutes per day and per week, adds up the cost from Google's own usage figures, and ends the call when a limit is reached. Half an hour after the first version I added a maximum of $2 a day for each person. I also changed the off switch on the server so that it ends calls already in progress.
+The server counts each person's minutes, adds up what Google charges and ends the call when it's used up. I can also switch the whole thing off, including calls that are already going.
 
-For direct calls with the AI I turned the sliding window off again the same day. An assistant that forgets what you said three minutes ago feels broken, so I accepted that a long call can cost about $1.39.
-
-By 17 November I had figures from real use. After the first minute, a call cost about 13 cents a minute. The weekly allowance was 10 minutes for direct calls and 5 for calls between people, and that had become my largest cost. I cut both to 3 minutes a week. Sixteen minutes later I made the limits editable on the running server, so the next change does not need a new release.
+After a week and a half of real use I looked again, and calls had become the most expensive thing in Rooster. I cut the weekly allowance to three minutes. It hurt a little, because I like that feature. I also made it possible to change those numbers without a new version of the app, so I can be more generous as soon as I can afford to be.

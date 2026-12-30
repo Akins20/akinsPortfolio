@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Stopping Android Auto Backup from leaking chat media</title>
-  <meta name="description" content="Moving chat media out of cache on 23 November exposed it to Android Auto Backup. Both rule files now list what may leave, and a test checks them.">
+  <title>Why private photos ended up in phone backups for two weeks</title>
+  <meta name="description" content="Android quietly copies your apps to your Google account. For two weeks that included photos from private chats in Rooster, because of a list I’d written months before.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/plaintext-media-was-riding-googles-backup-off-the-phone">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Stopping Android Auto Backup from leaking chat media">
-  <meta property="og:description" content="Moving chat media out of cache on 23 November exposed it to Android Auto Backup. Both rule files now list what may leave, and a test checks them.">
+  <meta property="og:title" content="Why private photos ended up in phone backups for two weeks">
+  <meta property="og:description" content="Android quietly copies your apps to your Google account. For two weeks that included photos from private chats in Rooster, because of a list I’d written months before.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/plaintext-media-was-riding-googles-backup-off-the-phone">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/plaintext-media-was-riding-googles-backup-off-the-phone.jpg">
-  <meta property="og:image:alt" content="Stopping Android Auto Backup from leaking chat media, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="Why private photos ended up in phone backups for two weeks, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-01-20">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stopping Android Auto Backup from leaking chat media">
-  <meta name="twitter:description" content="Moving chat media out of cache on 23 November exposed it to Android Auto Backup. Both rule files now list what may leave, and a test checks them.">
+  <meta name="twitter:title" content="Why private photos ended up in phone backups for two weeks">
+  <meta name="twitter:description" content="Android quietly copies your apps to your Google account. For two weeks that included photos from private chats in Rooster, because of a list I’d written months before.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/plaintext-media-was-riding-googles-backup-off-the-phone.jpg">
-  <meta name="twitter:image:alt" content="Stopping Android Auto Backup from leaking chat media, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="Why private photos ended up in phone backups for two weeks, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/plaintext-media-was-riding-googles-backup-off-the-phone#post",
-        "headline": "Stopping Android Auto Backup from leaking chat media",
-        "description": "Moving chat media out of cache on 23 November exposed it to Android Auto Backup. Both rule files now list what may leave, and a test checks them.",
+        "headline": "Why private photos ended up in phone backups for two weeks",
+        "description": "Android quietly copies your apps to your Google account. For two weeks that included photos from private chats in Rooster, because of a list I’d written months before.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/plaintext-media-was-riding-googles-backup-off-the-phone",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/plaintext-media-was-riding-googles-backup-off-the-phone",
         "datePublished": "2027-01-20",
         "dateModified": "2027-01-20",
         "inLanguage": "en",
         "keywords": "android-backup, data-leak, testing, privacy",
-        "wordCount": 561,
+        "wordCount": 397,
         "articleSection": "Keeping it private",
         "image": "https://elijahogunbiyi.com/blog/og/plaintext-media-was-riding-googles-backup-off-the-phone.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Stopping Android Auto Backup from leaking chat media",
+            "name": "Why private photos ended up in phone backups for two weeks",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/plaintext-media-was-riding-googles-backup-off-the-phone"
           }
         ]
@@ -325,27 +325,26 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 1: Keeping it private</p>
-        <h1 class="page-h1">Stopping Android Auto Backup from leaking chat media</h1>
-        <p class="page-lede">Moving chat media out of cache on 23 November exposed it to Android Auto Backup. Both rule files now list what may leave, and a test checks them.</p>
-        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-20">20 January 2027</time> · 3 min read · Post 11 of 85</p>
+        <h1 class="page-h1">Why private photos ended up in phone backups for two weeks</h1>
+        <p class="page-lede">Android quietly copies your apps to your Google account. For two weeks that included photos from private chats in Rooster, because of a list I’d written months before.</p>
+        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-20">20 January 2027</time> · 2 min read · Post 11 of 85</p>
         <div class="part-cover part-cover-band mt-8"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div>
       </header>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>On 7 December I audited what Rooster sends to Android Auto Backup. Decrypted photos, videos, voice notes and documents from end-to-end encrypted chats were going into Google’s cloud backup and into phone-to-phone transfers. The leak came from a rule I had written in July before encryption existed.</p>
-<h2>The July deny-list</h2>
-<p>Android Auto Backup copies an app’s files to the user’s Google account so a new phone picks up where the old one stopped. On 31 July, before Rooster had end-to-end encryption, Auto Backup was on with no rules. It backed up everything to Google Drive by default. That included the plaintext message database, the sign-in token and the app-lock check.</p>
-<p>I fixed that on 31 July with deny-list rules that excluded databases and credentials. Ordinary preferences like accent colour and text size still travelled across phones. Because a deny-list backs up every file not on it, any folder created later leaves the phone unless someone adds it to the list.</p>
-<h2>What changed on 23 November</h2>
-<p>On 23 November I moved decrypted chat media out of Android’s cache directory into the app’s private files folder. Android empties cache directories when space runs low or when someone taps Clear cache, which had forced testers to download videos over and over. I kept each photo’s small preview beside it, because in an encrypted chat the preview is the photo.</p>
-<p>I did not add the new folder to Android’s two backup rule files, one for Android 8 to 11 and one for Android 12 and newer. Under the July deny-lists, the folder backed up for two weeks. On the emulator, the test account already had 33 MB of plaintext media in its backup. Android Auto Backup caps each app at 25 MB and stops backing up anything once over that cap. Even that account’s settings had stopped being saved.</p>
-<p>Checking the rest of private storage turned up more exposed data. Call recordings were included, along with copies waiting in the cloud-upload queue. The in-app browser’s data folder was in there too, holding its tabs, cookies and sign-ins, along with broadcast lists and an assistant queue that could replay after a restore.</p>
-<h2>Allow-lists and <code>BackupRulesTest</code></h2>
-<p>On 7 December I turned both rule files into allow-lists. Nothing now leaves the phone unless it is named. Google’s cloud backup carries only four named settings files. It also sets <code>disableIfNoEncryptionCapabilities</code>, so no backup runs unless the phone’s screen-lock encryption is enabled. A direct transfer between two phones also carries the user’s look settings and stickers, because that copy never touches a cloud server.</p>
-<p>With an allow-list, a new preference will not back up until someone adds it. That is safer than letting a new folder leak plaintext media.</p>
-<p>I also added <code>BackupRulesTest</code>. It scans the Android code and the shared code for every preferences file and private storage folder, and fails the build if any path is unclassified. Each one must be marked as backed up or kept on the phone. The change merged to main on 7 December and shipped in version 1.98.0 on 8 December.</p>
-<p>I could not inspect a real backup payload on a device. Reading backup archives needs root access, and Google Play emulator images block root. <code>BackupRulesTest</code> is therefore the guard keeping private folders off Google’s servers.</p>
+<p>Your Android phone does you a favour you may not know about. It copies the settings and files of your apps to your Google account, so that a new phone feels like the old one. It’s a nice idea, until an app has something in it that shouldn’t leave the phone.</p>
+<p>On 7 December I was checking exactly what Rooster hands over, and I found photos, videos and voice notes from private chats. Unlocked.</p>
+<h2>How that happened</h2>
+<p>In July, before chats were private at all, I had written a list of things that must not be copied. The messages were on it, and the passwords. Everything that wasn’t on the list got copied.</p>
+<p>You can probably see the problem. In November I moved photos to a new folder, because Android kept deleting them and testers had to download the same videos over and over. I was pleased with that change. I didn’t think of the list, so the new folder wasn’t on it.</p>
+<p>For two weeks, those files went along with the backup. While I was looking, I found call recordings in there too, and whatever the built-in browser had saved.</p>
+<h2>Turning the list around</h2>
+<p>Adding the missing folder would have fixed it until the next time I made a new folder and forgot. So I turned the whole thing around. Now nothing gets copied unless I’ve put it on the list, and the list is short. A few settings, like your colours and text size. That’s all Google gets, and only if your phone has a screen lock.</p>
+<p>If you copy directly from your old phone to your new one, your stickers and your look come along too, because that never touches the internet.</p>
+<p>I also added a check that looks through the app for every place where it keeps something. If there’s one I haven’t decided about, the new version can’t be finished. So the next time I add a folder and forget, I’ll be stopped before anyone else is affected.</p>
+<p>It went out on 8 December.</p>
+<p>There’s one thing I couldn’t do. I wanted to open a real backup and look inside, and Google doesn’t let you do that on a normal phone. So the check has to do the watching for me.</p>
         </div>
       </div>
     </article>
@@ -366,18 +365,18 @@
       <ol class="series-list">
           <li data-release="2027-01-18T06:00:00Z"><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" class="series-item" style="--part: #0d9488">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 10 &middot; Keeping it private</span>
-            <span class="series-item-title">Stopping a malicious server from adding a ghost device</span>
-            <span class="series-item-meta">4 min read</span>
+            <span class="series-item-title">I tried to break into my own chats</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2027-01-15T06:00:00Z"><a href="/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank" class="series-item" style="--part: #0d9488">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 9 &middot; Keeping it private</span>
-            <span class="series-item-title">Scaling encrypted groups with content-key fan-out</span>
-            <span class="series-item-meta">4 min read</span>
+            <span class="series-item-title">How group chats got from 50 phones to 250</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" data-release="2027-01-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 10</span><span class="blog-post-nav-title">Stopping a malicious server from adding a ghost device</span></a><a href="/blog/building-rooster/reinstall-and-your-whole-history-reads-cant-be-read-on-this" data-release="2027-01-22T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 12</span><span class="blog-post-nav-title">Encrypted chat backups that survive a reinstall</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" data-release="2027-01-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 10</span><span class="blog-post-nav-title">I tried to break into my own chats</span></a><a href="/blog/building-rooster/reinstall-and-your-whole-history-reads-cant-be-read-on-this" data-release="2027-01-22T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 12</span><span class="blog-post-nav-title">The day I deleted my own chats</span></a></div>
     </nav>
   </main>
 

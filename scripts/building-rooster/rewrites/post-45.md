@@ -1,36 +1,26 @@
-Title: Moving a website to my own server after a host paused it
-Hook: My site's host paused the project on 27 November. I served a static copy from the app's server and had every page and link back the same day.
+Title: The morning my website was switched off
+Hook: A billing mix-up at the company that hosted Rooster's website took it offline. I moved it to my own server the same day.
 
-On 27 November the serverless host of Rooster's website paused my project over a billing matter on their side. Every page returned error 402, "payment required", and I could not deploy a new version.
+On 27 November every page of Rooster's website said the same thing: payment required. The company that hosted it had paused my account over something to do with their billing. I couldn't put it back myself, and it wasn't going to be quick.
 
-## What depended on the site
+A website being down for a day is unpleasant. This was worse, because the app was leaning on it.
 
-The site was used for more than marketing. Every link shared from the app, to a status, a profile or a group invite, pointed to it. The policy pages were there too.
+## What was attached to it
 
-Android's App Links also stopped working. Android opens a link in the app only if the website serves an association file that names the app and its signing key. With the site returning 402, there was no file to read.
+When you share something from Rooster, your friend gets a link, and that link goes to the website. An invitation to a group does too. All of those were dead. And when you tapped one on a phone that had Rooster, it no longer opened in the app, because Android checks with the website first.
 
-Only I could get the project resumed, and not quickly.
+I had never sat down and listed what depended on that site. I made the list that morning, which isn't the best time for it.
 
-## A static copy
+## Moving house in a day
 
-The server that runs the app's backend already had a valid certificate for the domain. I made a production build of the site and saved the result as files: 16 pages, the feeds, icons, link preview images, other assets and the association files. The reverse proxy serves that folder and applies the site's redirects. Paths that are not in the folder go to the app's server, which has its own pages for shared links.
+I already had a server running the app, and most of a website is just finished pages. So I made a copy of all of them, put it on my own server and pointed the address there. By the end of the day everything worked again.
 
-One DNS change moved the domain. The site and all shared links worked again the same day.
+On the way I found some things I didn't like. The server had its own simple version of the invitation page, meant as a backup. It still showed a group's name after the invitation had been cancelled, and it could show the name of somebody who had asked not to be found. Hardly anyone had seen it, but that doesn't make it all right. I fixed that the same morning.
 
-## Bugs in the server's own link pages
+I also nearly put up a copy that told search engines the website lived on my own laptop. I caught that one just in time.
 
-Until then the server's link pages had been a backup, and few people had seen them.
+## Staying
 
-A shared status had no page and returned "not found" until I added one a few hours later.
+I decided not to go back. It means a bit more work whenever I change something, since I put the new pages up myself. In December I added a blog, and it was nowhere to be found, because I'd forgotten to tell the server that the blog existed.
 
-The invite page still showed the group's name when an invite had expired or been revoked. It also showed the display name of a person who had chosen to be hidden from people search. The website had stricter rules for this. The server's pages have followed the same rules since that morning.
-
-## localhost in the pages
-
-The site can be built in several ways. The builds for end-to-end tests and for quick checks write a `localhost` address into every page. It ends up in the canonical address, which search engines use, and in link previews. My first copy came from such a build, and I noticed before it went live. The copy must come from a production build.
-
-## After the move
-
-On 2 December I decided to stay on my own server, which meant giving up the host's automatic deploys. For each change I now build the site, make the copy and swap it in by hand.
-
-On 9 December I added a blog and every page returned "not found". The proxy serves only the paths on its list, and `/blog` was not on it. A new section needs one new line there. I added it on the server first and then in the repository.
+I prefer that kind of problem. It's mine and I can fix it in five minutes, without writing to anyone and waiting.

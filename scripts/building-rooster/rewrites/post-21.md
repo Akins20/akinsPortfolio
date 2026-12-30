@@ -1,28 +1,28 @@
-Title: Call recordings that lost 60 percent of their sound
-Hook: Every emulator test passed, and the first real call kept 40 percent of its sound. The audio clock was waiting for the encoder.
+Title: Call recording that lost more than half the sound
+Hook: Every test passed. Then I recorded a real call, and it had kept 40 percent of what we said.
 
-On 1 December I built and shipped on-device call recording from server signalling to Android release in one day. Every emulator test passed on my code, yet the first live 1:1 recorded video call kept only about 40 percent of its sound. The muxer log showed 1,211 AAC frames in a 66-second clip. Each frame holds about a fiftieth of a second of sound, so a 66-second recording needs more than 3,000.
+I built call recording in a day, 1 December. You press record, everyone on the call is told about it, and when you stop there's a video on your phone. My tests were happy. All of them.
 
-## Architecture and the morning video bug
+Then I recorded an actual call. Out of 66 seconds, only about 26 seconds' worth of sound had made it.
 
-The server half landed first behind a flag limited to a test account. It tracks who is recording, notifies everyone on the call and blocks anyone without permission. Because Rooster calls run as a full mesh where every phone sends decrypted audio and video straight to every other phone, the recorder's phone already holds every stream locally. No media crosses the server.
+## Somebody had two jobs
 
-The on-device pipeline mixes all voices into one track, encodes audio to AAC and video to H.264, and muxes both into one MP4 file. It closes a one-minute segment every minute and joins them when you stop, so a crash costs at most the last minute.
+Picture a person at a conveyor belt. A hundred times a second a piece of sound comes by, and they have to pick it up. That's doable. But I had also asked them to walk over to the cupboard with each piece and put it away. If the cupboard was slow to open, they weren't back in time and the next few pieces fell on the floor.
 
-Before the first client commit, copying video frames on the encoder's thread stalled camera delivery whenever the encoder fell behind. That cut live call video from 30 frames a second down to 7. Splitting video drawing onto one thread and encoder feeding onto another fixed it that morning.
+A phone in the middle of a video call is a busy place, and the cupboard was slow all the time.
 
-## Moving the encoder off the audio clock
+So I hired a second person. One picks up the sound and never leaves the belt. The other does the walking. On the next real call I recorded 98 seconds and got 98 seconds back.
 
-The afternoon sound loss was the audio version of the same mistake. The mixer ran on a 10-millisecond clock meant to blend a slice of each caller's voice every tick. That clock thread also fed the AAC encoder and waited for the muxer to write to disk. On a phone already running a live video call, those waits ran past 10 milliseconds. The clock fell behind, incoming audio piled up in the mixer and overflowed, and the overflow was dropped.
+The embarrassing part is that I'd made the same mistake that morning with the picture. The camera had dropped from 30 pictures a second to 7, for the same reason. I fixed it there and didn't think to look next door.
 
-I took the clock off the encoder path. The 10-millisecond thread now only mixes audio into a bounded backlog. A second thread drains that backlog into the encoder in larger chunks timed by sample count instead of wall clock, and handles all waits. I also started the clock ahead of the encoder's one-second setup and capped each caller's mixer buffer at 500 milliseconds so stalls cannot grow memory forever. Adding two threads and a bounded backlog meant more concurrency to manage in exchange for intact audio under load.
+## Why the tests didn't catch it
 
-On the next live call, a 98-second recording kept 98.1 seconds of sound with zero gaps even when the encoder fell 2 seconds behind. Every recording now logs maximum clock lateness and peak backlog size. Version 1.95.0 shipped about an hour later.
+My tests ran on a pretend phone on my computer. It had plenty of time for everything. A real phone has to film, send, receive and show the picture while it's recording, and that's a different life altogether.
 
-Finished recordings save to the phone's gallery or encrypted Cloud. For a call in a Workspace channel, a copy also goes to a folder only that organisation's admins can open.
+So the tests now count how much sound came out and complain if it's too little. And before I say recording works, I make a real call and listen to it.
 
-## Why emulator tests missed it, and open items
+## Where it goes
 
-My automated device tests ran on an emulator and covered a busy processor, a video call and a one-minute segment boundary. All of them passed on the broken build. The emulator never matched the combined video encode, decode, rendering and network load of a real call. I updated the device tests to count returned audio frames so shortfalls fail clearly, though live calls remain the real check for timing-sensitive media code.
+A recording is made on your own phone. My server never sees it. You can keep it in your gallery or put it in your private storage, and for calls in a team, a copy goes to a folder only that team's managers can open.
 
-Three items stayed open in my notes. Group and channel call recording was untested because no browser client existed to join as an extra caller, and a one-person channel call waits without recording. Recorded video settled around 11 frames a second on an emulator during a call, so I could not tell whether the limit was the recorder or the emulator. The AI's voice is also absent from recordings because it plays outside the call's audio.
+If the app closes in the middle of a call, you lose the last minute at most, because it saves as it goes. That one I got right the first time. I'll take it.

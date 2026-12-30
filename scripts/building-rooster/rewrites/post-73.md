@@ -1,40 +1,34 @@
-Title: Verification emails arrived but people could not sign up
-Hook: A resend cancelled the first code, a mistyped address had no way back, and one test phone raised false alarms. All three are fixed.
+Title: Four little numbers that people couldn't get past
+Hook: New people signed up for Rooster, got a code by email, and then disappeared. The emails were fine. I was the problem.
 
-On 3 December new Rooster accounts were not getting past email verification. A dashboard alert had reported failed sends for days, so I started with the email.
+When you join Rooster, you get an email with four numbers to type in. On 3 December I noticed that people were getting stuck there. They'd done all the hard work of signing up, and then they were gone.
 
-## The email worked
+I thought the emails weren't arriving. They were, every one of them.
 
-Rooster sends its codes through an email provider over SMTP, on port 587 with STARTTLS. Port 465 would not work, because it expects encryption from the first byte and the Go library I use does not support that. Every code had been sent and delivered, so the fault was in the steps after that.
+## Send it again
 
-## A resend cancelled the first code
+Say that you don't see the email, so you tap "Send again". A minute later you've got two emails. You open the first one you see, type the numbers, and it says they're wrong.
 
-"Resend" replaced the code on the server, so the code in the first email stopped working. Emails can arrive out of order, and people type the one they see. On 1 December a new account got two emails 85 seconds apart, entered both codes, and was refused twice.
+That's because asking for a new code cancelled the old one. Two days earlier somebody had got two emails 85 seconds apart. They tried both codes and were turned away twice. I'd have given up as well.
 
-The earlier code now stays valid until its own expiry. The server keeps a hash of it next to the new one.
+Now the older code goes on working for as long as it was supposed to.
 
-## A typing mistake in the address
+## gmali.com
 
-On 3 December someone signed up with an address at "gmali.com". The codes could not arrive, and the only way out was to sign out and start again.
+Another person had typed gmali.com for their address. Look at it again, it took me a second too. The code went nowhere, and there was no way to correct it. You had to start all over.
 
-You can now change the address while the account is unconfirmed. Sign-up asks "Did you mean gmail.com?" if a domain is one letter off from a common provider. Real domains such as hotmail.ca are left alone. The screen also says that codes sometimes land in Spam or Promotions.
+So now it asks: did you mean gmail.com? And you can change your address on that same screen.
 
-## The emails themselves
+I also put the code in the subject of the email. You can read it straight from the notification and never have to open the thing.
 
-The subject is now "NNNN is your Rooster code", so the code is visible in the notification and two emails do not merge into one thread. Each email has Date and Message-ID headers. Without them it is more likely to be marked as spam.
+## An alarm about nobody
 
-Addresses such as example.com or any ending in .test are refused before sending and counted separately. On 1 December four of them, from test accounts, had been counted as failed sends.
+For days I'd had an alarm telling me that messages were failing. It turned out to be one phone, and it was mine. It had three old messages stuck in it and complained about them every time it woke up.
 
-## The false alert
+The alarm now wants to hear it from at least two phones, and mine don't count.
 
-The alert about failed sends came from one phone. It was a debug device of mine with 3 stuck messages, which it reported again each time it connected. Play Store installs of that version had no failures.
+## Why four?
 
-The alert now needs failures from at least two phones that are not debug builds.
+Four numbers are easier than six when you're going back and forth between two apps. They're also easier to guess, so you only get five tries and fifteen minutes. For resetting your password it's still six.
 
-## Four digits
-
-On 28 August I shortened the code from six digits to four. Four are quick to type and easier to guess, with ten thousand possibilities.
-
-A code stops working after 5 wrong tries or 15 minutes, and each account can request a limited number per day. With the earlier code still valid, a guess can match either of two. Together the limits keep the chance of guessing a code at about 1 in 100 per day. I accept that for a code that confirms an email address. The code for resetting a password has six digits, and a note in the code says that the number of tries must not go up unless the code gets longer.
-
-The changes were pushed on 3 December. The server now counts every send outcome, so I can see where people stop.
+It's a strange thing to spend a day on, four little numbers. But everybody who has ever used Rooster has stood in front of that screen, and some of them had turned around and walked off.

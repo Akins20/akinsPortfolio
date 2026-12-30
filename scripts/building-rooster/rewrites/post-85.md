@@ -1,32 +1,28 @@
-Title: Working with AI agents on a fixed budget
-Hook: One round of review agents used 3 million tokens, and the account limit stopped my work twice in four days. I now use agents for large jobs only.
+Title: Why I went back to one AI helper
+Hook: I build Rooster on my own, with an AI that helps me write the code. For a while I had it hire more AIs, and we got in each other's way.
 
-I build Rooster alone, with an AI coding assistant. Many commit messages refer to me as "the owner" for that reason. Two habits caused trouble this autumn: too many extra agents, and commands in the background.
+I'm the only person working on Rooster, and I don't work alone. I've got an AI that writes code with me. I tell it what I want, it does a lot of the typing, and I decide what stays.
 
-## The review agents
+It can also call in others. So in the autumn I thought: if one is good, five must be better.
 
-In August each phase of the social features was reviewed by a second agent, a copy of the assistant with the task of finding faults. That found real bugs. On 26 November a review agent caught a bug where six data stores on the phone treated an unreadable file as an empty one and could have overwritten their data.
+## A very busy building site
 
-Over time each package of work got three agents: one to plan, one to review, one to apply the results. A round over five packages used about 3 million tokens in the agents alone. A token is roughly a word or part of one, and all agents use the same account as the main conversation. Twice in four days the account reached its limit and everything stopped, with some changes half applied.
+For each piece of work I had one that made a plan, one that did a review and one that put the review into practice. It looked impressive. Some of it was really useful, too. One of the reviewers found a mistake that could have wiped what people's phones had learned.
 
-I now use agents only for very large jobs, parallel work, or tasks I ask for directly. Reviews and searches happen in the main conversation, with a careful read of the changes, the build and a check on the emulator.
+But they all draw from the same budget. Twice in four days it was used up, and everything stopped in the middle of what it was doing. I had walls with no doors in them.
 
-## One build at a time
+They also kept standing on each other's feet. They all wanted to use the same workbench at the same time, and there's only one. One would put something down, the other would clear it away. Sorting that out took time as well.
 
-Gradle, which builds the Android app, writes to one folder, `app/build`. Two builds at once on Windows fight over it, and one fails with "Couldn't delete" `R.jar`. Parallel agents each want their own build, so this happened often.
+## The job that ran twice
 
-I also saw the cache for KSP, a code generator, get deleted during a run, and once hit `OutOfMemoryError: GC overhead limit exceeded` with two Kotlin compilers running. Moving one build to another folder gave false errors about "internal" code, because Kotlin uses the folder to decide what is visible.
+My favourite was my own doing. I'd typed a long line of instructions, and at the end I added a little sign that means "do this in the background". I thought that it was for the last part. It was for all of it.
 
-## A chain in the background
+So a job was running that I didn't know about, and I started the same one again. For 50 minutes, two of them wrote into the same notebook, and neither could be used.
 
-In a shell, `&&` runs the next command if the last one worked. A single `&` at the end of the line puts all of them in the background, not only the last.
+## One conversation
 
-I had a line that ran lint, tests, a commit and a model training run, with `&` at the end. All of it ran in the background, the commit included. The result was a duplicate commit and a second training run that started 21 seconds before the one I started on purpose. Both wrote to the same log and the same checkpoint file and shared the processor for 50 minutes.
+Now it's one AI, one conversation, one thing at a time. If there's something really big, or two things that have nothing to do with each other, I'll still bring in a second. Otherwise we do it together, and I read everything before it goes out.
 
-Checks and commits now run in the foreground, and long jobs are started on their own.
+It sounds slower, and on a good day it is. But since I changed that, nothing has stopped halfway.
 
-## Current setup
-
-I work in one conversation, with one Gradle build at a time. Since 3 December all checks run on my machine with `scripts/ci.sh` before every push.
-
-Parallel agents and builds would be faster. Since the change, no work has stopped because of the token limit, and there have been no more build conflicts or duplicate runs.
+People like to ask if AI is going to replace programmers. So far it's made me something of a foreman. I still have to know what a wall is supposed to look like.

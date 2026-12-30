@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>A VerifyError from too many registers in one composable</title>
-  <meta name="description" content="One more state variable pushed Rooster’s chat screen to 259 registers and D8 produced broken code. A script now fails the build at 245.">
+  <title>How one small addition stopped every chat from opening</title>
+  <meta name="description" content="I added one small thing to the chat screen, and every chat in Rooster stopped opening. The computer had said that everything was fine.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="A VerifyError from too many registers in one composable">
-  <meta property="og:description" content="One more state variable pushed Rooster’s chat screen to 259 registers and D8 produced broken code. A script now fails the build at 245.">
+  <meta property="og:title" content="How one small addition stopped every chat from opening">
+  <meta property="og:description" content="I added one small thing to the chat screen, and every chat in Rooster stopped opening. The computer had said that everything was fine.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/the-crash-that-only-happened-when-you-opened-a-chat.jpg">
-  <meta property="og:image:alt" content="A VerifyError from too many registers in one composable, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="How one small addition stopped every chat from opening, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-06-09">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="A VerifyError from too many registers in one composable">
-  <meta name="twitter:description" content="One more state variable pushed Rooster’s chat screen to 259 registers and D8 produced broken code. A script now fails the build at 245.">
+  <meta name="twitter:title" content="How one small addition stopped every chat from opening">
+  <meta name="twitter:description" content="I added one small thing to the chat screen, and every chat in Rooster stopped opening. The computer had said that everything was fine.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/the-crash-that-only-happened-when-you-opened-a-chat.jpg">
-  <meta name="twitter:image:alt" content="A VerifyError from too many registers in one composable, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="How one small addition stopped every chat from opening, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat#post",
-        "headline": "A VerifyError from too many registers in one composable",
-        "description": "One more state variable pushed Rooster’s chat screen to 259 registers and D8 produced broken code. A script now fails the build at 245.",
+        "headline": "How one small addition stopped every chat from opening",
+        "description": "I added one small thing to the chat screen, and every chat in Rooster stopped opening. The computer had said that everything was fine.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat",
         "datePublished": "2027-06-09",
         "dateModified": "2027-06-09",
         "inLanguage": "en",
         "keywords": "android, compose, dex, debugging",
-        "wordCount": 503,
+        "wordCount": 370,
         "articleSection": "Phones, tools and working alone",
         "image": "https://elijahogunbiyi.com/blog/og/the-crash-that-only-happened-when-you-opened-a-chat.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "A VerifyError from too many registers in one composable",
+            "name": "How one small addition stopped every chat from opening",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat"
           }
         ]
@@ -327,33 +327,29 @@
         <div class="mt-5 grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
             <p class="part-kicker">Building Rooster · Part 8: Phones and tools</p>
-            <h1 class="page-h1">A VerifyError from too many registers in one composable</h1>
-            <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-06-09">9 June 2027</time> · 3 min read · Post 76 of 85</p>
+            <h1 class="page-h1">How one small addition stopped every chat from opening</h1>
+            <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-06-09">9 June 2027</time> · 2 min read · Post 76 of 85</p>
           </div>
           <div class="part-cover part-cover-square"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div>
         </div>
-        <aside class="short-version mt-8 max-w-[42rem]"><p class="part-kicker">The short version</p><p class="mt-2">One more state variable pushed Rooster’s chat screen to 259 registers and D8 produced broken code. A script now fails the build at 245.</p></aside>
+        <aside class="short-version mt-8 max-w-[42rem]"><p class="part-kicker">The short version</p><p class="mt-2">I added one small thing to the chat screen, and every chat in Rooster stopped opening. The computer had said that everything was fine.</p></aside>
       </header>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>On 13 October at 11:24 I pushed a change to notifications. Tapping one now opened the chat at the first unread message, with a line showing how many you had missed. Within half an hour I noticed that the chat list still worked, while opening any chat closed the app.</p>
-<p>The tests had passed and I had checked the build on a device, though I had only opened the chat list.</p>
-<h2>The error</h2>
-<p>It was a <code>java.lang.VerifyError</code>: a register “has type Undefined but expected Integer”.</p>
-<p>Android apps are compiled to a format called dex. Each function in it has numbered slots, called registers, for its values. Before Android’s runtime, ART, runs a piece of code for the first time, it checks it. Here the code read a register that had never been filled, so ART refused to load the screen.</p>
-<h2>259 registers</h2>
-<p>The chat screen is one composable, a function that draws a part of the screen. It is called ChatView, and it had grown to about a thousand lines. Columns, rows and boxes in Compose are inline functions, so the compiler copies their content into the caller. The result was one very large function.</p>
-<p>Each state variable declared with <code>remember</code> holds a register for the length of the function. The new unread line added one, and ChatView reached 259.</p>
-<p>Above 256, D8, the tool that produces dex, has to move the function’s arguments to other registers. The version in Android Gradle Plugin 8.11 did this wrong and read an argument from an empty register. The compiler accepted it, and the unit tests never load that screen on a phone.</p>
-<p>I found it by unzipping the app and running <code>dexdump</code> on the dex files, which prints the register count of each function. The disassembly showed the read of the empty register.</p>
-<h2>The fix</h2>
-<p>By 11:54 I had pushed a fix that moved twenty state variables for dialogs, viewers and bookkeeping into a class called <code>ChatUiState</code>, held by one <code>remember</code>. The class is marked <code>@Stable</code>, so the screen still updates when a value changes. That brought the count down to 235, and a comment on the class notes that new variables belong there.</p>
-<p>Splitting ChatView into smaller functions would be cleaner, though I did not want to rewrite the most used screen in a hurry.</p>
-<h2>A check on every push</h2>
-<p>At 13:10 I added <code>scripts/check-dex-registers.sh</code>. It unzips the built app, reads the register count of every method and fails at 245. The error message suggests moving state into a class or part of the screen into its own composable.</p>
-<p>On 26 October I found that the script passed when <code>dexdump</code> printed nothing. Reading no methods now counts as a failure. On 18 December a new version of the build tools was only half installed and had no <code>dexdump</code> in its folder. The script now looks through all installed versions.</p>
-<p>A device check now has to open the screen that was changed.</p>
+<p>On 13 October at 11:24 I put out a nice little improvement. If you tapped a notification, Rooster opened the chat at the first message you hadn’t read, with a line showing how many you’d missed.</p>
+<p>By noon I’d noticed that no chat opened any more. The list was there. You tapped on a friend, and the app was gone.</p>
+<p>I had tested it. I’d opened the app and looked at the list, and I hadn’t tapped on anyone.</p>
+<h2>A suitcase with 256 pockets</h2>
+<p>The chat screen is the biggest one in Rooster. Everything it needs to remember goes into something like a suitcase with 256 pockets. Over the months I’d put in more and more. That morning I added one last thing, and we were at 259.</p>
+<p>There’s a way of dealing with a suitcase that’s too full, and the tool that packs it for the phone knows it. It just got it wrong. It looked for something in a pocket that was empty. Android noticed, quite rightly, and refused to open the case.</p>
+<p>No test I had would have seen that. They check that each thing works, and nobody weighs the suitcase.</p>
+<h2>Half an hour</h2>
+<p>By 11:54 I had a fix out. I took twenty small things and put them together in a pouch, so that they need only one pocket. It would have been nicer to split the case into three smaller ones. But you don’t renovate the busiest room in the house while people are standing outside waiting to get in.</p>
+<h2>The scales</h2>
+<p>An hour later I’d built a pair of scales. Each time I make a new version, it counts the pockets, and if a screen gets close to the limit, I’m stopped long before it’s a problem.</p>
+<p>Two weeks after that I found that my scales said “all good” even when nothing was on them. If the counting tool was missing, the answer was zero, and zero is a wonderful result. Now an empty scale is an alarm as well.</p>
+<p>And whenever I change a screen, I now open that screen before it goes out, and I tap on somebody.</p>
         </div>
       </div>
     </article>
@@ -374,18 +370,18 @@
       <ol class="series-list">
           <li data-release="2027-01-04T06:00:00Z"><a href="/blog/building-rooster/features-built-then-deleted-the-same-day-on-principle" class="series-item" style="--part: #0891b2">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 82 &middot; Phones and tools</span>
-            <span class="series-item-title">Why Rooster does not check what people write</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-title">The politeness feature lasted 25 minutes</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2027-06-11T06:00:00Z"><a href="/blog/building-rooster/on-device-intelligence-for-the-phones-the-flagships-forgot" class="series-item" style="--part: #0891b2">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 77 &middot; Phones and tools</span>
-            <span class="series-item-title">On-device features for phones with 2 to 4 GB of RAM</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-title">Making an ordinary phone a little bit clever</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/building-an-investor-pitch-and-learning-what-makes-investors" data-release="2027-06-07T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 75</span><span class="blog-post-nav-title">What I changed in my pitch deck after feedback</span></a><a href="/blog/building-rooster/on-device-intelligence-for-the-phones-the-flagships-forgot" data-release="2027-06-11T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 77</span><span class="blog-post-nav-title">On-device features for phones with 2 to 4 GB of RAM</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/building-an-investor-pitch-and-learning-what-makes-investors" data-release="2027-06-07T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 75</span><span class="blog-post-nav-title">I wrote a pitch about myself by mistake</span></a><a href="/blog/building-rooster/on-device-intelligence-for-the-phones-the-flagships-forgot" data-release="2027-06-11T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 77</span><span class="blog-post-nav-title">Making an ordinary phone a little bit clever</span></a></div>
     </nav>
   </main>
 

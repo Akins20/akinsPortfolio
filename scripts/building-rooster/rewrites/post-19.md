@@ -1,28 +1,28 @@
-Title: Working around a dead audio hook in Android WebRTC
-Hook: One WebRTC function that should let me change the microphone sound was never called. The AI's voice now reaches the other phones through my server.
+Title: My AI could hear the call but nobody could hear it
+Hook: The part that was meant to carry the AI's voice into a phone call did nothing at all. I had to find another way in.
 
-On 6 November I planned to host Rooster's in-call AI on the caller's phone. Its replies would mix straight into the outgoing microphone buffer in `stream-webrtc-android` 1.3.8. That would carry the AI's voice inside the regular encrypted peer-to-peer call with no server involvement. My callback compiled and registered cleanly, yet WebRTC never called it once during a live call.
+I wanted to bring an AI into a normal phone call. You're talking to a friend, you wonder what twelve times twelve is or when that restaurant closes, and you ask Rooster out loud. Both of you hear the answer.
 
-## Inspecting the compiled jar
+To do that I had to get its voice into the call. The calling software I use had something for exactly that. I connected it on 6 November, everything looked fine, and nothing happened. There was no error and no sound.
 
-The original plan relied on three callbacks in `stream-webrtc-android` 1.3.8. `setSamplesReadyCallback` hands you a copy of what the microphone records. `AudioTrack.addSink` hands you each remote caller's voice as raw PCM audio, sound stored as plain sample numbers. `setAudioRecordDataCallback` promised to hand me the outgoing microphone buffer so I could write the AI's voice into it before WebRTC sent it.
+## A doorbell with no wire
 
-When `setAudioRecordDataCallback` never ran, I decompiled the library jar with `javap`, the Java bytecode inspection tool. The setter stored my callback in a field that nothing ever read. `WebRtcAudioRecord`, the class driving the microphone thread, was built without it and never called it.
+When something fails without a word, you don't know where to begin. I decided to open up the calling software and see what it did with the voice I was giving it.
 
-I checked the other two hooks with `javap` before trusting them. Both were real: `addSink` leads straight into native code, and the microphone copy fires after every recorded chunk. I could capture both sides of the call, yet I could not inject audio back into the outgoing microphone track.
+It put it in a drawer, and nothing ever opened the drawer. Somebody had added the doorbell and never connected the wire. It was in the instructions, it accepted visitors, and it didn't ring.
 
-## The listen sockets
+I checked the other two parts I was relying on, before I believed anything else it told me. Those were real. So the AI could hear everybody. It just couldn't talk back.
 
-That same day I changed the design. The AI now runs as a "guest" hosted on the caller's phone. The phone mixes its local microphone with voices from other callers who said yes to being heard. It streams that mix to the AI only while someone speaks.
+## A side door
 
-Because the AI's voice could not ride back through WebRTC, my server opens a listen socket to each other phone on the call. It passes rebuilt AI audio down those sockets for local playback. Listen sockets carry only what the AI says, never human speech or usage figures. I also kept a marker-word filter in reserve so replies could be blocked before display if I ever needed a fallback.
+So now it sits on the phone of the person who invited it, like a guest at the table. That phone puts together the voices of everyone who agreed to be heard and lets the AI listen. Its answer goes to my server, and from there to the other phones, where it plays next to the call.
 
 {{diagram}}
 
-My commit at the end of 6 November warned in capital letters that none of it had been tested on a real call yet. When I tested it live, the guest stayed quiet across two segments of human talk. When I asked "Rooster, what's twelve times twelve?", it answered in 0.56 seconds.
+The first time I tried it in a real call, it stayed quiet while people talked, which is harder than it sounds. Then I asked it what twelve times twelve is, and I had my answer in about half a second.
 
-## What this changes for privacy
+## What that costs
 
-Routing AI audio over my server created a privacy boundary the peer-to-peer plan did not have. When I built call recording on 1 December, I noted that the AI's voice is left out of recordings because it plays outside the call's audio. On 18 December I moved the active-AI indicator under the call timer. On voice calls I let it replace the end-to-end line, because once my server relays AI audio, the call is no longer only between the two phones.
+It isn't quite what I'd planned. A normal call in Rooster goes directly from one phone to the other, and my server hears nothing. The AI's voice does pass through my server. Only its own voice, never yours, but that's still a difference and people should know. So when the AI is in a call, the screen tells you it's there and no longer says that the call is only between the two of you.
 
-The dead setter is still a trap in version 1.3.8. In December I built a noise filter and screen-share audio sharing that both use `AudioRecordDataCallback` on the same library version behind off-by-default switches. Both have only passed unit tests on my code so far and still need testing on two real phones.
+It also means the AI is missing from recordings, because it was never in the call to begin with. If you play one back, you'll hear somebody ask a question, wait and say thank you to nobody.

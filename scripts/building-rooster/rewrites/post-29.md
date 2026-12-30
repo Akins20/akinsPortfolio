@@ -1,30 +1,30 @@
-Title: My AI spend meter showed three times the real cost
-Hook: The meter charged cached tokens at the full price for 11 days. I noticed it while adding prices for a new model.
+Title: My own bill was wrong for eleven days
+Hook: I built a meter to keep an eye on what the AI costs me. It said I was spending three times too much, and I believed it.
 
-Near the end of October my prepaid Google credit ran out with no warning in Rooster, and Gemini features stopped working. On 2 November I built a server spend ledger that records every Gemini API call and its cost, with a $5 hard daily cap. Once the daily cap hits, the server stops calling Google until midnight UTC and sends me alerts at 80 and 100 percent.
+At the end of October the AI in Rooster stopped working. I'd paid Google in advance, the money had run out, and nothing had told me. That's how I found out that I needed a meter.
 
-## The cached-token omission
+On 2 November I built one. It writes down each question to the AI, what it was for and what it cost. There's a daily limit of five dollars. At 80 percent I get a message, and at 100 percent it stops until the next day.
 
-Every Gemini response reports token counts for input and output, where a token is about four characters. My meter multiplied those counts by each model's list price and stored the result by feature and user. I also coded in Google's announced 2027 price changes with their start dates. Any unknown model was billed at the highest rate so a mistake would overcount instead of looking free.
+I felt very grown up about it.
 
-I missed cached input. When the start of a request matches a recent one, Google serves those tokens from cache at a steep discount. On Gemini 4 Hydrogen, fresh input costs $1.50 per million tokens versus $0.075 cached, twenty times cheaper. Google's report says how many tokens came from cache, yet my meter ignored that field and billed every input token at full price.
+## The discount I forgot
 
-## Why the error tripled the Assistant's bill
+The meter was wrong. Google gives you a big discount when the beginning of a question is the same as last time, because it doesn't have to read that part again. On the model I was about to start using, that part costs a twentieth of the normal price.
 
-The Assistant uses the cache more than any other feature. Every step resends a long system prompt, tool declarations and conversation history, and most of that repeats across turns. Out of 31.5 million recorded input tokens in the ledger, about 23.8 million came from cache, roughly three in four.
+Google's receipt says how much of each question got the discount. I'd never looked at that line, so my meter charged me the full price for everything.
 
-Billing three quarters of input at twenty times its real rate put the reported Assistant bill at about three times the true cost. Every cost read-out over those 11 days carried that error. Because it overstated spend instead of hiding it, nothing looked wrong.
+And my assistant repeats itself all day long. About three quarters of what it reads, it has read before. So the meter said I was spending about three times what I really was.
 
-## Caught while adding Hydrogen
+## Why it took so long
 
-I noticed the bug on 13 November while adding Gemini 4 Hydrogen to the meter after testing it against 3.8 Flash. In Google's price table for Hydrogen I saw a separate line for cached input. I fixed it in the same commit that put Hydrogen on the Assistant. Cached tokens now use each model's cached price, and fall back to full price only when no cached rate is written down.
+If it had said zero, I'd have been suspicious the same day. But it said too much, and I thought, well, AI is expensive.
 
-I was lucky to see it that morning. Hydrogen's full input rate was double Flash's, so the old meter would have hit the $5 daily cap early and shut off AI while real spend stayed well under budget.
+I only noticed on 13 November because I was adding a new model and had its price list in front of me. There was one price for normal reading and a much smaller one next to it. I looked at that second number for a moment and realised what I'd done.
 
-The corrected figures also changed my view of Hydrogen versus Flash. On 26 November the fixed ledger showed that fresh input made up 82 percent of Hydrogen's bill. That led straight to the prompt cache-miss fix and moving the Assistant back to Flash that morning.
+It was good timing. With the new model my meter would have hit the daily limit early and switched the AI off for everyone, while most of the money was still there.
 
-## Tracking cached share and peak prompt size
+## What I do now
 
-Alongside the price fix, I added two numbers to the ledger using Google's own prompt counts: cached share and biggest prompt. The server status view displays both next to daily spend.
+I fixed the price and added two things to the screen I look at each day: how much of the reading got the discount, and how long the longest conversation has become. A couple of weeks later that first number led me to a much bigger saving.
 
-The first shows me if the start of each request is reused, and the second warns me when long conversations get close to my limits. With the right price for cached tokens, the reported Assistant bill fell to about a third.
+When a number tells you something you already believe, it's hard to be suspicious of it. I try to be a little more suspicious now, especially of my own.

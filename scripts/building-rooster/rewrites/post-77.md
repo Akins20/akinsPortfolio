@@ -1,40 +1,28 @@
-Title: On-device features for phones with 2 to 4 GB of RAM
-Hook: Scam warnings, quick replies and smart downloads in Rooster run on the phone. The first wave had to add less than 500 KB to the app.
+Title: Making an ordinary phone a little bit clever
+Hook: I wanted Rooster to learn from you without sending anything you write to anybody. So the learning had to fit on a normal phone.
 
-Rooster's messages can be read only on the phone, so features that use them have to run there. I wrote a first plan for this on 26 October and had built none of it a month later. On 24 November I wrote a new plan and finished the first wave in three days.
+Your messages in Rooster are private, and I can't read them. That's good. But it also means that if the app is supposed to get to know you a little, my computers can't help. It has to happen on your phone.
 
-## The phones
+The newest, most expensive phones can run a proper AI by themselves. Most people don't have one of those. I looked up what people in Nigeria really use, and it's phones with a fraction of that power. A clever AI would need a download of more than two gigabytes. For many people that's a good part of the month's data.
 
-I started with the market. StatCounter's figures for Nigeria for the year to October 2026 show Tecno at about 21 percent, Infinix and Samsung at about 17 each, Xiaomi at about 14, Apple at about 13 and itel at about 5. I found no reliable figures on memory, so I assumed 2 to 4 GB of RAM as normal.
+## Small and good at one thing
 
-That ruled out most ready-made options. Gemini Nano runs on recent flagships: the Pixel 9 and later, the Galaxy S26, some foldables and a few Xiaomi and OnePlus models. Gemma 3n and Gemma 4 E2B run through LiteRT-LM and need 1.5 to 3 GB of memory and a download of about 2.6 GB. Google's offline translation has 59 languages. Yoruba, Hausa and Igbo are not among them, though its language detection recognises them.
+So I went the other way and made a few tiny helpers. Each of them does one thing. They're so small that dozens of them would fit into one photo.
 
-## Two gaps in the app
+One notices when a message looks like a scam. Another suggests quick replies, made from things you've said yourself. Another learns that you always watch your brother's videos and never open the ones from the building's group, so it only downloads the first kind.
 
-Rooster had no protection against scams. Its smart replies sent the last six decrypted messages to a cloud model for each new message, and were off by default for that reason.
+It took three days to get the first ones going.
 
-The new code is in the package `app/learn/`. It consists of plain Kotlin and a few small classifiers, programs that sort text into groups such as scam or normal. Each number in them is stored in one byte, so a classifier takes only a few kilobytes. Phones are sorted into tiers, and the smallest get the Kotlin part only.
+## My rules
 
-## Rules I set first
+I wrote them down before I started. Whatever your phone learns stays on your phone, locked. It isn't in your backup, and it never comes to me. There's a button that makes it forget everything.
 
-Everything the phone learns is in one encrypted file, `learned.db`, locked with SQLCipher and a key from the Android Keystore. The file is excluded from backups and sync. Scores and predictions are never part of a report from the app, and "Forget" deletes the file.
+And it may never do anything drastic. The most it's allowed to do is show you a warning or make a notification quieter. It doesn't delete, and it doesn't block.
 
-The most a model may do on its own is quieten a notification or show a warning.
+## Things I took out
 
-## The first wave
+I built one feature that commented on how people talk to each other, and I took it out the same day, because that isn't an app's business. Labels for stickers went as well, since what a phone thinks it sees in a cartoon is rarely what a person would type.
 
-Scam warnings went in on 24 November at 10:54. Quick replies made from your own words, one tip a day and a ranking for stickers and reactions followed.
+I also found that if one of its files couldn't be read, the app thought it had never learned anything and started again from zero, over the top of what was there. Now it leaves it alone.
 
-On 26 November I added a trained scam classifier, close-contact priority when other signals are equal, and quieter notifications for chats you never open. Smart downloads learn which chats' photos and videos you look at. There were also topic suggestions for posts and a light reordering of the Feed. The scam model can be updated as a signed download, because app releases are monthly.
-
-## What I removed
-
-A prompt that questioned hurtful comments was built and removed after twenty-five minutes. I cancelled a blur for explicit images before building it. Sticker labels went too, because the labels a phone gives a cartoon rarely match what people type.
-
-On the last day a review found that six data stores treated an unreadable file as an empty one and could have overwritten what they had learned. They now save only after a successful read.
-
-## Limits
-
-I get no usage figures back from users. I use each phase myself for a week on test phones, and a debug page on the tester's phone shows how often the top three replies were right and how many warnings were marked "Not a scam". These small models are less accurate than one in the cloud would be, and anything that needs a full language model cannot run on these phones.
-
-When I wrote the plan, the app supported Android 8 and later and its debug build for arm64 phones was 76.7 MB.
+The hard part is that I can't see how well it's doing. I've promised not to look. So I use it myself, for a week at a time, and I ask the people who test for me. It's slower. I wouldn't want it any other way.

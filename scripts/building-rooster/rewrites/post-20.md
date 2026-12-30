@@ -1,28 +1,28 @@
-Title: Why the AI guest missed calls and spoke uninvited
-Hook: For two weeks the AI could not join a call. Later a second person could not hear it, and it answered when nobody had asked.
+Title: For two weeks my AI missed every call
+Hook: There was a button to bring the AI into a phone call. People pressed it, and it never came. I didn't notice for two weeks.
 
-On 4 December I checked 14 days of server logs for Rooster's in-call AI guest, the assistant you invite into a call between people. Not one guest session had opened in two weeks, even though the join button sat on the call screen. Between 6 November and 18 December, four bugs kept the guest from joining, cut off the second caller or let it interrupt human chatter.
+On 4 December I looked through two weeks of records to see how people were using the AI in their calls. They weren't. Not one session. The button was right there on the screen, and as far as my server knew, nobody had ever succeeded in using it.
 
-## Two join failures
+I'd built it a month before and tested it, and it worked. Then I had stopped looking.
 
-I built the AI guest on 6 November on Google's live voice model with proactive audio always on. I told it to stay quiet unless someone spoke to it by name or asked it something directly. It was meant to answer briefly and stop.
+## Two ways to not show up
 
-The first breakage landed on 17 November from unrelated chat work. At the start of each live session, the phone sends the list of tools the AI may use. My server checked that list all or nothing. One newly added tool failed that check, so every live session, direct calls and peer guests alike, was refused before reaching Google. That same day I also fixed speech-to-text near misses like "Ruster" and "Roosta" that failed to wake the assistant.
+The first problem came from somewhere else entirely. I'd given the AI a new ability in chat, and something about it wasn't allowed in calls. My server checks the list of abilities at the door, and with one bad entry on the list, it turned the whole AI away.
 
-The 4 December logs caught the second failure. Tapping "Bring in" closed the menu before asking the caller for consent. The code waiting for that answer lived inside the closed menu, so the caller's yes went nowhere and no session opened. I moved those waits onto a scope that outlived the menu.
+The second was mine from start to finish. You press the button, a menu closes, and the app asks if you're sure. You say yes. But the bit of the app that was waiting for your yes lived in the menu, and the menu was gone. You were talking to an empty room.
 
-## Two faults with real people on a call
+## Then it did show up
 
-Two bugs remained on 14 December and only showed up with real people on a call.
+Once it could join, new problems came with it. The person who invited it could hear it, but the other person couldn't. Their phone asked my server for the AI a fifth of a second too early, was told there was nobody there and never asked again. Now the server says: hold on, it's coming.
 
-First, when the caller invited the AI, their phone told everyone else at once. Other phones asked my server for listen sockets while the caller's session to Google still needed 200 milliseconds or more to open. The server answered with HTTP 404. The second phone read that 404 as the AI leaving, cleared its AI banner and dropped the "may it hear me?" consent prompt. The caller saw a working AI while the second caller never heard it and was never mixed into its input. I changed the server to wait up to 15 seconds for the guest before returning 404, with a test around it. Because it was a server fix, it reached existing installs with no app update.
+And it talked too much. I'd told it to stay quiet unless somebody spoke to it, and it mostly did, in the way a child mostly stays quiet at a wedding. Two friends would be chatting, and it would helpfully join in.
 
-Second, human chatter still drew uninvited replies because prompting alone could not hold proactive audio back, even though my test probe had stayed quiet. I added a server-side trigger gate that lets an answer through in two cases. Either someone spoke the AI's name, or the AI had spoken within the last 12 seconds so follow-ups do not need its name again. Name matching checks for the name at the start of a sentence, after hey, hi, ok, oi, yo or hello, inside commas, or on its own, plus common mishearings.
+Asking nicely wasn't enough, so I put somebody at the door. An answer only gets through if one of you said its name, or if it's been part of the conversation in the last twelve seconds. Everything else is thrown away before you hear it. It knows a few ways people mishear its name, too, so "Ruster" works.
 
 {{screenshot}}
 
-Any reply the gate cannot judge waits 1.5 seconds in case transcripts run late, then drops before reaching phones. A name spoken during that wait counts only for the next reply. I moved name recognition into shared code so calls match chat rules, and added a server switch to turn the gate off without a deploy. Dropping replies at the gate does not save money because Google bills before the reply arrives. Waiting to judge before speaking would make the AI feel slow.
+I can't get the money back for the answers I throw away. Google charges for them either way.
 
-## Switching the guest off
+## Switched off, for now
 
-The 14 December gate shipped without a live paid test on two phones to confirm peer audio and ignored chatter. On 18 December I moved the active-AI badge off the other caller's face. Ten minutes later I switched the in-call guest off with one flag. That put the end-to-end line back on peer calls and left direct AI calls untouched.
+On 18 December I turned it off. I hadn't tested it enough with two real phones and two real people, and I didn't want to find out from somebody's private call that I'd missed something. You can still ring the AI directly. It'll come back to group conversations when I'm sure it knows how to behave.

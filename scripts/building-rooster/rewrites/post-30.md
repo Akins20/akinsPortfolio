@@ -1,30 +1,28 @@
-Title: Loading an AI assistant's tools only when needed
-Hook: Every request carried about 15,000 tokens of instructions and tool descriptions. The browser, Routines and Social now load when they are used.
+Title: My assistant read a small book before every answer
+Hook: Before you'd typed a word, Rooster's AI had already read fifteen thousand little pieces of text. I sent most of that back to the shelf.
 
-On 6 November I added up how much text Rooster's Assistant sent to Gemini before a user typed a word. Models remember nothing between API calls, so every turn resends all instructions and tool schemas. That baseline had grown to roughly 15,000 tokens.
+An AI model doesn't remember you. Each time you say something, it starts from nothing, and the app has to hand it everything again: who it is, how to behave, what it can do and what you've talked about.
 
-## Where the 15,000 tokens came from
+In November I added up how much that was in Rooster before anybody had said a word. It came to about thirty thousand letters of instructions and about as many again for the list of things it can do. You could ask it what time it was, and it would first read how to fill in web forms, plan your week and design a document.
 
-Two blocks made up that weight. The system prompt, telling the model how to behave and use each app, had reached about 30,000 characters. Tool declarations, the schemas naming each action and its inputs, added about 29,000 characters more.
+I pay for that reading. And it doesn't make anyone smarter.
 
-Chat tools alone took 11,700 characters. The browser took 7,200 plus 2,000 for its background mode. Routines and Tasks took about 2,800 each, on-screen controls took 1,800 and Social took about 1,000. The Documents app was heaviest of all because its document-block schema repeated across create, edit and restyle tools. Loading it added nearly 20,000 characters of declarations and almost 9,000 characters of guidance.
+## Taking only what you need
 
-Sending unused tools on every turn wastes money and adds noise for the model. I changed the Assistant so heavy toolsets load only when needed.
+I think of it as a toolbox. You don't carry the drill up the ladder to hang one picture.
 
-## Deferred apps and a 48,000-character budget
+So now the assistant carries its everyday tools and has a short list of what's in the van. If you ask it to look something up on the web, it goes and gets the browser. When it's carrying too much, it puts back whatever it hasn't used for the longest time.
 
-I built this in two commits on 6 November. First, any app can be marked deferred so it costs one hint line until needed. The model can call `load_tools` to bring an app in, and once loaded its tools and guide travel on every remaining turn in that chat. If the model calls a deferred tool straight away, the app loads on the fly instead of failing.
+That took one day, and it made everything it reads each time a good deal shorter.
 
-Loaded apps share a 48,000-character budget for declarations and guides combined. When a newly loaded app pushes the total over 48,000, the app used longest ago is evicted.
+Phone calls with the AI work a bit differently, because there you can't go back to the van in the middle. It packs for the whole call before it starts, and leaves the biggest thing, the part that makes documents, at home.
 
-About an hour later I deferred the browser, Routines and Social. I moved their prompt sections and worked examples verbatim into per-app guides. The always-on system prompt dropped from about 30,000 characters to 23,500, and roughly 13,000 characters of declarations stopped going out on every turn.
+## The day it forgot its own tools
 
-## Live voice calls
+A tester told me that the assistant wasn't living up to what I'd promised. I looked at what had been going on, without reading the messages, and found that some of it was my own doing.
 
-Live voice AI calls fix their tool list when the session connects and cannot load new tools mid-call. Instead, a live call pre-loads every deferred app under 16,000 characters at startup. The browser, Routines and Social all fit. Documents does not, which keeps the heaviest app off the live path where full context is billed again on every turn.
+The list of tools it was holding was only kept while the app was open. After a restart, the list was gone. But the conversation still said that it had fetched the browser, so it reached for something that wasn't there. It must have looked quite lost.
 
-## The restart bug and the cache break
+That version hadn't gone out to everybody yet, luckily. Now each conversation remembers which tools are out.
 
-On 12 November a tester told me the Assistant was "not as good as it claims". Checking action logs without reading her messages uncovered a bug in my 6 November code, which had not yet reached users. The list of loaded apps lived only in phone memory, so after an app restart it vanished. The chat history still showed those tools loaded earlier and the prompt told the model not to reload them. The model was left reaching for tools that were not sent.
-
-On 13 November I saved loaded apps per conversation and rebuilt the set from history after restarts. I told the model to load an app before calling it and added a line naming the loaded apps on every turn. That final line sat in the system prompt and changed whenever apps came or went, which broke Google's prompt cache. Two weeks later I moved it to the end of each request where changes do not break the cached prefix.
+My fix had a cost of its own, by the way. It put a changing line right at the top of what the AI reads, and that spoiled a discount I get from Google. It took me two weeks to notice, and moving one line put it right.

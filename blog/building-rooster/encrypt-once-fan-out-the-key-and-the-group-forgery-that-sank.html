@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Scaling encrypted groups with content-key fan-out</title>
-  <meta name="description" content="Copying every group message per phone capped groups at 50 devices. Content-key fan-out raised the cap to 250 after reviews caught a forgery.">
+  <title>How group chats got from 50 phones to 250</title>
+  <meta name="description" content="My first private group chats stopped at 50 phones, because every message was copied once per phone. Now it’s sent once, and each phone just gets a small key.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Scaling encrypted groups with content-key fan-out">
-  <meta property="og:description" content="Copying every group message per phone capped groups at 50 devices. Content-key fan-out raised the cap to 250 after reviews caught a forgery.">
+  <meta property="og:title" content="How group chats got from 50 phones to 250">
+  <meta property="og:description" content="My first private group chats stopped at 50 phones, because every message was copied once per phone. Now it’s sent once, and each phone just gets a small key.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank.jpg">
-  <meta property="og:image:alt" content="Scaling encrypted groups with content-key fan-out, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="How group chats got from 50 phones to 250, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-01-15">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Scaling encrypted groups with content-key fan-out">
-  <meta name="twitter:description" content="Copying every group message per phone capped groups at 50 devices. Content-key fan-out raised the cap to 250 after reviews caught a forgery.">
+  <meta name="twitter:title" content="How group chats got from 50 phones to 250">
+  <meta name="twitter:description" content="My first private group chats stopped at 50 phones, because every message was copied once per phone. Now it’s sent once, and each phone just gets a small key.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank.jpg">
-  <meta name="twitter:image:alt" content="Scaling encrypted groups with content-key fan-out, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="How group chats got from 50 phones to 250, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank#post",
-        "headline": "Scaling encrypted groups with content-key fan-out",
-        "description": "Copying every group message per phone capped groups at 50 devices. Content-key fan-out raised the cap to 250 after reviews caught a forgery.",
+        "headline": "How group chats got from 50 phones to 250",
+        "description": "My first private group chats stopped at 50 phones, because every message was copied once per phone. Now it’s sent once, and each phone just gets a small key.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank",
         "datePublished": "2027-01-15",
         "dateModified": "2027-01-15",
         "inLanguage": "en",
         "keywords": "group-encryption, protocol-design, forgery, android",
-        "wordCount": 893,
+        "wordCount": 415,
         "articleSection": "Keeping it private",
         "image": "https://elijahogunbiyi.com/blog/og/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Scaling encrypted groups with content-key fan-out",
+            "name": "How group chats got from 50 phones to 250",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank"
           }
         ]
@@ -325,34 +325,28 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 1: Keeping it private</p>
-        <h1 class="page-h1">Scaling encrypted groups with content-key fan-out</h1>
-        <blockquote class="pull mt-6 max-w-[38rem]">Copying every group message per phone capped groups at 50 devices. Content-key fan-out raised the cap to 250 after reviews caught a forgery.</blockquote>
-        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-01-15">15 January 2027</time> · 4 min read · Post 9 of 85</p>
+        <h1 class="page-h1">How group chats got from 50 phones to 250</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">My first private group chats stopped at 50 phones, because every message was copied once per phone. Now it’s sent once, and each phone just gets a small key.</blockquote>
+        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-01-15">15 January 2027</time> · 2 min read · Post 9 of 85</p>
       </header>
       <div class="pad mt-2"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div></div>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>In Rooster’s first group-encryption format, sending a message copied the full text and the small stand-in photo preview once for every phone in the room. Past 24 devices the app dropped the preview image to fit, and at 50 devices the room hit a hard cap. On 26 October I started replacing per-device copying with content-key fan-out.</p>
-<h2>Measuring real payload sizes first</h2>
-<p>Content-key fan-out encrypts the message body once under a fresh per-message content key. It then copies only that small key to each phone over the private channel each pair of phones already shares.</p>
-<p>Before designing around it, I benchmarked the real encryption library in a test instead of doing maths on paper. Two numbers corrected my assumptions. Short text was never hitting the 50-device cap because it already fit 450 devices inside the server’s 256 KB limit. Attachments were the bottleneck: at 50 devices, a message with a preview image reached 229 KB. Second, the very first message to any phone costs 2,392 characters no matter how small the payload is, because it carries post-quantum setup material. A brand-new room of 300 devices would need 734 KB for its first message and very little after that.</p>
-<h2>The forgery in revision 1</h2>
-<p>I wrote revision 1 that afternoon and ran three separate adversarial reviews on the cryptography, rollout and implementation. All three rejected the design.</p>
-<p>In revision 1, the message body was protected only by AES-GCM under the shared content key that every room member holds. Anyone holding an AES-GCM key can produce a valid tag. A dishonest member could encrypt fake words under the same key, label them with someone else’s name and work with the server to swap them in. The shipping per-device format did not allow that forgery, so revision 1 lost ground on security.</p>
-<p>The reviews caught three more gaps against the real code. The server creates the message ID later, so the phone could not bind it at seal time. Nothing in the app ever republished a device’s capabilities, so my rollout switch would never have turned on. Also, the real cost in large rooms was network round trips while holding a lock, not processor time. One reviewer also spotted a live bug where the guard stopping plaintext from overwriting an encrypted message only fired for one exact version number, and I fixed it that day. The estimate grew from 8.5 days to 13 days.</p>
-<h2>Three checks before opening a message</h2>
-<p>The shipped format runs three checks on every phone before opening a group message. First, each phone’s sealed packet, its slice, carries a SHA-256 hash of the message body beside the content key over the sender’s private channel. That binds the body to the sender.</p>
-<p>Second, a hash of the content key sits in the visible message header so every member sees the same commitment. Without it, a sender could build two keys that open one ciphertext into two different texts for different halves of the room. Third, length-prefixed associated data binds the room, sender, sender device number, sender message ID and revision number into the seal. Prefixing each field with its length stops two field sets from blurring together, and blocks cross-room moves or edit replays.</p>
+<p>A group chat in Rooster is locked, the same way a chat between two people is. The first version did it in the most literal way possible. If there were 40 phones in the group, your phone made 40 locked copies of your message and sent all of them.</p>
+<p>For “see you at 8” that’s fine. For a photo it isn’t. With more than 24 phones the app had to leave out the little preview picture to make it fit, and at 50 it gave up.</p>
+<h2>One box, many keys</h2>
+<p>Think of posting a parcel to 50 friends who all live in the same house. You wouldn’t pack 50 boxes. You’d send one locked box and give everybody a key.</p>
+<p>That’s what Rooster does now. The message is locked once. Each phone gets its own tiny key, sent privately, and the key works for that one message and never again.</p>
 <figure class="diagram"><svg class="dg" viewBox="0 0 800 150" role="img" aria-labelledby="dgt-35362"><title id="dgt-35362">Sending a group message, before and now</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><text x="10" y="22" font-size="14" font-weight="600">Before: a full copy for every phone</text><rect class="box" x="10" y="40" width="140" height="56" rx="10"/><text x="80.0" y="64.05" text-anchor="middle" font-size="13">Your message</text><text x="80.0" y="81.05" text-anchor="middle" font-size="13">and photo</text><line class="arr" x1="150" y1="68" x2="214" y2="39" marker-end="url(#ah)"/><rect class="box" x="216" y="30" width="150" height="18" rx="5"/><text x="291" y="43" font-size="11" text-anchor="middle">full copy, phone 1</text><line class="arr" x1="150" y1="68" x2="214" y2="61" marker-end="url(#ah)"/><rect class="box" x="216" y="52" width="150" height="18" rx="5"/><text x="291" y="65" font-size="11" text-anchor="middle">full copy, phone 2</text><line class="arr" x1="150" y1="68" x2="214" y2="83" marker-end="url(#ah)"/><rect class="box" x="216" y="74" width="150" height="18" rx="5"/><text x="291" y="87" font-size="11" text-anchor="middle">full copy, phone 3</text><line class="arr" x1="150" y1="68" x2="214" y2="105" marker-end="url(#ah)"/><rect class="box" x="216" y="96" width="150" height="18" rx="5"/><text x="291" y="109" font-size="11" text-anchor="middle">full copy, phone 4</text><text x="10" y="138" font-size="12" class="muted">Fine for up to 50 phones</text><text x="420" y="22" font-size="14" font-weight="600">Now: one copy, and a small key each</text><rect class="box acc-line" x="420" y="40" width="160" height="56" rx="10"/><text x="500.0" y="64.05" text-anchor="middle" font-size="13">One locked copy</text><text x="500.0" y="81.05" text-anchor="middle" font-size="13">for everybody</text><line class="arr acc" x1="580" y1="68" x2="644" y2="39" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="30" width="144" height="18" rx="5"/><text x="718" y="43" font-size="11" text-anchor="middle">key for phone 1</text><line class="arr acc" x1="580" y1="68" x2="644" y2="61" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="52" width="144" height="18" rx="5"/><text x="718" y="65" font-size="11" text-anchor="middle">key for phone 2</text><line class="arr acc" x1="580" y1="68" x2="644" y2="83" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="74" width="144" height="18" rx="5"/><text x="718" y="87" font-size="11" text-anchor="middle">key for phone 3</text><line class="arr acc" x1="580" y1="68" x2="644" y2="105" marker-end="url(#ah)"/><rect class="box acc-fill" x="646" y="96" width="144" height="18" rx="5"/><text x="718" y="109" font-size="11" text-anchor="middle">key for phone 4</text><text x="420" y="138" font-size="12" class="muted">Up to 250 phones</text></svg><figcaption class="meta mt-4">The heavy part is sent once. Each phone only gets the small key that opens it.</figcaption></figure>
-<p>A failed check causes a hard refusal with no retries and shows a clear notice in the chat without blaming the reader’s phone. <code>GroupSealTest</code> now tests these protections, including the member forgery attack.</p>
-<h2>Keeping envelope version 1</h2>
-<p>My first draft gave the new format a new envelope version number. The reviews warned that older builds unable to read it would think the message was not addressed to them, loop resend requests for two weeks and then tell the user the messages were missing from their phone.</p>
-<p>The envelope stayed at version 1 with optional fields instead, and each slice is still a valid old-style message. An older build opens its slice as usual and shows “This message needs a newer version of Rooster”.</p>
-<p>Three supporting changes made large groups practical. When a group is created or grows, the app opens channels to new phones in the background, 8 at a time outside the lock, so the first real message stays fast. A room’s full device list now returns in one request instead of one per member. Late-joining phones merge one new slice into the stored message instead of re-encrypting for the whole room. Because the server detects an envelope by its opening characters, any rewrite must place the version field first.</p>
-<p>The changes deployed on 29 October, server first, behind a feature flag called <code>groupContentKey</code>. At 50 devices an attachment dropped from 215 KB to 16.5 KB and kept its preview picture. The ceiling rose from 50 to 250 devices when every phone in the room supports the new format; a single older build still holds the room to 50.</p>
-<p>I chose this over Signal-style sender keys, where each member reuses one key across messages until someone leaves. An August review found that sender keys fixed none of the known breaks and weakened immediate removal and device seizure. No key in Rooster’s group design outlives a single message.</p>
-<p>When I logged the build, only one build carried the new code, so a real two-phone send and large-room network timings were not yet measured. Only the emulator was publishing the new envelope version in the live directory.</p>
+<p>Before I started, I measured what really took up the space, and I’m glad I did. I had assumed it was the text. It was the pictures.</p>
+<h2>The first version was wrong</h2>
+<p>I wrote it all down in an afternoon and gave it to three reviewers whose job was to find what was wrong with it. All three said no.</p>
+<p>They’d spotted something I hadn’t. Since everyone in the group has a key to the box, a dishonest member could open it, put in a different note and sign it with your name. My old, clumsy version didn’t allow that. I had made it lighter and less safe at the same time.</p>
+<p>So now your phone checks three things before it shows you a message. The key and the message have to belong together, everyone has to have been given the same key, and the message has to have been written for this group by that person. If anything’s off, it won’t open it. No second tries.</p>
+<p>It pushed the work from eight and a half days to thirteen, and I’d have been embarrassed to skip it.</p>
+<h2>How it turned out</h2>
+<p>A photo to a group of 50 used to take 215 KB. Now it takes under 17 and keeps its preview. Groups can go up to 250 phones, as long as everyone has a recent version. One old phone in the group and it goes back to 50, which is annoying, but it’s better than leaving somebody out.</p>
         </div>
       </div>
     </article>
@@ -384,7 +378,7 @@
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle" data-release="2026-12-21T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 8</span><span class="blog-post-nav-title">Messages nobody could open, and how I fixed them</span></a><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" data-release="2027-01-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 10</span><span class="blog-post-nav-title">Stopping a malicious server from adding a ghost device</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle" data-release="2026-12-21T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 8</span><span class="blog-post-nav-title">Messages nobody could open, and how I fixed them</span></a><a href="/blog/building-rooster/the-ghost-device-the-server-could-add-for-free" data-release="2027-01-18T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 10</span><span class="blog-post-nav-title">I tried to break into my own chats</span></a></div>
     </nav>
   </main>
 

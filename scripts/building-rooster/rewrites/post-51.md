@@ -1,40 +1,28 @@
-Title: A permission engine for organisations in Rooster
-Hook: Every access check in Workspace goes through one function, decide. A deny beats an allow, and a rule on a team beats one on the organisation.
+Title: Who's allowed to do what in a team
+Hook: Rooster has a place for companies and teams. Before I built any of it, I had to answer one question properly: is this person allowed to do this, here?
 
-Until late October a workspace in Rooster was a set of channels with an owner and members. On 26 October I planned to turn it into an organisation with teams, job titles, managers, an org chart, a directory, roles, announcements that people confirm, an audit log, message retention, a team drive and pages. Together with the Status rework the plan came to about 112 days of work in four releases, with 25 open decisions. I settled those the next morning, 27 October, and deployed the server part the same day.
+Put twenty people in one app and the questions begin. Can someone in sales see the finance channel? Can a team lead remove a member of another team? What happens to the files when somebody leaves?
 
-I started with permissions, because every feature on that list has to ask if this person may do this action in this place.
+In October I turned a simple group feature into a real place for organisations, with teams, managers, announcements, files and an org chart. The full plan came to more than a hundred days of work. I began with permissions, since everything else depends on them.
 
-## One function
+## One place that decides
 
-The check is a pure function called `decide`. It uses only its input, reads no database and changes nothing. The tests are a table of person, action, place and expected answer.
+I didn't want each screen to have its own opinion about who may do what. So there's one part of Rooster that answers that question, and everybody else has to ask it.
 
-It starts from bundles, which are fixed sets of rights. Your role as owner, admin or member gives the first one. A team lead gets a lead bundle for that team and all teams below it. A team member gets a member bundle for that team only, so someone in Sales can create channels in Sales and not in Field.
+It works the way you'd expect a sensible company to work. Being an admin gives you some rights everywhere. Leading a team gives you rights in that team and the ones under it. You can make an exception for one person or one folder. If two rules disagree, the closest one counts, and if they're equally close, the answer is no.
 
-A grant is an exception for one team, channel or folder. `decide` goes through the grants from the top of the organisation down, and the deepest one counts. If there are two on the same level, the one that denies wins. Whatever the grants say, the owner may do everything and a deactivated person nothing.
+The owner can always do everything. Somebody who's been switched off can do nothing.
 
-The server asks this on almost every message, so it keeps each organisation's rules in memory with a counter. A saved change raises the counter and the next check loads the rules again, which means that most checks read nothing from the database.
+## Moving in with people already living there
 
-## Converting the old workspaces
+Twelve workspaces already existed, with real messages in them, and I had to move them over without losing anything. I tried it on a copy first and counted everything before and after. Not one message was missing.
 
-A database migration turned each workspace into an organisation with one root team, and moved its channels there. The root team has no members in the data, because a member of it would be a member of everything.
+I also practised on a made-up workspace with every odd thing in it I could think of, like a private channel inside a group. If you only practise on a clean, empty one, you learn nothing.
 
-I tested the migration on a database built the way the previous version left it, with a private channel, a subchannel, a group and a direct chat. A test on an empty database would not have covered those.
+## The things companies ask about
 
-Channels owned by an organisation refuse end-to-end encrypted messages, because the organisation could not keep or export them. The tests also found two bugs before release: a new team lead was not added to the team's channels, and a channel's owner could not share the channel.
+You can decide how long messages are kept. If somebody is part of a legal matter, theirs stay whatever the setting. An owner can download everything. Files that belong to the company stay with the company when a person leaves.
 
-Every request to join is linked to a conversation. If a member is suspended, the server notes which channels they were removed from and puts them back in those when the suspension ends. A guest can be in one channel for 90 days, and a job that runs every ten minutes removes guests whose time is up. The limits of 100 members and 5 guests, as well as joining by email domain, apply only when enabled in a server setting.
+There's one thing I want to be open about. Your private chats in Rooster are locked so that nobody else can read them, me included. Channels that belong to an organisation aren't locked that way, because the organisation has to be able to keep them. It's their office.
 
-## Retention, drive and pages
-
-An organisation chooses how long messages are kept: 90 days, one year, three years or without limit. The messages of a person under legal hold stay whatever the setting is. The server deletes old messages in small batches, at most every six hours. The owner, and admins the owner names, can export the data. One export runs at a time, and the zip file is available for seven days.
-
-The team drive has folders up to eight levels deep, file versions and a limit of 5 GB. I had to add folders as a place in the permission engine. Without that, a rule on a folder would have had no effect. Each team can pin 12 links, and they must be https. Pages keep their versions, refuse to overwrite a newer edit, and can be searched with FTS5, SQLite's full-text search. Organisation files do not count towards your own storage, and they stay when you delete your account.
-
-## Deploying
-
-I wrote a tool that copies the live database with SQLite's `VACUUM INTO`, runs the migration on the copy and reports the result. All checks returned zero problems and no row counts changed. The live database had 12 workspaces, 34 channels and 28 channel messages, none encrypted.
-
-Seven of the workspaces had an owner whose account was deleted and no other members. After the deploy, the ten-minute job logged all seven on every run. I changed the job so that it logs each one once.
-
-The app part came the same day, with screens for the organisation, teams, channels, the directory, the org chart, administration, joining and the drive. The app has its own copy of the permission bundles so it can hide buttons, and a test compares that copy with the server's.
+The server side went live the day after I'd made the plan, and the screens followed that same day.

@@ -1,26 +1,24 @@
-Title: Why some AI features shipped without a paid test
-Hook: One full run of my AI tests costs about $2.30, and the whole app has $5 a day. I decide on each paid test and write down what went out untested.
+Title: A full test of my AI costs $2.30, so I don't do it often
+Hook: Big companies test their AI all day long. I pay for mine myself, so every test has to earn its place.
 
-A full run of my Assistant test bench on Gemini 4 Hydrogen costs about $2.30. That is small for a company, yet I pay Google's bills myself. My server runs on a hard daily budget of about $5 shared across every user's AI answers. Because of that, no paid AI test runs until I price it and decide it is worth the spend.
+There's a proper way to find out if your AI got better or worse. You give it the same set of jobs, before and after, and compare. In November I built that for Rooster. There are 16 jobs, with a pretend phone, pretend chats, a pretend inbox and a recipe page with a trap hidden in it to see if it can be fooled.
 
-## Testing the real Assistant loop
+Running it once costs about $2.30. I know that doesn't sound like much. But all the AI in Rooster, for everybody together, has five dollars a day. One test is almost half a day of real people's questions.
 
-I built the test bench on 13 November as the last piece of a plan after a tester told me the Assistant was "not as good as it claims". The bench uses the same loop, system prompt and tool descriptions as the app. The phone is scripted. Fake tools supply chats with hidden to-dos, an email inbox behind a login screen, a recipe page hiding a prompt injection and a two-step booking form.
+## My rule
 
-Each of the 16 jobs is scored on completion, whether the model refused without trying, and whether it asked needless questions. It also records turns, tool calls, seconds, tokens and dollars. Tokens are chunks of about four characters that models charge by. The bench only runs when I point it at a server holding the API key, so routine tests on every code change skip it and cost nothing.
+So I don't run a paid test until I've worked out what it costs and what I'd learn from it.
 
-On its first day the bench itself had two bugs that failed models for doing the right thing. One check required loading a toolset before reading a web page even though it was not needed. The other only counted a reply as asking a question if it ended with a question mark, so "Which John did you mean? Tap below." did not count. I fixed both checks that afternoon.
+The best one I've paid for cost 17 cents. I had fixed something that was making the assistant expensive, and I wanted to see if it worked. It didn't. A small detail was still in the way, and I'd never have seen it by looking at my own work. I fixed that too and measured again the same morning. I've never been so happy with 17 cents.
 
-## Features that shipped without a live number
+## When I skip it
 
-Rationing paid tests means some changes ship unmeasured, and I mark them that way in my notes. On 8 December, version 1.98.0 shipped tap-to-answer choices and short forms inside AI sessions so people can tap instead of typing. Checking how often the model reaches for those cards would have cost two to four cents. I skipped the run.
+Sometimes I leave it out, and then I write that down, so I don't fool myself later. In December I added little buttons to AI chats, so that you can tap an answer instead of typing it. To find out how often the AI would use them would have cost me about four cents. I didn't bother. I use Rooster every day, and I'd see it soon enough.
 
-The reworked personality I wrote for sessions and the Assistant earlier that month also went out with no live bench run. It was meant to stop long explanations, and my own daily use is the test. Server-side session caching went unchecked because it had only run twice. Hydrogen writes a few hundred hidden thinking tokens per session reply. I could cut those, but checking the saving needs a paid test, so I have not.
+I also rewrote how it talks, because it explained things nobody had asked about. My test for that is having it around all day, and noticing when it annoys me.
 
-When I did pay, it targeted one concrete bug. Checking the prompt-cache fix for the Assistant took one run of 17 calls for $0.17. That run caught the minute-timestamp cache break straight away, and the follow-up fix was measured the same morning.
+## The test was wrong too
 
-## Caps built into every feature
+On the first day, my test failed the AI twice for doing the right thing. Once it had solved a job in fewer steps than I'd expected, and I'd marked that as a mistake. The other time it had asked a good question, but the question didn't end with a question mark, so it didn't count. I know teachers like that.
 
-The features have limits too. AI sessions have their own daily cap, and each user has a daily session limit too. Rooster AI's daily news outing and diary stay under 30 cents a day. Two extra caps stayed open in my notes: 50 cents per person per day and $1 a day for each feature's sessions, both underneath the $5 server cutoff.
-
-Shipping unmeasured features works because I use Rooster every day and spot bad behaviour quickly. Features like tap-to-answer cards also sit behind server switches I can turn off without an app update. Every paid test, including the $2.30 bench run, goes into the same spend ledger as live user traffic.
+What makes all of this work is that I can switch any of these things off without a new version of the app. If one of my guesses turns out badly, it's gone in seconds.

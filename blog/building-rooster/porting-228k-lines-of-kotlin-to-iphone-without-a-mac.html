@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Starting the iPhone port with Kotlin Multiplatform</title>
-  <meta name="description" content="My 4 December plan allowed 5 to 6 months for a first version. The main shared code compiled for iPhone one day later.">
+  <title>Bringing Rooster to the iPhone without a second app</title>
+  <meta name="description" content="People kept their Android app and noticed nothing. Underneath, I was moving it piece by piece to a place where an iPhone could use it as well.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Starting the iPhone port with Kotlin Multiplatform">
-  <meta property="og:description" content="My 4 December plan allowed 5 to 6 months for a first version. The main shared code compiled for iPhone one day later.">
+  <meta property="og:title" content="Bringing Rooster to the iPhone without a second app">
+  <meta property="og:description" content="People kept their Android app and noticed nothing. Underneath, I was moving it piece by piece to a place where an iPhone could use it as well.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/porting-228k-lines-of-kotlin-to-iphone-without-a-mac.jpg">
-  <meta property="og:image:alt" content="Starting the iPhone port with Kotlin Multiplatform, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="Bringing Rooster to the iPhone without a second app, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-05-26">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Starting the iPhone port with Kotlin Multiplatform">
-  <meta name="twitter:description" content="My 4 December plan allowed 5 to 6 months for a first version. The main shared code compiled for iPhone one day later.">
+  <meta name="twitter:title" content="Bringing Rooster to the iPhone without a second app">
+  <meta name="twitter:description" content="People kept their Android app and noticed nothing. Underneath, I was moving it piece by piece to a place where an iPhone could use it as well.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/porting-228k-lines-of-kotlin-to-iphone-without-a-mac.jpg">
-  <meta name="twitter:image:alt" content="Starting the iPhone port with Kotlin Multiplatform, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="Bringing Rooster to the iPhone without a second app, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac#post",
-        "headline": "Starting the iPhone port with Kotlin Multiplatform",
-        "description": "My 4 December plan allowed 5 to 6 months for a first version. The main shared code compiled for iPhone one day later.",
+        "headline": "Bringing Rooster to the iPhone without a second app",
+        "description": "People kept their Android app and noticed nothing. Underneath, I was moving it piece by piece to a place where an iPhone could use it as well.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac",
         "datePublished": "2027-05-26",
         "dateModified": "2027-05-26",
         "inLanguage": "en",
         "keywords": "ios, kotlin-multiplatform, architecture, testing",
-        "wordCount": 565,
+        "wordCount": 381,
         "articleSection": "Getting people in",
         "image": "https://elijahogunbiyi.com/blog/og/porting-228k-lines-of-kotlin-to-iphone-without-a-mac.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Starting the iPhone port with Kotlin Multiplatform",
+            "name": "Bringing Rooster to the iPhone without a second app",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac"
           }
         ]
@@ -325,33 +325,26 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 7: Getting people in</p>
-        <h1 class="page-h1">Starting the iPhone port with Kotlin Multiplatform</h1>
-        <blockquote class="pull mt-6 max-w-[38rem]">My 4 December plan allowed 5 to 6 months for a first version. The main shared code compiled for iPhone one day later.</blockquote>
-        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-05-26">26 May 2027</time> · 3 min read · Post 69 of 85</p>
+        <h1 class="page-h1">Bringing Rooster to the iPhone without a second app</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">People kept their Android app and noticed nothing. Underneath, I was moving it piece by piece to a place where an iPhone could use it as well.</blockquote>
+        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-05-26">26 May 2027</time> · 2 min read · Post 69 of 85</p>
       </header>
       <div class="pad mt-2"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><path d="M120 320 Q 600 -40 1080 320"/><path d="M220 320 Q 600 40 980 320"/><path d="M320 320 Q 600 120 880 320"/><line x1="80" y1="320" x2="1120" y2="320"/></g><g class="cv-f"><circle cx="120" cy="320" r="10"/><circle cx="220" cy="320" r="10"/><circle cx="320" cy="320" r="10"/><circle cx="600" cy="320" r="10"/><circle cx="880" cy="320" r="10"/><circle cx="980" cy="320" r="10"/><circle cx="1080" cy="320" r="10"/></g></svg></div></div>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>Rooster is an Android app built with Jetpack Compose, which draws its screens on Android only. It also uses many Android features directly: notifications, contacts, the camera, calls and encrypted storage. I had been working on Windows, and iPhone apps need Xcode, which runs on a Mac.</p>
-<h2>The plan</h2>
-<p>I wrote the plan on 4 December, against version 1.96.0. Kotlin Multiplatform lets the same Kotlin code run on Android and iPhone, and Compose Multiplatform draws the screens on both. Swift stays for the parts iOS requires it for: calls, decrypting notifications, camera and media, screen sharing and the built-in browser.</p>
-<p>Two files blocked the messenger. The main view model was over ten thousand lines long and used about 60 Android features. The repository, which loads and stores messages, had another six thousand.</p>
-<p>I estimated 5 to 6 months for a first version with messenger, calls and assistant, and 8 to 11 months to match Android. I also noted that the first phase would show the real pace.</p>
-<h2>Keeping Android unchanged</h2>
-<p>People use the Android app every day, so it had to stay the same during the work.</p>
-<p>The plan named Ktor, the usual shared library for web requests. It would have changed how each Android request is built, so I wrote a small interface called <code>HttpTransport</code> instead. Android passes requests to OkHttp as before, and the iPhone uses Apple’s NSURLSession. The Android requests are identical, byte for byte.</p>
-<p>The plan also listed 25 assistant files that needed no changes. Most of them used org.json, which is part of Android and missing on iOS. I wrote a replacement in shared Kotlin, KJson. It matches org.json’s quirks: key order, escaped slashes, and whole decimals written without “.0”. A test runs both side by side and fails on any difference.</p>
-<p>I checked web address encoding, line splitting and the cryptography in the same way. The cryptography also has to match the published results in the standards.</p>
-<p>Compose Multiplatform is fixed at version 1.7.3, because its Android half is the Compose version the app already used.</p>
-<h2>The first week</h2>
-<p>I moved the code one package at a time. Each step passed the local checks and could be released to the Play Store. There was no separate branch for the port.</p>
-<p>By the end of 5 December the network layer, the realtime socket, the settings storage, much of the encryption and the store for Signal’s keys were in the shared module. The two large files moved across as well. That evening the main view model compiled for both iPhone targets.</p>
-<h2>The first build in Xcode</h2>
-<p>Much of the Swift code had been written without compiling it. I expected Xcode on 11 December and had it on the 6th.</p>
-<p>The first full build for the iPhone simulator showed six problems. Kotlin’s names <code>YES</code> and <code>NO</code> clash with Objective-C, and several Signal names clashed with my own.</p>
-<p>In the afternoon the shared tests ran on the simulator for the first time and crashed with signal 11, a memory fault. The key store logged a warning through a C function that could not handle it. I now build the text in Kotlin first.</p>
-<p>The estimate may still be right for the rest. Calls on the iPhone had not been started at that point, and compiling says little about how reliable a messenger is.</p>
+<p>The usual way to get an app onto the iPhone is to build it again. Then you’ve got two apps, and every improvement has to be made twice, by a person who’s already busy with one.</p>
+<p>I’m one person. So in December I decided to move Rooster into a shared part that both phones can use, and only build separately what Apple insists on.</p>
+<h2>Moving house while people live in it</h2>
+<p>Rooster is used every day, so I couldn’t close it for a few months. I moved one piece at a time. After each piece the Android app had to behave exactly like before. And I mean exactly: I had the old and the new version do the same work side by side and compared the results, down to the last comma.</p>
+<p>One of the pieces was more than ten thousand lines long. I’d been adding to it since the summer, the way you keep putting things in the same drawer. That was a lesson in tidying up.</p>
+<h2>A plan with a pinch of salt</h2>
+<p>I guessed five to six months for a first version, and eight to eleven until it can do everything the Android app does. I also wrote next to it that the first few weeks would show if I was dreaming.</p>
+<p>The first two days went well. By the evening of 5 December the heart of the app was ready for the iPhone, on paper at least.</p>
+<h2>The first real try</h2>
+<p>I’d been working on a Windows computer, and for iPhone apps you need a Mac. So for a while I was writing things I couldn’t try out, which is a bit like cooking with your eyes shut. When the Mac was ready on the 6th, there were six problems, and I could live with six.</p>
+<p>One of them was that both sides had decided to use the words yes and no for something of their own. Then the first test crashed, because the app wanted to write down a warning and fell over while doing it.</p>
+<p>It’s still early days, and calls on the iPhone hadn’t been started when I wrote this. But there’ll be one Rooster, and if I fix something, it’ll be fixed for everybody.</p>
         </div>
       </div>
     </article>
@@ -372,18 +365,18 @@
       <ol class="series-list">
           <li data-release="2027-05-24T06:00:00Z"><a href="/blog/building-rooster/when-counting-messages-stopped-bounding-the-ai-bill" class="series-item" style="--part: #ea580c">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 68 &middot; Getting people in</span>
-            <span class="series-item-title">Limiting AI spend by what each reply costs</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-title">What the AI in my app really costs</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2027-05-21T06:00:00Z"><a href="/blog/building-rooster/one-mistyped-digit-locked-real-users-out-for-good" class="series-item" style="--part: #ea580c">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 67 &middot; Getting people in</span>
-            <span class="series-item-title">How an age check locked people out of their accounts</span>
+            <span class="series-item-title">I locked myself out of my own app</span>
             <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/when-counting-messages-stopped-bounding-the-ai-bill" data-release="2027-05-24T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 68</span><span class="blog-post-nav-title">Limiting AI spend by what each reply costs</span></a><a href="/blog/building-rooster/the-ios-push-rabbit-hole-and-a-crash-code-named-0xdead10cc" data-release="2027-05-28T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 70</span><span class="blog-post-nav-title">Push notifications on iPhone for an encrypted chat app</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/when-counting-messages-stopped-bounding-the-ai-bill" data-release="2027-05-24T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 68</span><span class="blog-post-nav-title">What the AI in my app really costs</span></a><a href="/blog/building-rooster/the-ios-push-rabbit-hole-and-a-crash-code-named-0xdead10cc" data-release="2027-05-28T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 70</span><span class="blog-post-nav-title">How a private message shows up on a locked iPhone</span></a></div>
     </nav>
   </main>
 

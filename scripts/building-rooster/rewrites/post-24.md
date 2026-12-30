@@ -1,30 +1,26 @@
-Title: Why switching to a waiting call ended both calls
-Hook: The old call was still letting go of the microphone while the new one started. The new call now waits up to 3 seconds for that to finish.
+Title: What happens when somebody calls while you're on a call
+Hook: Rooster used to turn the second caller away and tell neither of you. Fixing that was easy. Switching between the two calls was not.
 
-Until late August, if someone called you while you were already on a call, Rooster rejected them unseen. Your phone gave no sign, and the caller saw a normal decline. On 24 August I built call waiting, and the hard part was switching cleanly between two calls.
+Until late August, if you were on a call in Rooster and someone else rang, they got turned away. You never found out, and to them it looked as if you'd declined. I don't like to think about how many small misunderstandings that could cause.
 
-## Holding a second call
+Now you hear a soft beep every few seconds and see who it is, and you can switch or decline. The other person sees that you're on another call. If a third one rings, that's where I draw the line.
 
-A second incoming call now sits in one waiting slot outside the call engine. If a third call arrives while both slots are busy, it is declined automatically. You hear a short beep every 4 seconds on the active call's audio stream instead of a full ringtone. The notification sits on a silent channel, and a banner on the call screen offers Switch or Decline.
+## Two people leaving through one door
 
-My server also sends a "busy" signal to the second caller so their screen reads "On another call…" instead of ringing with no clue. Five days earlier, on 19 August, I had already tagged every ring with its call ID. Two rings could then sit side by side without ending one silencing the other.
+The beep was the easy part. Switching was hard.
 
-## Why switching killed both calls
+When you switch, the first call has to end and the second has to start. Both of them need your microphone and your speaker. In my first version they didn't wait for each other. The new call would turn the sound on, and a moment later the old one would finish cleaning up and turn it off again.
 
-Starting a call claims two phone-wide resources. One is a foreground service that keeps the microphone active. The other is Android's call audio mode for earpiece routing and echo cancellation. Ending a call stops the service and leaves call audio mode.
+Sometimes you were connected and heard nothing. Sometimes the old call switched off the new one as well, and you'd lost two people at once.
 
-Ending a call used to be fire-and-forget. When you switched to a waiting call, the new call started its service and entered call audio while the old call's teardown stopped the service and left call audio. The result depended on which one finished last. Either the new call had no sound, or the old teardown stopped the new call's foreground service and both calls ended.
+## Making them take turns
 
-## Waiting for teardown to finish
+So now the old call has to finish leaving before the new one comes in. That happens too quickly for you to notice. If the old one gets stuck, the new one waits three seconds at most and then starts anyway, because I'd rather have a call that starts late than one that doesn't start.
 
-I split the end-call function into two parts so the next call can wait on cleanup. The first part runs fast under a lock, marks the call as ending and returns a deferred handle. The second part runs on a background worker in a fixed order: stop the foreground service, leave call audio and dispose of connections and video tracks. A final cleanup block settles the handle even if a step fails.
+It also fixed something I hadn't been looking for. If you hung up and rang someone else straight away, the same mix-up could happen.
 
-I then added an end-and-wait helper. The media setup code now checks for any teardown in flight and waits before starting a service or entering call audio. Accepting a waiting call clears the waiting slot, ends the current call, waits for teardown to finish and then accepts the waiting call. The same guard also covers hanging up and starting a new call right away.
+## Not fully tested
 
-To keep a slow teardown from stalling a call forever, I capped the wait at 3 seconds. In the worst case, audio on the switched call starts up to 3 seconds late, which I accepted.
+I like to be straight about these things. To try this properly you need three people with three phones, and I had one phone, one pretend phone and a program that acted as the third person. Every step I could try worked. I've noted the rest down until I have three phones on one table.
 
-## Testing limits and the iPhone port
-
-I checked normal setup and teardown on a real phone with no fatal errors. A full three-person switch stayed unverified because one emulator plus a second caller faked with raw server requests could not act as three real call endpoints.
-
-When I rewrote the call engine in shared code for iPhone in December, the deferred handle and 3-second wait came with it. The next day I found that the iPhone engine held waiting calls and played the beep without showing the banner. I added the same Decline and Switch banner Android uses.
+In December the iPhone version got the same system, and the first time I tried it, the beep was there and the banner with the buttons wasn't. So you'd hear that somebody was calling, with no way of finding out who. That took me one more day.

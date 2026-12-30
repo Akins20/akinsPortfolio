@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>How account recovery works without a server key</title>
-  <meta name="description" content="You get back into Rooster from another phone or with a recovery phrase. I decided against security questions, server-held keys and Block Store.">
+  <title>How you get back in when your phone is gone</title>
+  <meta name="description" content="Your phone falls in the water, and I can’t open your account for you. This is how Rooster lets you back in without giving me a key.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="How account recovery works without a server key">
-  <meta property="og:description" content="You get back into Rooster from another phone or with a recovery phrase. I decided against security questions, server-held keys and Block Store.">
+  <meta property="og:title" content="How you get back in when your phone is gone">
+  <meta property="og:description" content="Your phone falls in the water, and I can’t open your account for you. This is how Rooster lets you back in without giving me a key.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/six-characters-argon2-and-the-security-questions-i-refused.jpg">
-  <meta property="og:image:alt" content="How account recovery works without a server key, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="How you get back in when your phone is gone, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-01-27">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How account recovery works without a server key">
-  <meta name="twitter:description" content="You get back into Rooster from another phone or with a recovery phrase. I decided against security questions, server-held keys and Block Store.">
+  <meta name="twitter:title" content="How you get back in when your phone is gone">
+  <meta name="twitter:description" content="Your phone falls in the water, and I can’t open your account for you. This is how Rooster lets you back in without giving me a key.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/six-characters-argon2-and-the-security-questions-i-refused.jpg">
-  <meta name="twitter:image:alt" content="How account recovery works without a server key, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="How you get back in when your phone is gone, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused#post",
-        "headline": "How account recovery works without a server key",
-        "description": "You get back into Rooster from another phone or with a recovery phrase. I decided against security questions, server-held keys and Block Store.",
+        "headline": "How you get back in when your phone is gone",
+        "description": "Your phone falls in the water, and I can’t open your account for you. This is how Rooster lets you back in without giving me a key.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused",
         "datePublished": "2027-01-27",
         "dateModified": "2027-01-27",
         "inLanguage": "en",
         "keywords": "account-recovery, key-derivation, threat-model, product-decisions",
-        "wordCount": 551,
+        "wordCount": 424,
         "articleSection": "Keeping it private",
         "image": "https://elijahogunbiyi.com/blog/og/six-characters-argon2-and-the-security-questions-i-refused.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "How account recovery works without a server key",
+            "name": "How you get back in when your phone is gone",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused"
           }
         ]
@@ -325,26 +325,26 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 1: Keeping it private</p>
-        <h1 class="page-h1">How account recovery works without a server key</h1>
-        <blockquote class="pull mt-6 max-w-[38rem]">You get back into Rooster from another phone or with a recovery phrase. I decided against security questions, server-held keys and Block Store.</blockquote>
-        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-01-27">27 January 2027</time> · 3 min read · Post 15 of 85</p>
+        <h1 class="page-h1">How you get back in when your phone is gone</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">Your phone falls in the water, and I can’t open your account for you. This is how Rooster lets you back in without giving me a key.</blockquote>
+        <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-01-27">27 January 2027</time> · 2 min read · Post 15 of 85</p>
       </header>
       <div class="pad mt-2"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="600" cy="200" r="40"/><circle cx="600" cy="200" r="78"/><circle cx="600" cy="200" r="116"/><circle cx="600" cy="200" r="154"/><circle cx="600" cy="200" r="192"/><circle cx="600" cy="200" r="230"/><rect x="560" y="190" width="80" height="64" rx="10" class="cv-f"/><path d="M576 190 v-22 a24 24 0 0 1 48 0 v22"/></g></svg></div></div>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>If you lose your phone, you need a way back into your encrypted account and cloud drive, and my server must not be able to open them. It took me three months of changes to settle how that works.</p>
-<h2>Cloud drive codes: 30 characters down to 6</h2>
-<p>On 20 August I added a cloud drive master key, the single secret that locks every file in the drive. To recover it on a new phone, the app generated a 30-character code for the person to write down. The server keeps a copy wrapped with that code and cannot open it.</p>
-<p>Later that morning I shortened new codes to 6 characters while keeping existing 30-character codes valid. Six characters give about 30 bits, roughly a billion possibilities. To slow guessing, I set PBKDF2, the key derivation function turning a typed code into a key, to 600,000 rounds and restricted wrapped-key downloads to the account’s signed-in sessions. Even at 600,000 rounds, a leaked wrapped copy can be cracked offline by a determined attacker. I wrote that weakness down in the code and commit.</p>
-<h2>Account recovery with Argon2id</h2>
-<p>For account recovery I ruled out a WhatsApp-style 6-character code. WhatsApp makes a short code safe using hardware security modules on its servers, tamper-resistant boxes that count wrong guesses and lock permanently after a few tries. Without that hardware, a short code has only its raw combinations for protection.</p>
-<p>Account recovery instead uses a user-chosen phrase of at least 12 characters or a generated phrase of 16. The app hashes it with Argon2id, a key derivation function that demands both processor time and memory on every guess. Mine uses 32 MiB of memory over 3 passes. In version 1.85.4 on 5 October, chat backups moved under that phrase onto a fresh key that no 6-character code had ever protected.</p>
-<h2>Making the phrase optional</h2>
-<p>On 16 November I made the recovery phrase optional, like optional two-factor authentication. People struggled to keep a second secret beside their password and locked themselves out. A solo phone with no approved device now sets up encryption again on its own with a password. If the account already has a phrase, cloud and backup keys stay parked until the user enters it. Because the phrase is optional, anyone with your login password can enrol a new phone for future messages, and contacts see a note that your security code changed.</p>
-<p>On 16 November I also considered and rejected security questions like a first pet’s name or home town. The recovery secret encrypts the keys, so anyone who has a wrapped copy can try answers offline, as often as they like. A pet’s name can be guessed or found online. That day I suggested Android Block Store, a Google service that syncs keys under the phone’s screen lock. On 17 November I ruled out both server-held keys and Block Store, so recovery works through another phone or the recovery phrase.</p>
-<h2>Porting Argon2id for iPhone</h2>
-<p>On 6 December, while adding encryption to the iPhone app, I hit an Android-only dependency in the Argon2id library. An iPhone must derive the same bytes from the same phrase to open an Android backup. I rewrote Argon2id in shared code and checked it against the official test values and the Android library until every byte matched.</p>
+<p>People lose phones. They leave them in taxis, drop them in sinks and hand them to toddlers. Most apps have a simple answer: write to us and we’ll let you in. I can’t do that in Rooster, because if I can let you in, I can let anybody in.</p>
+<p>It took me three months to settle on something I was happy with.</p>
+<h2>Long codes and short ones</h2>
+<p>The first try was a code of 30 characters to write down. It was very safe, and I knew nobody would do it. Later that same morning I cut it to six. People can manage six.</p>
+<p>But six is weak. WhatsApp gets away with a short code because it has special machines that lock up after a few wrong guesses. I don’t have any of those. So a six-character code was never going to be good enough for your chats, and I wrote that down in the code so I couldn’t fool myself later.</p>
+<p>For your account I went with a phrase. You choose one of at least 12 characters, or Rooster makes one for you, and every guess is made slow on purpose. For you that’s a second of waiting. For somebody trying millions of them, it’s hopeless.</p>
+<h2>Then people locked themselves out</h2>
+<p>Of course they did. A password, and then a phrase on top of it, is a lot to ask of someone who just wants to send a photo. In November I made the phrase optional. Your password gets you back into your account, and the phrase brings back your old messages and files. If you’ve set one and forgotten it, they stay where they are until you remember.</p>
+<h2>The name of your first pet</h2>
+<p>Somebody always suggests security questions. I thought about it and said no. The name of your first pet is on your Facebook page, probably with a photo. And once a person has a locked copy, they can try every dog name in the world without anyone noticing.</p>
+<p>I also said no to keeping a spare key on my server, and to handing one to Google. Either would have been convenient. So there are two ways back in: another phone of yours, or your phrase.</p>
+<p>In December I had to make sure an iPhone gets the same result from the same phrase as an Android phone. If even one letter came out differently, you’d be locked out of your own backup. I compared them until every last bit matched.</p>
         </div>
       </div>
     </article>
@@ -370,13 +370,13 @@
           </a></li>
           <li data-release="2027-01-25T06:00:00Z"><a href="/blog/building-rooster/approve-from-your-old-device-but-it-was-the-only-phone" class="series-item" style="--part: #0d9488">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 13 &middot; Keeping it private</span>
-            <span class="series-item-title">Getting back in after a reinstall on your only phone</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-title">My phone asked my phone for permission</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/never-let-the-server-fix-a-key" data-release="2026-12-23T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 14</span><span class="blog-post-nav-title">What happens when a friend gets a new phone</span></a><a href="/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library" data-release="2027-01-29T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 16</span><span class="blog-post-nav-title">Replacing libsignal because of its licence</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/never-let-the-server-fix-a-key" data-release="2026-12-23T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 14</span><span class="blog-post-nav-title">What happens when a friend gets a new phone</span></a><a href="/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library" data-release="2027-01-29T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 16</span><span class="blog-post-nav-title">Two days to replace the lock on every chat</span></a></div>
     </nav>
   </main>
 

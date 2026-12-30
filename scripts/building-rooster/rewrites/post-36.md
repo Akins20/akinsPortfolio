@@ -27,4 +27,4 @@ Now it makes a note that something changed, and once a second it writes everythi
 
 The same crowd, the same machine, and a message went from more than a second to under two thousandths of one. Nobody got turned away and nothing got lost.
 
-After that I let in 5,000. It held, on the same small kind of server I was already paying for. I had been close to renting a bigger one, and it would have been just as slow, only more expensive.
+After that I let in 5,000. It held, on the same small kind of server I was already paying for. A bigger one would have been just as slow, only more expensive.

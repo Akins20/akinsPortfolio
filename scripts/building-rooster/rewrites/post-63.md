@@ -1,26 +1,24 @@
-Title: Fewer and smaller buttons in Rooster
-Hook: A screen in Rooster now has at most one primary button. Other actions moved to icons in the top corner or a More sheet.
+Title: One main button per screen
+Hook: By November some screens in Rooster had more buttons than a cockpit. I gave myself a rule and spent ten days sticking to it.
 
-By late November several Rooster screens had too many buttons. The profile page had a large centred photo, a switch, big tiles and a tall button. A Workspace team page showed action chips, tabs, pills, a link to another section, a floating New button and several cards before the first channel. Bottom sheets had large full-width buttons on top of each other.
+It creeps up on you. Someone needs a button to invite people, so you add one. Then one for permissions, a filter, a shortcut. Every one of them has a good reason to be there. And one day you open a page about a team, and there are so many things to press that you can't find the team.
 
-## The rule
+At the end of November I made a rule. Each screen gets one main button. Two small icons may sit in the top corner. Everything else goes behind a button called More.
 
-I worked through the screens between 20 November and 1 December with one rule: a screen's body has at most one primary button. Other actions are small icons in the top right corner, two at most, and the rest go into a More sheet. Some actions now need an extra tap and take a little longer to find, which I accepted for cleaner screens.
+## Applying it
 
-Posts, Drafts and Saved had looked like buttons, but they switch between lists. They are now a centred row of tabs with a line under the current one.
+The profile page had a big photo in the middle, a switch, large tiles and a tall button. Now the photo's on the left with the name next to it, and the rest fits on one line. You see the person first.
 
-On the profile page, changed on 23 November, the photo is on the left with the name beside it. Profile and Posts are tabs, the actions share one row, and the numbers and the Follow button are smaller.
+The team page was the worst. It had buttons, tabs, a floating button, links and cards, all before you got to the first conversation. Now there's the name of the team, who leads it, four tabs, and two buttons. New, and More.
 
-The team page followed on 1 December. It shows the team's name, who leads it, four tabs, and two buttons: New and More. More contains invite, how the team is doing, permissions, edit and leave. Pinned links are one line in the Channels tab, and filters appear only when there is something to filter.
+There's a price. Some things take one more tap than they used to. I thought about each of those, and I think it's worth it. If everything's shouting, you don't hear anything.
 
-## Smaller buttons
+## The ones that stayed
 
-The buttons that were left were too big and gave no feedback when touched. I changed them on 4 December.
+Then I looked at the buttons I'd kept. They were too tall, and nothing happened when you touched them. You know that small doubt, did I press it? So now they shrink a little under your finger and spring back.
 
-A sheet with a short question had two 52dp buttons, one above the other, and took up half the screen. A week earlier, testers had reported sheets whose last button was pushed off the screen by large text. I had fixed that by keeping the actions at the bottom of the sheet.
+When a panel slides up to ask you something, the two answers now sit side by side. Before that they were stacked like bricks and took up half the screen. Some people have large text switched on, and for them the last button had been pushed off the edge completely. They couldn't answer at all. That was the one that bothered me most.
 
-Two shared components in the design system handle this: `SheetActions` and `DaybreakButton`. Two actions now sit side by side in a row 44dp high, with the primary one on the right. They stack only if a label does not fit.
+I also took out every button that was there twice.
 
-Text buttons have a pale background, so people can see that they are buttons. A pressed button shrinks to 96 percent and springs back alongside Android's ripple. With reduced motion switched on, only the ripple remains.
-
-No screen offers the same action twice any more. That rule and the button limit now apply to every screen, sheet and dialog in the app.
+If you want to try this on your own website, open your home page and count what can be pressed. Then ask yourself which one you'd miss.

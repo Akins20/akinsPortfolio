@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Two wrong explanations for a database crash</title>
-  <meta name="description" content="I blamed large rows, then WAL mode, for a crash on launch in August. Measurements ruled out the first. The cause was a SQLCipher bug.">
+  <title>I was wrong twice about the same crash</title>
+  <meta name="description" content="Rooster was crashing for testers nearly every time they opened it. I had a theory, and I fixed it, and it was the wrong one. Then I had another.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-wasnt-a-big-row">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Two wrong explanations for a database crash">
-  <meta property="og:description" content="I blamed large rows, then WAL mode, for a crash on launch in August. Measurements ruled out the first. The cause was a SQLCipher bug.">
+  <meta property="og:title" content="I was wrong twice about the same crash">
+  <meta property="og:description" content="Rooster was crashing for testers nearly every time they opened it. I had a theory, and I fixed it, and it was the wrong one. Then I had another.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-wasnt-a-big-row">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/the-crash-that-wasnt-a-big-row.jpg">
-  <meta property="og:image:alt" content="Two wrong explanations for a database crash, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="I was wrong twice about the same crash, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-05-19">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Two wrong explanations for a database crash">
-  <meta name="twitter:description" content="I blamed large rows, then WAL mode, for a crash on launch in August. Measurements ruled out the first. The cause was a SQLCipher bug.">
+  <meta name="twitter:title" content="I was wrong twice about the same crash">
+  <meta name="twitter:description" content="Rooster was crashing for testers nearly every time they opened it. I had a theory, and I fixed it, and it was the wrong one. Then I had another.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/the-crash-that-wasnt-a-big-row.jpg">
-  <meta name="twitter:image:alt" content="Two wrong explanations for a database crash, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="I was wrong twice about the same crash, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-wasnt-a-big-row#post",
-        "headline": "Two wrong explanations for a database crash",
-        "description": "I blamed large rows, then WAL mode, for a crash on launch in August. Measurements ruled out the first. The cause was a SQLCipher bug.",
+        "headline": "I was wrong twice about the same crash",
+        "description": "Rooster was crashing for testers nearly every time they opened it. I had a theory, and I fixed it, and it was the wrong one. Then I had another.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-wasnt-a-big-row",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-wasnt-a-big-row",
         "datePublished": "2027-05-19",
         "dateModified": "2027-05-19",
         "inLanguage": "en",
         "keywords": "android, sqlite, debugging, crash",
-        "wordCount": 477,
+        "wordCount": 378,
         "articleSection": "Getting people in",
         "image": "https://elijahogunbiyi.com/blog/og/the-crash-that-wasnt-a-big-row.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Two wrong explanations for a database crash",
+            "name": "I was wrong twice about the same crash",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/the-crash-that-wasnt-a-big-row"
           }
         ]
@@ -325,28 +325,27 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 7: Getting people in</p>
-        <h1 class="page-h1">Two wrong explanations for a database crash</h1>
-        <blockquote class="pull mt-6 max-w-[38rem]">I blamed large rows, then WAL mode, for a crash on launch in August. Measurements ruled out the first. The cause was a SQLCipher bug.</blockquote>
+        <h1 class="page-h1">I was wrong twice about the same crash</h1>
+        <blockquote class="pull mt-6 max-w-[38rem]">Rooster was crashing for testers nearly every time they opened it. I had a theory, and I fixed it, and it was the wrong one. Then I had another.</blockquote>
         <p class="meta mt-5">By Elijah Ogunbiyi · <time datetime="2027-05-19">19 May 2027</time> · 2 min read · Post 66 of 85</p>
       </header>
       <div class="pad mt-2"><div class="part-cover"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><path d="M120 320 Q 600 -40 1080 320"/><path d="M220 320 Q 600 40 980 320"/><path d="M320 320 Q 600 120 880 320"/><line x1="80" y1="320" x2="1120" y2="320"/></g><g class="cv-f"><circle cx="120" cy="320" r="10"/><circle cx="220" cy="320" r="10"/><circle cx="320" cy="320" r="10"/><circle cx="600" cy="320" r="10"/><circle cx="880" cy="320" r="10"/><circle cx="980" cy="320" r="10"/><circle cx="1080" cy="320" r="10"/></g></svg></div></div>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>In August a Rooster release crashed on launch for testers, on 40 to 90 percent of cold starts. A cold start is one where the app is not already in memory.</p>
-<p>When I started looking for the cause on 12 August, there was no Kotlin stack trace. It was a SIGSEGV, which means that native code touched memory it does not own. It happened in SQLCipher 4.7.1, the library that encrypts the message database, while it filled a cursor window. That is the fixed-size block in which the database hands over rows.</p>
-<h2>First theory: a very large row</h2>
-<p>The log showed the window being resized up to 2 MB, close to its limit, and a line about reading “row 26 in a window with 0 rows”. I assumed that something very large was in the database, such as an image in a text field.</p>
-<p>I changed the database before I had checked this. A migration limited every field in the two message tables to 256 KB. The app still crashed. A second migration did the same for every text column in every table. Then I lowered the limit to 48 KB and ran the trim at every launch, because a sync could bring a large value back.</p>
-<p>After that I measured the largest value in every text column with <code>MAX(length(CAST(col AS BLOB)))</code>. The cast is needed because a plain length check stops at a hidden zero byte. The largest value was under 8 KB.</p>
-<h2>Second theory: reading during a write</h2>
-<p>I attached a query callback, which logs each SQL statement as it runs. Right before the window was resized there was a plain <code>SELECT * FROM messages</code>.</p>
-<p>The database ran in WAL mode, short for write-ahead logging, where one part of the app can read while another writes. I thought that a write had changed data while the window was being filled.</p>
-<p>In commit 38ddeaa, the same day, I switched the journal mode to TRUNCATE, so reads and writes take turns, and moved all queries to one thread. The size limits stayed in. After that 15 of 15 cold starts worked, up from 6 of 10, although the app waits more often under load.</p>
-<p>Nine days later I found that the trim slowed down every launch. It checked each text column in its own pass, and each pass decrypted the table again, up to fifteen times. It now checks all columns in one pass.</p>
-<h2>The note in the code</h2>
-<p>I left a comment for the next time: if this crash returns, look at concurrency and WAL, because row size has been ruled out.</p>
-<p>The part about row size was correct. In October the crash came back with WAL off and all queries on one thread. The cause was a defect in SQLCipher 4.7.1, and upgrading the library fixed it.</p>
+<p>In August I put out a version of Rooster that closed itself as soon as you opened it. Not always. Somewhere between four and nine times out of ten, which is almost worse, because now and then it seemed to be fine.</p>
+<p>There was no useful message. All I could see was that it happened while the app was reading your messages from the phone’s storage.</p>
+<h2>Theory number one</h2>
+<p>One line in the log looked as if something very large was stuck in there. A picture in the wrong place, perhaps. That made sense to me, so I wrote something that cuts everything down to a sensible size.</p>
+<p>It still crashed, so I cut more. When that didn’t help either, I cut even more, every time the app started.</p>
+<p>Only then did I measure how big things really were. The largest was tiny. There had never been anything to cut. I’d been trimming a hedge that wasn’t there.</p>
+<h2>Theory number two</h2>
+<p>Next I thought that the app might be reading and writing at the same time and tripping over itself. So I made them take turns. I tried it 15 times and it opened 15 times. Before that it had been 6 out of 10.</p>
+<p>I was very relieved, and I wrote it all down for the next time.</p>
+<h2>The next time</h2>
+<p>In October it came back, with everyone neatly taking turns. My second theory had made the problem rarer and hadn’t touched the cause. The fault was in a piece of software from somebody else that I was using, and there was a newer version of it that didn’t have the fault. I updated it and the crash was gone.</p>
+<p>And there was a bill for theory number one. All that cutting was still happening each time the app started, and it had been slowing everyone down.</p>
+<p>I’ve thought about what I’d do differently. The measuring took a few minutes. If I’d done it before the fixing, I’d have saved myself a whole theory. “It would make sense” isn’t the same as “I looked”, and I still have to remind myself, usually when I’m in a hurry.</p>
         </div>
       </div>
     </article>
@@ -367,18 +366,18 @@
       <ol class="series-list">
           <li data-release="2027-01-01T06:00:00Z"><a href="/blog/building-rooster/the-leak-comes-before-the-reach" class="series-item" style="--part: #ea580c">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 72 &middot; Getting people in</span>
-            <span class="series-item-title">Fixing retention before paying for new users</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-title">Fifty downloads, and hardly anyone was talking</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2027-05-21T06:00:00Z"><a href="/blog/building-rooster/one-mistyped-digit-locked-real-users-out-for-good" class="series-item" style="--part: #ea580c">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 67 &middot; Getting people in</span>
-            <span class="series-item-title">How an age check locked people out of their accounts</span>
+            <span class="series-item-title">I locked myself out of my own app</span>
             <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/eight-of-ten-people-could-not-say-what-my-app-was" data-release="2027-05-17T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 65</span><span class="blog-post-nav-title">Eight of ten testers could not say what my app was</span></a><a href="/blog/building-rooster/one-mistyped-digit-locked-real-users-out-for-good" data-release="2027-05-21T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 67</span><span class="blog-post-nav-title">How an age check locked people out of their accounts</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/eight-of-ten-people-could-not-say-what-my-app-was" data-release="2027-05-17T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 65</span><span class="blog-post-nav-title">Eight out of ten people couldn’t say what my app was</span></a><a href="/blog/building-rooster/one-mistyped-digit-locked-real-users-out-for-good" data-release="2027-05-21T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 67</span><span class="blog-post-nav-title">I locked myself out of my own app</span></a></div>
     </nav>
   </main>
 

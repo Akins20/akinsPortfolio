@@ -1,38 +1,26 @@
-Title: A 64 KB scam classifier that runs on the phone
-Hook: The classifier catches 52 percent of the Nigerian scam texts I wrote for testing, with one false alarm in 5,062 normal messages. Rules catch the rest.
+Title: Spotting a scam without reading your messages
+Hook: "I sent you money by mistake, please send it back." Rooster now warns you about messages like that, and I still can't see any of them.
 
-Rooster warns about messages that look like scams. The check runs on the phone and has two parts: rules, and a small trained classifier that fits in 64 KB.
+If you live in Nigeria, you know them. Somebody needs the code your bank just sent you. Somebody paid you by mistake and wants it back quickly. The government's giving out money, click here. Some of them are quite good.
 
-## The scams
+Until November Rooster just let them through. I couldn't have checked them if I'd wanted to, because I can't read your messages. So the checking had to happen on your phone.
 
-Until November Rooster had no scam detection. Typical messages in Nigeria ask for an OTP, the one-time code from your bank, for your BVN or NIN, the bank and national identity numbers, or for a PIN. Others are fake credit alerts, offers of free data or government grants, and links to copies of bank websites. Some demand money right after a contact's security key has changed, which can mean the account was stolen.
+## Two pairs of eyes
 
-Many scams come from a friend's stolen account, so trusting all contacts would miss them. Friends also joke in Pidgin with slang and threats, which looks like spam to a simple model.
+The first pair has a list. It knows the usual tricks, like asking for codes and PINs, or false credit alerts, or web addresses that look nearly like your bank's. If somebody asks for your code, you get a warning, whoever it is. Even if it's your best friend. Especially then, since many scams come from a friend whose account has been stolen.
 
-## The rules, 24 November
-
-The rules are Kotlin code. They look for requests for codes, PINs, BVNs, NINs, passwords and card details, fake credit alerts, "paid you by mistake" refunds, and offers of free data, prizes, grants, loans and jobs. They also flag shortened links, lookalike addresses, and demands for money from strangers or from someone whose key has just changed. For a link preview, they check where the link leads.
-
-Each rule gives a score. A stranger's message needs the lowest score for a warning, and a contact's needs more. Each "It's not a scam" raises the bar for that sender. Requests for a code or card details lead to a warning for any sender. Weak signals such as a shortened link count only for strangers.
-
-## The classifier, 26 November
-
-The classifier covers scams that no rule describes. It is a logistic regression: it adds up weights and turns the sum into a probability. The features are all runs of two, three and four characters in the message. "send" gives "se", "en", "nd", "sen" and so on. Each run is hashed to one of 65,536 slots, so unusual spellings and mixed languages still count. One byte per weight makes 64 KB.
-
-I trained it with `scripts/learn/train_scam.py`. The data was the public UCI SMS Spam Collection, 97 Nigerian scam texts I wrote from 2026 advisories by the Central Bank of Nigeria, NCC-CSIRT and banks, and 235 normal Nigerian messages in English and Pidgin. No message from a user was used.
-
-## Results
-
-I split the data into five parts, trained on four and tested on the fifth, for each part in turn. There was one false alarm in 5,062 normal messages. It caught 81 percent of the English spam and 52 percent of the Nigerian scams. The threshold was set for fewer than one false alarm in 2,000 and none on the Nigerian chat messages.
-
-52 percent is low. The rules already catch the scam types in that set, so the classifier only adds to them. Its warning has a score of 0.6. The bar for strangers is 0.5 and the one for contacts is higher, so on its own it warns only about strangers. A stricter model would flag Pidgin jokes, and people who see false warnings start to ignore all of them.
-
-A test runs the same messages through the Python script and the Kotlin code. The results must agree to within 0.0001.
+The second pair works from experience. I showed it thousands of messages, good ones and bad ones, until it got a feeling for it. I wrote nearly a hundred scams myself for that, based on what the banks were warning about. It's an odd thing to sit and write. I didn't use a single message from anyone who uses Rooster.
 
 {{screenshot}}
 
-## Updates and the warning
+## Not crying wolf
 
-App releases come once a month, so I also ship the weights as a signed asset pack that the phone checks before use. Version 1 was published before lunch and reached a tester's phone the same day. Without the pack, the phone uses the model inside the app. Every new version must pass the same false alarm limit and return the expected scores for a fixed set of messages.
+The most difficult thing is to stay quiet. Friends here joke in ways that would frighten a computer. If you got a warning each time somebody made a silly threat, you'd stop reading the warnings, and then the one that counts would slip by.
 
-The warning is one line under the message, in the chat only. It does not hide, block or report anything, and the sender is not told. If you report the message, its text is included only if you tick a box that is unticked by default.
+So I set it to be careful. In my test it raised a false alarm once in more than five thousand normal messages. The price is that it doesn't catch everything. On its own the second pair of eyes only spots about half of the local scams. The list gets most of the others.
+
+## Just a line
+
+The warning is one line under the message. Nothing is hidden or blocked, and the other person doesn't find out. You decide. If you tell Rooster that it was wrong, it'll be slower to warn you about that person.
+
+I think of it as a friend looking over your shoulder and saying, wait, are you sure? What you do then is still up to you.

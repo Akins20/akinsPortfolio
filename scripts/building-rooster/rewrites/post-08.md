@@ -1,7 +1,7 @@
 Title: Messages nobody could open, and how I fixed them
 Hook: For two months some messages in Rooster couldn't be opened. People had changed phones, and the app was still writing to the old ones.
 
-You open a chat and in place of what your friend wrote, there's a grey line telling you the message can't be read on this phone. That was happening to people in Rooster through September, and I hated it. Nobody cares how well a message is protected if they can't read it.
+You open a chat and in place of what your friend wrote, there's a line telling you the message can't be read on this phone. That was happening to people in Rooster through September, and I hated it. Nobody cares how well a message is protected if they can't read it.
 
 So before I touched anything in October, I gave myself one condition. Either the app stops this from happening, or it repairs it without bothering anyone.
 

@@ -1,40 +1,30 @@
-Title: Why I did not run several copies of my chat server
-Hook: Each copy kept its own list of connected phones, so a second one would have lost messages. I made single restarts safer and shorter instead.
+Title: Why I didn't buy more servers
+Hook: I had a plan to run several copies of Rooster side by side. One morning of looking into it, and I dropped the plan.
 
-On 29 October I planned to move Rooster to a faster machine and run several copies of the server there. With two copies, one can serve people while the other restarts, so an update would cause no downtime. The old server, which had a very large disk, would keep the files.
+When you update a server, you have to restart it, and for a few seconds nobody can do anything. Companies solve that by having several copies. One restarts while the others carry on. I wanted that too, and on 29 October I made a plan for it.
 
-The next morning I checked what one copy holds while it runs, and dropped the plan.
+The next morning I looked at what my server was keeping in its head, and there went the plan.
 
-## State in memory
+## It knows too much
 
-Each copy keeps three things in its own memory: who is online, which calls are running, and which socket belongs to which phone. A socket is the connection a phone keeps open to receive messages.
+My server remembers who's online, who's on a call and how to reach every phone. It remembers that itself, without writing it down anywhere.
 
-A second copy cannot see any of it. If you are connected to copy A and your friend to copy B, your message reaches A, and A does not know your friend is online. Calls would fail for the same reason. Both copies would also write to the same SQLite file, which allows one writer at a time.
+Now picture two of them. You're connected to the first and your friend to the second. You send a message, and the first one looks around and says: sorry, your friend isn't online. They're right next door, but how would it know?
 
-## Files and databases on the storage server
+To fix that, the copies would need a shared notebook, and I'd have had to rebuild a good part of the system. That's days of work for a problem I didn't have. My one server had just coped with 5,000 people.
 
-I had also thought about putting the databases on the old storage server. It was an ocean away from the new machine, and the server queries its database many times for each message. Every query would have crossed the ocean and back, which turns a 1.6 millisecond send into hundreds of milliseconds.
+I'd also had an idea to keep the messages on an old server with a big disk, on the other side of an ocean. I'm glad I did the sums first. Every message would have crossed that ocean and back several times.
 
-Files are fetched once, so distance matters less. I decided the storage server could hold files, while the databases stayed local.
+## Better manners
 
-## A handover between two versions
+I did teach the one server I had some manners. Until then, when I told it to stop, it just stopped, in the middle of whatever it was doing. Now it finishes what's on its desk, saves everything and says goodbye to every phone, so the phones know to come straight back.
 
-I still wanted updates that people do not notice. One idea was a handover: the new version starts next to the old one, the reverse proxy sends new connections to it, and the old one finishes its calls and stops.
+Before an update it now tries the changes on a copy first. If the new version doesn't start, the old one comes back by itself. And while it restarts, requests wait at the door for a moment. Without that, about half of them failed. With it, none did.
 
-The server had no clean way to stop at that point. When told to shut down, it exited at once. A message in progress was lost, and phones waited for a timeout before they reconnected. I estimated a day of work for a clean stop.
+## For later
 
-Running several copies would take several days. Sockets would have to be shared through Redis, an in-memory store, with calls routed to the copy that owns them and messages moved from SQLite to Postgres. One machine had just tested above 5,000 people, so there was no need yet.
+I wrote all of it down, because I knew a day would come when one server isn't enough. Until then an update cost a few seconds, and I was fine with that.
 
-## Clean shutdown, 13 November
+The day came in December. Rooster moved to a bigger machine, and now there are three copies running next to each other, with a shared notebook.
 
-I did not build the handover, but on 13 November I added a clean shutdown to the server. It finishes the requests in progress, saves what it holds in memory, and closes each socket with a "going away" message. The app reconnects as soon as it gets one. All of this has five seconds, because one long AI reply could otherwise hold up a deploy.
-
-## Safer deploys, 27 November
-
-The deploy still stops one version and starts the next. Before that, it runs the database changes on a copy of the database and aborts if they fail. Afterwards it checks that the health check reports the new version. If the new build does not start, the old one is put back.
-
-The first version of this had a bug. Deploying the same build twice overwrote the saved copy of the old build. I fixed that an hour later.
-
-During the restart, the reverse proxy now holds requests that only read data until the server is back. On my own machine, 31 of 60 such requests failed during a three-second restart without this setting, and none failed with it. Requests that write, such as sending a message, can still fail in that gap, because the proxy cannot always repeat them safely.
-
-Each update still costs a few seconds while phones reconnect and fetch what they missed. Several copies are still on the list for when one machine is too small.
+It's tempting to build for a million people when you have a few hundred. It feels like progress. Mostly it's a lot of work for people who aren't there yet, while the ones who are would like you to fix the thing they told you about.

@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Full-screen Compose dialogs and the gesture bar</title>
-  <meta name="description" content="Buttons in my dialogs were under the gesture bar while all insets read zero. The dialog’s window had to be told to cover the full screen.">
+  <title>Buttons hiding behind the edge of the screen</title>
+  <meta name="description" content="You could see a photo in full, but half of the Save button was underneath the phone’s own bar. I’d fixed that before, without knowing why it worked.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Full-screen Compose dialogs and the gesture bar">
-  <meta property="og:description" content="Buttons in my dialogs were under the gesture bar while all insets read zero. The dialog’s window had to be told to cover the full screen.">
+  <meta property="og:title" content="Buttons hiding behind the edge of the screen">
+  <meta property="og:description" content="You could see a photo in full, but half of the Save button was underneath the phone’s own bar. I’d fixed that before, without knowing why it worked.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar.jpg">
-  <meta property="og:image:alt" content="Full-screen Compose dialogs and the gesture bar, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="Buttons hiding behind the edge of the screen, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-06-23">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Full-screen Compose dialogs and the gesture bar">
-  <meta name="twitter:description" content="Buttons in my dialogs were under the gesture bar while all insets read zero. The dialog’s window had to be told to cover the full screen.">
+  <meta name="twitter:title" content="Buttons hiding behind the edge of the screen">
+  <meta name="twitter:description" content="You could see a photo in full, but half of the Save button was underneath the phone’s own bar. I’d fixed that before, without knowing why it worked.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar.jpg">
-  <meta name="twitter:image:alt" content="Full-screen Compose dialogs and the gesture bar, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="Buttons hiding behind the edge of the screen, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar#post",
-        "headline": "Full-screen Compose dialogs and the gesture bar",
-        "description": "Buttons in my dialogs were under the gesture bar while all insets read zero. The dialog’s window had to be told to cover the full screen.",
+        "headline": "Buttons hiding behind the edge of the screen",
+        "description": "You could see a photo in full, but half of the Save button was underneath the phone’s own bar. I’d fixed that before, without knowing why it worked.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar",
         "datePublished": "2027-06-23",
         "dateModified": "2027-06-23",
         "inLanguage": "en",
         "keywords": "android, compose, dialogs, insets",
-        "wordCount": 478,
+        "wordCount": 385,
         "articleSection": "Phones, tools and working alone",
         "image": "https://elijahogunbiyi.com/blog/og/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Full-screen Compose dialogs and the gesture bar",
+            "name": "Buttons hiding behind the edge of the screen",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar"
           }
         ]
@@ -325,28 +325,26 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 8: Phones and tools</p>
-        <h1 class="page-h1">Full-screen Compose dialogs and the gesture bar</h1>
-        <p class="page-lede">Buttons in my dialogs were under the gesture bar while all insets read zero. The dialog’s window had to be told to cover the full screen.</p>
+        <h1 class="page-h1">Buttons hiding behind the edge of the screen</h1>
+        <p class="page-lede">You could see a photo in full, but half of the Save button was underneath the phone’s own bar. I’d fixed that before, without knowing why it worked.</p>
         <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-06-23">23 June 2027</time> · 2 min read · Post 83 of 85</p>
         <div class="part-cover part-cover-band mt-8"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="490" y="40" width="220" height="330" rx="34"/><rect x="540" y="150" width="120" height="110" rx="12" class="cv-f"/><line x1="555" y1="138" x2="555" y2="150"/><line x1="555" y1="260" x2="555" y2="272"/><line x1="577" y1="138" x2="577" y2="150"/><line x1="577" y1="260" x2="577" y2="272"/><line x1="599" y1="138" x2="599" y2="150"/><line x1="599" y1="260" x2="599" y2="272"/><line x1="621" y1="138" x2="621" y2="150"/><line x1="621" y1="260" x2="621" y2="272"/><line x1="643" y1="138" x2="643" y2="150"/><line x1="643" y1="260" x2="643" y2="272"/></g></svg></div>
       </header>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>On 13 October, on an emulator with Android 16, the controls in three of Rooster’s full-screen viewers were too low. The gesture bar covered part of the video player’s seek bar, the photo viewer’s save and share buttons, and the controls for cropping a profile photo. The code that adds space for the bar was running and reported a height of zero.</p>
-<h2>The first fix, 31 July</h2>
-<p>The photo cropper had this problem before. I had assumed that a dialog does not receive the main screen’s insets, the sizes of the areas covered by system bars. I set <code>decorFitsSystemWindows = false</code> and added at least 40 dp under the buttons. That fixed the cropper and explained nothing about the cause.</p>
-<h2>Measuring the window</h2>
-<p>This time I used <code>adb shell dumpsys window windows</code>, which lists every window with its size, and <code>uiautomator dump</code>, which gives the position of every element.</p>
-<p>The dialog’s window still had <code>fitTypes=STATUS_BARS NAVIGATION_BARS</code>, which keeps it between the bars. It reached from pixel 63 to 2,337. Compose laid out its content for the full height of 2,399, so the content ran past the bottom of the window by about the height of the navigation bar.</p>
-<p>The window did not touch the bars, so <code>navigationBarsPadding()</code> and <code>statusBarsPadding()</code> were both zero.</p>
-<p>Apps that target Android 15 or later are drawn edge to edge. The rule covers activities only, and <code>decorFitsSystemWindows = false</code> does not change the fit types of a dialog’s window.</p>
-<h2>The helper</h2>
-<p><code>FullScreenDialogWindow()</code> is now called first in every full-screen dialog. On Android 11 and later it gets the dialog’s window through Compose and sets the fit types to zero. The window then covers the screen and the normal padding works. It also makes the bar icons light, because the viewers are black. The view-once viewer, the media editor and the link video player use it too.</p>
-<h2>Inner pages</h2>
-<p>A similar problem exists in the app’s main layout. Material 3’s Scaffold calculates the bottom space from the height of its bottom bar. When the navigation bar is hidden, that height is 0 dp, and inner pages get no space at the bottom.</p>
-<p>On 3 November the storage line and the New button on the Files page were on top of the gesture bar. The Settings pages had handled this themselves, and the Workspace pages had not. The part that hosts the Workspace pages now adds the height of the navigation bar for all of them. The Add contact button got the same change.</p>
-<p>Adding the space in the main layout would have been simpler. It would also have cut off a chat’s wallpaper above the gesture bar, where it should continue under the message box. So each inner page adds the space, with a helper that does not add it twice.</p>
+<p>At the bottom of a modern phone there’s a thin line that you swipe to go home. Apps are supposed to leave some space there. In October I noticed that three of my screens didn’t. When you looked at a photo, a video or your new profile picture, the buttons at the bottom were partly underneath it.</p>
+<p>I’d been here before. In July one of them had the same problem, and I’d simply pushed the buttons up a bit. That worked, so I moved on. I never found out what was wrong.</p>
+<h2>Asking properly</h2>
+<p>This time I wanted to know. My app did ask the phone how much space to leave. The answer was: none.</p>
+<p>I couldn’t believe it, so I measured. And the phone was telling the truth, in its way. It had put my photo screen in a slightly smaller frame that stopped above the bar. Inside that frame no extra space was needed. But my app thought it had the whole screen and drew right down to the bottom, out of the frame.</p>
+<p>They were both right, about different things.</p>
+<h2>One fix for all</h2>
+<p>Now those screens tell the phone at the start: give me everything, I’ll look after the edges myself. After that the numbers are right. It’s one small piece, and every full-screen picture or video in Rooster uses it. I also made the little clock and battery at the top light, because they were black on black.</p>
+<h2>Its cousin</h2>
+<p>Three weeks later I found the same kind of thing on other pages. A button in the file section was sitting on that bar, because the page relied on something below it to hold it up, and there was nothing below it.</p>
+<p>I could have fixed that for the whole app in one go. It would have been less work. But then the wallpaper in your chats would have stopped short, with an ugly strip underneath. So each page takes care of its own.</p>
+<p>When something works and I don’t know why, I try to stay a bit uncomfortable about it now. In July I was just glad that it was gone, and it had only gone round the corner.</p>
         </div>
       </div>
     </article>
@@ -367,18 +365,18 @@
       <ol class="series-list">
           <li data-release="2027-01-04T06:00:00Z"><a href="/blog/building-rooster/features-built-then-deleted-the-same-day-on-principle" class="series-item" style="--part: #0891b2">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 82 &middot; Phones and tools</span>
-            <span class="series-item-title">Why Rooster does not check what people write</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-title">The politeness feature lasted 25 minutes</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2027-06-21T06:00:00Z"><a href="/blog/building-rooster/compiles-clean-tests-green-dead-on-launch-a-kotlin-init-order" class="series-item" style="--part: #0891b2">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 81 &middot; Phones and tools</span>
-            <span class="series-item-title">A Kotlin init block that crashed the app on launch</span>
+            <span class="series-item-title">The app didn’t open for nine minutes, and it was my fault</span>
             <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/features-built-then-deleted-the-same-day-on-principle" data-release="2027-01-04T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 82</span><span class="blog-post-nav-title">Why Rooster does not check what people write</span></a><a href="/blog/building-rooster/two-github-identities-on-one-machine-and-the-pushes-that-went" data-release="2027-06-25T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 84</span><span class="blog-post-nav-title">Two GitHub accounts on one Windows laptop</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/features-built-then-deleted-the-same-day-on-principle" data-release="2027-01-04T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 82</span><span class="blog-post-nav-title">The politeness feature lasted 25 minutes</span></a><a href="/blog/building-rooster/two-github-identities-on-one-machine-and-the-pushes-that-went" data-release="2027-06-25T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 84</span><span class="blog-post-nav-title">My own work was signed with the wrong name</span></a></div>
     </nav>
   </main>
 

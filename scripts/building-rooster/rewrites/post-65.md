@@ -1,32 +1,28 @@
-Title: Eight of ten testers could not say what my app was
-Hook: Rooster's first run was only account setup. I chose one message, social plus chat, and added three welcome slides before the sign-up form.
+Title: Eight out of ten people couldn't say what my app was
+Hook: I gave Rooster to ten new people. They signed up, tried it, and then I asked them what it was. Eight didn't know.
 
-Before the September release I gave Rooster to ten new people. They signed up and tried it. Afterwards eight of them could not tell me what the app was.
+Before the September release I found ten people who'd never seen Rooster and let them try it. They managed to sign up. They pressed things. Afterwards I asked each of them what it was, and eight out of ten couldn't tell me.
 
-The first run explained nothing. You confirmed your email with a code, chose a permanent username, built a social profile, accepted the terms and answered a question about diagnostics. Since the end of August the sign-in screen had also opened on Log in, although most new people had no account.
+That wasn't their fault, because I'd never told them.
 
-## One message
+## Asking before introducing
 
-Rooster had private chat, voice and video calls, a social feed, cloud storage, small built-in apps and an AI assistant. A list like that does not tell a new person why they should use this app and not the ones they already have.
+I looked at what they'd gone through. First a code from their email. Then pick a name, one you can never change. Then a profile, some terms and a question about error reports. After all that they were in, and nobody had said a word about what this was for.
 
-I decided on social plus chat, with the line "Message privately, share your world". It is Instagram and WhatsApp in one app, and a person can repeat that to a friend.
+It's like going to a party where someone at the door takes your coat, your phone number and a signature, and then leaves you alone in the kitchen.
 
-## The welcome slides
+## One sentence
 
-A new install now starts with three slides. "Message privately" is about chatting with and calling the people you know. "Share your world" is about posting photos and reels, in the same app as your chats. "All in one place" covers cloud storage and help from AI.
+Part of the trouble was that I couldn't have said it either. Rooster had chats, calls, posts, storage, small apps and an AI. I would have listed all of them for you, proudly, and you'd have stopped listening somewhere around storage.
 
-"Get started" opens the form on Sign up, and "I already have an account" opens it on Log in. The slides appear once per install. The app saves a flag on the phone once you pass the slides, and sets it on sign-in too, so people who log out do not see them again.
+So I had to choose. Message privately, share your world. It's a place to talk to your friends and a place to show things to everybody. You can repeat that to a friend, which you can't do with a list.
 
-This went to closed testers on 10 September in version 1.85.3, build 109.
+Now there are three short screens when you open Rooster for the first time. One about messages, one about sharing, one about the rest. Then a button to get started.
 
-## What I did not test
+I left out how clever the encryption is. I'm proud of it, but nobody has ever joined an app because of its encryption. They want to know that nobody else is in the room, so that's what it says.
 
-I confirmed that the app installed and started. To see the slides I needed a signed-out new install, which would have deleted the test account I use for everything else. I shipped them without having seen them on a phone.
+## A confession
 
-## Changes since then
+I put those screens out without having seen them on a real phone. To see them I'd have had to delete my test account, and I couldn't face setting it up again. I don't recommend working like that, and I've redrawn them since.
 
-The first slide used to promise end-to-end encryption. In October I decided not to advertise encryption in the app. The slide now says that nobody else is in the room and that the AI is off until you ask for it.
-
-In November I redrew the slides in the app's colours, with a horizon at first light and a Create account button on each one. They move on every six seconds until you touch them, and stay still if reduced motion is on.
-
-The line "Message privately, share your world" is now in the store listing as well, and my design review tool gets it as part of its brief.
+If you have a website, try this with somebody who's never seen it. Give them a minute, take it away and ask what you do. It's a bit scary, and it's the most useful minute you'll get.

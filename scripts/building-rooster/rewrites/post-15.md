@@ -1,26 +1,26 @@
-Title: How account recovery works without a server key
-Hook: You get back into Rooster from another phone or with a recovery phrase. I decided against security questions, server-held keys and Block Store.
+Title: How you get back in when your phone is gone
+Hook: Your phone falls in the water, and I can't open your account for you. This is how Rooster lets you back in without giving me a key.
 
-If you lose your phone, you need a way back into your encrypted account and cloud drive, and my server must not be able to open them. It took me three months of changes to settle how that works.
+People lose phones. They leave them in taxis, drop them in sinks and hand them to toddlers. Most apps have a simple answer: write to us and we'll let you in. I can't do that in Rooster, because if I can let you in, I can let anybody in.
 
-## Cloud drive codes: 30 characters down to 6
+It took me three months to settle on something I was happy with.
 
-On 20 August I added a cloud drive master key, the single secret that locks every file in the drive. To recover it on a new phone, the app generated a 30-character code for the person to write down. The server keeps a copy wrapped with that code and cannot open it.
+## Long codes and short ones
 
-Later that morning I shortened new codes to 6 characters while keeping existing 30-character codes valid. Six characters give about 30 bits, roughly a billion possibilities. To slow guessing, I set PBKDF2, the key derivation function turning a typed code into a key, to 600,000 rounds and restricted wrapped-key downloads to the account's signed-in sessions. Even at 600,000 rounds, a leaked wrapped copy can be cracked offline by a determined attacker. I wrote that weakness down in the code and commit.
+The first try was a code of 30 characters to write down. It was very safe, and I knew nobody would do it. Later that same morning I cut it to six. People can manage six.
 
-## Account recovery with Argon2id
+But six is weak. WhatsApp gets away with a short code because it has special machines that lock up after a few wrong guesses. I don't have any of those. So a six-character code was never going to be good enough for your chats, and I wrote that down in the code so I couldn't fool myself later.
 
-For account recovery I ruled out a WhatsApp-style 6-character code. WhatsApp makes a short code safe using hardware security modules on its servers, tamper-resistant boxes that count wrong guesses and lock permanently after a few tries. Without that hardware, a short code has only its raw combinations for protection.
+For your account I went with a phrase. You choose one of at least 12 characters, or Rooster makes one for you, and every guess is made slow on purpose. For you that's a second of waiting. For somebody trying millions of them, it's hopeless.
 
-Account recovery instead uses a user-chosen phrase of at least 12 characters or a generated phrase of 16. The app hashes it with Argon2id, a key derivation function that demands both processor time and memory on every guess. Mine uses 32 MiB of memory over 3 passes. In version 1.85.4 on 5 October, chat backups moved under that phrase onto a fresh key that no 6-character code had ever protected.
+## Then people locked themselves out
 
-## Making the phrase optional
+Of course they did. A password, and then a phrase on top of it, is a lot to ask of someone who just wants to send a photo. In November I made the phrase optional. Your password gets you back into your account, and the phrase brings back your old messages and files. If you've set one and forgotten it, they stay where they are until you remember.
 
-On 16 November I made the recovery phrase optional, like optional two-factor authentication. People struggled to keep a second secret beside their password and locked themselves out. A solo phone with no approved device now sets up encryption again on its own with a password. If the account already has a phrase, cloud and backup keys stay parked until the user enters it. Because the phrase is optional, anyone with your login password can enrol a new phone for future messages, and contacts see a note that your security code changed.
+## The name of your first pet
 
-On 16 November I also considered and rejected security questions like a first pet's name or home town. The recovery secret encrypts the keys, so anyone who has a wrapped copy can try answers offline, as often as they like. A pet's name can be guessed or found online. That day I suggested Android Block Store, a Google service that syncs keys under the phone's screen lock. On 17 November I ruled out both server-held keys and Block Store, so recovery works through another phone or the recovery phrase.
+Somebody always suggests security questions. I thought about it and said no. The name of your first pet is on your Facebook page, probably with a photo. And once a person has a locked copy, they can try every dog name in the world without anyone noticing.
 
-## Porting Argon2id for iPhone
+I also said no to keeping a spare key on my server, and to handing one to Google. Either would have been convenient. So there are two ways back in: another phone of yours, or your phrase.
 
-On 6 December, while adding encryption to the iPhone app, I hit an Android-only dependency in the Argon2id library. An iPhone must derive the same bytes from the same phrase to open an Android backup. I rewrote Argon2id in shared code and checked it against the official test values and the Android library until every byte matched.
+In December I had to make sure an iPhone gets the same result from the same phrase as an Android phone. If even one letter came out differently, you'd be locked out of your own backup. I compared them until every last bit matched.

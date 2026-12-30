@@ -1,30 +1,28 @@
-Title: How an age check locked people out of their accounts
-Hook: Two correct rules together locked out anyone who mistyped their birth year. Showing the year already on file and asking for the month fixed it.
+Title: I locked myself out of my own app
+Hook: I added a question about your age, tried it with my own account and couldn't get back in.
 
-On 3 November at a quarter past nine I released Rooster 1.90.0, which made the app 18+ in all countries. It asks for your month and year of birth. Shortly after, I locked myself out with my own test account.
+On the morning of 3 November I made Rooster an app for adults only. Everybody was asked for the month and year they were born. A little later I tried it with one of my own accounts. It told me that my answer didn't match and that I should write to support.
 
-## Two questions
+I am support.
 
-On 27 October I had added a birth year question to Status, where people post short updates. It kept accounts of people under 18 away from messages by strangers and from posting to everyone. It asked for the year only, once, and the answer could not be changed.
+## Two rules that didn't get along
 
-The 18+ check needs the month as well. With only the year 2008 you cannot tell if someone has turned 18. Accounts that had answered the Status question had a year and no month, so version 1.90.0 asked them for both. The question could not be skipped, so you could only answer it or sign out.
+A week earlier I'd already asked some people for their birth year, for another feature. You could only answer once. That was on purpose, because somebody who says today that they're 15 shouldn't be able to say 30 tomorrow.
 
-## The lockout
+For the new rule I needed the month as well. So everyone was asked again, for both. If you gave a different year from last time, you were refused.
 
-The server refuses a birth year that differs from the stored one. Someone who once said they were 15 must not be able to say 30 later.
+And people do that. Some type it wrong, or tap the line above. Some aren't telling the truth and don't remember which untruth it was. In my case I'd made something up for a test account and then made up something else.
 
-A person who remembered the wrong digit, or tapped the wrong number in the list, got the same refusal. The message said that the answer did not match and that they should write to support. They could not skip the question or change the answer, so they could not get into their account.
-
-My test account had 2000 stored, and when I entered 1990 it was refused.
+There was no way to skip it and no way to correct it. You were simply out.
 
 ## The fix
 
-I kept the rule on the server. The server now sends the stored birth year back to the account holder when the month is missing, in a field called `knownBirthYear`. When I built the Status question I had decided that the year would never be sent back, and this is the one exception.
+I kept the rule, because it's a good one. I changed the question. If the app already knows your year, it shows it to you and asks only for the month. There's nothing left to get wrong. That took me until half past ten, about an hour and a quarter after it had gone out.
 
-The app shows the year you gave and asks for the month only, so nobody can mistype the year any more. I committed this at half past ten, about an hour and a quarter after the release.
+But the people who'd already updated had the old question on their phones, and I couldn't change that from here. They needed a new version, and it was in the shop the next day. So for about a day, somebody who'd answered that first question and updated straight away could have been stuck.
 
-## Users on 1.90.0
+## What I should have done
 
-The server change alone did not help people who had already updated, because version 1.90.0 does not know the new field and still asks for both.
+I'd tried it with a new account and it worked perfectly. New accounts have no history. The trouble was with people who'd been there before, and I'd forgotten that I was one of them.
 
-I had planned a 1.90.1 release for the app change, and it went into 1.91.0, which reached the Play Store on 4 November. The release notes mention "the month-only age question". The lockout was possible for about a day, for people who had answered the Status question that week and then updated to 1.90.0.
+When I change a rule now, I first ask who's already standing on the other side of it.

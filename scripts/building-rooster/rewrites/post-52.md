@@ -1,44 +1,26 @@
-Title: Designing Workspace as a second mode of the app
-Hook: I scored five ways into Workspace with a prototype and chose a key in the bottom bar. It has been on for every Rooster user since 1 December.
+Title: Keeping work and friends apart in one app
+Hook: I wanted people to use Rooster for work without feeling that their boss was sitting in their family chat.
 
-By the end of November, everything for organisations was in one Workspace tab: teams, channels, files, pages, people and the org chart. I wanted a second mode of the app, similar to Discord, with a narrow rail of round badges and one task per screen. Switching between personal and work should lose nothing, not even a half-written message.
+By the end of November the work part of Rooster was squeezed into one tab. Teams, files, people, everything in there. I wanted it to have a place of its own, one tap away from your private chats, and I wanted you to be able to go back and forth without losing so much as a half-written message.
 
-On 30 November I wrote the plan and built a clickable prototype for the browser.
+## Which door?
 
-## Choosing the way in
+The biggest question was how you get there. I drew several ways of doing it and built each one so I could try it with my thumb. I gave them points: how many taps, can you reach it with one hand, will somebody new find it, will you hit it by accident.
 
-I built five versions and scored each out of 40 on six points: number of steps, reach with one thumb, how easily a new user finds it, accidental taps, conflicts with other gestures, and space in the bottom bar. Steps and reach counted double.
+The way most big apps do it, with a little button at the very top, came fourth. On a large phone you can't reach it without shuffling the phone around in your hand.
 
-A key in the bottom bar got 37 points. A row in the Apps screen got 34, holding the You tab 33, a pill at the top 31, swiping along the bar 30, and pulling down the title 20. The pill is what several large apps use. On a big phone it is hard to reach, and in the prototype it cut off long organisation names.
-
-Tapping the key opens the organisation you used last, and holding it lists all of them. Inside Workspace the rail has a badge per organisation, and you leave with the chat icon on the rail or with Android's Back gesture.
-
-Several of these ideas come from other apps. Airbnb changes the bottom bar for hosts, Revolut uses the name of the account as a button, Instagram switches accounts on a long press, and Slack switches in place. The rail is Discord's, and Microsoft Teams opens the right mode from a notification.
+A key in the bottom bar won. Tap it and you're at work. Hold it, and you see all the organisations you're in.
 
 {{screenshot}}
 
-## A separate history per place
+## Two desks
 
-Personal and each organisation have their own stack of screens and their own back history. When you switch, the app saves your current stack and restores the other, along with any drafts. Switching is not a step in the history, so Back does not move you between places.
+Each side has its own desk. If you're halfway through a message to your sister and pop over to work, it's still there when you come back, exactly as you left it. And the Back button never takes you from work to your private chats by surprise.
 
-## Large files
+I tried the whole thing in a browser before I touched the app. It was worth it. On some of my colours, the name of the open tab was hard to read, and I only saw that because I measured it. I went through 231 pictures of it, light and dark, large text and small, until I could read every word on all of them.
 
-The code I had to extend was already too big. The file for the app's outer frame had 1,911 lines, most of them in one composable. The main view model had 9,633. D8, the tool that converts the code for Android, handles at most 245 registers per function, and some functions were close to that. A script checks this now. New logic went into new files, with short calls from the old ones.
+## Changing my mind about one thing
 
-## What the prototype showed
+At first the way back to your chats was at the top left. It looked tidy there. After two weeks of using it I was tired of stretching, so I moved it to the bottom and put something else at the top.
 
-After a drag, the prototype ignored the next click, so that the drag would not count as a tap. On a touch screen no click follows a drag, so it ignored the next real tap.
-
-The label of the selected tab had a contrast of 3.8 to 1 on one accent colour and 2.65 to 1 on another. The AA standard for readable text asks for more, so I changed the colours across the app.
-
-I checked the prototype in both themes, with three accent colours, and on a screen 360 wide with large text. That made 231 screens, and all text passed AA.
-
-## Building it
-
-The server came first. It now sends the extra fields for the lists, includes paused memberships, stores a logo per organisation, and marks channel notifications with their workspace. A switch called `workspaceMode` turned the mode on per account.
-
-The app followed the same afternoon with the separate histories, the bar with its key, Home with the rail, and the Inbox, Activity and You tabs. Around midday on 1 December I removed the switch, and Workspace became the default for everyone.
-
-Inbox and Activity show only what is stored on the phone. A longer history from the server is planned.
-
-The top of the rail held the way back to chats and was hard to reach with one hand. On 14 December I moved Chats into the bottom bar and put Inbox at the top of the rail.
+I could have worked that out on paper. I'd even given points for exactly that. I just hadn't applied my own rule to the way back.

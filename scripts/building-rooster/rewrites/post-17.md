@@ -1,30 +1,30 @@
-Title: Why hanging up a call closed the app
-Hook: Ending a call made my own code call itself until Android stopped the app. Answering a video call failed because of a missing camera permission.
+Title: Hanging up a call used to close the whole app
+Hook: My first real call in Rooster went well until somebody hung up. Then the app vanished, every single time.
 
-On 16 July I finished Rooster's first WebRTC calling client on `stream-webrtc-android` version 1.3.8. With only one phone on my desk, I could only test the outgoing "Calling" screen. On 17 July I placed real calls with a friend. Audio worked smoothly until someone hung up, when the app vanished with no crash dialog and no stack trace. Video calls killed the caller's app the instant the call connected.
+On 16 July calling was finished, as far as I could tell. I had one phone on my desk, so all I'd ever seen was the screen that says "Calling". The next day I rang a friend with it.
 
-## Finding the cause
+It worked. We could hear each other, clear as anything. Then one of us hung up, and Rooster disappeared from my screen. No message, no warning, just my wallpaper. We tried a video call. That one vanished as soon as it was answered.
 
-I ran a six-part adversarial review on the build and added logging to the call engine. Watching Android logs while hanging up printed `REENTRANT end() enter depth=2`, then 3, 4, 5 and 6 until the memory for nested calls ran out and Android killed the process.
+It was still a good day. The part I'd been afraid of was fine.
 
-Closing WebRTC's `PeerConnection`, the object holding the link to the other phone, fires a `CLOSED` callback right away on WebRTC's signalling thread before `close()` even returns. My engine treated `CLOSED` as a sign that the call had ended and only marked the call idle at the very last step. Ending a call called `close()`, which fired `CLOSED`, which called `end()` again forever. Calling `close()` or stopping the camera inside WebRTC callbacks also risked deadlocks because both wait on WebRTC's own threads.
+## An app talking to itself
 
-The video-connect crash started on the answering phone. Answering asked for no microphone or camera permissions before starting a foreground service, the persistent-notification component that keeps audio and camera alive when you switch apps. On Android 14 and later, for an app built for Android 16 as mine is, declaring camera access on a foreground service without permission ends the process at once. The answering phone crashed, the server told the caller the call had ended, and the caller fell straight into the hang-up teardown loop.
+Hanging up in my app meant closing the connection. Closing the connection made the phone announce that the connection was closed. My app heard that announcement and thought: oh, the call is over, I should hang up. So it closed the connection again.
 
-The review found three more bugs underneath. Dismissing a permission dialog returned an empty list where my "every permission granted" check returned true. ICE candidates, the network route addresses WebRTC exchanges, were dropped if they arrived before the other phone's call description. Call state was also copied from three threads at once and lost updates, so a late "connected" event could bring back a dead call screen.
+You can see where this goes. It hung up on itself, over and over, thousands of times in a moment, until Android had enough and shut it down.
 
-## Five teardown rules
+The video problem was simpler. When my friend answered, the app started the camera before it had asked if it was allowed to. Android doesn't discuss that. It closes the app on the spot, and because their app was gone, mine hung up and went into its loop.
 
-Less than a day after the first client, I committed five rules into the call engine. First, acquire a lock and mark the call idle before touching any native WebRTC object. Second, ignore `CLOSED` callbacks, because they only echo local teardown, and act on `FAILED` for real link errors. Third, tear everything down on a background worker in one fixed order: camera first, then the connection, then media sources.
+## Five rules
 
-Fourth, detach every video view before destroying its stream. Fifth, tag each call with a counter so slow setup work for an ended call notices it is out of date and cleans up. Answering now asks for permissions first. The foreground service declares only permissions it holds and refuses to start instead of crashing.
-
-Twenty minutes later I fixed two server bugs. The server had fetched TURN relay credentials, used when phones cannot connect directly, only after telling the other phone to go ahead. Call signalling messages also ran over a best-effort path that dropped them whenever a queue filled up.
+I fixed it the same day and wrote down five rules for ending a call. The first is to decide the call is over before touching anything else. Then the announcement can come as often as it likes and nobody's listening. The others are about turning things off in the right order, a bit like leaving a house: lights, gas, door.
 
 {{screenshot}}
 
-That afternoon, once 1:1 video calls stayed up, I started group calls. A review caught a related deadlock where a lock stayed held while calling into WebRTC on a path waiting for the same lock.
+Video calls held up that afternoon, so naturally I started on group calls right away. I'm not known for resting.
 
-## How the rules held up
+## They're still there
 
-I wrote the five rules into a post-mortem required before anyone touches the call engine. That left extra locking and ordered teardown on the hottest path in the app. In November I added dropped-connection recovery so `FAILED` retries before ending a call. In December I rewrote the engine in shared code for the iPhone port and kept the guard that ignores `CLOSED`.
+I put those rules at the top of my notes, and anybody who changes the calling part has to read them first. "Anybody" is me, but I forget things.
+
+They've held up well. In November I taught calls to survive a short loss of signal, so walking into a lift doesn't end the conversation. In December I rebuilt the whole thing for the iPhone. The rule about ignoring that announcement went along without a scratch.

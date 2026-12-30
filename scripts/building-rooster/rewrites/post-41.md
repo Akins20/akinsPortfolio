@@ -1,28 +1,26 @@
-Title: Making sure every deployed build exists on GitHub
-Hook: A rebase after a deploy left my server running a commit GitHub did not have. The deploy script now refuses commits that are not on main.
+Title: My live server was running work that only my laptop had
+Hook: Every version of my server carries a label, so I can look up exactly what's running. One day in December I looked one up, and it didn't exist.
 
-Each build of the server carries the commit hash it was made from, and the health check returns it so I can look up what is running. In December that lookup found nothing on GitHub.
+If you ask my server what version it is, it gives you a label. I can take that label to the place where I keep all my work and see precisely what went into it. That's useful when something goes wrong and you need to know what changed.
 
-## How the commit disappeared
+In December I looked one up and got nothing. The live server was running something that, on paper, had never been made.
 
-On 8 December I deployed from my laptop. After that I fetched the changes I had pushed from my other machine and rebased. A rebase applies local commits again on top of the newest history. A commit's hash depends on the commits before it, so each of mine got a new one.
+## What I'd done
 
-I pushed the new commits. The server was still running a build named after the old hash, which existed only on my laptop.
+I work on two computers. On 8 December I put a new version on the server from my laptop, and only then collected the changes I'd made on the other one. Putting the two together gave my latest work a new label. The server kept the old one, and the old one was now only on my laptop.
 
-The code was the same. I compared the running build with GitHub's main branch and the server files were identical, byte for byte. Only the link between the live server and the repository was gone.
+I compared everything, piece by piece, and it was the same. So nobody was affected. But if that laptop had fallen in the sea that week, I couldn't have shown anyone what was running on my own server. That's a strange feeling.
 
-## A check in the deploy script
+## Not relying on me
 
-The script had relied on me doing the steps in the right order. On 10 December I put the check into the script.
+The rule was simple enough: save your work in the shared place first, then put it live. I knew the rule, because I'd made it, and I still did it in the wrong order.
 
-Before it builds, it fetches from GitHub and tests whether the commit is part of the main branch. If not, it stops. It also stops if server files have uncommitted changes, or if there are new files that Git does not track, because then the hash would not describe the build.
+So on 10 December I gave the rule to the computer. When I try to put a new version live now, it first checks that my work is in the shared place, and that I don't have anything half finished lying around. If I do, it refuses and tells me why.
 
-In an emergency I can switch the check off for one deploy. The build then gets "-unpushed" or "-dirty" added to its label, and the health check shows it.
+I can force it, for an emergency. Then the label says so, for everybody to see.
 
-## Only the server's files
+## Only what matters
 
-The repository also contains the Android app, and I often have app changes open when I need to deploy the server. So the check only looks at the server code, its operations scripts and the deploy script. App files never go into the server build.
+I usually have some work on the app open while I'm fixing the server. Before December, that alone got the server's label marked as unfinished. A check that complains when there's nothing wrong gets switched off sooner or later. I know myself. So now it only looks at the server's part.
 
-Before this change, open app edits marked clean server builds as dirty. If the script had required a clean repository, I would have had to put app work aside before every deploy, and I would have started to skip the check.
-
-The order I use now is commit, fetch, rebase, test, push, deploy. The script enforces the last part. In the deploys since then, the hash from the health check has matched the latest commit on main each time.
+If you ever hire someone to build something for you, ask them where the finished work is kept, and if you can see it. You should be able to get everything back without needing their laptop.

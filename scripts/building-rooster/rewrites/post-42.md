@@ -1,32 +1,28 @@
-Title: Three deploys that reported success and changed nothing
-Hook: Three times my deploy script shipped the wrong program or an old build. I now confirm each deploy by its behaviour or its build fingerprint.
+Title: Three times I fixed something and nothing changed
+Hook: "Update successful", it said. The problem was still there. That has happened to me three times, for three different reasons.
 
-On 8 December I fixed a bug in Social, the part of Rooster with the Feed, posts and Explore. I ran my usual deploy script and it reported success. The bug was still there, and the restart had disconnected every phone.
+You find the problem, you fix it, you put the new version live. Everything's green. Then you look, and it's just as broken as before.
 
-## Two programs, two scripts
+The first time, I questioned my fix. By the third time I'd learned to question the word "successful".
 
-The server consists of two programs that are built separately: the messenger, with chats, calls and accounts, and Social, with the Feed, posts, Explore and video conversion.
+## The wrong door
 
-My usual script builds the messenger only. Go can list every package a program depends on, and the messenger's list has no Social code in it. Social has its own deploy script, and I had not used it.
+In December I fixed something in the part of Rooster with posts and pictures. I put the update out like I always do, and it said that all went well. It had. I'd just updated the other half.
 
-The build passed, the copy worked, the service came back, and the health check answered. All of that was correct for the messenger.
+My server is really two programs, one for messages and one for the social side. I'd sent a brand new copy of the messaging part to replace the messaging part. Nothing was wrong with it. And everybody's phone had been disconnected for a moment, for no reason.
 
-## 17 July: a file with a different name
+## The wrong name
 
-The AI gateway passes the app's AI requests to Google. Its service started one file, and my build produced a file with another name. The new program was copied next to the running one, so after the restart the old one ran again.
+In July I'd put the new version right next to the old one, under a slightly different name. The server started again, looked for the name it knew, and ran the old one. I could see the new file sitting there, so I was sure it was live, and I went looking for a fault in something that had never been switched on.
 
-The new file was on the server with the right checksum and time, so I thought the fix was live. I then spent a full round of debugging on a fix that had never run.
+## The wrong copy
 
-## 12 August: an old build
+In August the tool that does the updating got confused about where it had put things. It made a new version in one place and picked up an old one from another. It did that with complete confidence.
 
-This time the deploy script itself was wrong. It built the program into a temporary folder. On Windows, the compiler and the copy tool read that folder's path differently. The new program was written to one place, and an old one was uploaded from another. The script now builds into a folder inside the project, which both tools read the same way. That change went in together with a search feature.
+## How I check now
 
-## How I check a deploy now
+I no longer believe the message. After an update I go and try the exact thing I fixed, the way you'd check a tap after the plumber leaves. If the old version would have failed that test and this one passes, it's live.
 
-The service status only confirms that a binary is running, even when it is yesterday's build or the wrong program.
+The server also tells me which version it's running, so I can compare it with the one I just made. That takes five seconds. It would have saved me a good part of July.
 
-I confirm a deploy in one of two ways. I look at the behaviour the change was meant to affect, with a check that the old build would fail. Or I compare the fingerprint of the running program with the one I built. Before deploying, I look up which program the changed code belongs to.
-
-Part of this is automatic now. Since December every build has carried the commit it came from, and the health check returns it. On 10 December the main script also started to refuse commits that are not on GitHub.
-
-Social still has the older, simpler deploy script. The messenger got a safer one in late November, and I have not moved Social to it yet.
+The part with the posts still has the older way of updating, by the way. It's on my list. I've written that down here so that I feel guilty about it.

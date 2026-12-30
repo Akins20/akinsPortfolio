@@ -1,34 +1,28 @@
-Title: Daybreak, the design system behind Rooster
-Hook: In August I gave each colour in Rooster one meaning and replaced filled icons and cards with outlines and space. The rules are still in use.
+Title: Every colour in Rooster means one thing
+Hook: I'd designed the whole app in the dark. In August I finally turned the lights on, and had to start again.
 
-By mid-August, Rooster had been designed for dark mode and the light theme was derived from it. Icons were filled, and every list row was in a rounded card. I use dark mode on all my devices, so I had hardly looked at the light theme.
+I use dark mode on everything I own. So I'd made Rooster in the dark, and the light version was whatever came out when you flipped it. I'd hardly ever looked at it. Plenty of people use nothing else.
 
-On 12 August I rebuilt the look in one day and named it Daybreak.
+On 12 August I redid how the app looks, in one day, with the light version first.
 
-## One meaning per colour
+## A job for every colour
 
-Indigo, `#5546D6`, was the brand colour: sent bubbles, the new chat button, filled buttons. Coral, `#FF6F5E` at the time, marked things that need you: unread counts, missed calls, the bar on a quoted reply, the active tab. Mint, `#17C6A0`, marked online and read. Light mode had a pale indigo background and dark mode a deep indigo one.
+Until then I'd used colours where they looked nice. Now each one got a job. The main colour is for things you can do. Coral, a warm red, means that something needs you: an unread message, a missed call. Mint green means that someone's there, or that they've read what you wrote.
 
-The read tick changed from pale blue to mint, while sent and delivered stayed grey. Missed calls changed from the red of failed actions to coral. A quoted reply got a coral bar and name, and the home screen's top bar was reduced to three actions.
+If you use it for a while, you stop thinking about it. You see a bit of coral from the corner of your eye, and you know that somebody's waiting.
 
-## Coral as text
+It also makes deciding easy. When I add something new, I don't ask which colour would look good. I ask what it means.
 
-Text needs a contrast of at least 4.5:1 with its background. The bright coral does not reach that on a light background, so it works for dots and badges only. Text uses a darker coral, CoralInk, `#BE3826`. In October it measured 5.0:1 on the light background and 9.7:1 on the dark one.
+## Not every colour can write
 
-The colours moved a little over time. By October, mint in light mode was `#0FA588` and coral `#E5503B`. My notes from different weeks do not fully agree on the values.
+The coral was lovely as a dot. As writing on white, it was hard to read. There's a proper measurement for that, and mine failed it. So there's a darker coral for words and a bright one for dots. You'd never notice that they're different, and that's how I wanted it.
 
-## Outlines and no cards
+## Fewer boxes
 
-I replaced 311 filled icons in 21 screen files with their outline versions. They take their colour from the theme, so no icon needs its own. The small rooster comb that marks the active tab stayed a drawn shape.
+I also got rid of the boxes. Every line in every list used to have its own little frame with round corners. Take those away, leave a bit of air, and suddenly you see the people and not the furniture. And I swapped 311 heavy icons for lighter ones. Then I clicked through all the screens to see if I'd broken any.
 
-The component that groups details on profiles and in Workspace lost its rounded card, which changed all of those screens at once. Task rows, the member list and the Apps screen followed, and groups are now separated by a heading and space.
+## It keeps moving
 
-A change this wide can break many small things, so I checked it on the emulator in light and dark.
+Since then the main colour has changed to a deep red on plain black and white, and you can choose your own if you prefer. The jobs haven't changed. Coral still means that somebody needs you.
 
-## Later changes
-
-On 12 November Daybreak became a module of its own with the colours, type, spacing, icons and components. The values are design tokens in one file in the W3C Design Tokens format. Kotlin for the app and CSS and JSON for the website are generated from it. All 53 bottom sheets use one shared component.
-
-On 9 November the default colours changed to maroon on plain black and white, with a bright red comb. Indigo is now one of several accents. On 17 December the comb was replaced by a short pen stroke from the R in the logo.
-
-Each colour still has one meaning, a test checks the contrast of every accent, and I check both themes for each change.
+I check both versions now, light and dark, every time I change something. I'm still a dark mode person. Most people who open my app aren't, and they were there first.

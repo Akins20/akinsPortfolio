@@ -1,36 +1,28 @@
-Title: A database deadlock the health check did not report
-Hook: One open transaction blocked every request while /health answered normally. I added rollbacks to 52 transactions and a watchdog that restarts the server.
+Title: Everything was fine, except that nobody could send a message
+Hook: My server said it was healthy. Meanwhile a short video took four minutes and then gave up.
 
-On 6 November messages in Rooster went through only now and then. Images downloaded sometimes, and videos did not send or download. On a test phone, a 1.25 MB video upload timed out after four minutes. The server's health check reported no problem.
+On the morning of 6 November, messages in Rooster were getting through only now and then. Pictures sometimes loaded. Videos didn't at all. I tried to send a small one from a test phone, and after four minutes it gave up.
 
-## Finding what was blocked
+I have a check that tells me if my server is well. I looked at it. It was well.
 
-The messenger stores its data in SQLite, a database in a single file, and the server uses one connection to it. SQLite allows one writer at a time, so one connection keeps the code simple. The risk is that a request which never gives the connection back blocks all the others.
+## One key
 
-I sent requests to the server from the machine it runs on, to rule out the reverse proxy in front of it. The chat list hung for 15 to 25 seconds without a reply. A tiny file upload hung too. An address that returns the app's limits and uses no database answered in under a millisecond.
+My messages live in a filing room, and there's one key to it. Whoever needs something takes the key, goes in, does their work and hangs the key back up. It sounds like a bottleneck, but they're so quick that nobody ever has to wait.
 
-So the server was running and the database connection was stuck. The health check never touched the database, so it kept answering.
+That morning somebody had walked off with the key.
 
-## 52 transactions without a rollback
+I worked it out by asking the server different questions. If I asked it something it knew by heart, it answered in less than a thousandth of a second. If I asked for a list of chats, which is in the filing room, I waited 25 seconds and got nothing. And my health check only ever asked things it knew by heart. It had never tried the door.
 
-A transaction groups several database changes so that all of them happen or none do. It holds the connection until it is committed or rolled back. If the code panics or returns early without rolling back, the connection stays locked.
+## Who had the key?
 
-In Go you can put a rollback in a `defer` line right after the transaction starts. It runs whenever the function exits and does nothing after a commit. I counted the transactions in the code: 52 of 56 did not have that line.
+I'll never know for certain. Restarting the server put everything right, and it also swept away the evidence. What I could do was look for everyone who might have done it. I went through my code and counted 56 places where the key gets taken. In 52 of them, if something went wrong halfway, nobody would have hung it back up.
 
-I do not know which one caused it. Restarting the server fixed the problem and also removed the evidence. I had wanted to send the process SIGQUIT first, which makes a Go program print what each of its goroutines is doing, but that signal was blocked.
+So I fixed all 52. Now the key goes back, whatever happens inside.
 
-## Rollbacks and a watchdog
+## A caretaker
 
-The fix went out the same morning, in two parts.
+I also hired a caretaker, so to speak. Every 30 seconds he tries to get the key himself. If he can't get it three times in a row, he writes down who's in there and restarts the server. People might have to wait for a minute or two, but it no longer has to wait for me to wake up and notice.
 
-Every transaction now has the deferred rollback.
+That same afternoon a new feature did it again, during a test. It went into the filing room, remembered it needed something else and asked for the key it was already holding. At least by then I knew what I was looking at.
 
-A watchdog runs beside the server. Every 30 seconds it asks for the database connection and waits up to 20 seconds. After three misses in a row, about a minute and a half, it writes the stack of every goroutine to the log and stops the process. The stacks show who is holding the connection. systemd then starts the server again. One success resets the count, so a slow query does not trigger it.
-
-That afternoon a test for a new feature, delivery and read times, hung in the same way. It ran a second query while the first result was still open on the only connection. I changed the code to finish and close the first result before querying again.
-
-## What is still open
-
-One leaked transaction can still block everyone for a minute or two. Moving to Postgres, which handles many connections at once, would remove that limit, and I have not done it yet.
-
-My server notes now say what to do after such a restart: save the log lines just before it, because they hold the goroutine stacks. The health check still does not query the database, so I no longer use it to decide whether people can send messages.
+I still have the health check. I just don't ask it how people are doing.

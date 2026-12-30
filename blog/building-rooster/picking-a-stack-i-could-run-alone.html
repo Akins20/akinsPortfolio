@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Picking a stack I could run alone</title>
-  <meta name="description" content="Rooster uses native Kotlin, a Go binary, SQLite for chat and Postgres for social. The first bottlenecks were a file lock and unclosed transactions.">
+  <title>How I kept the app simple enough for one person</title>
+  <meta name="description" content="I’m the only one who gets up when Rooster breaks. That decided nearly everything about how I built it.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Picking a stack I could run alone">
-  <meta property="og:description" content="Rooster uses native Kotlin, a Go binary, SQLite for chat and Postgres for social. The first bottlenecks were a file lock and unclosed transactions.">
+  <meta property="og:title" content="How I kept the app simple enough for one person">
+  <meta property="og:description" content="I’m the only one who gets up when Rooster breaks. That decided nearly everything about how I built it.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/picking-a-stack-i-could-run-alone.jpg">
-  <meta property="og:image:alt" content="Picking a stack I could run alone, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="How I kept the app simple enough for one person, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-01-11">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Picking a stack I could run alone">
-  <meta name="twitter:description" content="Rooster uses native Kotlin, a Go binary, SQLite for chat and Postgres for social. The first bottlenecks were a file lock and unclosed transactions.">
+  <meta name="twitter:title" content="How I kept the app simple enough for one person">
+  <meta name="twitter:description" content="I’m the only one who gets up when Rooster breaks. That decided nearly everything about how I built it.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/picking-a-stack-i-could-run-alone.jpg">
-  <meta name="twitter:image:alt" content="Picking a stack I could run alone, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="How I kept the app simple enough for one person, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone#post",
-        "headline": "Picking a stack I could run alone",
-        "description": "Rooster uses native Kotlin, a Go binary, SQLite for chat and Postgres for social. The first bottlenecks were a file lock and unclosed transactions.",
+        "headline": "How I kept the app simple enough for one person",
+        "description": "I’m the only one who gets up when Rooster breaks. That decided nearly everything about how I built it.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone",
         "datePublished": "2027-01-11",
         "dateModified": "2027-01-11",
         "inLanguage": "en",
         "keywords": "stack, architecture, solo-dev",
-        "wordCount": 627,
+        "wordCount": 420,
         "articleSection": "How it started",
         "image": "https://elijahogunbiyi.com/blog/og/picking-a-stack-i-could-run-alone.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Picking a stack I could run alone",
+            "name": "How I kept the app simple enough for one person",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/picking-a-stack-i-could-run-alone"
           }
         ]
@@ -325,30 +325,27 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 0: How it started</p>
-        <h1 class="page-h1">Picking a stack I could run alone</h1>
-        <p class="page-lede">Rooster uses native Kotlin, a Go binary, SQLite for chat and Postgres for social. The first bottlenecks were a file lock and unclosed transactions.</p>
-        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-11">11 January 2027</time> · 3 min read · Post 5 of 85</p>
+        <h1 class="page-h1">How I kept the app simple enough for one person</h1>
+        <p class="page-lede">I’m the only one who gets up when Rooster breaks. That decided nearly everything about how I built it.</p>
+        <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-01-11">11 January 2027</time> · 2 min read · Post 5 of 85</p>
         <div class="part-cover part-cover-band mt-8"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><circle cx="120" cy="250" r="14"/><circle cx="280" cy="180" r="17"/><circle cx="440" cy="250" r="20"/><circle cx="600" cy="180" r="23"/><circle cx="760" cy="250" r="26"/><circle cx="920" cy="180" r="29"/><circle cx="1080" cy="250" r="32"/><polyline points="120,250 280,180 440,250 600,180 760,250 920,180 1080,250"/></g></svg></div>
       </header>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>When one person builds, deploys and fixes a system alone, every extra part is another thing that can fail. My tool choices at the start came down to how few moving parts I had to look after myself.</p>
-<h2>Native Kotlin on Android</h2>
-<p>On the phone I went native in Kotlin with Google’s Jetpack Compose and Material 3. A chat app touches encryption, audio, background delivery and notifications. Native Android gives direct control over all of them, and Compose kept screen work fast for one developer.</p>
-<p>I pinned the whole build toolchain to the versions already on my machine. That way a clean build would not break on an unexpected update. I also set the oldest supported version to Android 8 to reach older phones in my target markets.</p>
-<p>That pin held until the end of July, when end-to-end encryption with Signal’s library needed a newer Kotlin version. Upgrading Kotlin broke Room, Android’s local database library, with the same code-generation error across compatible processor versions. On 31 July I upgraded the full set in one commit so it could be reviewed or undone on its own.</p>
-<h2>Go, SQLite, Postgres and WebRTC</h2>
-<p>On the server I picked Go, Google’s language that compiles into one small binary with no runtime to install. Deploying means copying one file to a cheap virtual server. The operating system’s service manager keeps it running and restarts it after crashes.</p>
-<p>The first server commit on 16 July used Go’s standard library plus two packages: a database driver and WebSockets. WebSockets are open connections that let a server push new messages straight to phones. The server also sat between the app and Gemini so the API key never lived on any phone. Accounts lived in a plain JSON file, and messages went into SQLite, a database kept in one file next to the program. SQLite needs no separate server process, though only one writer can write at a time. I expected that limit to hit around a few hundred messages a second, and planned to move busy tables to Postgres only when load forced it.</p>
-<p>When I built the public social backend on 13 August, I gave it its own service on Postgres for posts, follows and likes. Redis sat beside it for counters, caches and rate limits. The two services meet in one place: the social service asks the messenger which account owns a sign-in token.</p>
-<p>Voice and video calls bypass my server through WebRTC, which links two phones directly. When firewalls block a direct link, a relay service forwards the audio and video instead.</p>
-<h2>The two bottlenecks</h2>
-<p>Neither of the first two failures came from SQLite’s write limit.</p>
-<p>On 30 October I ran a load test with 3,000 simulated people online at once. Median message-send time climbed to 1,346 milliseconds. Every signed-in request updated a “last seen” timestamp and rewrote the multi-megabyte accounts JSON file while holding the write lock. Saving last-seen times in batches once a second brought the median down to 1.6 milliseconds in the same test.</p>
-<p>On 6 November SQLite’s single connection hung completely. Chat lists, sending and uploads all froze while the health check kept reporting healthy. Checking the code showed that 52 of 56 database transactions had no rollback path on error. An error mid-transaction held the connection open forever. Every transaction now rolls back on exit, and a watchdog checks the connection every 30 seconds and restarts the server if it stays stuck.</p>
-<h2>Planning for iPhone</h2>
-<p>In December I began planning an iPhone version using Kotlin Multiplatform. It lets shared Kotlin code run on both Android and iPhone. Moving messenger modules into shared code one piece at a time avoids a rewrite and leaves the Go server binary unchanged.</p>
+<p>A big company can afford a complicated system, because there’s always somebody awake who understands their corner of it. I have me. If something breaks at three in the morning, I’m the one squinting at the screen.</p>
+<p>So for every part of Rooster I asked how much looking after it would need.</p>
+<h2>On the phone</h2>
+<p>I built the Android app with Google’s own tools and skipped the ones that promise one app for every kind of phone. A messaging app has to ring when it’s closed, use the microphone, lock your messages and send notifications, and I wanted to be as close to the phone as possible for that.</p>
+<p>I also decided it should run on older phones, back to ones from 2017. Plenty of people I know don’t buy a new phone every year. If your messaging app doesn’t run on your friends’ phones, you don’t have one.</p>
+<h2>On the server</h2>
+<p>Everything on the server was one program I could copy over and start. If it fell over, it got up again by itself. Messages went into one file right next to it. It isn’t fancy, and I knew it had a limit, but the limit was far away and I decided to worry about it when I got there.</p>
+<p>When I added the public side with posts and followers, I gave it a separate program. If a post goes wild one day, your private messages shouldn’t have to feel it.</p>
+<h2>What broke, and what didn’t</h2>
+<p>I’d been keeping an eye on that message limit from the start. It behaved itself.</p>
+<p>What broke was a list. Each time somebody used the app, the server wrote down when they’d last been online, and it rewrote the entire list to do so. With 3,000 pretend people, sending a message took more than a second. I fixed that and it became almost instant.</p>
+<p>A week later the server froze. Something had gone wrong halfway through a job, and the job was left hanging with the door locked behind it. Nobody else could get in, while my health check reported that everything was fine. I went through the code and found 52 places where that could happen. Now a job that fails lets go, and if the server ever gets stuck again it notices within half a minute and restarts.</p>
+<p>Neither of those was the thing I’d been worrying about. Being simple didn’t prevent them. It did mean I could find them on my own.</p>
         </div>
       </div>
     </article>
@@ -369,18 +366,18 @@
       <ol class="series-list">
           <li data-release="2027-01-08T06:00:00Z"><a href="/blog/building-rooster/scout-and-cadence-a-cited-research-agent-and-the-axis-of-time" class="series-item" style="--part: #7c3aed">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 4 &middot; How it started</span>
-            <span class="series-item-title">The two retired apps behind Rooster’s sync and scheduler</span>
-            <span class="series-item-meta">3 min read</span>
+            <span class="series-item-title">Two small apps I retired, and what I kept from them</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2027-01-06T06:00:00Z"><a href="/blog/building-rooster/one-orchestrator-many-apps" class="series-item" style="--part: #7c3aed">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 3 &middot; How it started</span>
-            <span class="series-item-title">One AI tool orchestrator shared across mini-apps</span>
-            <span class="series-item-meta">4 min read</span>
+            <span class="series-item-title">One brain for the whole app</span>
+            <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/scout-and-cadence-a-cited-research-agent-and-the-axis-of-time" data-release="2027-01-08T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 4</span><span class="blog-post-nav-title">The two retired apps behind Rooster’s sync and scheduler</span></a><a href="/blog/building-rooster/build-the-whole-backend-first" data-release="2027-01-13T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 6</span><span class="blog-post-nav-title">Building and testing the backend before any UI</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/scout-and-cadence-a-cited-research-agent-and-the-axis-of-time" data-release="2027-01-08T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 4</span><span class="blog-post-nav-title">Two small apps I retired, and what I kept from them</span></a><a href="/blog/building-rooster/build-the-whole-backend-first" data-release="2027-01-13T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 6</span><span class="blog-post-nav-title">Why I build the part you can’t see first</span></a></div>
     </nav>
   </main>
 

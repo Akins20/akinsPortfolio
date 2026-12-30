@@ -1,32 +1,26 @@
-Title: Counting AI context limits in tokens
-Hook: My AI limits counted characters on chat history only and missed tools and prompts. Token budgets fixed the cap, then broke prompt caching.
+Title: Giving my AI a budget for every answer
+Hook: The longer you talk to an AI, the more each answer costs. I put a ceiling on that, and then found out that my ceiling was costing me money.
 
-On 12 November I set one rule for Rooster's AI limits. Every budget is counted in tokens and covers the full request. Models charge by tokens, chunks of about four characters, and input tokens were already most of my bill.
+When you ask an AI something, it first reads your whole conversation again. Then its instructions. Then the list of things it can do, and whatever it looked up a moment ago. You pay for all of that, every time.
 
-## What the character limits missed
+I'd set a limit on the conversation and felt responsible. On 12 November I noticed that I'd forgotten the rest. If the assistant opened a long web page while it was working for you, that page was read again with every next step, and nothing was keeping count.
 
-Before 12 November the limits were counted in characters. AI sessions kept the last 20 chat lines at up to 600 characters each. The Assistant kept up to 160,000 characters of history, around 40,000 tokens.
+So I gave each answer one budget for everything together. If something has to go, the oldest part goes first. Your question and the last thing it found out are never touched.
 
-Most of a request was not counted at all. Each call starts with the system prompt, the list of tools and the guides for the apps in use. While it works on one reply, the Assistant may also search, open a page, read a chat and search again. The result of every step is added to the next request, and there was no limit on that.
+What I like about it is that I can now tell you the most an answer can ever cost me. It's about ten cents. Most cost a lot less.
 
-That morning I gave both features a budget for the whole request, 64,000 tokens for AI sessions and 128,000 for the Assistant. Instructions, tools and tool results are counted first, some room is kept for the answer, and the chat history gets what is left.
+## The ceiling that cost money
 
-## Why I used a rough byte estimate
+A couple of weeks later I was looking at the bill and something didn't add up.
 
-An exact count needs the model's own tokenizer. I divide the size of the text in bytes by four, because Google says a token is about four characters. Emoji and many scripts take two to four bytes per character, so their count comes out too high. That is fine here, since the request then stays below the budget.
+Google gives a discount if the beginning of what it reads is the same as last time. It's a generous one. But in a long chat that had reached its limit, I was throwing away the oldest line with each new question. So the beginning was different every time, and the discount was gone. My careful way of saving was making me pay full price for everything.
 
-Both the server for sessions and the Android app for the Assistant run that check before every model turn. A session that is over budget loses its oldest lines, and if that is not enough, the results of earlier steps are shortened. The Assistant does it the other way round and shortens tool results before it drops old turns. The current question and the newest step are never cut.
+It's like cutting the first page out of a book each evening and wondering why the bookmark is never in the right place.
 
-Sessions also have a small check that runs every few seconds and decides whether the AI should speak at all. It still reads only the last 16 lines.
+## Fewer, bigger cuts
 
-With a fixed budget I can work out the highest price of a request. At Gemini Flash's 2026 prices, a full-context session turn costs about 5 cents and a full-context Assistant turn costs about 10 cents.
+Now I leave the beginning alone for as long as possible. When there's really no room left, I cut a big piece in one go, and then leave it alone again for a long time.
 
-## How trimming from the front broke caching
+I also looked at what the assistant really needs. By the end of November its chats were three quarters of my entire AI bill, and a long one could send a small novel with every question. Now it gets the most recent part and a note that says there's more if you want it. When it needs something from last week, it goes and searches for it.
 
-Later in November I found that this trimming cost money. If a request starts the same way as a recent one, Google charges much less for that part, and everything after the first difference is billed in full. Each time the oldest line was dropped, the start of the request changed.
-
-I noticed it in sessions first. In a long one, every new message pushed out an old line, so no request could use the cache. Since 26 November the history keeps the same first line for as long as everything fits. When it no longer does, enough lines go at once to leave a quarter of the budget free.
-
-In the Assistant it cost much more. By 30 November its chats were about three quarters of my AI bill, and a long chat could send up to 90,000 tokens with every question. Once a chat had filled its budget, one old turn was dropped per question, so Google billed the full history each time.
-
-The Assistant now gets at most 24,000 tokens of the newest turns, always starting with a question from the user, and its history is cut in the same large steps. A note at the start tells the model that older turns are hidden. It can search them with the recall tool, which I had built for long tool results. The budgets are still 64,000 and 128,000 tokens.
+That's how I do it myself, come to think of it. I don't reread all our emails before I answer you.

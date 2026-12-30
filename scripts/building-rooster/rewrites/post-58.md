@@ -1,32 +1,28 @@
-Title: A command-line tool that reviews my UI with AI
-Hook: The UI critic takes screenshots of the app, asks a vision model for faults and measures touch targets and contrast. It is open source on npm.
+Title: I built a critic because nobody checks my work
+Hook: I work alone, so there's no colleague to say "that button's too small". So I made one.
 
-I work alone, so nobody reviews my screens. Tests and crash reports cover the code. They do not tell me that a button is too small or that grey text is hard to read outdoors.
+In a design studio somebody walks past your screen and says, hmm. That "hmm" is worth a lot. I don't have anyone walking past.
 
-The UI critic is a command-line program for that. It takes screenshots of the running app, sends them to a vision model and returns a ranked list of faults. After a change it takes the same screenshots and compares them.
+In October I built a program that does it for me. It opens my app, goes through the screens, takes pictures and shows them to an AI that can see. Back comes a list of what's wrong, with the worst at the top.
 
-## How it works
+I tell it first who the app is for and what matters to me. The most important thing is that you can read everything at arm's length, on an ordinary phone.
 
-I first used it on 6 October, the day I rebuilt Rooster's look. It gets a brief with the product, its users, the brand colours and the priorities. The first priority is that text is readable at arm's length on a mid-range phone. It also gets a list of areas to judge, such as spacing, typography, motion and accessibility.
+## Facts first
 
-It controls the phone and takes its pictures through Android's `adb` tool. To press a button it looks for the button's text or screen reader label with `uiautomator`, since a fixed position on the screen would be wrong as soon as the layout moves.
+Some things don't need an opinion. Is the button big enough for a finger? Is the text dark enough? Can a blind person's phone read it out? The program measures those itself, so there's no arguing.
 
-The tool measures some things without the model: touch targets smaller than 48dp, controls without a label, and contrast, which it calculates from the pixels. It also records crashes and freezes. The model is Gemini by default, and OpenAI can be used too.
+It got a few of those wrong at first. It told me that some of my text was invisible, and I could read it perfectly well. It had been looking at the layers one at a time, and I was looking at the finished picture. I taught it to look at the finished picture.
 
-## Wrong contrast values
+Another time I asked it to tap something, the tap missed, and it wrote a thoughtful review of the wrong screen. I've had meetings like that. Now it checks that something actually changed.
 
-On rows with a semi-transparent tint, the tool reported text at about 1:1, which means invisible. It had measured the layers before they were blended, and the blended pixels were between 8:1 and 13:1. It now blends transparent layers first and reports contrast faults only on opaque surfaces.
+## Things we've already discussed
 
-## Reviewing the wrong screen
+It has no memory, so it brought up the same points each time. Why is this grey? Why isn't there a label there? I'd decided those things weeks ago.
 
-I told it to tap a colour swatch without a label. The tap did nothing, and the tool reviewed the old screen as if it were the new one. Every capture is now checked for a change. In a later run on desktop, checking each "no feedback" report against the pixels removed 11 false faults.
+So I wrote them down, and it reads that list before it starts. It's a better colleague since then. It did once report a mysterious white disc on my screen as a serious fault. That was the moon in my background picture.
 
-## Settled decisions
+## Before and after
 
-In October and November I used it on the voice recorder, the Assistant, the Social screens and Workspace. It kept raising points I had already decided. It now reads a file with settled decisions and another with answers to its usual questions.
+I use it before I change how something looks and again afterwards, and compare. It doesn't decide anything. Quite often I disagree with it. But I have to have a reason when I do, and that alone has made my work better.
 
-Some of those entries correct its measurements. The times in the chat list are 13sp, but the tool had looked at the wrong row and reported 11.5sp. For coral text it had taken the plain coral, although the text uses a darker shade. In Workspace it saw a white disc and called it a stuck overlay. It was the moon in my test account's background picture.
-
-## Publishing it
-
-I now run the tool before and after every visual change. Anyone can install it from npm as an open-source package, and it comes with a skill for code editors.
+It's free, by the way. I've put it online so other people who work alone can use it too.

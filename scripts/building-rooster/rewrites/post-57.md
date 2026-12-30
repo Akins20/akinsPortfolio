@@ -1,36 +1,28 @@
-Title: Why chats looked dusty only on phones with old settings
-Hook: Old patterns and colour washes were saved on users' phones, so a new install looked clean. Three one-time migrations removed them.
+Title: Why some chats looked dirty and mine didn't
+Hook: A tester said the chats looked dirty. On my screen they were perfectly clean. We were both right.
 
-A tester kept reporting that chats looked dusty, as if there were a grey film behind the messages. On my emulator the background was pure white in light mode and pure black in dark mode.
+It kept coming back. Somebody told me that there was a kind of grey film behind their messages. I looked at my test phone, and it was pure white. In dark mode it was pure black. I looked again a day later. Still clean.
 
-## The default pattern
+## My own fault, of course
 
-On 6 October I had added line patterns behind chats, named Grid, Rays, Stars and Doodles. Grid was the default: a fine grid with a small cross at each intersection, at 5.5 percent strength in light mode and 6.5 in dark. That faint, it looks like dust.
+In October I'd added faint patterns behind the chats. There was one with fine lines, and I'd liked it so much that everybody got it. It was so faint that you couldn't really tell it was a pattern. You just thought your screen needed a wipe.
 
-On 12 October my design review tool had already reported the pattern running through the voice recorder's waveform. In November I limited it to chats without a wallpaper.
+I turned it off for everyone on 1 December, including people who already had it. That should have been it.
 
-On 1 December I made "no pattern" the default. Grid was already saved on many phones, so I added a migration that resets the chat wallpaper and pattern once. It stores a key when it is done, so it never runs twice. An older sync feature had also put a beige wash called Sand on phones that had never chosen it. I removed that too.
+The next day it was still there.
 
-## Two more saved layers
+## Two more layers
 
-The next day it still looked dusty on every accent colour, and in dark mode.
+It turned out that there were two other places where the app could put something behind your chat, and I had forgotten about both. A picture from an old feature could spread through the whole app if you'd set it that way. And each single chat could have a colour of its own, which had been filled in for people who'd never asked.
 
-The first cause was the background of Space, Rooster's optional home screen. Since October its picture could apply to Space, to Space and chats, or everywhere. On my test account, a gradient with a moon was set to everywhere, and it lay under every chat.
+My test phone had none of that, because I set it up fresh all the time. It had no past. Real people's phones do.
 
-The second was a store called `chat_looks`, where each chat keeps its own colour and pattern. My first migration had not touched it.
+So I cleaned out both. If you'd chosen a photo as your background, I left it alone, because that was your decision. The rest had been mine.
 
-A new install has neither, so the emulator looked fine.
+## The colour that changed by itself
 
-On 2 December I added two migrations. `plain_conversations_2026_12b` limits the Space background to Space, and `washes_cleared_2026_12` removes colour washes and patterns from each chat while keeping any photo the person had chosen. A test covers a chat with a slate wash, a star pattern and a photo; only the photo is left.
+While I was at it I found the strangest one. I changed my profile picture, and the colours of the whole app changed with it. Updating my profile had brought back the look I'd had in October. That doesn't happen any more. Your look stays on your phone, and nothing changes it but you.
 
-## Changing saved settings
+Backgrounds in Rooster are plain white or plain black now, unless you choose something else.
 
-I normally change a default and leave people's saved settings alone. Here that would have left the dust on every existing phone. Most of the washes had come from defaults and syncing, so I reset them and kept the photos, which people had chosen themselves. Anyone who wants a colour or pattern can set it again in Chats settings.
-
-The sync feature caused one more fault. On 1 December I changed my profile photo and the app's theme changed with it, because refreshing the profile brought back an accent and a wallpaper from October. The look no longer syncs between devices, and every accent uses the same neutral greys and whites.
-
-## The rule since then
-
-Backgrounds, text, sheets and menus are never tinted by an accent, a picture or a sync. The chat background is plain black or white unless the person changes it.
-
-For problems with saved settings I now also test on an account that has been used for months.
+And I keep a test account that I've used for months, with all its old settings and leftovers. When somebody tells me about something I can't see, I look there first.

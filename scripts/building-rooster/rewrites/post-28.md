@@ -1,30 +1,26 @@
-Title: Gemini 4 Hydrogen compared with 3.8 Flash
-Hook: Hydrogen was a third faster and just as accurate. Fresh input cost twice as much, so the Assistant went back to Flash after 13 days.
+Title: I switched to a faster AI and switched back after 13 days
+Hook: The new model was a third quicker and got everything right. It also cost 76 percent more, and I'm the one who pays.
 
-At about 08:30 on 26 November I switched Rooster's Assistant back from Gemini 4 Hydrogen to Gemini 3.8 Flash. Phones fetch their default model from my server, so a one-line server change moved everyone at once. Hydrogen had been faster in my own tests 13 days earlier, but it cost too much for the Assistant.
+In November Google had a new AI model, and I tried it in Rooster the way you'd try a new car. I gave the old one and the new one the same eight everyday jobs, three times each. Things like adding a task or finding something in a chat.
 
-## 48 runs on 13 November
+Both got everything right. The new one was about a third faster. I moved everybody over that same day and felt very modern.
 
-On 13 November I tested 3.8 Flash against Gemini 4 Hydrogen on the Assistant's real setup: the system prompt of about 26 KB and the live tool list. I ran 8 everyday jobs three times on each model, 48 runs in total.
+Thirteen days later I moved everybody back.
 
-Both models got all 24 of their jobs right. Hydrogen won on speed across every job. Median total job time dropped by about a third, from 11 to 58 percent faster. First words arrived 17 percent sooner, and automatic chat titles came back 58 percent faster. I switched the Assistant to Hydrogen that day while letting older app builds that requested 3.8 Flash by name keep it.
+## Where the money went
 
-## What it cost
+The new model charged more for reading, and an assistant does an awful lot of reading. Before it answers you, it goes through its instructions, its list of abilities and your conversation so far. It was also more thorough. It took extra steps and searched the web about twice as often. Lovely qualities in a colleague, but here every step has a price.
 
-Hydrogen cost about 76 percent more per call on real requests. Part came from list prices and part came from behaviour. Hydrogen followed multi-step plans more strictly, which often added an extra round trip on multi-tool tasks, and it ran web searches roughly twice as often.
+All in all it came to about 76 percent more for each answer. I had planned to put up with that until January, when Google changes its prices. Then I looked at the bill properly and saw no reason to wait. The change was one line on my server, and every phone followed.
 
-At first I planned to absorb the gap until 1 January 2027, when Google's announced price hike doubles 3.8 Flash and makes Hydrogen 12 percent cheaper. Until January, however, Hydrogen's fresh input cost roughly double Flash's. When I read the spend ledger on 26 November, fresh input made up 82 percent of the Assistant's bill. Half an hour after fixing the prompt cache misses that morning, I moved the Assistant back to Flash because fresh input was nearly the whole bill.
+## Then I gave it a different job
 
-## Model quirks found in testing
+The story has a second half. Rooster also lets an AI join a chat between friends and answer when somebody asks it something. At the beginning of December, the older model suddenly got slow at that. Forty seconds, sometimes more than a minute. I hadn't changed anything. It was on Google's side.
 
-Both models generate hidden thinking tokens that you pay for. Passing a thinking budget of zero was accepted by Hydrogen without error while it kept thinking anyway. The lowest named thinking level, "minimal", failed with an error on both models.
+Forty seconds of nothing in a chat between people is terrible. Somebody asks a question, everyone looks at the screen, and the conversation dies.
 
-Output limits also caused blank replies. I had capped short in-chat AI comments at 1,024 tokens, and Hydrogen often returned empty text because hidden thinking used up the same allowance. I raised that cap to 4,096 tokens and set thinking to low. Hydrogen also offered only automatic caching at $0.075 per million cached tokens, with no manual cache controls.
+So I tried the faster model there, and it answered in five to eight seconds, every time. The messages are short, so it hardly costs anything. All of those chats together had cost me 56 cents up to then. I switched that one feature over and left the assistant where it was.
 
-## Moving AI sessions to Hydrogen a week later
+## Two models for two jobs
 
-Hydrogen returned on 3 December for a different feature: AI sessions, where Rooster AI joins a chat between people and replies when asked. From the evening of 1 December, with no change on my side, 3.8 Flash slowed badly on those small single-turn, no-tool requests. Replies took 40 seconds to over a minute. On the morning of 3 December one request waited 45 seconds for its first word with no thinking, and another hung for 85 seconds until Google timed out.
-
-I ran Hydrogen five times on a three-turn exchange and got answers in 5 to 8 seconds every time. Sessions had spent only $0.56 in total up to that point, with $0.34 on the busiest day. On 3 December I moved sessions alone to Hydrogen while keeping the Assistant on Flash.
-
-I chose by request size. The Assistant sends large requests all day, and most of its cost is input. In a session the request is short and someone is waiting for the answer, so speed matters more. At low thinking, Hydrogen still writes 450 to 560 hidden thinking tokens per reply. I have not tested a lower setting, because that needs a paid run. That may change in January 2027, when Flash doubles in price.
+I'd started out looking for the better model, as if there had to be a winner. What I have now is one that reads a lot cheaply and one that answers quickly, and they each do what they're good at. In January the prices change, and I'll get to do the sums all over again.

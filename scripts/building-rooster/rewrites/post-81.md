@@ -1,28 +1,28 @@
-Title: A Kotlin init block that crashed the app on launch
-Hook: An init block read a property declared further down, so it was still null. The compiler and tests missed it, and only opening the app caught it.
+Title: The app didn't open for nine minutes, and it was my fault
+Hook: At 8:42 I added a small new feature to Rooster, and after that the app didn't open any more. By 8:51 it did.
 
-On 20 November at 8:42 I pushed a feature to Rooster, and after that the app closed as soon as it was opened. The fix went in nine minutes later, at 8:51, with the commit title "the app opens again".
+I'd built something nice. If a friend mentioned you in their status, you could share it on yours, with a line that said who it came from. It was switched off for everybody, and I only wanted it in place. What could go wrong with something that's switched off?
 
-The feature let you add someone's status to your own, with a line such as "From Ada". It was behind a server switch that was off, so no user could see it. The server part had been live since 8:29. The crash was in the app and came before any switch was read.
+I put it in with everything else at 8:42 on 20 November. Then I installed it, and Rooster closed the moment I opened it.
 
-## The cause
+## Reaching for something that wasn't there
 
-`StatusViewModel` holds the data for the Status screen and is created when the app starts. Code that runs during its creation runs on every launch.
+When the app starts, it unpacks its things in order, from the top of the list to the bottom. I'd added a new line near the top that needed something from further down. So it reached out for it, and it hadn't been unpacked yet.
 
-A reshared status can name an author you do not know. I added a coroutine, a lightweight background task, that watches the statuses grouped by author and looks up unknown names. I put it into an existing `init {}` block near the top of the file.
+That's all it was. One line, in the wrong place by a few centimetres. I moved it, and the app opened again. The note I wrote with that change says "the app opens again", which is the shortest story I've ever written.
 
-The data stream it watches, a Kotlin Flow called `_byAuthor`, was declared further down. Kotlin initialises properties and runs init blocks from top to bottom. When the block ran, `_byAuthor` was still null, and the app stopped with a NullPointerException.
+The switch hadn't helped at all. It decides whether you can see a feature. This happened before anybody got round to looking at the switch.
 
-## Why it was not caught
+## Why nothing warned me
 
-Kotlin's compiler did not report it, and my unit tests do not create ViewModels. The only way to see it was to install the app and open it, and I had pushed before doing that.
+All the checks had passed. They look at the parts one by one, and each part was fine. None of them does the simplest thing of all, which is to open the app.
 
-## The fix
+I hadn't either. I'd handed it in first and looked at it second.
 
-I moved the coroutine into its own init block directly below `_byAuthor`. A comment with the date explains why there are two blocks, so that nobody merges them.
+## Look first
 
-## What I do now
+Now it's the other way round. I install it, I open it, and only then does it leave my desk. It costs a few minutes, because my test phone is slow in the mornings.
 
-When I add code to an init block, I check that every property it uses is declared above it. If one is not, the code gets its own block under that property.
+I also left a note right there in the code, with the date, explaining why those lines are in that order. In half a year I'll come across it, think that it looks untidy and want to put it right. The note's for him.
 
-I install and open the app before each push. In October a different fault, a compiler problem, had crashed every chat on opening, and that also passed the build and the tests. The check takes extra time, because I have one slow emulator.
+Nine minutes isn't long, and no new version had gone out to anybody in that time. It's still my answer when I catch myself thinking that a change is too small to test.

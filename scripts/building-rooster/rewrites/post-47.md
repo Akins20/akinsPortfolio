@@ -1,36 +1,22 @@
-Title: Moving uploads to object storage without losing videos
-Hook: A 30-second storage restart would have deleted every queued video. The worker now separates a missing file from storage it cannot reach.
+Title: What happens to your video if my storage takes a nap
+Hook: I moved everybody's photos and videos into a proper storage system. Then I pulled the plug on it to see what would happen.
 
-On 13 August I added photo and video uploads to Rooster's social features. Photos are resized to three sizes. Videos arrive in chunks so an upload can resume after a lost connection. A worker then converts them with ffmpeg, a command-line video tool. All files were on the server's own disk.
+When you post a video in Rooster, it has to be stored, converted so that it plays on every phone, and sent out to people. In August I put all of that together, and at first the files simply sat on the server's own disk.
 
-An hour later I wanted to be able to run the video worker on a second machine. That was not possible while uploads, delivery and conversion shared one disk.
+About an hour later I realised that I'd painted myself into a corner. If Rooster grew, I'd want a second machine to help with the converting, and it wouldn't be able to reach the files. So I moved them into a separate storage system the same afternoon. Phones get a private link that stops working after a while, and I can move the whole lot somewhere bigger without touching the app.
 
-## A storage interface
+## A thirty-second nap
 
-I put an interface between the code and the disk with five operations: save from memory, save a file, fetch an object into a file, send an object to a phone, and delete one. Each object has a name made of its owner, its id and its size.
+The next morning I had it checked. The question that came back was a good one. What happens if the storage restarts, which takes about 30 seconds, while videos are waiting to be converted?
 
-Behind it, one version uses the local disk and needs no setup, and the other uses S3, the protocol most object storage understands.
+I looked. The converter would ask for the first video, get no answer and decide that the video didn't exist. So it would mark it as failed and delete it. Then the next one. In half a minute it would have cheerfully thrown away everybody's uploads.
 
-I run MinIO, a free S3-compatible server, on disk space I already rent. It accepts connections only from its own machine, and the app's account can reach only the app's storage area. Phones get signed links that expire. By mid-afternoon the existing files were copied and nothing permanent was left on the local disk.
+"It isn't there" and "nobody's answering" are different things. The app now knows that. If nobody's answering, it waits a minute and tries again, as often as it needs to.
 
-## The fault in the video worker
+## Pulling the plug
 
-A review the next morning found that the worker treated every storage error as final. If MinIO restarted, which takes about 30 seconds, while videos were waiting, the worker would mark each job as failed, delete its files and give back the storage allowance. All queued uploads would have been lost.
+I didn't want to assume it worked. So I uploaded a video and switched the storage off right afterwards. I watched the video go back into the queue. I switched the storage on again, and a little later the video was up.
 
-The storage code now returns a special error that means the object does not exist. Only then does the job fail. After any other error the job goes back into the queue and waits a minute. The attempt is not counted.
+I did the same with photos, and found one more. If a photo couldn't be loaded for a moment, phones were told that it didn't exist, and they remembered that for a whole day. So a hiccup of a few seconds could make your photo look deleted until tomorrow. Now they're told to try again shortly.
 
-A second fault was in the same place. When a job took too long, another worker could take it over and delete a video that was already published. A worker that takes over a job now checks the video first and leaves a published one alone.
-
-To test it, I stopped MinIO right after an upload and watched the job go back to the queue in the log. After I started MinIO again, the video was published.
-
-## Wrong 404s kept for a day
-
-When a phone asked for a photo and storage did not answer, the server could reply 404, "does not exist". The reply also carried cache headers that allowed phones to keep it for a day. A short outage could make a photo look deleted until the next day.
-
-Only a missing object returns 404 now. Other errors return 503, "try again later", and error replies have no cache headers. I stopped MinIO during a test and saw a working photo return 503 and recover once storage was back.
-
-Seeking to a point in a video still works too, because the server can send part of a file.
-
-## The disk
-
-The machine has a spinning disk. It reads long files at around 160 MB a second, but each seek to another part of the disk takes about 3.4 milliseconds. The database and MinIO both read in small pieces all day. If I split them onto separate machines, the data should move to NVMe solid-state drives.
+I enjoy this part of the work more than I probably should. You build something carefully and then you switch bits of it off and see who complains.

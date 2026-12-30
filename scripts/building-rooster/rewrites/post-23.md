@@ -1,34 +1,30 @@
-Title: Ringing an Android phone when the app is closed
-Hook: Android blocks starting a microphone from the background. Rooster's call notification opens the app first and accepts the call from there.
+Title: Making the phone ring when the app is closed
+Hook: On the first day of calls, you could only be reached if you already had Rooster open. Ringing a phone that's asleep took some persuading.
 
-For the first day of calling, you could only receive a call if Rooster was already open on screen. When the app sat in the background, a call arrived through the normal message path as silent text in the notification shade. There was no ringtone and no way to answer. On 17 July, once real-phone calls worked, I built a real incoming ring.
+A phone call has one job before anything else, and that's to ring. On the first day of calls in Rooster, mine didn't. If the app wasn't open on your screen, somebody's call arrived as a quiet little line of text, somewhere between a newsletter and the weather. You couldn't even answer it.
 
-## Call notifications on their own channel
+So the next thing I built was the ring.
 
-A stopped app hears about events through push notifications from Google's servers, which wake the app briefly to react. A call push needed to behave very differently from a chat push.
+## Waking up a sleeping phone
 
-Rooster now posts an incoming-call notification with Android's `CallStyle`. It shows the caller's name with Answer and Decline buttons. It runs on its own high-importance channel with ringtone audio, vibration and a full-screen intent that takes over the screen like a phone call. That channel stays separate from the quiet channel used during an active call, and Android's call monitoring recognises it as a real call.
+When you haven't used an app for a while, Android puts it to sleep. My server can send it a nudge, and the app gets a short moment to do something with it. In that moment Rooster now rings, vibrates and shows you who's calling, with a button to answer and one to decline.
 
-## Why Answer opens the app first
+It has to know everything about the call from that one nudge, because it was asleep and hasn't heard anything else. So the nudge carries it all, and the app puts it aside until the call screen is ready.
 
-Answering a call requires starting the microphone, and the camera for video, inside a foreground service with a visible notification. Android throws a `SecurityException` if an app starts a media foreground service from the background. A ringing notification lives in the background.
+## The extra step
 
-Because of that rule, tapping Answer does not answer in place. It opens the app to the front, which Android logs as the `TOP` process state. The app then checks permissions, accepts the call and starts the microphone. Picking up takes one more step this way, and the app no longer crashes when someone answers. Phone logs confirmed the service started once the app reached `TOP`, and answering from the notification still runs the permission check.
+If you decline, the app tells my server and goes back to sleep. You never see it open.
 
-Decline takes the opposite path and never touches the microphone or camera. A pre-registered receiver tells the server you declined, clears the notification and exits without opening the app.
-
-## Cold starts and Android 14 limits
-
-A sleeping app has no open live connection to my server when a call arrives. To handle cold starts, the push carries all call details, and the app saves them in a holding slot on wake. When the call screen starts listening, it reads that slot and rebuilds the call. That is the same trick I already used to open chats from notifications.
-
-On Android 14 and newer, full-screen ring permission is reserved for calling or alarm apps. On many phones the full-screen takeover falls back to a heads-up banner at the top of the screen. The call is still answerable, so I treated that as normal Android behaviour.
+If you answer, it opens first and only then turns on your microphone. That's one step more than I'd like, but Android doesn't allow an app to switch on a microphone from the background, and I agree with Android on that. Before I did it this way, answering closed the app.
 
 {{screenshot}}
 
-I tested this on a real phone with the app in the background and its live server socket dropped. The push rang with Answer and Decline, labelled video calls "Incoming video call" and took over phone audio. Answer opened the app and connected without a crash. Decline kept the app closed, and retrying that call showed the server had already ended it.
+On newer phones you may get a banner at the top of the screen instead of the full picture, the kind a normal call shows. That's Android being careful with apps it doesn't know as phone apps. You can still answer from it.
 
-## Later ring fixes
+## Phones that rang for ever
 
-Ringing still had edge cases after that day. On 19 August I fixed a bug where a phone kept ringing forever if nobody answered. The server did not count them in the call and never sent the end signal. That same update tagged each ring with its call ID so two rings at once would not silence each other.
+I tried it on a real phone and was pleased with it. Then the odd cases turned up, one by one.
 
-On 10 November I stopped a refused microphone prompt from declining the call outright. It now keeps ringing and offers to retry. On 27 November I found the phone rang for 60 seconds while the server cancelled unanswered calls after 45 seconds. Both now use 45 seconds, verified by a test that reads the server's constant. Settings also warns when Android turns off the full-screen ring, with one tap to the system switch.
+In August I found that if nobody answered, a phone could keep ringing without end. In November I found that a phone rang for 60 seconds while my server had given up after 45, so for a quarter of a minute you could answer a call that didn't exist any more. Now both stop at 45.
+
+And if you said no when the app asked for your microphone, it used to hang up on the caller. That's rude. Now it keeps ringing and asks you again.

@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- seo:start (written by scripts/seo.mjs from src/seo/) -->
-  <title>Keeping budget alerts in order with one goroutine</title>
-  <meta name="description" content="My AI budget alerts for 80 and 100 percent could arrive in the wrong order. A queue with one sender fixed it the same afternoon.">
+  <title>My spending alerts could arrive in the wrong order</title>
+  <meta name="description" content="I set up two alerts for my AI spending, one at 80 percent and one at 100. They could arrive the wrong way round.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://elijahogunbiyi.com/blog/building-rooster/the-budget-alerts-that-arrived-out-of-order">
   <link rel="alternate" type="application/rss+xml" title="Elijah Ogunbiyi's blog" href="https://elijahogunbiyi.com/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Elijah Ogunbiyi">
-  <meta property="og:title" content="Keeping budget alerts in order with one goroutine">
-  <meta property="og:description" content="My AI budget alerts for 80 and 100 percent could arrive in the wrong order. A queue with one sender fixed it the same afternoon.">
+  <meta property="og:title" content="My spending alerts could arrive in the wrong order">
+  <meta property="og:description" content="I set up two alerts for my AI spending, one at 80 percent and one at 100. They could arrive the wrong way round.">
   <meta property="og:url" content="https://elijahogunbiyi.com/blog/building-rooster/the-budget-alerts-that-arrived-out-of-order">
   <meta property="og:image" content="https://elijahogunbiyi.com/blog/og/the-budget-alerts-that-arrived-out-of-order.jpg">
-  <meta property="og:image:alt" content="Keeping budget alerts in order with one goroutine, a post by Elijah Ogunbiyi.">
+  <meta property="og:image:alt" content="My spending alerts could arrive in the wrong order, a post by Elijah Ogunbiyi.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2027-03-31">
   <meta property="article:author" content="https://elijahogunbiyi.com/about">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Keeping budget alerts in order with one goroutine">
-  <meta name="twitter:description" content="My AI budget alerts for 80 and 100 percent could arrive in the wrong order. A queue with one sender fixed it the same afternoon.">
+  <meta name="twitter:title" content="My spending alerts could arrive in the wrong order">
+  <meta name="twitter:description" content="I set up two alerts for my AI spending, one at 80 percent and one at 100. They could arrive the wrong way round.">
   <meta name="twitter:image" content="https://elijahogunbiyi.com/blog/og/the-budget-alerts-that-arrived-out-of-order.jpg">
-  <meta name="twitter:image:alt" content="Keeping budget alerts in order with one goroutine, a post by Elijah Ogunbiyi.">
+  <meta name="twitter:image:alt" content="My spending alerts could arrive in the wrong order, a post by Elijah Ogunbiyi.">
   <!-- seo:end -->
   <meta name="author" content="Elijah Ogunbiyi">
   <meta name="theme-color" content="#ffffff">
@@ -158,15 +158,15 @@
       {
         "@type": "BlogPosting",
         "@id": "https://elijahogunbiyi.com/blog/building-rooster/the-budget-alerts-that-arrived-out-of-order#post",
-        "headline": "Keeping budget alerts in order with one goroutine",
-        "description": "My AI budget alerts for 80 and 100 percent could arrive in the wrong order. A queue with one sender fixed it the same afternoon.",
+        "headline": "My spending alerts could arrive in the wrong order",
+        "description": "I set up two alerts for my AI spending, one at 80 percent and one at 100. They could arrive the wrong way round.",
         "url": "https://elijahogunbiyi.com/blog/building-rooster/the-budget-alerts-that-arrived-out-of-order",
         "mainEntityOfPage": "https://elijahogunbiyi.com/blog/building-rooster/the-budget-alerts-that-arrived-out-of-order",
         "datePublished": "2027-03-31",
         "dateModified": "2027-03-31",
         "inLanguage": "en",
         "keywords": "concurrency, testing, alerts",
-        "wordCount": 391,
+        "wordCount": 350,
         "articleSection": "Behind the scenes",
         "image": "https://elijahogunbiyi.com/blog/og/the-budget-alerts-that-arrived-out-of-order.jpg",
         "author": {
@@ -212,7 +212,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Keeping budget alerts in order with one goroutine",
+            "name": "My spending alerts could arrive in the wrong order",
             "item": "https://elijahogunbiyi.com/blog/building-rooster/the-budget-alerts-that-arrived-out-of-order"
           }
         ]
@@ -325,28 +325,26 @@
       <header class="pad page-head">
         <a href="/blog/building-rooster/" class="quiet-link">&larr; Building Rooster</a>
         <p class="part-kicker mt-5">Building Rooster · Part 4: Behind the scenes</p>
-        <h1 class="page-h1">Keeping budget alerts in order with one goroutine</h1>
-        <p class="page-lede">My AI budget alerts for 80 and 100 percent could arrive in the wrong order. A queue with one sender fixed it the same afternoon.</p>
+        <h1 class="page-h1">My spending alerts could arrive in the wrong order</h1>
+        <p class="page-lede">I set up two alerts for my AI spending, one at 80 percent and one at 100. They could arrive the wrong way round.</p>
         <p class="meta mt-4">By Elijah Ogunbiyi · <time datetime="2027-03-31">31 March 2027</time> · 2 min read · Post 44 of 85</p>
         <div class="part-cover part-cover-band mt-8"><svg class="part-cover-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line class="cv-grid" x1="0" y1="0" x2="0" y2="400"/><line class="cv-grid" x1="100" y1="0" x2="100" y2="400"/><line class="cv-grid" x1="200" y1="0" x2="200" y2="400"/><line class="cv-grid" x1="300" y1="0" x2="300" y2="400"/><line class="cv-grid" x1="400" y1="0" x2="400" y2="400"/><line class="cv-grid" x1="500" y1="0" x2="500" y2="400"/><line class="cv-grid" x1="600" y1="0" x2="600" y2="400"/><line class="cv-grid" x1="700" y1="0" x2="700" y2="400"/><line class="cv-grid" x1="800" y1="0" x2="800" y2="400"/><line class="cv-grid" x1="900" y1="0" x2="900" y2="400"/><line class="cv-grid" x1="1000" y1="0" x2="1000" y2="400"/><line class="cv-grid" x1="1100" y1="0" x2="1100" y2="400"/><line class="cv-grid" x1="1200" y1="0" x2="1200" y2="400"/><g class="cv-l"><rect x="430" y="70" width="340" height="52" rx="10"/><circle cx="470" cy="96" r="7" class="cv-f"/><line x1="500" y1="96" x2="720" y2="96"/><rect x="430" y="140" width="340" height="52" rx="10"/><circle cx="470" cy="166" r="7" class="cv-f"/><line x1="500" y1="166" x2="720" y2="166"/><rect x="430" y="210" width="340" height="52" rx="10"/><circle cx="470" cy="236" r="7" class="cv-f"/><line x1="500" y1="236" x2="720" y2="236"/><rect x="430" y="280" width="340" height="52" rx="10"/><circle cx="470" cy="306" r="7" class="cv-f"/><line x1="500" y1="306" x2="720" y2="306"/></g></svg></div>
       </header>
 
       <div class="pad mt-10 sm:mt-14">
         <div class="prose-case">
-<p>On 2 November I built a spend meter for Rooster’s AI features. A week earlier the prepaid credits for Google’s Gemini models had run out and nothing told me. I noticed only because statuses were no longer being checked, and that check uses the same AI.</p>
-<h2>What the meter does</h2>
-<p>Each reply from Google includes the number of tokens used. The meter multiplies them by the model’s list price and adds the cost to the day’s total. The budget is 5 US dollars a day. When it is spent, nothing more goes to Google until midnight UTC, and people’s scheduled routines wait.</p>
-<p>I get two alerts, at 80 and at 100 percent, each by email and as a phone notification.</p>
-<h2>The bug</h2>
-<p>Each alert was sent in its own goroutine, a background task in Go, so a slow mail server would not hold up the request. Goroutines run side by side, and nothing guarantees which one finishes first.</p>
-<p>That meant the 100 percent alert could arrive before the 80 percent one. Read in that order, the emails say that spending hit the limit and then went back to 80 percent.</p>
-<p>Running the full test suite showed the timing problem. The meter had gone in at five to one, and the fix followed about an hour and a half later. No wrong pair of alerts had reached me by then.</p>
-<h2>The fix</h2>
-<p>The day’s ledger now has one sender goroutine and a queue with room for eight alerts. Alerts are sent in the order they were added, and the queue closes together with the ledger.</p>
-<p>If the queue is full, the meter writes a line to the server log and drops the alert. The alert is created while someone waits for an AI reply, and that person should not wait for my email.</p>
-<h2>Repeats and budget changes</h2>
-<p>Each alert is sent once a day. The server remembers this across restarts, so a restart does not send it again.</p>
-<p>Since 13 November I have been able to change the budget while the server is running, and the alerts are recalculated for the new amount. With a higher budget, the 80 percent alert can fire again. If the new budget is below what has been spent, AI calls stop at once.</p>
+<p>At the end of October the money for Rooster’s AI ran out, and I only found out because something else stopped working. So on 2 November I built an alarm. When 80 percent of the day’s budget is gone, I get a message. At 100 percent I get another, and the AI stops until the next day.</p>
+<p>About an hour and a half later I found a mistake in it.</p>
+<h2>Two messengers</h2>
+<p>The app hands each warning to a messenger and carries on, because a person is waiting for an answer and shouldn’t have to wait for my email. That’s sensible. But I’d given each warning its own messenger. If the second one was a faster runner, the message saying “everything’s gone” got to me first, and a moment later came “careful, you’re at 80 percent”.</p>
+<p>Picture reading that at breakfast. You’d think that it had recovered.</p>
+<p>I found it because I run every test I have after a change, even the ones that have nothing to do with it. One of them noticed the order was wrong. No real warning had gone out yet.</p>
+<h2>One messenger</h2>
+<p>Now there’s one messenger with a small bag. Warnings go into it in order and come out in order. If the bag is full, which would mean something is very wrong, the warning goes into my notes and nobody has to wait for it.</p>
+<p>I also made sure that I get each warning once a day. If the server restarts in the evening, it remembers that it has already told me.</p>
+<h2>Changing my mind</h2>
+<p>Since the middle of November I can change the budget while everything’s running. If I raise it, the warnings move along with it. If I set it lower than what’s been spent already, the AI stops on the spot.</p>
+<p>I check how alarms behave more carefully than nearly anything else. When a normal feature breaks, somebody tells me. When an alarm breaks, it’s quiet, and quiet is what I’m hoping for anyway.</p>
         </div>
       </div>
     </article>
@@ -367,18 +365,18 @@
       <ol class="series-list">
           <li data-release="2027-03-29T06:00:00Z"><a href="/blog/building-rooster/on-a-single-connection-db-every-slow-query-is-an-outage-for" class="series-item" style="--part: #2563eb">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 43 &middot; Behind the scenes</span>
-            <span class="series-item-title">Finding slow queries in a single-connection SQLite app</span>
+            <span class="series-item-title">Finding out why the app felt slow</span>
             <span class="series-item-meta">2 min read</span>
           </a></li>
           <li data-release="2027-03-26T06:00:00Z"><a href="/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every" class="series-item" style="--part: #2563eb">
             <span class="series-item-head"><span class="series-dot" aria-hidden="true"></span>Post 42 &middot; Behind the scenes</span>
-            <span class="series-item-title">Three deploys that reported success and changed nothing</span>
+            <span class="series-item-title">Three times I fixed something and nothing changed</span>
             <span class="series-item-meta">2 min read</span>
           </a></li>
       </ol>
     </section>
     <nav aria-label="Series navigation" class="pad mt-12 mb-12">
-      <div class="blog-post-nav"><a href="/blog/building-rooster/on-a-single-connection-db-every-slow-query-is-an-outage-for" data-release="2027-03-29T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 43</span><span class="blog-post-nav-title">Finding slow queries in a single-connection SQLite app</span></a><a href="/blog/building-rooster/when-the-website-host-pulled-the-plug-standing-up-a-fallback-on" data-release="2027-04-02T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 45</span><span class="blog-post-nav-title">Moving a website to my own server after a host paused it</span></a></div>
+      <div class="blog-post-nav"><a href="/blog/building-rooster/on-a-single-connection-db-every-slow-query-is-an-outage-for" data-release="2027-03-29T06:00:00Z" class="blog-post-nav-link"><span class="meta">&larr; Previous &middot; Post 43</span><span class="blog-post-nav-title">Finding out why the app felt slow</span></a><a href="/blog/building-rooster/when-the-website-host-pulled-the-plug-standing-up-a-fallback-on" data-release="2027-04-02T06:00:00Z" class="blog-post-nav-link"><span class="meta">Next &rarr; &middot; Post 45</span><span class="blog-post-nav-title">The morning my website was switched off</span></a></div>
     </nav>
   </main>
 

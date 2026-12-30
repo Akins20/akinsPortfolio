@@ -1,30 +1,28 @@
-Title: Two wrong explanations for a database crash
-Hook: I blamed large rows, then WAL mode, for a crash on launch in August. Measurements ruled out the first. The cause was a SQLCipher bug.
+Title: I was wrong twice about the same crash
+Hook: Rooster was crashing for testers nearly every time they opened it. I had a theory, and I fixed it, and it was the wrong one. Then I had another.
 
-In August a Rooster release crashed on launch for testers, on 40 to 90 percent of cold starts. A cold start is one where the app is not already in memory.
+In August I put out a version of Rooster that closed itself as soon as you opened it. Not always. Somewhere between four and nine times out of ten, which is almost worse, because now and then it seemed to be fine.
 
-When I started looking for the cause on 12 August, there was no Kotlin stack trace. It was a SIGSEGV, which means that native code touched memory it does not own. It happened in SQLCipher 4.7.1, the library that encrypts the message database, while it filled a cursor window. That is the fixed-size block in which the database hands over rows.
+There was no useful message. All I could see was that it happened while the app was reading your messages from the phone's storage.
 
-## First theory: a very large row
+## Theory number one
 
-The log showed the window being resized up to 2 MB, close to its limit, and a line about reading "row 26 in a window with 0 rows". I assumed that something very large was in the database, such as an image in a text field.
+One line in the log looked as if something very large was stuck in there. A picture in the wrong place, perhaps. That made sense to me, so I wrote something that cuts everything down to a sensible size.
 
-I changed the database before I had checked this. A migration limited every field in the two message tables to 256 KB. The app still crashed. A second migration did the same for every text column in every table. Then I lowered the limit to 48 KB and ran the trim at every launch, because a sync could bring a large value back.
+It still crashed, so I cut more. When that didn't help either, I cut even more, every time the app started.
 
-After that I measured the largest value in every text column with `MAX(length(CAST(col AS BLOB)))`. The cast is needed because a plain length check stops at a hidden zero byte. The largest value was under 8 KB.
+Only then did I measure how big things really were. The largest was tiny. There had never been anything to cut. I'd been trimming a hedge that wasn't there.
 
-## Second theory: reading during a write
+## Theory number two
 
-I attached a query callback, which logs each SQL statement as it runs. Right before the window was resized there was a plain `SELECT * FROM messages`.
+Next I thought that the app might be reading and writing at the same time and tripping over itself. So I made them take turns. I tried it 15 times and it opened 15 times. Before that it had been 6 out of 10.
 
-The database ran in WAL mode, short for write-ahead logging, where one part of the app can read while another writes. I thought that a write had changed data while the window was being filled.
+I was very relieved, and I wrote it all down for the next time.
 
-In commit 38ddeaa, the same day, I switched the journal mode to TRUNCATE, so reads and writes take turns, and moved all queries to one thread. The size limits stayed in. After that 15 of 15 cold starts worked, up from 6 of 10, although the app waits more often under load.
+## The next time
 
-Nine days later I found that the trim slowed down every launch. It checked each text column in its own pass, and each pass decrypted the table again, up to fifteen times. It now checks all columns in one pass.
+In October it came back, with everyone neatly taking turns. My second theory had made the problem rarer and hadn't touched the cause. The fault was in a piece of software from somebody else that I was using, and there was a newer version of it that didn't have the fault. I updated it and the crash was gone.
 
-## The note in the code
+And there was a bill for theory number one. All that cutting was still happening each time the app started, and it had been slowing everyone down.
 
-I left a comment for the next time: if this crash returns, look at concurrency and WAL, because row size has been ruled out.
-
-The part about row size was correct. In October the crash came back with WAL off and all queries on one thread. The cause was a defect in SQLCipher 4.7.1, and upgrading the library fixed it.
+I've thought about what I'd do differently. The measuring took a few minutes. If I'd done it before the fixing, I'd have saved myself a whole theory. "It would make sense" isn't the same as "I looked", and I still have to remind myself, usually when I'm in a hurry.

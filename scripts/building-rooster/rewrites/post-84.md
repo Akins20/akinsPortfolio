@@ -1,28 +1,26 @@
-Title: Two GitHub accounts on one Windows laptop
-Hook: Personal pushes went out under my work account because Git stores one HTTPS login per host. SSH remotes with an alias per account fixed it.
+Title: My own work was signed with the wrong name
+Hook: I had one laptop and two accounts. For a while the things I made in my own time went out under my work name.
 
-I use two GitHub accounts on one Windows laptop, a personal one and one for my job. Pushes to my personal repositories were going out under the work account. Other pushes never ran because PowerShell rejected chained commands.
+Programmers keep their work in an online library, and each thing you put there has your name on it. I've got two accounts, one for my job and one for my own projects, and I used both on the same laptop.
 
-## One login for all of github.com
+One day I tried to add something to a private project of mine and was told that it didn't exist. I was looking right at it.
 
-Git can talk to GitHub over HTTPS, with a stored username and token, or over SSH, with a pair of keys.
+## One key for the whole building
 
-I had set up SSH with an alias for each account. An alias is a second name for github.com in SSH's settings, with its own key.
+My laptop had remembered one password for that library, and it was the one for work. So whenever I put something away, it went in under my work name. For my public projects that went through without a word. For the private one, the library said "not found", which is its polite way of saying that you're not on the list.
 
-Some of my personal repositories had HTTPS remotes, and SSH aliases do not apply to those. Git's credential helper handled them. Mine was set to `store` for the entire machine, which keeps one login per host, and the one for github.com was my work account.
+It's actually clever of them. If it said "you're not allowed in there", you'd know that there's something in there.
 
-Pushing to one private repository failed with "Repository not found". It existed, and the work account had no access to it. GitHub says "not found" in that case so that it does not reveal private projects.
+I'd set up separate keys for the two accounts a while before. I'd just never told all my projects to use them. So I went through my own projects, one by one, and gave each of them the right key. There's a way to ask "who do you think I am?" before you put anything away, and I use that now.
 
-## The change
+## Nothing happened, and it said so
 
-I switched each personal repository to SSH with `git remote set-url origin git@<personal-alias>:<owner>/<repo>.git`. `ssh -T` with the alias shows which account GitHub recognises, and after that check the rejected commits went through under the right name.
+I found a second problem on the same laptop. I'd typed two instructions in one line: go to this folder, and then send my work off. On most computers that's fine. This one didn't understand the bit in the middle, so it did neither.
 
-I set the SSH remote on a new personal repository before the first push, and leave the work repositories on HTTPS.
+It did tell me, in small red letters, and I didn't look, because I was already on to the next thing. So at least once I thought that my work was safely stored, and it had never left my desk.
 
-## Pushes that never ran
+## What stays with me
 
-The terminal on that laptop is Windows PowerShell 5.1, which does not support `&&`. I had typed lines such as `cd X && git push`. PowerShell reads the entire line first, cannot parse it, and runs none of it, not even the `cd`. It prints an error, which is easy to miss, and at least one push I thought was done had never started.
+It's a small thing, whose name is on what. But if you ever hand a project over to somebody, or have to show what's yours, you'll want it to be right. It's much easier to set it up on the first day.
 
-In that shell I use `;` or separate lines, and I look for an error first when a command seems to have done nothing.
-
-GitHub's command-line tool is signed in to one of the two accounts. For the other account I use the browser when a check has to run again.
+And I read the small red letters now.

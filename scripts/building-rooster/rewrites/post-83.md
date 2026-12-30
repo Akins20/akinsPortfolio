@@ -1,30 +1,26 @@
-Title: Full-screen Compose dialogs and the gesture bar
-Hook: Buttons in my dialogs were under the gesture bar while all insets read zero. The dialog's window had to be told to cover the full screen.
+Title: Buttons hiding behind the edge of the screen
+Hook: You could see a photo in full, but half of the Save button was underneath the phone's own bar. I'd fixed that before, without knowing why it worked.
 
-On 13 October, on an emulator with Android 16, the controls in three of Rooster's full-screen viewers were too low. The gesture bar covered part of the video player's seek bar, the photo viewer's save and share buttons, and the controls for cropping a profile photo. The code that adds space for the bar was running and reported a height of zero.
+At the bottom of a modern phone there's a thin line that you swipe to go home. Apps are supposed to leave some space there. In October I noticed that three of my screens didn't. When you looked at a photo, a video or your new profile picture, the buttons at the bottom were partly underneath it.
 
-## The first fix, 31 July
+I'd been here before. In July one of them had the same problem, and I'd simply pushed the buttons up a bit. That worked, so I moved on. I never found out what was wrong.
 
-The photo cropper had this problem before. I had assumed that a dialog does not receive the main screen's insets, the sizes of the areas covered by system bars. I set `decorFitsSystemWindows = false` and added at least 40 dp under the buttons. That fixed the cropper and explained nothing about the cause.
+## Asking properly
 
-## Measuring the window
+This time I wanted to know. My app did ask the phone how much space to leave. The answer was: none.
 
-This time I used `adb shell dumpsys window windows`, which lists every window with its size, and `uiautomator dump`, which gives the position of every element.
+I couldn't believe it, so I measured. And the phone was telling the truth, in its way. It had put my photo screen in a slightly smaller frame that stopped above the bar. Inside that frame no extra space was needed. But my app thought it had the whole screen and drew right down to the bottom, out of the frame.
 
-The dialog's window still had `fitTypes=STATUS_BARS NAVIGATION_BARS`, which keeps it between the bars. It reached from pixel 63 to 2,337. Compose laid out its content for the full height of 2,399, so the content ran past the bottom of the window by about the height of the navigation bar.
+They were both right, about different things.
 
-The window did not touch the bars, so `navigationBarsPadding()` and `statusBarsPadding()` were both zero.
+## One fix for all
 
-Apps that target Android 15 or later are drawn edge to edge. The rule covers activities only, and `decorFitsSystemWindows = false` does not change the fit types of a dialog's window.
+Now those screens tell the phone at the start: give me everything, I'll look after the edges myself. After that the numbers are right. It's one small piece, and every full-screen picture or video in Rooster uses it. I also made the little clock and battery at the top light, because they were black on black.
 
-## The helper
+## Its cousin
 
-`FullScreenDialogWindow()` is now called first in every full-screen dialog. On Android 11 and later it gets the dialog's window through Compose and sets the fit types to zero. The window then covers the screen and the normal padding works. It also makes the bar icons light, because the viewers are black. The view-once viewer, the media editor and the link video player use it too.
+Three weeks later I found the same kind of thing on other pages. A button in the file section was sitting on that bar, because the page relied on something below it to hold it up, and there was nothing below it.
 
-## Inner pages
+I could have fixed that for the whole app in one go. It would have been less work. But then the wallpaper in your chats would have stopped short, with an ugly strip underneath. So each page takes care of its own.
 
-A similar problem exists in the app's main layout. Material 3's Scaffold calculates the bottom space from the height of its bottom bar. When the navigation bar is hidden, that height is 0 dp, and inner pages get no space at the bottom.
-
-On 3 November the storage line and the New button on the Files page were on top of the gesture bar. The Settings pages had handled this themselves, and the Workspace pages had not. The part that hosts the Workspace pages now adds the height of the navigation bar for all of them. The Add contact button got the same change.
-
-Adding the space in the main layout would have been simpler. It would also have cut off a chat's wallpaper above the gesture bar, where it should continue under the message box. So each inner page adds the space, with a helper that does not add it twice.
+When something works and I don't know why, I try to stay a bit uncomfortable about it now. In July I was just glad that it was gone, and it had only gone round the corner.

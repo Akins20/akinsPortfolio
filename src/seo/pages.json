@@ -64,136 +64,136 @@
   "description": "LettsTV has a small team and a lot of news. I built them AI helpers that find, write and check stories, and a person still decides on the delicate ones."
  },
  "/blog/building-rooster/a-30-second-storage-restart-that-silently-destroyed-every-queued": {
-  "title": "Moving uploads to object storage without losing videos",
-  "description": "A 30-second storage restart would have deleted every queued video. The worker now separates a missing file from storage it cannot reach."
+  "title": "What happens to your video if my storage takes a nap",
+  "description": "I moved everybody’s photos and videos into a proper storage system. Then I pulled the plug on it to see what would happen."
  },
  "/blog/building-rooster/a-64-kb-scam-classifier-and-the-honesty-of-its-numbers": {
-  "title": "A 64 KB scam classifier that runs on the phone",
-  "description": "The classifier catches 52 percent of the Nigerian scam texts I wrote for testing, with one false alarm in 5,062 normal messages. Rules catch the rest."
+  "title": "Spotting a scam without reading your messages",
+  "description": "“I sent you money by mistake, please send it back.” Rooster now warns you about messages like that, and I still can’t see any of them."
  },
  "/blog/building-rooster/a-cheap-tier-1-provider-in-front-of-gemini-and-the-forced-call": {
-  "title": "Sending plain-text AI requests to a cheaper provider",
-  "description": "My server translates simple requests for a cheaper AI provider and falls back to Gemini. A review found requests that failed without any sign."
+  "title": "Sending the easy questions to a cheaper AI",
+  "description": "Suggesting a reply to “are you coming?” doesn’t need the most expensive AI there is. So I found a cheaper one and kept the good one behind it, just in case."
  },
  "/blog/building-rooster/a-deploy-script-that-silently-shipped-nothing-and-dropped-every": {
-  "title": "Three deploys that reported success and changed nothing",
-  "description": "Three times my deploy script shipped the wrong program or an old build. I now confirm each deploy by its behaviour or its build fingerprint."
+  "title": "Three times I fixed something and nothing changed",
+  "description": "“Update successful”, it said. The problem was still there. That has happened to me three times, for three different reasons."
  },
  "/blog/building-rooster/a-deterministic-for-you-feed-and-the-14-bugs-an-adversarial": {
   "title": "How Rooster decides what to show you first",
   "description": "The feed looks at what you watch, like and skip, and it can tell you why you’re seeing a post. I also tried to break it on purpose and found 14 problems."
  },
  "/blog/building-rooster/a-moderation-gate-that-fails-open-because-the-ai-credits-ran-out": {
-  "title": "Content checks for public statuses when the AI is down",
-  "description": "When the AI check cannot run, a public status goes up as pending, stays off the website and is checked again every five minutes."
+  "title": "Checking what gets shown to strangers",
+  "description": "In Rooster you can share your day with your friends or with everybody. The second one needs somebody at the door."
  },
  "/blog/building-rooster/a-production-deadlock-where-health-stayed-green-while-the-app": {
-  "title": "A database deadlock the health check did not report",
-  "description": "One open transaction blocked every request while /health answered normally. I added rollbacks to 52 transactions and a watchdog that restarts the server."
+  "title": "Everything was fine, except that nobody could send a message",
+  "description": "My server said it was healthy. Meanwhile a short video took four minutes and then gave up."
  },
  "/blog/building-rooster/a-read-only-broadcast-account-and-a-blog-that-releases-itself": {
-  "title": "A read-only official account and a self-publishing blog",
-  "description": "Rooster’s official chat has one member, and everyone else can only read. A timer publishes each blog post after its announcement is sent."
+  "title": "How I tell everybody something at once",
+  "description": "Rooster has an official account that sends out news. I try very hard to make sure it doesn’t send the wrong thing to everybody."
  },
  "/blog/building-rooster/approve-from-your-old-device-but-it-was-the-only-phone": {
-  "title": "Getting back in after a reinstall on your only phone",
-  "description": "After a reinstall, Rooster asked me to approve the phone from the one I had just wiped. The server now recognises the same phone and releases lost keys."
+  "title": "My phone asked my phone for permission",
+  "description": "I reinstalled Rooster and it told me to approve the new phone from my old one. They were the same phone."
  },
  "/blog/building-rooster/budget-the-whole-working-context-in-tokens-not-characters": {
-  "title": "Counting AI context limits in tokens",
-  "description": "My AI limits counted characters on chat history only and missed tools and prompts. Token budgets fixed the cap, then broke prompt caching."
+  "title": "Giving my AI a budget for every answer",
+  "description": "The longer you talk to an AI, the more each answer costs. I put a ceiling on that, and then found out that my ceiling was costing me money."
  },
  "/blog/building-rooster/build-the-whole-backend-first": {
-  "title": "Building and testing the backend before any UI",
-  "description": "After an earlier project broke on half-built server code, I built and tested Rooster’s social and organisation backends end to end before any UI."
+  "title": "Why I build the part you can’t see first",
+  "description": "A project can look finished and be broken underneath. I learned that on an earlier job, and now I do things in a different order."
  },
  "/blog/building-rooster/building-an-investor-pitch-and-learning-what-makes-investors": {
-  "title": "What I changed in my pitch deck after feedback",
-  "description": "The first version listed code, tests and frameworks. The new one starts with users, daily use and AI cost, and marks every target as a target."
+  "title": "I wrote a pitch about myself by mistake",
+  "description": "My first deck for investors was full of how hard I’d worked. That isn’t what they want to know."
  },
  "/blog/building-rooster/call-waiting-without-ending-both-calls-when-you-switch": {
-  "title": "Why switching to a waiting call ended both calls",
-  "description": "The old call was still letting go of the microphone while the new one started. The new call now waits up to 3 seconds for that to finish."
+  "title": "What happens when somebody calls while you’re on a call",
+  "description": "Rooster used to turn the second caller away and tell neither of you. Fixing that was easy. Switching between the two calls was not."
  },
  "/blog/building-rooster/compiles-clean-tests-green-dead-on-launch-a-kotlin-init-order": {
-  "title": "A Kotlin init block that crashed the app on launch",
-  "description": "An init block read a property declared further down, so it was still null. The compiler and tests missed it, and only opening the app caught it."
+  "title": "The app didn’t open for nine minutes, and it was my fault",
+  "description": "At 8:42 I added a small new feature to Rooster, and after that the app didn’t open any more. By 8:51 it did."
  },
  "/blog/building-rooster/cost-discipline-at-the-scale-of-cents-paid-tests-gated-on": {
-  "title": "Why some AI features shipped without a paid test",
-  "description": "One full run of my AI tests costs about $2.30, and the whole app has $5 a day. I decide on each paid test and write down what went out untested."
+  "title": "A full test of my AI costs $2.30, so I don’t do it often",
+  "description": "Big companies test their AI all day long. I pay for mine myself, so every test has to earn its place."
  },
  "/blog/building-rooster/costing-an-ai-that-bills-you-for-the-whole-conversation-on-every": {
-  "title": "What a voice call with Gemini Live costs per minute",
-  "description": "The first minute cost about 2.4 cents and the tenth 13 to 14, because every answer bills the conversation again. I set limits on the server."
+  "title": "A ten-minute call with my AI costs about a dollar",
+  "description": "The first minute of talking to the AI cost me two cents. The tenth cost thirteen. I needed to know why before I let anybody else call it."
  },
  "/blog/building-rooster/daybreak-a-flat-redesign-where-each-colour-has-exactly-one-job": {
-  "title": "Daybreak, the design system behind Rooster",
-  "description": "In August I gave each colour in Rooster one meaning and replaced filled icons and cards with outlines and space. The rules are still in use."
+  "title": "Every colour in Rooster means one thing",
+  "description": "I’d designed the whole app in the dark. In August I finally turned the lights on, and had to start again."
  },
  "/blog/building-rooster/deleting-abandoned-organisations-with-a-30-day-clock-that-starts": {
-  "title": "Deleting organisations that have no owner left",
-  "description": "Rooster now deletes an ownerless organisation 30 days after the server first notices it. Seven old test workspaces are due on 13 January 2027."
+  "title": "What to do with a company that nobody runs any more",
+  "description": "Seven workspaces in Rooster had no owner and no members. Deleting them sounds easy, and I took my time anyway."
  },
  "/blog/building-rooster/edge-to-edge-and-the-keyboard-that-pushed-the-input-off-the-top": {
-  "title": "Edge-to-edge and the keyboard in Jetpack Compose",
-  "description": "The chat input jumped to the top of the screen because the window and the padding both moved it. adjustResize and one inset fixed it."
+  "title": "The message box that flew to the top of the screen",
+  "description": "A friend tried Rooster, tapped to write something, and the box shot up and stayed there. It was being pushed twice."
  },
  "/blog/building-rooster/eight-of-ten-people-could-not-say-what-my-app-was": {
-  "title": "Eight of ten testers could not say what my app was",
-  "description": "Rooster’s first run was only account setup. I chose one message, social plus chat, and added three welcome slides before the sign-up form."
+  "title": "Eight out of ten people couldn’t say what my app was",
+  "description": "I gave Rooster to ten new people. They signed up, tried it, and then I asked them what it was. Eight didn’t know."
  },
  "/blog/building-rooster/encrypt-once-fan-out-the-key-and-the-group-forgery-that-sank": {
-  "title": "Scaling encrypted groups with content-key fan-out",
-  "description": "Copying every group message per phone capped groups at 50 devices. Content-key fan-out raised the cap to 250 after reviews caught a forgery."
+  "title": "How group chats got from 50 phones to 250",
+  "description": "My first private group chats stopped at 50 phones, because every message was copied once per phone. Now it’s sent once, and each phone just gets a small key."
  },
  "/blog/building-rooster/feature-flags-you-flip-from-the-box-in-ten-seconds": {
-  "title": "Server-side feature flags that work in ten seconds",
-  "description": "An audit showed that most of my switches only hid a button in the app. Now the server refuses the request when a feature is switched off."
+  "title": "A switch for everything that costs me money",
+  "description": "Some features in Rooster cost me a little each time you use them. I wanted to be able to turn any of them off in seconds, and found out I’d only painted the switches on the wall."
  },
  "/blog/building-rooster/features-built-then-deleted-the-same-day-on-principle": {
-  "title": "Why Rooster does not check what people write",
-  "description": "I removed a prompt about hurtful comments 25 minutes after adding it and cancelled an image blur. Scam warnings are the only check left."
+  "title": "The politeness feature lasted 25 minutes",
+  "description": "I built something that asked people if they really wanted to post an unkind comment. Then I thought about who’d be reading it."
  },
  "/blog/building-rooster/fifteen-defects-in-my-own-mesh-diff-the-review-that-caught-a-hot": {
-  "title": "What a review found in my group-call code",
-  "description": "Group calls could leave your microphone on after everyone had left, and two people calling at once could stop the server. Both were fixed before release."
+  "title": "The group call that could keep your microphone on",
+  "description": "I had my group calls checked before anyone used them. They found 11 real problems, and one would have left you talking to nobody with your microphone on."
  },
  "/blog/building-rooster/from-a-gemini-chatbot-to-a-shipped-app-in-five-months": {
   "title": "How a small chatbot became a messaging app",
   "description": "Rooster began in July 2026 as a little app that answered questions. By late October it was a messaging app on Google Play. This is how that happened."
  },
  "/blog/building-rooster/full-screen-dialogs-that-hid-buttons-under-the-gesture-bar": {
-  "title": "Full-screen Compose dialogs and the gesture bar",
-  "description": "Buttons in my dialogs were under the gesture bar while all insets read zero. The dialog’s window had to be told to cover the full screen."
+  "title": "Buttons hiding behind the edge of the screen",
+  "description": "You could see a photo in full, but half of the Save button was underneath the phone’s own bar. I’d fixed that before, without knowing why it worked."
  },
  "/blog/building-rooster/gemini-4-hydrogen-a-real-speed-win-whose-money-case-is-in-the": {
-  "title": "Gemini 4 Hydrogen compared with 3.8 Flash",
-  "description": "Hydrogen was a third faster and just as accurate. Fresh input cost twice as much, so the Assistant went back to Flash after 13 days."
+  "title": "I switched to a faster AI and switched back after 13 days",
+  "description": "The new model was a third quicker and got everything right. It also cost 76 percent more, and I’m the one who pays."
  },
  "/blog/building-rooster/giving-the-ai-a-life-for-under-a-cent-a-day": {
-  "title": "Giving Rooster AI a day of its own on a small budget",
-  "description": "Once a day Rooster AI searches the news and writes a diary, for under a cent in tokens. The first model made the news up, so I changed it."
+  "title": "I gave my AI a day of its own",
+  "description": "Once a day Rooster’s AI goes out, reads the news and writes a diary. The first thing it did was make the news up."
  },
  "/blog/building-rooster/honestly-end-to-end-signing-sdps-so-a-compromised-server-cant": {
-  "title": "Signing call setup so my server cannot listen in",
-  "description": "Calls were always encrypted, but my server passed on the setup details unchecked and could have changed them. Each phone now signs them."
+  "title": "How your phone knows nobody is listening in",
+  "description": "Calls in Rooster were always scrambled. But could I swear that my own server wasn’t sitting in the middle? Until November I couldn’t."
  },
  "/blog/building-rooster/i-built-a-tool-to-critique-my-own-ui": {
-  "title": "A command-line tool that reviews my UI with AI",
-  "description": "The UI critic takes screenshots of the app, asks a vision model for faults and measures touch targets and contrast. It is open source on npm."
+  "title": "I built a critic because nobody checks my work",
+  "description": "I work alone, so there’s no colleague to say “that button’s too small”. So I made one."
  },
  "/blog/building-rooster/living-inside-googles-spending-caps-the-key-pool-and-the-402": {
-  "title": "What happened when my Gemini key hit its spending cap",
-  "description": "On 23 October my Gemini key hit its monthly cap and stopped every AI feature. I built a key pool, handled 402 errors and later removed the free backup."
+  "title": "The day all the AI in Rooster stopped",
+  "description": "I’d set a spending limit with Google so that I couldn’t go broke by accident. It worked. Then every AI feature in the app went quiet at once."
  },
  "/blog/building-rooster/load-tested-to-the-breaking-point-and-the-limit-is-one-sqlite": {
-  "title": "How many users one SQLite chat server can hold",
-  "description": "The limit was about 420 messages a second. SQLite allows one writer, and memory and connections had room left at 15,000 open sockets."
+  "title": "How many people can my small server handle?",
+  "description": "I had 15,000 pretend people use Rooster at the same time. The server was fine. My own computer gave up first."
  },
  "/blog/building-rooster/making-workspace-a-second-whole-app-mode-a-discord-style-rail": {
-  "title": "Designing Workspace as a second mode of the app",
-  "description": "I scored five ways into Workspace with a prototype and chose a key in the bottom bar. It has been on for every Rooster user since 1 December."
+  "title": "Keeping work and friends apart in one app",
+  "description": "I wanted people to use Rooster for work without feeling that their boss was sitting in their family chat."
  },
  "/blog/building-rooster/model-a-versus-model-b-and-why-i-refused-to-automate-other": {
   "title": "Why my assistant stays out of your other apps",
@@ -204,96 +204,96 @@
   "description": "I reset a test phone and my own app refused to let the other one write to it. New phones are normal, so Rooster now mentions it and carries on."
  },
  "/blog/building-rooster/no-new-stickers-no-difference-in-the-emoji-because-the-font-was": {
-  "title": "Shipping emoji and stickers as signed asset packs",
-  "description": "Rooster downloads its 16.3 MB emoji font and stickers after install. Three faults had to be fixed before they showed up on a phone."
+  "title": "Three thousand emoji and three ways to get them wrong",
+  "description": "I wanted Rooster to have better looking emoji. The first version showed nothing but eyes and mouths."
  },
  "/blog/building-rooster/on-a-single-connection-db-every-slow-query-is-an-outage-for": {
-  "title": "Finding slow queries in a single-connection SQLite app",
-  "description": "One slow query blocks every user when the server has one database connection. I removed N+1 queries and a full-table search in Rooster 1.83.0."
+  "title": "Finding out why the app felt slow",
+  "description": "Each time you opened Rooster, it asked its filing cabinet far too many questions. I spent a morning teaching it to ask fewer."
  },
  "/blog/building-rooster/on-device-intelligence-for-the-phones-the-flagships-forgot": {
-  "title": "On-device features for phones with 2 to 4 GB of RAM",
-  "description": "Scam warnings, quick replies and smart downloads in Rooster run on the phone. The first wave had to add less than 500 KB to the app."
+  "title": "Making an ordinary phone a little bit clever",
+  "description": "I wanted Rooster to learn from you without sending anything you write to anybody. So the learning had to fit on a normal phone."
  },
  "/blog/building-rooster/one-mistyped-digit-locked-real-users-out-for-good": {
-  "title": "How an age check locked people out of their accounts",
-  "description": "Two correct rules together locked out anyone who mistyped their birth year. Showing the year already on file and asking for the month fixed it."
+  "title": "I locked myself out of my own app",
+  "description": "I added a question about your age, tried it with my own account and couldn’t get back in."
  },
  "/blog/building-rooster/one-orchestrator-many-apps": {
-  "title": "One AI tool orchestrator shared across mini-apps",
-  "description": "One loop and one tool registry run Rooster’s tasks, browser and layout tools. In December they moved into code shared with the iPhone app."
+  "title": "One brain for the whole app",
+  "description": "Rooster’s assistant works in your tasks, your browser, your chats and your calls. It’s the same one everywhere, and that saved me a huge amount of work."
  },
  "/blog/building-rooster/open-the-feed-on-whats-new-when-a-single-like-outweighed-all-of": {
-  "title": "Opening the Feed on the newest unseen post",
-  "description": "The Feed opened on an old post because the app kept its last list and the server ranked one like above freshness. Both were fixed in December."
+  "title": "Making the new posts dot tell the truth",
+  "description": "There’s a little dot in Rooster that means there are new posts. People tapped it and got the post they’d already seen."
  },
  "/blog/building-rooster/picking-a-stack-i-could-run-alone": {
-  "title": "Picking a stack I could run alone",
-  "description": "Rooster uses native Kotlin, a Go binary, SQLite for chat and Postgres for social. The first bottlenecks were a file lock and unclosed transactions."
+  "title": "How I kept the app simple enough for one person",
+  "description": "I’m the only one who gets up when Rooster breaks. That decided nearly everything about how I built it."
  },
  "/blog/building-rooster/plaintext-media-was-riding-googles-backup-off-the-phone": {
-  "title": "Stopping Android Auto Backup from leaking chat media",
-  "description": "Moving chat media out of cache on 23 November exposed it to Android Auto Backup. Both rule files now list what may leave, and a test checks them."
+  "title": "Why private photos ended up in phone backups for two weeks",
+  "description": "Android quietly copies your apps to your Google account. For two weeks that included photos from private chats in Rooster, because of a list I’d written months before."
  },
  "/blog/building-rooster/porting-228k-lines-of-kotlin-to-iphone-without-a-mac": {
-  "title": "Starting the iPhone port with Kotlin Multiplatform",
-  "description": "My 4 December plan allowed 5 to 6 months for a first version. The main shared code compiled for iPhone one day later."
+  "title": "Bringing Rooster to the iPhone without a second app",
+  "description": "People kept their Android app and noticed nothing. Underneath, I was moving it piece by piece to a place where an iPhone could use it as well."
  },
  "/blog/building-rooster/rated-3-out-of-10-the-day-play-approved-me": {
-  "title": "Rebuilding Rooster’s chat screen before open testing",
-  "description": "I gave the chat screen 3 out of 10 next to WhatsApp. Version 1.86.0 got a new composer, emoji panel, photo editor and list behaviour."
+  "title": "I gave my own app 3 out of 10",
+  "description": "Google had said yes and Rooster was about to open to more people. I put it next to WhatsApp and Telegram, and I didn’t like what I saw."
  },
  "/blog/building-rooster/reinstall-and-your-whole-history-reads-cant-be-read-on-this": {
-  "title": "Encrypted chat backups that survive a reinstall",
-  "description": "A reinstall made every old message in Rooster unreadable. I built encrypted backups the same day and later moved them to a stronger key."
+  "title": "The day I deleted my own chats",
+  "description": "I uninstalled Rooster from my phone, put it back and every message was gone. That same day I built the first backup."
  },
  "/blog/building-rooster/ringing-a-phone-whose-app-is-dead-android-wont-let-a-call-start": {
-  "title": "Ringing an Android phone when the app is closed",
-  "description": "Android blocks starting a microphone from the background. Rooster’s call notification opens the app first and accepts the call from there."
+  "title": "Making the phone ring when the app is closed",
+  "description": "On the first day of calls, you could only be reached if you already had Rooster open. Ringing a phone that’s asleep took some persuading."
  },
  "/blog/building-rooster/saying-no-to-just-run-several-copies-for-zero-downtime-deploys": {
-  "title": "Why I did not run several copies of my chat server",
-  "description": "Each copy kept its own list of connected phones, so a second one would have lost messages. I made single restarts safer and shorter instead."
+  "title": "Why I didn’t buy more servers",
+  "description": "I had a plan to run several copies of Rooster side by side. One morning of looking into it, and I dropped the plan."
  },
  "/blog/building-rooster/scout-and-cadence-a-cited-research-agent-and-the-axis-of-time": {
-  "title": "The two retired apps behind Rooster’s sync and scheduler",
-  "description": "I retired Scout and folded Cadence into Tasks on 20 October. Their sync layer, server scheduler and browser tools still power Rooster."
+  "title": "Two small apps I retired, and what I kept from them",
+  "description": "Rooster used to have a research helper called Scout and a scheduler called Cadence. Both are gone, and the best parts of them are still running."
  },
  "/blog/building-rooster/seven-markets-and-the-one-ai-clause-that-made-the-whole-app-18": {
-  "title": "Launching in seven countries and why Rooster is 18+",
-  "description": "Google’s Gemini terms bar apps likely to be used by people under 18. That set the minimum age for the app in every market."
+  "title": "Choosing where in the world to open",
+  "description": "I could have offered Rooster in every country with one click. I chose seven, and read a lot of small print first."
  },
  "/blog/building-rooster/shipping-a-social-backend-phase-by-phase-with-an-adversarial": {
-  "title": "Security reviews for a social backend, phase by phase",
-  "description": "I built the server for Rooster’s social side in nine phases and reviewed each before the next. Most faults found were ways to overload it."
+  "title": "Nine reviews in one day",
+  "description": "I built the server for Rooster’s social side in about a day. After each step, I had somebody try to ruin it."
  },
  "/blog/building-rooster/shipping-an-os-mode-then-admitting-it-just-repeated-the-chat": {
-  "title": "Why I paused the OS-style home screen in Rooster",
-  "description": "Space was a home screen with widgets, windows and an Ask bar. It was off by default and mostly repeated the chat list, so I paused it on 2 December."
+  "title": "The home screen hardly anyone would find",
+  "description": "I built Rooster its own home screen, with little widgets and floating windows. I loved it. Then I took an honest look and put it away."
  },
  "/blog/building-rooster/six-characters-argon2-and-the-security-questions-i-refused": {
-  "title": "How account recovery works without a server key",
-  "description": "You get back into Rooster from another phone or with a recovery phrase. I decided against security questions, server-held keys and Block Store."
+  "title": "How you get back in when your phone is gone",
+  "description": "Your phone falls in the water, and I can’t open your account for you. This is how Rooster lets you back in without giving me a key."
  },
  "/blog/building-rooster/the-agpl-problem-hiding-in-the-encryption-library": {
-  "title": "Replacing libsignal because of its licence",
-  "description": "Rooster is closed source and libsignal is under the AGPL. I replaced it with vodozemac, and version 1.98.0 went out the next day."
+  "title": "Two days to replace the lock on every chat",
+  "description": "While writing a thank-you page for the free software in Rooster, I found one part whose terms didn’t suit my app. It happened to be the lock."
  },
  "/blog/building-rooster/the-ai-that-answered-when-nobody-asked-it-and-the-guest-only-one": {
-  "title": "Why the AI guest missed calls and spoke uninvited",
-  "description": "For two weeks the AI could not join a call. Later a second person could not hear it, and it answered when nobody had asked."
+  "title": "For two weeks my AI missed every call",
+  "description": "There was a button to bring the AI into a phone call. People pressed it, and it never came. I didn’t notice for two weeks."
  },
  "/blog/building-rooster/the-app-that-just-closed-a-hang-up-crash-with-no-stack-trace": {
-  "title": "Why hanging up a call closed the app",
-  "description": "Ending a call made my own code call itself until Android stopped the app. Answering a video call failed because of a missing camera permission."
+  "title": "Hanging up a call used to close the whole app",
+  "description": "My first real call in Rooster went well until somebody hung up. Then the app vanished, every single time."
  },
  "/blog/building-rooster/the-app-told-the-user-the-servers-address": {
-  "title": "Keeping raw error text away from users",
-  "description": "A Workspace screen printed the name of my server when the network failed. All failure messages now pass one filter that allows plain sentences."
+  "title": "Error messages that a person can read",
+  "description": "With a bad connection, Rooster showed people a line of computer language with my server’s address in it. Nobody should ever have to see that."
  },
  "/blog/building-rooster/the-budget-alerts-that-arrived-out-of-order": {
-  "title": "Keeping budget alerts in order with one goroutine",
-  "description": "My AI budget alerts for 80 and 100 percent could arrive in the wrong order. A queue with one sender fixed it the same afternoon."
+  "title": "My spending alerts could arrive in the wrong order",
+  "description": "I set up two alerts for my AI spending, one at 80 percent and one at 100. They could arrive the wrong way round."
  },
  "/blog/building-rooster/the-bug-wasnt-in-the-crypto-it-was-in-the-device-lifecycle": {
   "title": "Messages nobody could open, and how I fixed them",
@@ -304,104 +304,104 @@
   "description": "With 3,000 people online, sending a message got painfully slow. The cause was a careless habit in my own code, and fixing it made sending about 840 times faster."
  },
  "/blog/building-rooster/the-chat-background-that-still-looked-dusty": {
-  "title": "Why chats looked dusty only on phones with old settings",
-  "description": "Old patterns and colour washes were saved on users’ phones, so a new install looked clean. Three one-time migrations removed them."
+  "title": "Why some chats looked dirty and mine didn’t",
+  "description": "A tester said the chats looked dirty. On my screen they were perfectly clean. We were both right."
  },
  "/blog/building-rooster/the-crash-my-telemetry-couldnt-see": {
   "title": "The app kept crashing and my reports said it was fine",
   "description": "Testers told me Rooster crashed all the time. My own dashboard had counted three crashes. The testers were right, and it took me two months to find the cause."
  },
  "/blog/building-rooster/the-crash-that-only-happened-when-you-opened-a-chat": {
-  "title": "A VerifyError from too many registers in one composable",
-  "description": "One more state variable pushed Rooster’s chat screen to 259 registers and D8 produced broken code. A script now fails the build at 245."
+  "title": "How one small addition stopped every chat from opening",
+  "description": "I added one small thing to the chat screen, and every chat in Rooster stopped opening. The computer had said that everything was fine."
  },
  "/blog/building-rooster/the-crash-that-wasnt-a-big-row": {
-  "title": "Two wrong explanations for a database crash",
-  "description": "I blamed large rows, then WAL mode, for a crash on launch in August. Measurements ruled out the first. The cause was a SQLCipher bug."
+  "title": "I was wrong twice about the same crash",
+  "description": "Rooster was crashing for testers nearly every time they opened it. I had a theory, and I fixed it, and it was the wrong one. Then I had another."
  },
  "/blog/building-rooster/the-emails-were-sending-fine-the-funnel-was-the-bug": {
-  "title": "Verification emails arrived but people could not sign up",
-  "description": "A resend cancelled the first code, a mistyped address had no way back, and one test phone raised false alarms. All three are fixed."
+  "title": "Four little numbers that people couldn’t get past",
+  "description": "New people signed up for Rooster, got a code by email, and then disappeared. The emails were fine. I was the problem."
  },
  "/blog/building-rooster/the-ghost-device-the-server-could-add-for-free": {
-  "title": "Stopping a malicious server from adding a ghost device",
-  "description": "Hours after 1:1 encryption shipped on 3 August, a review showed a hostile server could add a hidden device. Signed account keys and SQLCipher fixed it."
+  "title": "I tried to break into my own chats",
+  "description": "Hours after I made private chats truly private, I asked what a dishonest server could still do. The answer kept me busy for the rest of the day."
  },
  "/blog/building-rooster/the-ios-push-rabbit-hole-and-a-crash-code-named-0xdead10cc": {
-  "title": "Push notifications on iPhone for an encrypted chat app",
-  "description": "Data-only pushes are delayed or dropped on iPhone. I added APNs, PushKit and an extension that decrypts messages without locking the database."
+  "title": "How a private message shows up on a locked iPhone",
+  "description": "My server can’t read your messages. So how does the iPhone show them to you before you’ve opened the app?"
  },
  "/blog/building-rooster/the-leak-comes-before-the-reach": {
-  "title": "Fixing retention before paying for new users",
-  "description": "At 50 downloads, 2 of the 12 newest accounts were in a chat. I worked on invites and onboarding first and left paid installs for later."
+  "title": "Fifty downloads, and hardly anyone was talking",
+  "description": "Rooster had just passed 50 downloads. Before I tried to get to 500, I looked at what the first 50 were doing."
  },
  "/blog/building-rooster/the-live-server-isnt-in-git-a-deploy-that-shipped-a-commit": {
-  "title": "Making sure every deployed build exists on GitHub",
-  "description": "A rebase after a deploy left my server running a commit GitHub did not have. The deploy script now refuses commits that are not on main."
+  "title": "My live server was running work that only my laptop had",
+  "description": "Every version of my server carries a label, so I can look up exactly what’s running. One day in December I looked one up, and it didn’t exist."
  },
  "/blog/building-rooster/the-meter-was-overcharging-itself-by-about-3x": {
-  "title": "My AI spend meter showed three times the real cost",
-  "description": "The meter charged cached tokens at the full price for 11 days. I noticed it while adding prices for a new model."
+  "title": "My own bill was wrong for eleven days",
+  "description": "I built a meter to keep an eye on what the AI costs me. It said I was spending three times too much, and I believed it."
  },
  "/blog/building-rooster/the-one-emulator-that-kept-dying": {
-  "title": "Booting an Android emulator reliably on a small PC",
-  "description": "Power cuts, Vulkan and old snapshots kept breaking my only emulator. These are the boot options I use now and the fault behind each one."
+  "title": "The pretend phone on my computer",
+  "description": "I test Rooster on a phone that only exists on my screen. It’s been broken by power cuts, gone black, and blamed me for things I hadn’t done."
  },
  "/blog/building-rooster/the-prompt-that-re-billed-itself-on-every-step": {
   "title": "My AI helper was paying full price for everything",
   "description": "A small habit in how Rooster’s assistant worked made it cost almost three times what it should. Fixing it took a morning and 17 cents of testing."
  },
  "/blog/building-rooster/the-recording-that-kept-40-of-the-sound-and-only-a-live-call": {
-  "title": "Call recordings that lost 60 percent of their sound",
-  "description": "Every emulator test passed, and the first real call kept 40 percent of its sound. The audio clock was waiting for the encoder."
+  "title": "Call recording that lost more than half the sound",
+  "description": "Every test passed. Then I recorded a real call, and it had kept 40 percent of what we said."
  },
  "/blog/building-rooster/the-setter-that-did-nothing-decompiling-the-webrtc-jar-to-find": {
-  "title": "Working around a dead audio hook in Android WebRTC",
-  "description": "One WebRTC function that should let me change the microphone sound was never called. The AI’s voice now reaches the other phones through my server."
+  "title": "My AI could hear the call but nobody could hear it",
+  "description": "The part that was meant to carry the AI’s voice into a phone call did nothing at all. I had to find another way in."
  },
  "/blog/building-rooster/the-solo-dev-with-ai-budget-when-agents-and-background-jobs-bite": {
-  "title": "Working with AI agents on a fixed budget",
-  "description": "One round of review agents used 3 million tokens, and the account limit stopped my work twice in four days. I now use agents for large jobs only."
+  "title": "Why I went back to one AI helper",
+  "description": "I build Rooster on my own, with an AI that helps me write the code. For a while I had it hire more AIs, and we got in each other’s way."
  },
  "/blog/building-rooster/three-android-bugs-only-a-real-device-caught-compose-that-never": {
-  "title": "Three Android bugs that only appeared on a device",
-  "description": "A null check broke every photo post, a duplicate key crashed the comments, and a closing sheet cancelled its own follow-up dialog."
+  "title": "Three bugs I only found by using the app",
+  "description": "They’d passed every check. Then I picked up a phone and pressed a button, and nothing happened."
  },
  "/blog/building-rooster/too-many-buttons-and-the-ones-that-were-left-were-too-big": {
-  "title": "Fewer and smaller buttons in Rooster",
-  "description": "A screen in Rooster now has at most one primary button. Other actions moved to icons in the top corner or a More sheet."
+  "title": "One main button per screen",
+  "description": "By November some screens in Rooster had more buttons than a cockpit. I gave myself a rule and spent ten days sticking to it."
  },
  "/blog/building-rooster/tools-on-demand-a-30k-character-prompt-re-sent-on-every-turn": {
-  "title": "Loading an AI assistant’s tools only when needed",
-  "description": "Every request carried about 15,000 tokens of instructions and tool descriptions. The browser, Routines and Social now load when they are used."
+  "title": "My assistant read a small book before every answer",
+  "description": "Before you’d typed a word, Rooster’s AI had already read fifteen thousand little pieces of text. I sent most of that back to the shelf."
  },
  "/blog/building-rooster/turning-workspaces-into-real-organisations-a-permission-engine": {
-  "title": "A permission engine for organisations in Rooster",
-  "description": "Every access check in Workspace goes through one function, decide. A deny beats an allow, and a rule on a team beats one on the organisation."
+  "title": "Who’s allowed to do what in a team",
+  "description": "Rooster has a place for companies and teams. Before I built any of it, I had to answer one question properly: is this person allowed to do this, here?"
  },
  "/blog/building-rooster/two-github-identities-on-one-machine-and-the-pushes-that-went": {
-  "title": "Two GitHub accounts on one Windows laptop",
-  "description": "Personal pushes went out under my work account because Git stores one HTTPS login per host. SSH remotes with an alias per account fixed it."
+  "title": "My own work was signed with the wrong name",
+  "description": "I had one laptop and two accounts. For a while the things I made in my own time went out under my work name."
  },
  "/blog/building-rooster/when-counting-messages-stopped-bounding-the-ai-bill": {
-  "title": "Limiting AI spend by what each reply costs",
-  "description": "One assistant reply can take up to 80 model calls. A spend ledger on the server and lower limits now cap what each account can cost."
+  "title": "What the AI in my app really costs",
+  "description": "For months I had no idea. Then the money ran out, and I started to count."
  },
  "/blog/building-rooster/when-the-website-host-pulled-the-plug-standing-up-a-fallback-on": {
-  "title": "Moving a website to my own server after a host paused it",
-  "description": "My site’s host paused the project on 27 November. I served a static copy from the app’s server and had every page and link back the same day."
+  "title": "The morning my website was switched off",
+  "description": "A billing mix-up at the company that hosted Rooster’s website took it offline. I moved it to my own server the same day."
  },
  "/blog/building-rooster/why-is-there-black-text-in-dark-mode-fix-that-everywhere": {
-  "title": "Fixing dark text on coloured buttons in dark mode",
-  "description": "Dark mode showed near-black text on bright buttons and badges. One new colour tone in the theme made every filled control carry white text."
+  "title": "Why the buttons in dark mode have white writing now",
+  "description": "In dark mode, all the buttons in Rooster had nearly black text on a bright colour. It was readable and it looked wrong, and I’d done it to myself."
  },
  "/blog/building-rooster/work-with-scale-the-retry-button-that-was-too-big-for-the-bubble": {
-  "title": "Sizing retry and progress icons to the control",
-  "description": "A 44dp Retry button covered small voice notes in Rooster. Small bubbles now change the icon inside their own button."
+  "title": "My Retry button was bigger than the message",
+  "description": "When a voice note didn’t send, Rooster gave you a big Retry button. It was so big that you couldn’t see the voice note."
  },
  "/blog/building-rooster/zero-media-on-the-box-the-architecture-line-that-shaped": {
-  "title": "Keeping call audio and video off my server",
-  "description": "My server rings the phones and helps them connect. Sound and video go directly between the phones, or encrypted through a paid relay."
+  "title": "Why your calls don’t pass through my server",
+  "description": "Five months of calls, and my server hasn’t carried a second of anybody’s voice. It keeps your calls private and my bill small."
  },
  "/cv": {
   "title": "CV: Elijah Ogunbiyi, Full-Stack & AI Engineer",

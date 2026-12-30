@@ -1,7 +1,7 @@
 Title: My AI helper was paying full price for everything
 Hook: A small habit in how Rooster's assistant worked made it cost almost three times what it should. Fixing it took a morning and 17 cents of testing.
 
-Once in a while I sit down with coffee and read what the AI has been costing me. On 26 November I went through two weeks of it, and one line stood out. The assistant in Rooster was responsible for about 99 percent of what I paid for reading.
+On 26 November I went through two weeks of what the AI had been costing me, and one line stood out. The assistant in Rooster was responsible for about 99 percent of what I paid for reading.
 
 Yes, reading. An AI like this charges for what it reads as well as for what it writes. Every time you ask something, it reads its instructions, the list of things it can do and your conversation so far, all over again, before it gets to your question.
 
@@ -9,7 +9,7 @@ Yes, reading. An AI like this charges for what it reads as well as for what it w
 
 Google knows most of that is the same every time. If the beginning of a request is identical to the last one, that part costs twenty times less. But it has to be identical. Change one word near the top and everything after it is full price again.
 
-You can guess what I'd done. Near the top of every request I'd put a few lines saying what the assistant was busy with: which step it was on, which apps were open, what time it was. It was useful information, and it was different every single time. I'd added most of it myself two weeks earlier and been rather proud of it.
+You can guess what I'd done. Near the top of every request I'd put a few lines saying what the assistant was busy with: which step it was on, which apps were open, what time it was. It was useful information, and it was different every single time. I'd added part of it myself only two weeks earlier.
 
 {{diagram}}
 

@@ -1,34 +1,32 @@
-Title: Fixing retention before paying for new users
-Hook: At 50 downloads, 2 of the 12 newest accounts were in a chat. I worked on invites and onboarding first and left paid installs for later.
+Title: Fifty downloads, and hardly anyone was talking
+Hook: Rooster had just passed 50 downloads. Before I tried to get to 500, I looked at what the first 50 were doing.
 
-On 5 November Rooster had just passed 50 downloads, and I wanted to plan how to reach more people. First I wrote down where things stood.
+On 5 November Rooster passed 50 downloads. When you build something on your own, fifty strangers feels like a stadium. I wanted more of them, so I sat down to make a plan.
 
-There were 50 accounts, 34 of them from the last 30 days. Of the 12 newest, 2 were in any chat. One pair of users had sent about 94 percent of all messages. Six people had joined two to four weeks earlier, and none of them had opened the app in the past week.
+First I looked at who was there. Of the twelve newest people, two were in a conversation. Six who'd joined a few weeks before hadn't come back at all that week. And nearly all the messages in the whole of Rooster came from two people, who were clearly having a great time.
 
-New people found nobody to talk to and left, and paying for installs would have brought more of the same.
+I put the plan for getting more people to one side.
 
-## The goal
+## An empty room
 
-I set one target: a new person should be in a chat with at least two people they know within 24 hours. Almost nobody reached that.
+Think about what it's like to arrive. You sign up, you open the app, and there's nobody there. You look around for a bit and leave. I'd do the same.
 
-## Invites
+If I'd paid for advertising then, I'd have paid to show more people an empty room.
 
-The day before, on 4 November, I had fixed the invite link. The preview showed your face and an Install button, but after the install the app opened on the general welcome screen. The Play Store can pass a note to an app on first start, called the install referrer. The share pages now put the invite into it, and the welcome screen shows who invited you. After sign-up the app opens the chat with that person and tells them you have joined. This was in version 1.91.0.
+So I set one goal. Within a day of joining, you should be talking to two people you know.
 
-On 5 November I added three things. Sign-up ends with a step called "Bring your people", which shows contacts who already use Rooster and offers invites. It is skipped for people who came through a link. After you post a Status, the app offers invites if you have only a few chats, at most once a week. The Play Store's rating card appears only after something good, such as a call of a minute or more, never during sign-up and at most every four months.
+## Bringing your friends along
 
-## The store listing
+I started with invitations. Until then, if a friend sent you a link, you installed Rooster, and by the time it opened, it had forgotten about your friend. Now it remembers. It shows you who invited you, and when you've signed up, you're in a chat with that person.
 
-The short description began with "Private messaging" and the long one had a paragraph about encryption, although I had decided not to sell the app on that. Neither mentioned Status, invites or sharing from WhatsApp, and the title used 7 of its 30 characters. I rewrote the listing the same day around chat, Status and invites, with a title of 29 characters.
+At the end of signing up it now helps you find people you know. It asks you to rate the app too, but only after something nice has happened, like a good long call, and hardly ever. I can't stand apps that ask you before you've even seen them.
 
-The download was about 70 MB. Google estimates that each additional 6 MB costs about 1 percent of installs. Mobile data in Nigeria became 50 percent more expensive during 2025.
+## Small things that add up
 
-## What I decided not to do
+I also rewrote the page in the app store. It opened with a lecture on privacy and forgot to mention half of what you can do. And I looked at how big the app is. A bigger download means fewer people finish it, and mobile data isn't cheap.
 
-I do not want to present Rooster as a replacement for WhatsApp. 2go, Ayoba, Koo and Hike tried versions of that and did not last. I also ruled out buying installs before people stay, launching in all markets at once, and paying per install. BeReal and Clubhouse grew fast and lost people fast. A/B tests need more traffic than Rooster has, and I also dropped privacy campaigns and a pre-registration page.
+## What I'm not doing
 
-The order is invites and onboarding first, then one real community at a time, then the store listing. A small paid test comes last, priced by how many people still chat after seven days.
+I'm not telling anyone to leave WhatsApp. Others have tried that and most of them are gone. I'm also not buying downloads until people stay.
 
-## After that
-
-The changes from 5 November reached the Play Store on 17 November in version 1.92.0. On 1 December I rewrote the listing again, around staying in touch with people and communities. Two days later I replaced the screenshots, which still showed the old Status screens.
+The plan is one group of friends at a time, a club or a class or a team. It's slow, and I think it's the right way round.

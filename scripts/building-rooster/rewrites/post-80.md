@@ -1,34 +1,30 @@
-Title: Edge-to-edge and the keyboard in Jetpack Compose
-Hook: The chat input jumped to the top of the screen because the window and the padding both moved it. adjustResize and one inset fixed it.
+Title: The message box that flew to the top of the screen
+Hook: A friend tried Rooster, tapped to write something, and the box shot up and stayed there. It was being pushed twice.
 
-In mid-July a friend tested Rooster on a real phone and told me that the chat input "floats all the way to the top and stays there even while typing".
+In July a friend tried Rooster on a real phone. They tapped on the box to write me a message, the keyboard came up, and the box went up with it. It didn't stop where it should have, though. It went all the way to the top of the screen and stayed there while they typed.
 
-## The cause
+I'd never seen it do that.
 
-I had turned on edge-to-edge with `enableEdgeToEdge()`. The app then draws behind the status and navigation bars and has to keep its controls clear of them. Android provides insets for that, the sizes of the areas covered by the bars or the keyboard. In Compose, `Modifier.imePadding()` adds space as high as the keyboard.
+## Two helpful people
 
-I had not set `android:windowSoftInputMode` in the manifest. By default Android moves the entire window up when the keyboard opens. `imePadding()` then moved the input up by the same height again.
+When the keyboard opens, the box has to move out of the way. That's normal. Android offers to do it for you by pushing everything up. My app was doing it as well. So the box was pushed up by one keyboard, and then by another keyboard that wasn't there.
 
-## The fix, 17 July
+It's like two people opening the same door for you from both sides.
 
-The activity now uses `adjustResize`, which stops the window from moving. With edge-to-edge the window does not resize either, so `imePadding()` is the only thing that moves the input.
+I told Android that I'd take care of it myself, and that was the end of the flying box.
 
-Scaffold, the standard Compose layout, gives its content padding for the top and bottom bars. The content now applies it and marks it as used with `consumeWindowInsets`. Without that, there is an empty strip above the keyboard.
+## It came back in other clothes
 
-The bottom bar has its own `imePadding()` and hides the navigation bar while the keyboard is open. It sits beside the content in the Scaffold, so the consumed insets do not reach it.
+I wish it had been that easy. The same problem turned up in a few other places over the next months. Once the box ended up underneath the phone's own buttons, because I'd removed something below it that had been holding it up. Once it was too slow, and the keyboard arrived before it did.
 
-My friend had also reported broken emoji. The emoji were fine, but the panel could not be reached in the broken layout.
+Each time it was the same question: who's in charge of leaving space at the bottom? If the answer is nobody, things disappear under the keyboard. If it's two, they fly.
 
-## The same problem in other places
+So now it's one, everywhere, and it's written down.
 
-Screens with a WebView, an embedded web page, had relied on the moving window and needed their own `imePadding()`.
+## Why I hadn't noticed
 
-On 31 July the chat input was under the system's navigation bar when the keyboard was closed. I had hidden the app's own bottom bar inside chats, which had previously kept the input clear. The input now uses the larger of two insets, the keyboard and the navigation bar.
+My test phone lives on my computer and thinks that it has a real keyboard attached, the kind with a cable. So it only shows a tiny one on the screen, and nothing has to move. Everything looked lovely.
 
-On 2 November the tab bar began to float over the content, and the screen stopped adding space for the keyboard. The chat still expected that space. On 12 November I fixed an input that rose slowly and ended up under the keyboard when switching back from the emoji panel.
+My friend also told me that the emoji were broken. They weren't. They were just behind the box, at the top of the screen, where nobody could reach them.
 
-## Testing on an emulator
-
-With `hw.keyboard` switched on, the emulator assumes a physical keyboard. Gboard then shows only a small floating toolbar and reports an inset of zero, so nothing moves. Switch it off to test this. In late November the floating keyboard also left the sticker panel with no height.
-
-The current setup is `adjustResize` on the activity, one place that consumes the Scaffold's padding, and separate padding for each bottom bar and WebView.
+It's worth a lot to have friends who try things on their own phone and tell you what they see. In two minutes they find what I'd have missed for a month.

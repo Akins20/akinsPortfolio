@@ -1,34 +1,26 @@
-Title: Keeping raw error text away from users
-Hook: A Workspace screen printed the name of my server when the network failed. All failure messages now pass one filter that allows plain sentences.
+Title: Error messages that a person can read
+Hook: With a bad connection, Rooster showed people a line of computer language with my server's address in it. Nobody should ever have to see that.
 
-On 16 November I opened My work, the Workspace screen with your tasks and requests, on a bad connection. It showed the error from Android's networking code, which says that a host could not be resolved and then names it. The host was my backend server.
+On 16 November I opened my list of tasks on a weak signal, and instead of my tasks I got a sentence that began with "Unable to resolve host" and ended with the name of my server.
 
-People should not see that text, even when it is correct.
+It was correct. And it was useless. If you're standing at a bus stop, what are you supposed to do with that?
 
-## It had happened before
+## I'd had it before
 
-On 15 October the Account page had shown "Unable to resolve host" in red, and it stayed there after the connection came back. I gave that page a status line with four states: Up to date, Syncing, Waiting for network, Couldn't sync. I did not look at other screens then.
+I'd fixed the same thing on another screen a month earlier. I just hadn't asked myself whether it could happen anywhere else. This time I looked. Only the chats had been taught to speak properly. The rest of the app repeated whatever the computer said.
 
-In November I did, and found that the messenger was the only part with a filter for errors. Workspace translated the error codes it knew and printed the rest unchanged.
+The hotel Wi-Fi case was the best one. You know how some networks show you a login page first? My sign-in screen received that page, had no idea what to do with it, and showed you the name of a bit of its own machinery.
 
-The sign-in screens had the same gap. On café or hotel Wi-Fi, a login page often answers instead of the server. The app expected data, received a web page, and showed an error with the name of a Java class.
+## One translator
 
-## One filter for all messages
+Now everything goes through one place before it gets to your screen. If you've got no connection, it says so and tells you to try again later. If something else is wrong, you get a normal sentence that was written for that screen.
 
-Every failure message now goes through a file called `ErrorWords`.
+It only lets through what looks like a sentence. I could have made a list of ugly things to block, but I'd always be one behind.
 
-If the request never reached a server, the person sees one sentence: there is no connection, try again when you are back online. If the text is a code, a class name, a web address, JSON or a web page, the screen's own fallback sentence appears. Only text written as a plain sentence is shown as it is.
+I had some fun with it as well. To recognise connection trouble it looks for certain letters, and one of those combinations was "ssl". It works well until you have a friend called Russell. Now it only looks at whole words.
 
-The filter lists what is allowed. A list of forbidden text would miss errors I have not seen yet. The message bar at the bottom runs the same filter again, in case a screen forgets it.
+## My own phone too
 
-To recognise a network failure, the filter looks for certain words, and one of them is "ssl". The message bar also shows people's names, and "Russell" contains those letters. The filter matches each term only as a full word or phrase.
+I'd kept a page with technical details in the version I use myself, thinking it didn't matter because it's only me. In December I took that out as well. If I see something different from everybody else, I won't notice when theirs is bad.
 
-Rooster AI has a separate version. When one of its tools fails, the model needs the error code to decide what to do next. Codes stay in, and network errors become "no connection", because the model often repeats what it reads.
-
-With the network off on the emulator, the Requests screen now says only that there is no connection.
-
-## Debug builds too
-
-I use debug builds on my own phone, and I had thought of anything in them as private. On 1 December I removed the debug sheet that listed diagnostics, because I use that phone as a normal user too. Help shows the normal version number. The internal build number appears only in the draft of a support email.
-
-This makes some bugs harder to find on my own device. Before I merge a branch, I search it for code that passes an error's raw message to the screen.
+It makes my work a bit harder sometimes. But if you're telling somebody that something went wrong, they've already had a bad moment. The least you can do is say it in their language.

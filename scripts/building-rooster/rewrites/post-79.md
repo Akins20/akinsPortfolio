@@ -1,42 +1,26 @@
-Title: Booting an Android emulator reliably on a small PC
-Hook: Power cuts, Vulkan and old snapshots kept breaking my only emulator. These are the boot options I use now and the fault behind each one.
+Title: The pretend phone on my computer
+Hook: I test Rooster on a phone that only exists on my screen. It's been broken by power cuts, gone black, and blamed me for things I hadn't done.
 
-My Windows computer could run one Android emulator at a time, and it was the only test phone I had there. Over a few months it failed in many ways, and several looked like bugs in Rooster.
+You can't own every phone in the world. So people who make apps use a pretend one. It lives in a window on your computer and behaves like the real thing, most of the time.
 
-## Power cuts
+Mine has had a hard life.
 
-On 23 October the emulator would not start after a power cut. Android's system process crashed in a loop while reading its permission settings, with "read failed: EIO". The data partition was damaged.
+## The lights went out
 
-I used an image with the Play Store, because I test notifications. Play Store images do not allow root access, so I could not repair the file. The only option was `-wipe-data`, which resets the phone. It signs out the test account and deletes its encryption keys and history. Power cuts cost me several test accounts' keys.
+In October there was a power cut, and after that it wouldn't start. One of its files was damaged, and the only cure was to wipe it completely. That took my test account with it, along with all its keys and chats. It wasn't the last time either. I've lost a few accounts to the electricity company.
 
-A wiped emulator also stays on the account's device list. On 17 November I reinstalled the app on a phone, and it asked for my recovery phrase instead of my password, because an emulator that had not run for weeks was still listed as a device that could approve me. Since that afternoon only a device seen in the last week counts.
+The strange part came weeks later. I reinstalled Rooster on my real phone, and it told me to go and get permission from my other phone. It meant that pretend one, which hadn't been switched on for weeks. I had to teach Rooster that a phone nobody's used in a week doesn't get a say.
 
-## Crash on boot, exit code 139
+## Black, blank and backwards
 
-The emulator's log had the line "Failed to unbox VkDevice" right after Google's Rive Android Runtime started. Rive draws animations and had come with a Play Store update. It uses Vulkan, a graphics API, and SwiftShader, the emulator's software renderer, could not handle the request. The option `-feature -Vulkan` turns Vulkan off.
+Then there was the time when all my screenshots came out black. Then it crashed whenever it had to draw a certain kind of animation. Once it woke up in the past, with an old version of my app on it and an old login. It had saved a memory of itself and gone back to it.
 
-## Black screenshots
+Each of these cost me some time, because I always looked for the fault in my own app first.
 
-Screenshots were completely black because the emulator used the computer's graphics driver. `-gpu swiftshader_indirect` draws in software and fixed it. `-gpu host` and `-memory 6144` both crashed on that machine with code 139.
+## Give it a minute
 
-## DNS timeouts
+What cost me the most was its mornings. For the first few minutes after you switch it on, it's so busy with itself that nothing else gets done. Apps stop answering. It tells you that Rooster isn't responding. I wrote down several of those as bugs and went looking for them. There was nothing there. It just hadn't had its coffee.
 
-The emulator's own DNS often timed out, so I pass two public DNS servers with `-dns-server`.
+So now I wait. I've got one long line that I start it with, with everything I've learned built in, and then I leave it alone for five minutes.
 
-## Old snapshots
-
-The emulator saves a snapshot when it closes and loads it on the next boot. Once it loaded an old one, which brought back an earlier app version, sign-in and keys. `-no-snapshot-save` only stops it from saving a new snapshot, so every boot also needs `-no-snapshot-load`.
-
-## Full storage
-
-The app could not be installed with about 250 MB free. `pm uninstall-system-updates` on the Google apps freed about 700 MB.
-
-## The first minutes after boot
-
-For three to five minutes after a start the emulator is overloaded. The load average is above 100 and kswapd, the kernel's swap process, moves memory to disk all the time. If the app stops responding in that period, Android reports an ANR, an Application Not Responding error. You can recognise this case: 0 percent of the time was spent in the app's own code, and there are thousands of major page faults. I had reported several of these as app bugs.
-
-## The command line
-
-I start every emulator with `-no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -feature -Vulkan` and the DNS servers, write its output to a log file, and wait a few minutes.
-
-Software rendering is slower, and with one emulator I cannot test two devices at the same time. The false ANR reports have stopped.
+It's still only one phone, and a slow one. Some things, like a proper call between two people, need real phones. But it has taught me to ask one question early: is it my app, or is it the thing I'm testing it on?

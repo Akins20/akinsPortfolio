@@ -1,38 +1,32 @@
-Title: How many users one SQLite chat server can hold
-Hook: The limit was about 420 messages a second. SQLite allows one writer, and memory and connections had room left at 15,000 open sockets.
+Title: How many people can my small server handle?
+Hook: I had 15,000 pretend people use Rooster at the same time. The server was fine. My own computer gave up first.
 
-After I fixed a file write that slowed down every request, I ran the load test again on 30 October with more users and more messages. I was deciding whether to rent a slightly bigger machine for 500 to 5,000 people online.
+If you run something on your own, one question keeps coming back. What if it works? What if thousands of people show up on a Tuesday? At the end of October I decided to find out before a Tuesday did it for me.
 
-## 15,000 connections
+I wrote a program that pretends to be a lot of people. They all open the app, stay online and send each other messages.
 
-The largest run held 15,000 sockets open, one for each of 15,000 people with the app open. They sent 250 messages a second. The median send took 1.6 milliseconds, the server used 1,159 MB of memory, and nothing was refused or dropped.
+## Fifteen thousand
 
-The test stopped there because of the test machine. Each fake user needs its own outbound port, and the Windows computer I used has 16,384 of them.
+I went up to 15,000 people online, sending 250 messages a second. The typical message was handled in under two thousandths of a second. Nobody was turned away.
 
-Memory grew in a straight line at about 73 KB per socket. That gives roughly 400 MB for 5,000 people and 1.2 GB for 15,000.
+I'd have gone further, but the computer playing all those people ran out of ways to connect. So the biggest number I have is about my Windows machine and not about Rooster.
 
-## Messages per second
+## Where it does stop
 
-All messages go into SQLite, which lets one piece of work write at a time. I kept 5,000 people online and raised the message rate.
+Being online costs hardly anything. Writing does, because messages are filed one at a time. So I kept 5,000 people online and made them chattier.
 
-At 416 messages a second the median send took 1.9 milliseconds, whereas at 546 it jumped to 4,262 milliseconds and the slowest one in a hundred took over nine seconds. The server works normally up to about 420 messages a second and is saturated by about 550.
+At about 420 messages a second it was still quick. At about 550 it fell apart, and each message took more than four seconds. There's hardly anything in between. It's like a motorway where everybody is driving nicely, and then ten more cars come along and nobody moves.
 
-How many people that is depends on how much they write: about 12,000 people online at two messages a minute each, or about 4,000 at six a minute.
+What does that mean in people? About 12,000 online if everybody writes twice a minute, or 4,000 if they're really going at it.
 
-I expect the limits to hit in this order. Messages per second come first. The fix is moving messages to Postgres, which accepts many writers. Memory is second and matters only on a small machine. Traffic from photos and videos is third on paper, but with thousands of users it will probably come before the other two.
+## It doesn't complain
 
-## What overload looks like
+What I found most useful was how it looks when it's too much. Nothing breaks. There's no error, no alarm. Every message gets there in the end, just later and later. If you were using it, you'd blame your signal, and you'd never think of telling me.
 
-Above the limit the server refuses nothing and logs no errors. All sockets stay open and all messages are accepted, but each send waits longer than the last, up to nine seconds. A user would think the signal is bad. A week later, on 6 November, a database freeze looked almost the same from outside, and the health check did not notice that one either.
+So I put a number on my own screen that shows how long messages are waiting in line. When that starts to climb, I'll know it's time to start on something bigger.
 
-## What the test left out
+## A pinch of salt
 
-The test machine had a much faster disk than the real server. Every message is a disk write, so the real server will slow down below 420 messages a second. The test had no encryption in transit and no reverse proxy. The network had no delay and no lost packets. Photo and video uploads were not included, and none of the other services on the live server were running.
+My computer is faster than the server was, and these pretend people had a perfect connection and never sent a single photo. Real people send a lot of photos. So the real limit is lower, and I'd test again on the real machine before I promised anybody a number.
 
-Before I trust a number near the limit, I have to repeat the test on the real machine.
-
-## What I monitor now
-
-On 13 November I added a Capacity screen to my operations dashboard. It shows how long each write waits for its turn on the database connection and marks anything over 50 milliseconds. When the wait first passes 20 milliseconds at a busy time, I start planning the move to Postgres, because that will take longer than an afternoon.
-
-The dashboard also shows how many people are online, further down.
+Still, I sleep better knowing roughly where the edge is.
